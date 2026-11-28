@@ -11,3 +11,4 @@ Working area for FMCIS. Detailed structure will be defined by the relevant archi
 ## Creator Studio — free video-generation evaluation — 2026-11-19
 
 - [[21_FDG_Multi_Collaborator_Intelligence_System/03_Engagements/FMCIS_CREATOR_STUDIO_FREE_VIDEO_GENERATION_EVALUATION_2026-11-19|FMCIS-CS-VID-001 — LoreMotion and Free/Unlimited Video Generation Evaluation]] — complete independent work briefs for Astra, Upos and Fable; common test prompt and G1–G8 evidence rubric; no provider approved and no dispatch claimed.
+- [[21_FDG_Multi_Collaborator_Intelligence_System/03_Engagements/FMCIS_CREATOR_STUDIO_FREE_VIDEO_GENERATION_DESK_REVIEW_CLAUDE_2026-11-28|FMCIS-CS-VID-001-R-CLAUDE — supplementary desk review 2026-11-28]] — official terms/pricing only: LoreMotion CONDITIONAL, ZSky REJECT (free watermark plate), Movoa REJECT (commercial use paid-only); no output tested.

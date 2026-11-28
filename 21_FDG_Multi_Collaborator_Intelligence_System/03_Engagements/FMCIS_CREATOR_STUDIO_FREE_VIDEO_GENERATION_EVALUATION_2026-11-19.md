@@ -221,6 +221,7 @@ Reconciliation rules:
 - Fable assignment: **READY FOR DISPATCH — NOT DISPATCHED BY THIS HANDOVER**.
 - Reason: this authoring environment has no available direct subagent dispatch channel to those collaborators. In accordance with FMCIS-DISP-001, no dispatch or execution is claimed. Founder/orchestrator must deliver this handover through the collaborators' actual channels.
 - No account was created, no output was generated or inspected in this engagement, no paid action was taken, and no implementation or provider approval occurred.
+- 2026-11-28 addendum: supplementary terms-only desk review by Claude Code — [[21_FDG_Multi_Collaborator_Intelligence_System/03_Engagements/FMCIS_CREATOR_STUDIO_FREE_VIDEO_GENERATION_DESK_REVIEW_CLAUDE_2026-11-28|FMCIS-CS-VID-001-R-CLAUDE]]. Not a substitute for the Astra/Upos/Fable reports; practical gates G3/G5/G6/G8 remain NOT TESTED; Astra/Upos/Fable status unchanged.
 
 ## 10. Next action
 
