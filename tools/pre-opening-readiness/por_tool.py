@@ -42,7 +42,7 @@ GAP_STATUSES = ["Open", "Requested", "Received", "Under Review", "Resolved"]
 WORKSTREAMS = ["PGM"] + [f"WS-{i:02d}" for i in range(1, 15)]
 YES_NO = ["Yes", "No"]
 # pre-punchlist (GS-POM-005-A)
-PPC_AREAS = ["GEN", "GRM", "GRB", "COR", "STR", "PUB", "TOI", "KIT", "BOH", "MPR", "ELR", "FPR", "ROF", "LFT", "EXT"]
+PPC_AREAS = ["GEN", "GRM", "GRB", "COR", "STR", "PUB", "TOI", "KIT", "BOH", "MPR", "HPR", "ELR", "FPR", "ROF", "LFT", "EXT"]
 PPC_DISCIPLINES = ["ARCH", "MECH", "PLMB", "ELEC", "FIRE", "ELV", "VT", "HSE", "DOC"]
 PPC_METHODS = ["Visual", "Operational", "Measured", "Test record", "Document"]
 SIR_STATUSES = ["Draft", "Signed", "Superseded"]

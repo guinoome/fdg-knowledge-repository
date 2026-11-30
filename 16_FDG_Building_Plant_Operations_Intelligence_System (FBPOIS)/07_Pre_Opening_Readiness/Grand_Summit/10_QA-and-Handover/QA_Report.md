@@ -9,9 +9,9 @@
 | Register | Rows |
 |---|---|
 | `02_Baseline-and-Gaps/Master_Readiness_Register.csv` | 110 |
-| `02_Baseline-and-Gaps/Information_Gap_Register.csv` | 34 |
+| `02_Baseline-and-Gaps/Information_Gap_Register.csv` | 35 |
 | `01_Source-Documents/Source_Document_Inventory.csv` | 5 |
-| `01_Source-Documents/Information_Request_List.csv` | 52 |
+| `01_Source-Documents/Information_Request_List.csv` | 53 |
 | `00_Project-Control/Management_Decision_Log.csv` | 13 |
 | `04_Engineering-and-Commissioning/Utility_Readiness_Register.csv` | 16 |
 | `04_Engineering-and-Commissioning/MEPF_System_Register.csv` | 44 |
@@ -26,7 +26,7 @@
 | `05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv` | 0 |
 | `09_Phased-Opening-and-Handover/Operational_Handover_Register.csv` | 0 |
 | `09_Phased-Opening-and-Handover/Post_Opening_Deficiency_Register.csv` | 0 |
-| `03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Library.csv` | 169 |
+| `03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Library.csv` | 203 |
 | `03_Construction-and-Turnover/Pre-Punchlist/Self_Inspection_Log.csv` | 0 |
 | `03_Construction-and-Turnover/Pre-Punchlist/RFPI_Log.csv` | 0 |
 | `03_Construction-and-Turnover/Pre-Punchlist/Punchlist_Log.csv` | 0 |

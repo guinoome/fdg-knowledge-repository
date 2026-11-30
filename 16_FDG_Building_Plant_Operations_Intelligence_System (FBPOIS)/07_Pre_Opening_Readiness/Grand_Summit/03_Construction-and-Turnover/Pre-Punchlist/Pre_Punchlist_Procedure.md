@@ -43,8 +43,8 @@ Names are not yet assigned (IG-020, IG-021). Until they are, the role title is t
 
 ### Step 1 — Self-inspect (contractor)
 
-1. Use the [Pre-Punchlist Checklist Library](Pre_Punchlist_Checklist_Library.csv) (169 checks, also as printable sheets in the [Excel kit](Grand_Summit_Pre_Punchlist_Kit.xlsx)).
-2. Apply **GEN (all areas)** to every area, then the area-type checklist(s) that fit: `GRM` guestroom, `GRB` guestroom bathroom, `COR` corridor/lift lobby, `STR` stairs and escape routes, `PUB` public areas, `TOI` toilets, `KIT` kitchens, `BOH` back-of-house, `MPR` mechanical plant, `ELR` electrical rooms, `FPR` fire pump room, `ROF` roof and facade, `LFT` elevators, `EXT` external.
+1. Use the [Pre-Punchlist Checklist Library](Pre_Punchlist_Checklist_Library.csv) (203 checks, also as printable sheets in the [Excel kit](Grand_Summit_Pre_Punchlist_Kit.xlsx)).
+2. Apply **GEN (all areas)** to every area, then the area-type checklist(s) that fit: `GRM` guestroom, `GRB` guestroom bathroom, `COR` corridor/lift lobby, `STR` stairs and escape routes, `PUB` public areas, `TOI` toilets, `KIT` kitchens, `BOH` back-of-house, `MPR` mechanical plant, `HPR` heat pump room (hot-water generation only, distribution excluded), `ELR` electrical rooms, `FPR` fire pump room, `ROF` roof and facade, `LFT` elevators, `EXT` external.
 3. Mark every line **Pass**, **Fail** or **N/A**. N/A needs a one-line reason. A blank line is a Fail.
 4. Fix what fails and re-check. Keep the contractor's own snag list until it is closed.
 5. Take evidence as listed against each check: photos with the area code in the file name, signed test records, certificates.
@@ -89,7 +89,7 @@ The joint team walks the area with the contractor. Every item found goes into th
 | E9 | Contractor's internal snag list closed, or every remaining item listed on the RFPI | Snag list attached |
 | E10 | Documents in the Document Submission Checklist attached | Checklist ticked, docs_complete = Yes |
 
-**Hold points** are checks marked `hold_point = Yes` in the library (90 of 169). They cover life safety, concealed works, leak and pressure tests, energisation, plant start-up and statutory certificates. One open hold point means the request is returned.
+**Hold points** are checks marked `hold_point = Yes` in the library (113 of 203). They cover life safety, concealed works, leak and pressure tests, energisation, plant start-up and statutory certificates. One open hold point means the request is returned.
 
 ## 6. Punch item categories (proposal, awaiting decision [MD-013](../../00_Project-Control/Management_Decision_Log.csv))
 
@@ -125,6 +125,7 @@ The checker (`por_tool.py validate`) enforces steps 2, 5 and the entry criteria 
 | Self-inspection log | [Self_Inspection_Log.csv](Self_Inspection_Log.csv) | `SIR-nnn` |
 | Request log | [RFPI_Log.csv](RFPI_Log.csv) | `RFPI-nnn` |
 | Punch list | [Punchlist_Log.csv](Punchlist_Log.csv) | `PL-nnnn` |
+| Heat pump room checklist + sample punchlist | [Samples/](Samples/Heat_Pump_Room_Checklist_and_Sample_Punchlist.md) | illustrative only |
 | Printable kit | [Grand_Summit_Pre_Punchlist_Kit.xlsx](Grand_Summit_Pre_Punchlist_Kit.xlsx) | generated, do not edit as master |
 
 Contractor acknowledgement: ____________________ (Main Contractor PM)   Date: ______

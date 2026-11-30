@@ -14,7 +14,7 @@
 | Open items rated Critical / High | 0 / 0 | risk_rating; 110 open items still Unassessed |
 | Overdue | 0 | target_date < as-of date and not Accepted; 110 open items have no target date |
 | Unresolved dependencies | 85 | dependency links to items not yet Accepted |
-| Open information gaps (Critical) | 34 (17) | Information Gap Register status != Resolved |
+| Open information gaps (Critical) | 35 (17) | Information Gap Register status != Resolved |
 | Management decisions pending | 13 | Decision Log status = Pending |
 
 ## Status bands (applicable items, mutually exclusive)

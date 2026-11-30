@@ -17,7 +17,7 @@ FBPOIS POR instance · standard [[16_FDG_Building_Plant_Operations_Intelligence_
 | `00_Project-Control/` | **GS-POM-001 Rev 1 Master Plan** · GS-POM-001 brief Rev 0 (original, unmodified) · GS-POM-015 Management Decision Log · Change History |
 | `01_Source-Documents/` | GS-POM-013 Source Document Inventory · Source Audit Summary · Information Request List |
 | `02_Baseline-and-Gaps/` | GS-POM-002 **Master Readiness Register (authoritative status)** · GS-POM-014 Information Gap Register · Baseline Summary |
-| `03_Construction-and-Turnover/` | GS-POM-005 Construction & Turnover Register (template — needs area list, IG-002) · **`Pre-Punchlist/` GS-POM-005-A contractor self-inspection kit**: procedure, 169-check library by area type, certificate, RFPI form, document checklist, self-inspection / RFPI / punchlist logs, printable Excel kit |
+| `03_Construction-and-Turnover/` | GS-POM-005 Construction & Turnover Register (template — needs area list, IG-002) · **`Pre-Punchlist/` GS-POM-005-A contractor self-inspection kit**: procedure, 203-check library by area type (incl. heat pump room), certificate, RFPI form, document checklist, self-inspection / RFPI / punchlist logs, printable Excel kit |
 | `04_Engineering-and-Commissioning/` | Utility Readiness Register · MEPF System Register · GS-POM-004 MEPF Commissioning Register (integrated tests) · Technical Review & Integrated Testing Plan · Engineering Operational Readiness Checklist |
 | `05_Guestrooms-and-Facilities/` | GS-POM-006 Guestroom Acceptance Register (template — needs room list, IG-002/003) · acceptance checklist |
 | `06_Hotel-Operations/` | GS-POM-007 Departmental Readiness Register · GS-POM-009 Manpower & Training Matrix · Operational Trial Plan |
