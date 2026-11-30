@@ -1,4 +1,15 @@
-# Grand Summit — Handover (Rev 2, 2026-11-30)
+# Grand Summit — Handover (Rev 2, 2026-12-01)
+
+**Rev 2.8 update (2026-12-01, local desktop session):** the four open items are now ready to close. The remaining steps belong to people, not code.
+
+| Open item | State now | What closes it |
+|---|---|---|
+| MD-013 entry criteria + A/B/C categories | [Decision brief](../00_Project-Control/Management_Decision_Brief_MD-013_IG-035.md) with recommendation (adopt), interim no-deferral rule until MD-007/MD-009, sign-off block | Management signs; record in the Decision Log; issue kit to Main Contractor |
+| IG-035 heat pump arrangement | Same brief: REQ-053 information request ready to send, boundary at the outlet isolation valve proposed | Management directs and sets the due date; records arrive and are logged as SRC rows |
+| IG-002 room list | [Request + template](../05_Guestrooms-and-Facilities/Room_Inventory_Request.md); `por_tool.py rooms` checks it and drafts `GS-AREA-` / `GS-RM-` rows; `app --rooms` loads the real rooms (no sample data; phones keep their work) | Project Management sends the approved inventory. Keep it outside the public repo until MD-012 |
+| Live Google Sheets sync | Key generated in the script (`newSyncKey`, instant revocation). `gas_live_test.py` gives 13 checks against a real deployment. It is proven against a local server running the real script behind Google's redirect pattern; app sync and restore (with photo download) were verified in a browser against that server | Owner signs in to Google, deploys a TEST sheet ([guide](../03_Construction-and-Turnover/Pre-Punchlist/App/Backup_and_Google_Sheets_Sync_Guide.md) steps 1–4), runs the live test |
+
+A search of the workstation's local folders found no Grand Summit room list or heat pump schedule. It turned up only unrelated files and a generic heat pump user manual with no model identified, so nothing was logged as a source. Tests: 67 passed, 3 skipped (LibreOffice and Python Playwright not installed on this PC).
 
 **Rev 2.7 update:** data-loss protection in the app ([guide](../03_Construction-and-Turnover/Pre-Punchlist/App/Backup_and_Google_Sheets_Sync_Guide.md)): automatic device copies (last 20, restorable), backup file with photos, one-tap .xlsx spreadsheet (Areas, Results, Punchlist, Remarks, RoomTypes), and Google Sheets sync through the owner's own Apps Script (`tools/pre-opening-readiness/google_sheets_sync.gs`: sheet tabs, full backups and photos to Drive, offline queue, restore). Script logic self-tested against mocks; **live Google run still to be done by the owner**.
 
@@ -24,7 +35,7 @@ A maintained pre-opening control system for Grand Summit, under FBPOIS `07_Pre_O
 ## Verification
 
 - `por_tool.py validate` on this package: PASS, 0 errors, 0 warnings ([QA_Report.md](QA_Report.md)).
-- `pytest tools/pre-opening-readiness`: 24 tests passed (2026-11-30), including 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
+- `pytest tools/pre-opening-readiness`: 67 passed, 3 skipped (2026-12-01; skips need LibreOffice or Python Playwright). Rev 2.8 added room-inventory checks (duplicates, codes, names, connecting rooms, xlsx numbers, register rows that validate) and the live-sync harness against the protocol server. The first run (24 tests, 2026-11-30) included 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
 - All wikilinks and relative links in the new documents resolve.
 - **Not verified:** any Grand Summit project fact. Only the brief was available.
 
@@ -44,7 +55,7 @@ Collect the Critical items in the Information Request List (construction schedul
 
 | Item | Value |
 |---|---|
-| Source commit | main `f0d09f7` (fetched 2026-11-30) |
+| Source commit | main `f0d09f7` (fetched 2026-11-30); Rev 2.8 built on PR #33 branch `b325634` (fetched 2026-12-01) |
 | Prior handover | None for Grand Summit or pre-opening (repository searched) |
 | Reused | FRCIM-1504 catalogue, FBPOIS-ROLE-0004 boundaries, SDP-0003/0004 hierarchy and naming, FMIS-04, FWIS-SPEC-0007/0008/0009 as handover targets |
 | Delta | New FBPOIS 07 branch, POR-0000/0001, Grand Summit instance, `tools/pre-opening-readiness` |

@@ -12,6 +12,9 @@ This tool never edits them. It:
   kit       <package> <out.xlsx>      build the printable contractor pre-punchlist kit
                                       (one checklist sheet per area type + logs)
   app       <package> <out.html>      build the offline single-file checklist/punchlist app
+            [--rooms inventory.csv]   ... with the hotel's rooms instead of the sample floors
+  rooms     <package> <inventory>     check a room inventory (.csv/.xlsx), print rooms per floor/type
+            [--rows DIR]              and write draft turnover / guestroom acceptance register rows
 
 Standard library only, except `workbook` which needs openpyxl.
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = usage problem.
@@ -900,9 +903,140 @@ def _demo_guestrooms(checks):
     return out, rtypes
 
 
-def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> str:
-    """Self-contained HTML checklist/punchlist app built from the checklist library (data embedded, works offline)."""
+# ----------------------------------------------------------------- room inventory (IG-002)
+ROOM_COLS = ["room_no", "floor", "room_type_code", "room_type_name", "opening_package", "accessible", "connecting_to", "notes"]
+ROOM_REQUIRED = ["room_no", "floor", "room_type_code"]
+# the real list goes here only once MD-012 allows project detail in this (public) repository; until then keep it
+# outside and pass it with --rooms
+ROOM_INVENTORY = "05_Guestrooms-and-Facilities/Room_Inventory.csv"
+ROOM_PACKAGES = ["", "A", "B", "C", "F"]
+
+
+def read_rooms(path: Path) -> list[dict]:
+    """Room inventory rows from .csv or .xlsx (first sheet, headers in row 1). Headers and values are trimmed;
+    room numbers, floors, codes and packages are upper-cased. Empty rows are skipped."""
+    if path.suffix.lower() in (".xlsx", ".xlsm"):
+        from openpyxl import load_workbook
+        ws = load_workbook(path, read_only=True, data_only=True).worksheets[0]
+        cells = lambda v: "" if v is None else (str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).strip()
+        grid = [[cells(v) for v in r] for r in ws.iter_rows(values_only=True)]
+        grid = [r for r in grid if any(r)]
+        raw = [dict(zip(grid[0], r)) for r in grid[1:]] if grid else []
+    else:
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            raw = list(csv.DictReader(f))
+    rows = []
+    for r in raw:
+        row = {(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items() if k}
+        if not any(row.values()):
+            continue
+        for c in ("room_no", "floor", "room_type_code", "opening_package", "connecting_to"):
+            if c in row:  # absent columns stay absent so validate_rooms can name them
+                row[c] = row[c].upper()
+        if "accessible" in row:
+            acc = row["accessible"].capitalize()
+            row["accessible"] = {"Y": "Yes", "N": "No"}.get(acc, acc)
+        rows.append(row)
+    return rows
+
+
+def validate_rooms(rows: list[dict]) -> Result:
+    """Checks a room inventory before it is used. Errors block the app build and register rows."""
+    res = Result()
+    if not rows:
+        res.err("room inventory has no rows")
+        return res
+    missing = [c for c in ROOM_REQUIRED if c not in rows[0]]
+    if missing:
+        res.err(f"room inventory is missing column(s): {', '.join(missing)} (expected {', '.join(ROOM_COLS)})")
+        return res
+    seen = Counter(r["room_no"] for r in rows)
+    for n, k in seen.items():
+        if k > 1:
+            res.err(f"room {n!r} listed {k} times (if towers repeat numbers, prefix them, e.g. T1-0501)")
+    names: dict[str, set] = {}
+    for i, r in enumerate(rows, start=2):
+        where = f"row {i} (room {r['room_no'] or '?'})"
+        if not re.match(r"^[A-Z0-9][A-Z0-9-]{0,11}$", r["room_no"]):
+            res.err(f"{where}: room_no {r['room_no']!r} must be 1-12 letters, digits or '-'")
+        if not re.match(r"^[A-Z0-9][A-Z0-9-]{0,5}$", r["floor"]):
+            res.err(f"{where}: floor {r['floor']!r} must be 1-6 letters, digits or '-' (e.g. L05)")
+        if not re.match(r"^[A-Z0-9]{1,6}$", r["room_type_code"]):
+            res.err(f"{where}: room_type_code {r['room_type_code']!r} must be 1-6 letters or digits")
+        if r.get("opening_package", "") not in ROOM_PACKAGES:
+            res.err(f"{where}: opening_package {r['opening_package']!r} must be A, B, C, F or blank (not yet decided)")
+        if r.get("accessible", "") not in ("", "Yes", "No"):
+            res.err(f"{where}: accessible {r['accessible']!r} must be Yes, No or blank")
+        con = r.get("connecting_to", "")
+        if con and con not in seen:
+            res.err(f"{where}: connecting_to {con!r} is not a room in the list")
+        elif con and next((x.get("connecting_to") for x in rows if x["room_no"] == con), "") != r["room_no"]:
+            res.warn(f"{where}: connects to {con} but {con} does not list {r['room_no']} back")
+        names.setdefault(r["room_type_code"], set()).add(r.get("room_type_name", ""))
+    for code, ns in names.items():
+        named = {n for n in ns if n}
+        if len(named) > 1:
+            res.err(f"room type {code!r} has different names: {sorted(named)}")
+        elif not named:
+            res.warn(f"room type {code!r} has no room_type_name; the code is shown instead")
+    return res
+
+
+def rooms_summary(rows: list[dict]) -> dict:
+    """The facts IG-002 asks for, counted from the list (nothing estimated)."""
+    floors = Counter(r["floor"] for r in rows)
+    types = Counter(r["room_type_code"] for r in rows)
+    tname = {r["room_type_code"]: r.get("room_type_name") or r["room_type_code"] for r in rows}
+    return {"rooms": len(rows), "floors": dict(sorted(floors.items())),
+            "types": {f"{c} {tname[c]}": n for c, n in sorted(types.items())},
+            "accessible": sum(r.get("accessible") == "Yes" for r in rows),
+            "accessible_unknown": sum(not r.get("accessible") for r in rows),
+            "connecting_rooms": sum(bool(r.get("connecting_to")) for r in rows),
+            "package": {(f"Package {p}" if p else "not decided (MD-002)"): n
+                        for p, n in sorted(Counter(r.get("opening_package", "") for r in rows).items())}}
+
+
+def room_area_id(r: dict) -> str:
+    return f"GS-AREA-{r['floor']}-{r['room_no']}"
+
+
+def room_register_rows(rows: list[dict]) -> dict[str, list[dict]]:
+    """Draft rows for the turnover and guestroom acceptance registers, statuses honest (nothing reported yet)."""
+    tname = lambda r: r.get("room_type_name") or r["room_type_code"]
+    pkg_ = lambda r: f"Package {r['opening_package']}" if r.get("opening_package") else "To Be Confirmed"
+    turnover = [{"area_id": room_area_id(r), "building": "Grand Summit", "floor_zone": r["floor"],
+                 "area_description": f"Guestroom {r['room_no']} ({tname(r)})", "completion_status": "Not Provided",
+                 "concealed_works_inspected": "", "ceiling_closure_released": "", "leak_test_reference": "",
+                 "defects_open": "", "turnover_certificate_reference": "", "turnover_date": "", "accepted_by": "",
+                 "status": "Not Started", "evidence_reference": "", "mrr_item_id": "GS-WS01-CON-002"} for r in rows]
+    acceptance = [{"room_area_id": f"GS-RM-{r['floor']}-{r['room_no']}", "floor": r["floor"], "zone": "",
+                   "opening_package": pkg_(r), "construction_completion_status": "Not Provided", "mepf_test_status": "Not Provided",
+                   "fire_life_safety_status": "Not Provided", "it_status": "Not Provided", "housekeeping_status": "Not Started",
+                   "defect_list": "", "evidence_reference": "", "acceptance_owner": "", "release_decision": "",
+                   "status": "Not Started", "mrr_item_id": "GS-WS06-RMS-002"} for r in rows]
+    return {TURNOVER: turnover, "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": acceptance}
+
+
+def _inventory_guestrooms(rows: list[dict]):
+    rtypes = {}
+    for r in rows:
+        rtypes.setdefault(r["room_type_code"], {"name": r.get("room_type_name") or r["room_type_code"], "na": {}})
+    rooms = [{"id": room_area_id(r), "type": "GR", "rt": r["room_type_code"], "floor": r["floor"], "inspector": "",
+              "res": {}, "remarks": []} for r in sorted(rows, key=lambda x: (x["floor"], x["room_no"]))]
+    return rooms, rtypes
+
+
+def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", rooms: Path | None = None) -> str:
+    """Self-contained HTML checklist/punchlist app built from the checklist library (data embedded, works offline).
+    With a room inventory (``rooms``, or ROOM_INVENTORY in the package) the app holds those rooms and no sample data."""
     import json
+    rooms = rooms or (pkg / ROOM_INVENTORY if (pkg / ROOM_INVENTORY).exists() else None)
+    inv_rows = None
+    if rooms:
+        inv_rows = read_rooms(rooms)
+        chk = validate_rooms(inv_rows)
+        if chk.errors:
+            raise ValueError("room inventory fails its checks: " + "; ".join(chk.errors[:5]))
     data = load(pkg)
     checks = [{"id": r["check_id"], "a": r["area_type"], "ad": r["area_type_description"], "d": r["discipline"],
                "c": r["check_item"], "m": r["method"], "e": r["evidence_required"], "r": r["acceptance_reference"],
@@ -925,11 +1059,17 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> s
                 f"PPC-{default_area}-014": {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}})
     res2 = {k: v for k, v in res.items() if k.startswith("PPC-GEN")}
     res2[f"PPC-{default_area}-014"] = {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}
-    rooms, rtypes = _demo_guestrooms(checks)
-    payload = {"prog": programme(pkg), "checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": rooms, "areas": [
-        {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
-         "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
-        {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
+    if inv_rows:
+        groom, rtypes = _inventory_guestrooms(inv_rows)
+        payload = {"prog": programme(pkg), "checks": checks, "sample": [], "defaultArea": default_area,
+                   "inventory": {"name": rooms.name, "rooms": len(inv_rows), "floors": len({r["floor"] for r in inv_rows})},
+                   "demo": {"rtypes": rtypes, "rooms": groom, "areas": []}}
+    else:
+        groom, rtypes = _demo_guestrooms(checks)
+        payload = {"prog": programme(pkg), "checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": groom, "areas": [
+            {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
+             "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
+            {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
     body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     if not standalone:
         return body
@@ -972,6 +1112,10 @@ def main(argv=None) -> int:
     x = sub.add_parser("workbook"); x.add_argument("package"); x.add_argument("out")
     k = sub.add_parser("kit"); k.add_argument("package"); k.add_argument("out")
     h = sub.add_parser("app"); h.add_argument("package"); h.add_argument("out"); h.add_argument("--fragment", action="store_true")
+    h.add_argument("--rooms", type=Path, help="room inventory .csv/.xlsx: build with these rooms instead of the sample floors")
+    rm = sub.add_parser("rooms", help="check a room inventory, print the IG-002 facts, optionally write draft register rows")
+    rm.add_argument("package"); rm.add_argument("inventory", type=Path)
+    rm.add_argument("--rows", type=Path, help="folder for draft turnover and guestroom acceptance register rows")
     a = ap.parse_args(argv)
     pkg = Path(a.package)
     if not pkg.is_dir():
@@ -999,8 +1143,45 @@ def main(argv=None) -> int:
         if res.errors:
             print("refusing to build app: registers fail validation", file=sys.stderr)
             return 1
-        Path(a.out).write_text(app_html(pkg, standalone=not a.fragment), encoding="utf-8")
+        try:
+            html = app_html(pkg, standalone=not a.fragment, rooms=a.rooms)
+        except ValueError as e:
+            print(f"refusing to build app: {e}", file=sys.stderr)
+            return 1
+        Path(a.out).write_text(html, encoding="utf-8")
         print(f"wrote {a.out}")
+        return 0
+    if a.cmd == "rooms":
+        if not a.inventory.is_file():
+            print(f"no such file: {a.inventory}", file=sys.stderr)
+            return 2
+        rows = read_rooms(a.inventory)
+        res = validate_rooms(rows)
+        for e in res.errors:
+            print("ERROR", e)
+        for w_ in res.warnings:
+            print("WARN ", w_)
+        if res.errors:
+            print(f"FAIL: {len(res.errors)} errors, {len(res.warnings)} warnings")
+            return 1
+        s = rooms_summary(rows)
+        print(f"PASS: {s['rooms']} rooms on {len(s['floors'])} floors ({len(res.warnings)} warnings)")
+        print("  floors: " + ", ".join(f"{k} {v}" for k, v in s["floors"].items()))
+        print("  room types: " + ", ".join(f"{k} {v}" for k, v in s["types"].items()))
+        print(f"  accessible: {s['accessible']} (not stated: {s['accessible_unknown']})   connecting: {s['connecting_rooms']}")
+        print("  opening package: " + ", ".join(f"{k} {v}" for k, v in s["package"].items()))
+        if a.rows:
+            a.rows.mkdir(parents=True, exist_ok=True)
+            data = load(pkg)
+            for rel, new in room_register_rows(rows).items():
+                idc = REGISTERS[rel][0]
+                have = {r[idc] for r in data.get(rel, [])}
+                fresh = [r for r in new if r[idc] not in have]
+                out = a.rows / (Path(rel).stem + ".rows.csv")
+                with out.open("w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=list(new[0]))  # same column order as the register
+                    w.writeheader(); w.writerows(fresh)
+                print(f"  wrote {out} ({len(fresh)} new rows, {len(new) - len(fresh)} already registered; append to {rel})")
         return 0
     if a.cmd in ("workbook", "kit"):
         res = validate(pkg)

@@ -23,9 +23,19 @@ Taken automatically every 10 minutes while you work, when you leave the app, and
 
 1. Create a new Google Sheet, e.g. *Grand Summit pre-punchlist sync*.
 2. **Extensions → Apps Script**. Delete the sample code and paste all of [`google_sheets_sync.gs`](../../../../../../tools/pre-opening-readiness/google_sheets_sync.gs). Save.
-3. In the script, change `SYNC_KEY` to a long phrase only your team knows (for example four random words). Save.
-4. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy and allow the permissions Google asks for (Sheets and Drive, your own account only). Copy the **Web app URL** ending in `/exec`.
+3. In the toolbar choose the function **newSyncKey** and press **Run**. Google asks for permissions the first time (Sheets and Drive, your own account only). It warns that the app is not verified: this is your own script, so choose *Advanced → Go to … (unsafe)* and allow. The **Execution log** shows the sync key, six groups of four characters. Copy it.
+4. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy. Copy the **Web app URL** ending in `/exec`.
 5. On each phone or laptop: open the app → **Backup** → paste the URL and the sync key → tick **Sync automatically when online** → **Sync now**. The message shows how many areas, punch items and photos were sent.
+
+**Revoking access** (phone lost, someone leaves): run **newSyncKey** again. The old key stops working at once, with no redeploy. Enter the new key on the phones that should keep syncing.
+
+**Live test before first use** (optional, recommended): make a second sheet the same way, e.g. *… sync (TEST)*, and run the contract test against it from a laptop with the repository. Put the URL and key in a text file **outside** the repository, as two lines `URL=…` and `KEY=…`:
+
+```
+python tools/pre-opening-readiness/gas_live_test.py --config <path outside the repository>
+```
+
+It sends the same requests the app sends and checks 13 answers: key handling, bad input, formula-safe tabs, photos to Drive without duplicates, restore of the latest backup, and photo download. It refuses to run against a sheet that already holds real inspection data. Then check the four items it lists in the sheet and Drive folder.
 
 What appears in Google:
 
@@ -36,9 +46,14 @@ Offline: changes wait on the phone; the app syncs 20 seconds after the last chan
 
 ## Rules and limits
 
-- Anyone with **both** the URL and the key can read and overwrite the backups. Keep them out of chats, screenshots and the public repository. To revoke: change the key in the script and redeploy (or archive the deployment).
+- Anyone with **both** the URL and the key can read and overwrite the backups. Keep them out of chats, screenshots and the public repository. To revoke: run **newSyncKey** again (or archive the deployment). Older setups that typed the key into the script still work, but a generated key always takes precedence.
 - Several phones syncing to one sheet: the tabs show the **last phone that synced**; each phone's full backup is kept in Drive and listed in *SyncLog*. Use one sheet per inspector, or one phone per area set, until a merge process is approved.
 - The spreadsheet cells are written as text; anything that looks like a formula is stored as plain text.
 - Inside the claude.ai preview link, files and Google sync are disabled by the viewer; use the offline HTML file (`Grand_Summit_Pre_Punchlist_App.html`) on the phone or laptop.
 
-Verification: the script's logic is tested by `tools/pre-opening-readiness/gas_sync_selftest.js` against in-memory stand-ins for Google services, and the app's sync, offline queue, restore and spreadsheet were browser-tested against that script. A live run against a real Google account has **not** been done yet: do step 5 once and check the tabs and Drive folder before relying on it.
+Verification so far:
+- **Script logic:** `gas_sync_selftest.js` runs the real script against in-memory stand-ins for Google services, including key generation, revocation and the older typed-key setup.
+- **Protocol (2026-12-01):** `gas_mock_server.js` serves the real script the way Google serves a web app (302 redirect to a one-time URL, CORS header, preflight refused).
+  - The live test passes 13/13 against it, refuses an endpoint holding real data, and never prints the key (`test_gas_live.py`).
+  - In a browser, the app built from a room list synced through it (5 areas, 1 photo). After the phone was wiped and its photos deleted, Restore from Google brought back the state and downloaded the photo.
+- **Not yet done:** a run against a real Google account. Do the live test, or step 5 once on a test sheet, and check the tabs and Drive folder before relying on it.

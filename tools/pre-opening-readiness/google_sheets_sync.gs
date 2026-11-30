@@ -2,9 +2,12 @@
  * Grand Summit pre-punchlist app: Google Sheets backup endpoint (Google Apps Script).
  *
  * Paste this whole file into a NEW Google Sheet: Extensions > Apps Script, replace the code, save.
- * 1. Change SYNC_KEY below to a long phrase only your team knows. The app sends it with every request.
+ * 1. Choose the function newSyncKey in the toolbar and press Run. Allow the permissions Google asks for.
+ *    The execution log shows the sync key (six groups of four characters). The app sends it with every request.
  * 2. Deploy > New deployment > type "Web app": Execute as "Me", Who has access "Anyone". Copy the /exec URL.
- * 3. In the app, Backup tab: paste the URL and the same sync key, tick "Sync automatically", tap Sync now.
+ * 3. In the app, Backup tab: paste the URL and the sync key, tick "Sync automatically", tap Sync now.
+ * To revoke every phone at once (lost phone, someone leaves): run newSyncKey again. No redeploy needed;
+ * the old key stops working immediately. Give the new key to the phones that should keep syncing.
  *
  * What it writes (all in the owner's Google account):
  *   - tabs Areas, Results, Punchlist, Remarks, RoomTypes (replaced on every sync) and SyncLog (appended);
@@ -13,15 +16,33 @@
  * Anyone who has the URL AND the key can write and read these backups: keep both private.
  * Source: github.com/guinoome/fdg-knowledge-repository tools/pre-opening-readiness/google_sheets_sync.gs
  */
+// Older setups typed a key here instead. It still works when no key has been generated, but every change
+// to it needs a new deployment version. A key made by newSyncKey always takes precedence.
 const SYNC_KEY = 'CHANGE-ME-to-a-long-private-phrase';
 const KEEP_BACKUPS = 30;
 const TABS = ['Areas', 'Results', 'Punchlist', 'Remarks', 'RoomTypes'];
 
+/** Run once from the editor to create the sync key; run again to replace it (all phones need the new key). */
+function newSyncKey() {
+  const hex = (Utilities.getUuid() + Utilities.getUuid()).replace(/[^0-9a-f]/gi, '').toLowerCase().slice(0, 24);
+  const key = hex.match(/.{4}/g).join('-');
+  PropertiesService.getScriptProperties().setProperty('SYNC_KEY', key);
+  Logger.log('Sync key for the app (keep it private): ' + key);
+  return key;
+}
+
+function syncKey_() {
+  const stored = PropertiesService.getScriptProperties().getProperty('SYNC_KEY');
+  if (stored) return stored;
+  return SYNC_KEY.indexOf('CHANGE-ME') === 0 ? '' : SYNC_KEY;
+}
+
 function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: false, error: 'bad request'}); }
-  if (SYNC_KEY.indexOf('CHANGE-ME') === 0) return out_({ok: false, error: 'set SYNC_KEY in the script first'});
-  if (!body || body.key !== SYNC_KEY) return out_({ok: false, error: 'wrong sync key'});
+  const key = syncKey_();
+  if (!key) return out_({ok: false, error: 'no sync key yet: run newSyncKey in the script editor'});
+  if (!body || body.key !== key) return out_({ok: false, error: 'wrong sync key'});
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(25000)) return out_({ok: false, error: 'busy, try again'});
   try {

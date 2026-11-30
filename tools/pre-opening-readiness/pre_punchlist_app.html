@@ -181,7 +181,7 @@ body[data-tab=ov],body[data-tab=pre],body[data-tab=data]{padding-bottom:env(safe
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 <header class="pad"><div class="wrap">
-<div class="top"><h1>Grand Summit pre-opening<small>Programme readiness from the registers · contractor self-inspection on site</small></h1><span class="sample">Inspection data on this device is sample</span></div>
+<div class="top"><h1>Grand Summit pre-opening<small>Programme readiness from the registers · contractor self-inspection on site</small></h1><span class="sample" id="srcTag">Inspection data on this device is sample</span></div>
 <div class="areabar">
 <select id="areaSel" aria-label="Area being inspected"></select>
 <button class="btn" id="addAreaBtn" type="button"><svg class="i"><use href="#i-plus"/></svg>Area</button>
@@ -315,7 +315,7 @@ body[data-tab=ov],body[data-tab=pre],body[data-tab=data]{padding-bottom:env(safe
 <p class="msg" style="margin:6px 0">Sends every change to a Google Sheet you own (one tab per table) and the photos and full backups to a Drive folder beside it. Works offline: changes wait on the phone and go when there is signal. One-time setup: follow the Google Sheets sync guide in the project files, then paste the two values here.</p>
 <div class="grid2">
 <label>Web app URL (from Apps Script, Deploy)<input id="gUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
-<label>Sync key (the same text as in the script)<input id="gKey" type="password" autocomplete="off"></label>
+<label>Sync key (shown by newSyncKey in the script's log)<input id="gKey" type="password" autocomplete="off"></label>
 </div>
 <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin:10px 0"><input type="checkbox" id="gAuto" style="width:22px;height:22px;min-height:0">Sync automatically when online</label>
 <div class="row"><button class="btn pri" type="button" id="gSync">Sync now</button><button class="btn" type="button" id="gPull">Restore from Google</button></div>
@@ -338,11 +338,18 @@ const kinds = area => area.type === "GR" ? ["GRM", "GRB"] : [area.type];
 const short = d => d.split(" (")[0].split(" - ")[0];
 const clone = x => JSON.parse(JSON.stringify(x));
 const demoAreas = () => { const areas = {}; for (const a of [...DATA.demo.areas, ...DATA.demo.rooms]) areas[a.id] = {type: a.type, rt: a.rt, floor: a.floor, inspector: a.inspector, res: clone(a.res), remarks: a.remarks || [], crit: {}}; return areas; };
-const demo = () => ({cur: DATA.demo.areas[0].id, areas: demoAreas(), rtypes: clone(DATA.demo.rtypes), raised: {}, punch: DATA.sample.map(s => ({...s, area: DATA.demo.areas[0].id, status: "Open", photos: [], after: []})), seq: 0, gseq: 0});
+// INV: the app was built from the hotel's room inventory (por_tool.py app --rooms); then there is no sample data
+const INV = DATA.inventory || null, first = (DATA.demo.areas[0] || DATA.demo.rooms[0]).id;
+const WIPE_LABEL = INV ? "Start again from the room list (removes inspection work on this device)" : "Start empty (remove sample data)";
+const demo = () => ({cur: first, areas: demoAreas(), rtypes: clone(DATA.demo.rtypes), raised: {}, punch: DATA.sample.map(s => ({...s, area: first, status: "Open", photos: [], after: []})), seq: 0, gseq: 0});
 const fix = j => { j.rtypes = j.rtypes || {}; j.raised = j.raised || {}; return j; };
-let S = demo();
+let S = demo(), invAdded = 0;
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.areas && j.cur && j.areas[j.cur]) S = fix(j);
   else { const o = JSON.parse(localStorage.getItem(OLDKEY)); if (o && o.areas && o.cur && o.areas[o.cur]) { S = fix(o); S.rtypes = {...clone(DATA.demo.rtypes), ...S.rtypes}; for (const [id, a] of Object.entries(demoAreas())) if (a.type === "GR" && !S.areas[id]) S.areas[id] = a; } } } catch (e) {}
+// a newer room list adds its missing rooms and room types to the work already on this device; nothing is removed
+// (the list's room type names win; a typical-N/A template already set on the device is kept)
+if (INV) { for (const [k, r] of Object.entries(DATA.demo.rtypes)) S.rtypes[k] = S.rtypes[k] ? {...S.rtypes[k], name: r.name} : clone(r);
+  for (const [id, a] of Object.entries(demoAreas())) if (!S.areas[id]) { S.areas[id] = a; invAdded++; } }
 const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); ls.set("gs-changed", Date.now()); afterSave(); } catch (e) { $("punchMsg").textContent = "Could not save on this device (storage full or blocked)."; } };
 const A = () => S.areas[S.cur];
@@ -702,10 +709,13 @@ for (const id of ["gUrl", "gKey", "gAuto"]) $(id).addEventListener("change", sav
 $("gSync").addEventListener("click", () => { if (saveCfg()) gSync(true); });
 $("gPull").addEventListener("click", () => { const b = $("gPull"); if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Tap again: replaces this phone's data (a copy is kept)"; return; } delete b.dataset.armed; b.textContent = "Restore from Google"; if (saveCfg()) gPull(); });
 addEventListener("online", () => { const c = gcfg(); if (c.auto && c.url && +ls.get("gs-changed") > (+ls.get("gs-synced") || 0)) gSync(false); });
-$("wipe").addEventListener("click", async () => { const b = $("wipe"); if (b.dataset.armed) { await snapshot("Before start empty"); const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
+$("wipe").addEventListener("click", async () => { const b = $("wipe"); if (b.dataset.armed) { await snapshot("Before start empty"); const id = "GS-AREA-NEW"; S = INV ? demo() : {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = WIPE_LABEL; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 if (framed) { document.querySelectorAll(".dl").forEach(a => a.hidden = true); $("bkMsg").textContent = "Backup files, spreadsheets and Google sync work in the offline HTML file on the phone or laptop; inside this preview link, data stays in this browser and only the copies on this device (1) apply."; }
 markDue();
+if (INV) { $("srcTag").textContent = `Room list: ${INV.name} · ${INV.rooms} rooms on ${INV.floors} floors`; $("wipe").textContent = WIPE_LABEL; }
 all(); showTab("pre");
+if (invAdded) { save(); $("ovMsg").textContent = `Added ${invAdded} room${invAdded === 1 ? "" : "s"} from the room list (${INV.name}). Work already on this device was kept.`
+  + (Object.keys(S.areas).some(id => id.startsWith("GS-AREA-SAMPLE-")) ? " Sample areas from the preview are still here; Backup, 'Start again from the room list' clears them." : ""); }
 }
 </script>

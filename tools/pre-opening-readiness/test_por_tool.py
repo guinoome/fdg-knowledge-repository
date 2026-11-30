@@ -427,3 +427,116 @@ def test_app_embeds_library_and_runs(tmp_path):
         assert pg.locator('[data-go="defer"][data-i="0"]').count() == 0  # sample item 1 is category A
         b.close()
     assert errs == []
+
+
+# ----------------------------------------------------------------- room inventory (IG-002)
+ROOMS_HEAD = "room_no,floor,room_type_code,room_type_name,opening_package,accessible,connecting_to,notes\n"
+
+
+def rooms_file(tmp_path, body, name="inv.csv"):
+    p = tmp_path / name
+    p.write_text(ROOMS_HEAD + body, encoding="utf-8")
+    return p
+
+
+GOOD_ROOMS = ("0501,L05,K,Deluxe King,A,No,0502,\n0502,L05,T,Deluxe Twin,A,no,0501,\n0503,L05,K,Deluxe King,,y,,\n"
+              "0601,L06,STE,Corner Suite,B,,,\n")
+
+
+def test_room_template_matches_reader_columns():
+    head = (PKG / "05_Guestrooms-and-Facilities" / "Room_Inventory_Template.csv").read_text(encoding="utf-8").splitlines()[0]
+    assert head.split(",") == t.ROOM_COLS
+
+
+def test_rooms_good_inventory_summary(tmp_path):
+    rows = t.read_rooms(rooms_file(tmp_path, GOOD_ROOMS))
+    res = t.validate_rooms(rows)
+    assert res.errors == [] and res.warnings == []
+    s = t.rooms_summary(rows)
+    assert s["rooms"] == 4 and s["floors"] == {"L05": 3, "L06": 1}
+    assert s["types"] == {"K Deluxe King": 2, "STE Corner Suite": 1, "T Deluxe Twin": 1}
+    assert s["accessible"] == 1 and s["accessible_unknown"] == 1 and s["connecting_rooms"] == 2
+    assert s["package"] == {"Package A": 2, "Package B": 1, "not decided (MD-002)": 1}
+
+
+@pytest.mark.parametrize("body,needle", [
+    ("0501,L05,K,King,,,,\n0501,L05,K,King,,,,\n", "listed 2 times"),
+    ("05 01,L05,K,King,,,,\n", "room_no"),
+    ("0501,Level 5,K,King,,,,\n", "floor"),
+    ("0501,L05,K,King,,,,\n0502,L05,K,Queen,,,,\n", "different names"),
+    ("0501,L05,K,King,Z,,,\n", "opening_package"),
+    ("0501,L05,K,King,,maybe,,\n", "accessible"),
+    ("0501,L05,K,King,,,0999,\n", "not a room in the list"),
+])
+def test_rooms_bad_inventory_rejected(tmp_path, body, needle):
+    res = t.validate_rooms(t.read_rooms(rooms_file(tmp_path, body)))
+    assert any(needle in e for e in res.errors), res.errors
+
+
+def test_rooms_missing_column_and_one_way_connection(tmp_path):
+    p = tmp_path / "nofloor.csv"
+    p.write_text("room_no,room_type_code\n0501,K\n", encoding="utf-8")
+    assert any("missing column" in e and "floor" in e for e in t.validate_rooms(t.read_rooms(p)).errors)
+    res = t.validate_rooms(t.read_rooms(rooms_file(tmp_path, "0501,L05,K,King,,,0502,\n0502,L05,K,King,,,,\n")))
+    assert res.errors == [] and any("does not list 0501 back" in w for w in res.warnings)
+
+
+def test_rooms_from_xlsx_keep_numbers_as_text(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Room No", "Floor", "Room Type Code", "Room Type Name"])
+    ws.append([501, "L05", "k", "Deluxe King"])
+    ws.append([502.0, "L05", "K", "Deluxe King"])
+    p = tmp_path / "inv.xlsx"
+    wb.save(p)
+    rows = t.read_rooms(p)
+    assert [r["room_no"] for r in rows] == ["501", "502"] and rows[0]["room_type_code"] == "K"
+    assert t.validate_rooms(rows).errors == []
+
+
+def test_rooms_register_rows_validate_in_package(pkg, tmp_path):
+    rows = t.read_rooms(rooms_file(tmp_path, GOOD_ROOMS))
+    for rel, new in t.room_register_rows(rows).items():
+        p = pkg / rel
+        with p.open(newline="", encoding="utf-8") as f:
+            header = next(csv.reader(f))
+        assert list(new[0]) == header  # columns line up with the register
+        with p.open("a", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, header, lineterminator="\n").writerows(new)
+    res = t.validate(pkg)
+    assert res.errors == [], res.errors[:5]
+    assert t.programme(pkg)["counts"]["rooms"] == 4 and t.programme(pkg)["counts"]["turnover"] == 4
+
+
+def test_rooms_cli_rows_skip_registered(pkg, tmp_path, capsys):
+    inv = rooms_file(tmp_path, GOOD_ROOMS)
+    out = tmp_path / "rows"
+    assert t.main(["rooms", str(pkg), str(inv), "--rows", str(out)]) == 0
+    text = capsys.readouterr().out
+    assert "PASS: 4 rooms on 2 floors" in text and "L05 3, L06 1" in text
+    turn = out / "Construction_Turnover_Register.rows.csv"
+    with turn.open(newline="", encoding="utf-8") as f:
+        made = list(csv.DictReader(f))
+    assert [r["area_id"] for r in made] == ["GS-AREA-L05-0501", "GS-AREA-L05-0502", "GS-AREA-L05-0503", "GS-AREA-L06-0601"]
+    assert {r["completion_status"] for r in made} == {"Not Provided"}  # nothing reported yet, nothing invented
+    with (pkg / t.TURNOVER).open("a", newline="", encoding="utf-8") as f:
+        csv.DictWriter(f, list(made[0]), lineterminator="\n").writerow(made[0])
+    assert t.main(["rooms", str(pkg), str(inv), "--rows", str(out)]) == 0
+    assert "3 new rows, 1 already registered" in capsys.readouterr().out
+    bad = rooms_file(tmp_path, "0501,L05,K,King,,,,\n0501,L05,K,King,,,,\n", "bad.csv")
+    assert t.main(["rooms", str(pkg), str(bad)]) == 1
+
+
+def test_app_built_from_inventory_has_no_sample_data(tmp_path):
+    inv = rooms_file(tmp_path, GOOD_ROOMS)
+    html = t.app_html(PKG, rooms=inv)
+    assert '"id": "GS-AREA-SAMPLE-' not in html and '"sample": []' in html  # no sample area in the embedded data
+    assert '"inventory": {"name": "inv.csv", "rooms": 4, "floors": 2}' in html
+    for rid in ("GS-AREA-L05-0501", "GS-AREA-L06-0601"):
+        assert f'"{rid}"' in html
+    bad = rooms_file(tmp_path, "0501,L05,K,King,,,,\n0501,L05,K,King,,,,\n", "bad.csv")
+    with pytest.raises(ValueError, match="listed 2 times"):
+        t.app_html(PKG, rooms=bad)
+    assert t.main(["app", str(PKG), str(tmp_path / "x.html"), "--rooms", str(bad)]) == 1
+    assert '"id": "GS-AREA-SAMPLE-' in t.app_html(PKG)  # without a room list the preview keeps its marked sample floors
