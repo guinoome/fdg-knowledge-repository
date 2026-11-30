@@ -832,8 +832,12 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> s
             res[c["id"]] = {"v": "Pass"}
     res.update({f"PPC-GEN-006": {"v": "Fail", "note": "Packaging left behind tank (sample)"},
                 f"PPC-{default_area}-014": {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}})
-    payload = {"checks": checks, "sample": sample, "defaultArea": default_area,
-               "demo": {"areaId": f"GS-AREA-SAMPLE-{default_area}", "inspector": "Sample inspector", "res": res}}
+    res2 = {k: v for k, v in res.items() if k.startswith("PPC-GEN")}
+    res2[f"PPC-{default_area}-014"] = {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}
+    payload = {"checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"areas": [
+        {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
+         "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
+        {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
     body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     if not standalone:
         return body
