@@ -6,156 +6,165 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a site inspection tool for contractors and the hotel's engineers
-   IDEA an engineering inspection datasheet clipped to a board, one row per check, stamped Pass/Fail/N/A
-   PICTURE the live readiness strip: every check of the current area as a cell, coloured by result, hold points outlined
-   COLOUR white ground, cobalt title strip, black ink, amber for hold points, red fail, green pass
-   TYPE Space Grotesk 600/700 + Inter (system fallback offline)
-   LAYOUT laptop: title strip, area bar, gauge band, tabs, list; phone: same order, one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mute:light-dark(#5a6070,#9aa3ba);--line:light-dark(#d6dbe8,#2a3150);--zone:light-dark(#eef2ff,#141a30);--cobalt:#1240e0;--hold:light-dark(#fff3c4,#3a3010);--holde:#c99400;--pass:light-dark(#1d8a4a,#4cc77f);--fail:light-dark(#c62828,#ff6b6b);--na:light-dark(#7b8294,#8d95a8);--pill:light-dark(#ffffff,#10152a)}
+/* VOICE work: a site tool used one-handed in a plant room, often in poor light
+   IDEA an inspection clipboard: one ruled sheet per area, each line ticked Pass/Fail/N/A, trades as sheet sections
+   PICTURE the readiness strip: one square per check, tap a square to jump to that check
+   COLOUR plain white sheet, graphite ink, one cobalt for actions; green/red/grey reserved for results, amber only for hold points
+   TYPE Inter throughout (system fallback offline); weights, not colours, carry hierarchy
+   LAYOUT top: area switcher + strip; middle: ruled list grouped by trade; bottom: fixed status bar with "Next" */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#16181d,#e9ebf0);--mute:light-dark(#646a76,#9aa1ae);--rule:light-dark(#e3e6ec,#262a33);--soft:light-dark(#f5f6f8,#171a20);--act:light-dark(#1d47d6,#7d9bff);--hold:light-dark(#a86b00,#f0b84a);--holdbg:light-dark(#fff7e6,#2a2210);--pass:light-dark(#18804a,#4cc77f);--fail:light-dark(#c4302b,#ff7a73);--na:light-dark(#6b7280,#9aa1ae)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--cobalt);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:16px}
-header h1{font:700 clamp(26px,4.2vw,40px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-header p{margin:6px 0 0;opacity:.9;font-size:15px}
-.sample{display:inline-block;background:#fff;color:var(--cobalt);font-weight:600;font-size:13px;border-radius:4px;padding:2px 8px;margin-top:10px}
-.areabar{border-bottom:1px solid var(--line);padding-block:12px}
-.gauge{background:var(--zone);padding-block:14px;border-bottom:1px solid var(--line)}
-.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-.cells{display:flex;flex-wrap:wrap;gap:3px}
-.cell{width:14px;height:14px;border-radius:2px;background:var(--pill);border:1px solid var(--line)}
-.cell.h{border:2px solid var(--holde)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{font-size:20px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
+.sample{font-size:12px;color:var(--mute);border:1px dashed var(--rule);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.areabar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.areabar select{flex:1 1 220px;font-weight:600}
+.strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px}
+.cell{width:16px;height:16px;border-radius:3px;background:var(--soft);border:1px solid var(--rule);padding:0;cursor:pointer}
+.cell.h{border-color:var(--hold);border-width:2px}
 .cell.Pass{background:var(--pass);border-color:var(--pass)}
 .cell.Fail{background:var(--fail);border-color:var(--fail)}
 .cell.NA{background:var(--na);border-color:var(--na)}
-.verdict{font:700 18px/1.2 "Space Grotesk",sans-serif;padding:10px 14px;border-radius:8px;white-space:nowrap}
-.verdict.yes{background:var(--pass);color:#fff}
-.verdict.no{background:var(--fail);color:#fff}
-.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
-.nums b{color:var(--ink);font-variant-numeric:tabular-nums}
-nav{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
-nav button{white-space:nowrap;font:600 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 12px;cursor:pointer}
-nav button[aria-selected=true]{color:var(--ink);border-color:var(--cobalt)}
-main{padding-block:18px 60px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.nums{font-size:14px;color:var(--mute);margin-top:6px}
+.nums b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+nav{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:5;overflow-x:auto;padding-top:env(safe-area-inset-top,0px)}
+.tabs{display:flex}
+nav button{white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:15px 14px 13px 0;margin-right:14px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+main{padding-block:14px 24px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--pill);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:1px}
-.list{display:grid;gap:8px}
-.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
-.chk.h{background:var(--hold);border-left-color:var(--holde)}
-.chk.Pass{border-left-color:var(--pass)}
-.chk.Fail{border-left-color:var(--fail)}
-.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.meta .id{font-weight:600;color:var(--ink)}
-.tag{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--zone);color:var(--ink)}
-.tag.hp{background:var(--holde);color:#111}
-.tag.grp{background:var(--cobalt);color:#fff;cursor:pointer;border:0;font-family:inherit}
-.txt{margin:4px 0 2px;font-size:16px}
-.ev{font-size:13px;color:var(--mute)}
-.btns{display:flex;gap:6px;align-self:center}
-.rb{font:600 14px Inter,sans-serif;min-width:58px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--pill);color:var(--ink);cursor:pointer}
-.rb[aria-pressed=true].Pass{background:var(--pass);border-color:var(--pass);color:#fff}
-.rb[aria-pressed=true].Fail{background:var(--fail);border-color:var(--fail);color:#fff}
-.rb[aria-pressed=true].NA{background:var(--na);border-color:var(--na);color:#fff}
-.extra{grid-column:1/-1;display:grid;gap:8px}
-.extra input[type=text]{width:100%}
-.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sm{font:600 13px Inter,sans-serif;min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--pill);color:var(--ink);padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.sm.on{border-color:var(--cobalt);color:var(--cobalt)}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,.file:focus-within{outline:2px solid var(--act);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.pri{background:var(--act);border-color:var(--act);color:#fff}
+.q{font:500 14px Inter,system-ui,sans-serif;min-height:40px;border:0;background:none;color:var(--act);padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:6px}
+.q:hover{background:var(--soft)}
 .file{position:relative;overflow:hidden}
-.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;min-height:0}
+.sec{margin-top:18px}
+.sec>summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:2px solid var(--ink);cursor:pointer;font-weight:700;font-size:17px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary span{font-weight:400;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 0 12px 12px;border-bottom:1px solid var(--rule);position:relative}
+.chk::before{content:"";position:absolute;left:0;top:14px;bottom:12px;width:3px;border-radius:2px;background:var(--rule)}
+.chk.Pass::before{background:var(--pass)}
+.chk.Fail::before{background:var(--fail)}
+.chk.NA::before{background:var(--na)}
+.chk.flash{background:var(--soft)}
+.txt{margin:0;font-size:16px;line-height:1.45}
+.sub{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px}
+.holdlbl{color:var(--hold);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;align-self:start}
+.seg button{font:600 14px Inter,system-ui,sans-serif;min-width:60px;min-height:44px;border:0;border-left:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true].Pass{background:var(--pass);color:#fff}
+.seg button[aria-pressed=true].Fail{background:var(--fail);color:#fff}
+.seg button[aria-pressed=true].NA{background:var(--na);color:#fff}
+.below{grid-column:1/-1;display:grid;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:2px;margin-left:-8px}
+.below input[type=text]{width:100%}
+.more{font-size:13px;color:var(--mute);background:var(--soft);border-radius:8px;padding:8px 10px}
 .thumbs{display:flex;flex-wrap:wrap;gap:6px}
-.thumb{position:relative;width:72px;height:72px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--zone);padding:0;cursor:pointer}
+.thumb{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);background:var(--soft);padding:0;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb span{position:absolute;left:0;bottom:0;font-size:11px;background:rgba(0,0,0,.6);color:#fff;padding:0 4px}
-.warn{color:var(--fail);font-size:13px}
-.panel{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--zone)}
-.crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.crit:last-child{border:0}
+.box{border:1px solid var(--rule);border-radius:10px;padding:14px;background:var(--soft)}
+.picks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.picks label{display:flex;gap:8px;align-items:center;color:var(--ink);min-height:40px}
+.picks input{width:20px;height:20px;min-height:0}
+.warn{color:var(--fail);font-size:14px}
+.msg{font-size:14px;color:var(--mute);min-height:20px;margin:4px 0}
+.crit{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
 .ok{color:var(--pass);font-weight:600;white-space:nowrap}
 .bad{color:var(--fail);font-weight:600;white-space:nowrap}
-.pl{display:grid;gap:6px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px}
-.pl.A{border-left-color:var(--fail)}
-.pl.B{border-left-color:var(--holde)}
-.pl.C{border-left-color:var(--pass)}
-.act{display:flex;flex-wrap:wrap;gap:6px;align-items:end}
-.act button,.btn{font:600 14px Inter,sans-serif;min-height:40px;border-radius:6px;border:1px solid var(--cobalt);background:var(--pill);color:var(--cobalt);padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.pri{background:var(--cobalt);color:#fff}
-.st{font-weight:600}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.msg{font-size:14px;color:var(--pass);min-height:20px;margin:4px 0}
-.picks{display:flex;flex-wrap:wrap;gap:6px 14px}
-.picks label{display:flex;gap:6px;align-items:center;color:var(--ink)}
-.picks input{width:20px;height:20px}
-.remark{border-top:1px solid var(--line);padding-top:8px}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:grid;place-items:center;padding:16px}
-.lb img{max-width:100%;max-height:80vh;border-radius:6px}
-.lb .tools{justify-content:center;margin-top:10px}
-@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.btns{justify-content:stretch}.rb{flex:1}.grow{grid-template-columns:minmax(0,1fr)}.verdict{white-space:normal}}
-@media(prefers-reduced-motion:no-preference){.cell{transition:background .2s}}
+.pl{display:grid;gap:6px;padding:14px 0 14px 12px;border-bottom:1px solid var(--rule);position:relative}
+.pl::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--rule)}
+.pl.A::before{background:var(--fail)}
+.pl.B::before{background:var(--hold)}
+.pl.C::before{background:var(--na)}
+.plh{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--mute)}
+.plh b{color:var(--ink)}
+.grp{font:600 13px Inter,system-ui,sans-serif;border:0;background:none;color:var(--act);padding:0;cursor:pointer;text-decoration:underline}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.remark{border-bottom:1px solid var(--rule);padding:8px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--rule);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.barin{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.verdict{font-weight:700;font-size:15px;line-height:1.25;display:flex;gap:8px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--fail)}
+.verdict.yes .dot{background:var(--pass)}
+.verdict span small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:grid;place-items:center;padding:16px}
+.lb img{max-width:100%;max-height:78vh;border-radius:8px}
+.lb .row{justify-content:center;margin-top:12px}
+@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}h1 small{display:none}}
+@media(prefers-reduced-motion:no-preference){.chk{transition:background .6s}.cell{transition:background .2s}}
 </style>
 </head><body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
 <header class="pad"><div class="wrap">
-<h1>Grand Summit pre-punchlist</h1>
-<p>Contractor self-inspection before requesting the initial punchlist inspection (GS-POM-005-A)</p>
-<span class="sample">Preview with sample data · works offline · saved on this device only</span>
-</div></header>
-
-<section class="areabar pad"><div class="wrap">
-<div class="row" style="margin:0">
-<label>Area<select id="areaSel"></select></label>
-<button class="btn" id="addAreaBtn" type="button">+ Add area</button>
-<button class="btn" id="remBtn" type="button">Area remarks</button>
-<label>Inspected by<input id="inspector" size="18"></label>
+<div class="top"><h1>Pre-punchlist check<small>Grand Summit · contractor self-inspection before asking for the initial punchlist</small></h1><span class="sample">Sample data · offline · this device only</span></div>
+<div class="areabar">
+<select id="areaSel" aria-label="Area being inspected"></select>
+<button class="btn" id="addAreaBtn" type="button"><svg class="i"><use href="#i-plus"/></svg>Area</button>
+<button class="btn" id="remBtn" type="button"><svg class="i"><use href="#i-note"/></svg>Remarks</button>
 </div>
-<form id="addArea" class="panel grid2" hidden style="margin-top:10px">
-<label>Area ID<input id="naId" placeholder="GS-AREA-L01-HPR" required></label>
+<form id="addArea" class="box grid2" hidden style="margin-top:10px">
+<label>Area ID<input id="naId" placeholder="GS-AREA-L01-HPR" required autocapitalize="characters"></label>
 <label>Area type<select id="naType"></select></label>
-<div class="tools"><button class="btn pri" type="submit">Add</button><button class="btn" type="button" id="naCancel">Cancel</button></div>
+<div class="row" style="margin:0"><button class="btn pri" type="submit">Add area</button><button class="btn" type="button" id="naCancel">Cancel</button></div>
 <p class="warn" id="naMsg" style="grid-column:1/-1;margin:0"></p>
 </form>
-<div id="remPanel" class="panel" hidden style="margin-top:10px">
-<p style="margin:0 0 8px;font-weight:600" id="remTitle"></p>
-<div class="list" id="remList"></div>
-<div class="extra" style="margin-top:10px">
-<input type="text" id="remText" placeholder="Remark for this area (access, condition, who was present...)">
-<div class="tools"><button class="btn pri" type="button" id="remAdd">Save remark</button><span class="sm file">Add photo<input type="file" accept="image/*" multiple id="remPhoto"></span><span class="ev" id="remPending"></span></div>
+<div id="remPanel" class="box" hidden style="margin-top:10px">
+<p style="margin:0 0 4px;font-weight:600" id="remTitle"></p>
+<div id="remList"></div>
+<div class="below" style="margin-top:10px">
+<input type="text" id="remText" placeholder="Access, condition, who was present">
+<div class="row" style="margin:0"><button class="btn pri" type="button" id="remAdd">Save remark</button><span class="btn file"><svg class="i"><use href="#i-cam"/></svg>Photo<input type="file" accept="image/*" multiple id="remPhoto"></span><span class="msg" id="remPending"></span></div>
 </div>
 </div>
-</div></section>
+<div class="strip" id="cells" aria-label="One square per check; tap to jump to it"></div>
+<div class="nums" id="nums"></div>
+</div></header>
 
-<section class="gauge pad"><div class="wrap grow">
-<div><div class="cells" id="cells" aria-label="One cell per check"></div>
-<div class="nums" id="nums"></div></div>
-<div class="verdict no" id="verdict">Not ready</div>
-</div></section>
-
-<nav class="pad" role="tablist">
-<button role="tab" id="t-check" aria-selected="true">1 Inspect</button>
-<button role="tab" id="t-req" aria-selected="false">2 Request</button>
-<button role="tab" id="t-punch" aria-selected="false">3 Punchlist</button>
+<nav class="pad"><div class="wrap tabs" role="tablist">
+<button role="tab" id="t-check" aria-selected="true">Inspect</button>
+<button role="tab" id="t-req" aria-selected="false">Request</button>
+<button role="tab" id="t-punch" aria-selected="false">Punchlist</button>
 <button role="tab" id="t-data" aria-selected="false">Backup</button>
-</nav>
+</div></nav>
 
 <main class="pad"><div class="wrap">
 <section id="v-check">
 <div class="row">
-<label>Show<select id="filter"><option value="all">All checks</option><option value="open">Not done</option><option value="hold">Hold points</option><option value="Fail">Failed</option><option value="rem">With remarks or photos</option></select></label>
-<button class="btn" id="reset" type="button">Clear this area's results</button>
+<label style="flex:1 1 200px">Show<select id="filter"><option value="all">All checks</option><option value="open">Not done yet</option><option value="hold">Hold points only</option><option value="Fail">Failed</option><option value="rem">With notes or photos</option></select></label>
 </div>
-<p class="ev" id="scope"></p>
-<div class="list" id="list"></div>
+<p class="msg" id="scope"></p>
+<div id="list"></div>
+<p style="margin-top:28px"><button class="q" id="reset" type="button">Clear all results for this area</button></p>
 </section>
 
 <section id="v-req" hidden>
-<div class="panel" id="crit"></div>
+<label style="max-width:360px;margin-bottom:12px">Self-inspection signed by (contractor QA/QC)<input id="inspector"></label>
+<div class="box" id="crit"></div>
 <div class="row" style="margin-top:14px"><button class="btn pri" id="mkReq" type="button">Prepare request text</button><button class="btn" id="cpReq" type="button">Copy</button></div>
 <p class="msg" id="reqMsg"></p>
 <textarea id="reqOut" rows="9" style="width:100%" readonly></textarea>
@@ -171,31 +180,32 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 <a class="btn dl" id="dlCsv" download="punchlist.csv" href="#">Download CSV</a>
 </div>
 <p class="msg" id="punchMsg"></p>
-<details class="panel" style="margin-bottom:12px" id="addBox"><summary style="font-weight:600;cursor:pointer">Add a punch item (one or several areas)</summary>
+<details class="box" style="margin-bottom:12px" id="addBox"><summary style="font-weight:600;cursor:pointer">Add a punch item (one or several areas)</summary>
 <form id="addForm" class="grid2" style="margin-top:10px">
-<div style="grid-column:1/-1"><span class="ev">Areas with this problem (tick all that apply; one linked item is made per area)</span><div class="picks" id="nAreas"></div></div>
+<div style="grid-column:1/-1"><span class="msg">Areas with this problem (tick all that apply; one linked item is made per area)</span><div class="picks" id="nAreas"></div></div>
 <label>Location in the area<input id="nLoc" required></label>
 <label>Check<select id="nRef"></select></label>
 <label>Category<select id="nCat"><option>A – Safety/Critical</option><option selected>B – Functional</option><option>C – Cosmetic/Finishing</option></select></label>
 <label>Responsible trade<input id="nTrade"></label>
 <label style="grid-column:1/-1">Description<input id="nDesc" required></label>
-<div class="tools" style="grid-column:1/-1"><span class="sm file">Add photo<input type="file" accept="image/*" multiple id="nPhoto"></span><span class="ev" id="nPending"></span></div>
+<div class="row" style="grid-column:1/-1"><span class="btn file">Add photo<input type="file" accept="image/*" multiple id="nPhoto"></span><span class="msg" id="nPending"></span></div>
 <div><button class="btn pri" type="submit">Add item</button></div>
 <p class="warn" id="nMsg" style="grid-column:1/-1;margin:0"></p>
 </form></details>
-<div class="list" id="plist"></div>
+<div id="plist"></div>
 </section>
 
 <section id="v-data" hidden>
-<div class="panel">
+<div class="box">
 <p style="margin-top:0"><b>Everything stays on this device</b> (results, remarks and photos), so the app works with no signal. Clearing the browser's site data deletes it. Save a backup file regularly and send it to the project team.</p>
-<p class="ev" id="usage"></p>
-<div class="tools"><a class="btn pri dl" id="bkDl" href="#" download="grand-summit-prepunch-backup.json">Save backup file</a><span class="sm file">Restore from backup file<input type="file" accept="application/json,.json" id="bkIn"></span><button class="btn" type="button" id="wipe">Start empty (remove sample data)</button></div>
+<p class="msg" id="usage"></p>
+<div class="row"><a class="btn pri dl" id="bkDl" href="#" download="grand-summit-prepunch-backup.json">Save backup file</a><span class="btn file">Restore from backup file<input type="file" accept="application/json,.json" id="bkIn"></span><button class="btn" type="button" id="wipe">Start empty (remove sample data)</button></div>
 <p class="msg" id="bkMsg"></p>
 </div>
 </section>
 </div></main>
-<div class="lb" id="lb" hidden><div><img id="lbImg" alt="Attached photo"><div class="tools"><button class="btn pri" type="button" id="lbClose">Close</button><button class="btn" type="button" id="lbDel">Delete photo</button></div></div></div>
+<div class="bar pad"><div class="wrap barin"><div class="verdict" id="verdict"><i class="dot"></i><span>Not ready</span></div><button class="btn pri" id="nextBtn" type="button">Next<svg class="i"><use href="#i-next"/></svg></button></div></div>
+<div class="lb" id="lb" hidden><div><img id="lbImg" alt="Attached photo"><div class="row"><button class="btn pri" type="button" id="lbClose">Close</button><button class="btn" type="button" id="lbDel">Delete photo</button></div></div></div>
 
 <script>
 {
@@ -233,31 +243,45 @@ function tally(area = A()) { let pass = 0, fail = 0, na = 0, blank = 0, holds = 
     if (c.h && v !== "Pass" && v !== "N/A") holds++; }
   return {total: app.length, pass, fail, na, blank, holds, naNoReason, ready: fail === 0 && blank === 0 && holds === 0 && naNoReason === 0}; }
 function renderArea() {
-  $("areaSel").innerHTML = Object.entries(S.areas).map(([id, a]) => `<option value="${esc(id)}" ${id === S.cur ? "selected" : ""}>${esc(id)} · ${esc(a.type)}</option>`).join("");
+  $("areaSel").innerHTML = Object.entries(S.areas).map(([id, a]) => `<option value="${esc(id)}" ${id === S.cur ? "selected" : ""}>${esc(id)}</option>`).join("");
   $("naType").innerHTML = TYPES.map(([a, d]) => `<option value="${esc(a)}" ${a === A().type ? "selected" : ""}>${esc(a)} · ${esc(short(d))}</option>`).join("");
   $("inspector").value = A().inspector || "";
-  $("remBtn").textContent = `Area remarks (${A().remarks.length})`;
+  $("remBtn").innerHTML = `<svg class="i"><use href="#i-note"/></svg>Remarks${A().remarks.length ? " (" + A().remarks.length + ")" : ""}`;
   $("remTitle").textContent = "Remarks for " + S.cur;
-  $("remList").innerHTML = A().remarks.map((r, i) => `<div class="remark"><div class="meta"><span>${esc(r.t)}</span><button class="sm" type="button" data-remdel="${i}">Delete</button></div><div>${esc(r.text)}</div>${thumbs(r.photos, "rem:" + i)}</div>`).join("") || '<p class="ev" style="margin:0">No remarks yet.</p>';
+  $("remList").innerHTML = A().remarks.map((r, i) => `<div class="remark"><div class="plh"><span>${esc(r.t)}</span><button class="q" type="button" data-remdel="${i}">Delete</button></div><div>${esc(r.text)}</div>${thumbs(r.photos, "rem:" + i)}</div>`).join("") || '<p class="msg" style="margin:0">No remarks for this area yet.</p>';
   fillThumbs($("remList")); }
-function renderGauge() { const t = tally();
-  $("cells").innerHTML = applicable().map(c => { const v = (A().res[c.id] || {}).v; return `<span class="cell ${c.h ? "h" : ""} ${v === "N/A" ? "NA" : v || ""}" title="${esc(c.id)}"></span>`; }).join("");
-  $("nums").innerHTML = `<span><b>${t.total}</b> checks</span><span><b>${t.pass}</b> pass</span><span><b>${t.fail}</b> fail</span><span><b>${t.na}</b> N/A</span><span><b>${t.blank}</b> not done</span><span><b>${t.holds}</b> open hold points</span>`;
+const DISC = {DOC: "Documents and records", HSE: "Safety and clean-up", ARCH: "Architectural", MECH: "Mechanical", PLMB: "Plumbing", ELEC: "Electrical", FIRE: "Fire and life safety", ELV: "IT, BMS and low voltage", VT: "Lifts"};
+const resultOf = c => (A().res[c.id] || {}).v;
+function nextTarget() { const t = tally(), app = applicable();
+  return app.find(c => resultOf(c) === "Fail") && t.fail ? app.find(c => resultOf(c) === "Fail" && !(A().res[c.id] || {}).seen) || app.find(c => resultOf(c) === "Fail") : app.find(c => !resultOf(c)) || app.find(c => resultOf(c) === "N/A" && !(A().res[c.id] || {}).note); }
+function renderGauge() { const t = tally(), done = t.total - t.blank;
+  $("cells").innerHTML = applicable().map(c => { const v = resultOf(c); return `<button type="button" class="cell ${c.h ? "h" : ""} ${v === "N/A" ? "NA" : v || ""}" data-jump="${esc(c.id)}" aria-label="${esc(c.id)} ${esc(v || "not done")}"></button>`; }).join("");
+  $("nums").innerHTML = `<b>${done}</b> of ${t.total} done · <b>${t.fail}</b> failed · <b>${t.holds}</b> hold points open`;
   const v = $("verdict"); v.className = "verdict " + (t.ready ? "yes" : "no");
-  v.textContent = t.ready ? "Ready to request inspection" : t.fail ? `Not ready: ${t.fail} failed` : t.holds ? `Not ready: ${t.holds} hold points open` : t.naNoReason ? "Not ready: N/A needs a reason" : `Not ready: ${t.blank} not done`; }
-const openExtra = new Set(), copyOpen = new Set();
+  const head = t.ready ? "Ready to request inspection" : "Not ready yet";
+  const why = t.ready ? "Fill in the Request tab" : [t.fail && `${t.fail} failed`, t.holds && `${t.holds} hold points open`, t.blank && `${t.blank} not checked`, t.naNoReason && "N/A without reason"].filter(Boolean).join(" · ");
+  v.innerHTML = `<i class="dot"></i><span>${head}<small>${why}</small></span>`;
+  $("nextBtn").hidden = t.ready; }
+const openExtra = new Set(), copyOpen = new Set(), openInfo = new Set(), closedSec = new Set();
 function renderChecks() { const area = A(), f = $("filter").value;
-  $("scope").textContent = `${S.cur}: GEN (all areas) + ${area.type} · ${(TYPES.find(([a]) => a === area.type) || [, ""])[1]}`;
+  $("scope").textContent = `${area.type}: ${(TYPES.find(([a]) => a === area.type) || [, ""])[1].replace(/;?\s*boundary per IG-\d+/, "")}. General checks for every area come first.`;
   const others = Object.keys(S.areas).filter(id => id !== S.cur);
-  const rows = applicable().filter(c => { const r = area.res[c.id] || {}, v = r.v; return f === "all" || (f === "open" && !v) || (f === "hold" && c.h) || (f === "rem" && (r.note || (r.photos || []).length)) || v === f; });
-  $("list").innerHTML = rows.map(c => { const r = area.res[c.id] || {}, v = r.v || "", ph = r.photos || [];
-    const b = k => `<button class="rb ${k === "N/A" ? "NA" : k}" type="button" data-id="${esc(c.id)}" data-v="${k}" aria-pressed="${v === k}">${k}</button>`;
-    const show = v === "Fail" || v === "N/A" || openExtra.has(c.id) || r.note || ph.length;
-    const copy = v === "Fail" && copyOpen.has(c.id) ? `<div class="panel"><span class="ev">Same problem in:</span><div class="picks">${others.map(o => `<label><input type="checkbox" data-cp="${esc(c.id)}" value="${esc(o)}">${esc(o)}</label>`).join("") || '<span class="ev">No other areas yet. Add one with + Add area.</span>'}</div><div class="tools" style="margin-top:8px"><button class="btn pri" type="button" data-cpgo="${esc(c.id)}">Mark failed there too</button></div></div>` : "";
-    const extra = show ? `<div class="extra"><input type="text" data-note="${esc(c.id)}" value="${esc(r.note)}" placeholder="${v === "N/A" ? "Reason it does not apply (required)" : v === "Fail" ? "What is wrong and where" : "Remark"}">${thumbs(ph, "chk:" + c.id)}</div>` : "";
-    return `<article class="chk ${c.h ? "h" : ""} ${v === "N/A" ? "" : v}"><div><div class="meta"><span class="id">${esc(c.id)}</span><span class="tag">${esc(c.d)}</span><span>${esc(c.m)}</span>${c.h ? '<span class="tag hp">Hold point</span>' : ""}</div><p class="txt">${esc(c.c)}</p><div class="ev">Evidence: ${esc(c.e)} · Criterion from: ${esc(c.r)}</div></div><div class="btns">${b("Pass")}${b("Fail")}${b("N/A")}</div>
-      <div class="tools" style="grid-column:1/-1"><button class="sm ${show ? "on" : ""}" type="button" data-rem="${esc(c.id)}">Remark${r.note ? " ✓" : ""}</button><span class="sm file">Photo${ph.length ? " (" + ph.length + ")" : ""}<input type="file" accept="image/*" multiple data-chkphoto="${esc(c.id)}"></span>${v === "Fail" ? `<button class="sm ${copyOpen.has(c.id) ? "on" : ""}" type="button" data-copy="${esc(c.id)}">Same problem in other areas</button>` : ""}</div>${extra}${copy}</article>`; }).join("") || '<p class="ev">Nothing matches this filter.</p>';
+  const keep = c => { const r = area.res[c.id] || {}, v = r.v; return f === "all" || (f === "open" && !v) || (f === "hold" && c.h) || (f === "rem" && (r.note || (r.photos || []).length)) || v === f; };
+  const app = applicable(), order = [...new Set(app.map(c => c.d))];
+  const row = c => { const r = area.res[c.id] || {}, v = r.v || "", ph = r.photos || [];
+    const b = k => `<button class="${k === "N/A" ? "NA" : k}" type="button" data-id="${esc(c.id)}" data-v="${k}" aria-pressed="${v === k}">${k}</button>`;
+    const noteOpen = v === "Fail" || v === "N/A" || openExtra.has(c.id) || r.note;
+    const copy = v === "Fail" && copyOpen.has(c.id) ? `<div class="box"><div class="msg" style="margin-top:0">Mark the same failure in:</div><div class="picks">${others.map(o => `<label><input type="checkbox" data-cp="${esc(c.id)}" value="${esc(o)}">${esc(o)}</label>`).join("") || '<span class="msg">No other areas yet. Add one with + Area at the top.</span>'}</div>${others.length ? `<button class="btn pri" type="button" data-cpgo="${esc(c.id)}" style="margin-top:8px">Apply</button>` : ""}</div>` : "";
+    return `<article class="chk ${v === "N/A" ? "NA" : v}" id="c-${esc(c.id)}"><div><p class="txt">${esc(c.c)}</p><div class="sub">${c.h ? '<span class="holdlbl">Hold point</span>' : ""}<span>${esc(c.m)}</span><span>${esc(c.id)}</span></div></div><div class="seg" role="group" aria-label="Result">${b("Pass")}${b("Fail")}${b("N/A")}</div>
+      <div class="below"><div class="acts"><button class="q" type="button" data-rem="${esc(c.id)}"><svg class="i"><use href="#i-note"/></svg>${r.note ? "Note ✓" : "Note"}</button><span class="q file"><svg class="i"><use href="#i-cam"/></svg>${ph.length ? "Photos (" + ph.length + ")" : "Photo"}<input type="file" accept="image/*" multiple data-chkphoto="${esc(c.id)}"></span><button class="q" type="button" data-info="${esc(c.id)}"><svg class="i"><use href="#i-info"/></svg>What to show</button>${v === "Fail" ? `<button class="q" type="button" data-copy="${esc(c.id)}"><svg class="i"><use href="#i-copy"/></svg>Same in other areas</button>` : ""}</div>
+      ${openInfo.has(c.id) ? `<div class="more"><b>Evidence:</b> ${esc(c.e)}<br><b>Pass/fail measured against:</b> ${esc(c.r)}</div>` : ""}
+      ${noteOpen ? `<input type="text" data-note="${esc(c.id)}" value="${esc(r.note)}" placeholder="${v === "N/A" ? "Why it does not apply (required)" : v === "Fail" ? "What is wrong, and where" : "Note"}">` : ""}${thumbs(ph, "chk:" + c.id)}${copy}</div></article>`; };
+  $("list").innerHTML = order.map(d => { const all = app.filter(c => c.d === d), rows = all.filter(keep); if (!rows.length) return "";
+    const done = all.filter(c => resultOf(c)).length, fails = all.filter(c => resultOf(c) === "Fail").length;
+    return `<details class="sec" data-sec="${esc(d)}" ${closedSec.has(d) ? "" : "open"}><summary>${esc(DISC[d] || d)}<span>${done} of ${all.length}${fails ? " · " + fails + " failed" : ""}</span></summary>${rows.map(row).join("")}</details>`; }).join("") || '<p class="msg">Nothing matches this filter.</p>';
   fillThumbs($("list")); }
+function jump(id) { $("filter").value = "all"; closedSec.clear(); renderChecks(); const el = document.getElementById("c-" + id); if (!el) return;
+  el.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 900); }
 const CRIT = ["Area registered in the Construction and Turnover Register", "Self-inspection complete against GEN + area checklist, signed", "Zero failed checks and zero open hold points", "Concealed works inspected; ceilings released", "Wet-area flood tests and pressure tests passed", "Life-safety devices tested; escape routes clear; emergency lighting tested", "Permanent power on; individual system tests completed", "Builder's clean done; temporary works removed; safe to enter", "Internal snag list closed or remaining items listed", "Document Submission Checklist complete"];
 function critState() { const t = tally(), a = A();
   return CRIT.map((c, i) => { const k = "E" + (i + 1);
@@ -267,7 +291,7 @@ function critState() { const t = tally(), a = A();
     return {k, c, auto: false, ok: !!a.crit[k]}; }); }
 function renderReq() {
   $("crit").innerHTML = `<p style='margin:0 0 6px;font-weight:600'>${esc(S.cur)}: all ten entry criteria must be met before the hotel accepts the request</p>` + critState().map(x =>
-    `<div class="crit"><b>${x.k}</b><span>${esc(x.c)}${x.auto ? ' <span class="ev">(from the checklist)</span>' : ""}</span>${x.auto ? `<span class="${x.ok ? "ok" : "bad"}">${x.ok ? "Met" : "Not met"}</span>` : `<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" data-crit="${x.k}" ${x.ok ? "checked" : ""} style="width:22px;height:22px">Confirmed</label>`}</div>`).join(""); }
+    `<div class="crit"><b>${x.k}</b><span>${esc(x.c)}${x.auto ? ' <span class="msg">(from the checklist)</span>' : ""}</span>${x.auto ? `<span class="${x.ok ? "ok" : "bad"}">${x.ok ? "Met" : "Not met"}</span>` : `<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" data-crit="${x.k}" ${x.ok ? "checked" : ""} style="width:22px;height:22px">Confirmed</label>`}</div>`).join(""); }
 function reqText() { const t = tally(), a = A(), miss = critState().filter(x => !x.ok).map(x => x.k);
   return [`REQUEST FOR INITIAL PUNCHLIST INSPECTION (RFPI)`, `Area: ${S.cur}  Type: GEN + ${a.type}`, `Self-inspection by: ${a.inspector || "(not set)"}`,
     `Checks ${t.total}: pass ${t.pass}, fail ${t.fail}, N/A ${t.na}, not done ${t.blank}, open hold points ${t.holds}`,
@@ -289,10 +313,10 @@ function renderPunch() {
     const gsize = p.group ? S.punch.filter(q => q.group === p.group).length : 0;
     let act = "";
     if (p.status === "Open" || p.status.startsWith("Rejected")) act = `<label>Rectified by<input data-f="rb" data-i="${i}" value="${esc(p.rb)}" size="14"></label><button type="button" data-go="rect" data-i="${i}">Mark rectified</button>` + (a !== "A" ? `<label>Deferral approved by<input data-f="da" data-i="${i}" value="${esc(p.da)}" size="14"></label><button type="button" data-go="defer" data-i="${i}">Defer</button>` : "");
-    else if (p.status.startsWith("Rectified")) act = `<label>Verified by<input data-f="vb" data-i="${i}" value="${esc(p.vb)}" size="14"></label><span class="sm file">After photo${(p.after || []).length ? " (" + p.after.length + ")" : ""}<input type="file" accept="image/*" multiple data-after="${i}"></span><button type="button" data-go="close" data-i="${i}">Verify closed</button><button type="button" data-go="reopen" data-i="${i}">Reject</button>`;
-    return `<article class="pl ${a}"><div class="meta"><span class="id">${esc(p.id)}</span>${p.sample ? '<span class="tag">SAMPLE</span>' : ""}<span class="tag">${esc(p.cat)}</span><span>${esc(p.area)}</span><span>${esc(p.d)}</span><span>${esc(p.ref)}</span><span>${esc(p.trade)}</span>${gsize > 1 ? `<button class="tag grp" type="button" data-grp="${esc(p.group)}">Same issue in ${gsize} areas</button>` : ""}</div><div><b>${esc(p.loc)}</b>: ${esc(p.desc)}</div>
-      ${(p.photos || []).length ? '<span class="ev">Before</span>' + thumbs(p.photos, "pb:" + i) : ""}${(p.after || []).length ? '<span class="ev">After</span>' + thumbs(p.after, "pa:" + i) : ""}
-      <div class="tools"><span class="st">${esc(p.status)}${p.rb ? " · rectified by " + esc(p.rb) : ""}${p.vb && p.status === "Verified Closed" ? " · verified by " + esc(p.vb) : ""}${p.da && p.status.startsWith("Deferred") ? " · deferred by " + esc(p.da) : ""}</span><span class="sm file">Photo<input type="file" accept="image/*" multiple data-before="${i}"></span></div><div class="act">${act}</div><div class="warn" id="w${i}"></div></article>`; }).join("") || '<p class="ev">No items match.</p>';
+    else if (p.status.startsWith("Rectified")) act = `<label>Verified by<input data-f="vb" data-i="${i}" value="${esc(p.vb)}" size="14"></label><span class="btn file">After photo${(p.after || []).length ? " (" + p.after.length + ")" : ""}<input type="file" accept="image/*" multiple data-after="${i}"></span><button type="button" data-go="close" data-i="${i}">Verify closed</button><button type="button" data-go="reopen" data-i="${i}">Reject</button>`;
+    return `<article class="pl ${a}"><div class="plh"><b>${esc(p.id)}</b><span>${esc(p.cat)}</span><span>${esc(p.area)}</span>${p.trade ? `<span>${esc(p.trade)}</span>` : ""}${p.sample ? "<span>sample</span>" : ""}${gsize > 1 ? `<button class="grp" type="button" data-grp="${esc(p.group)}">same issue in ${gsize} areas</button>` : ""}</div><div style="font-size:16px"><b>${esc(p.loc)}</b>: ${esc(p.desc)}</div>
+      ${(p.photos || []).length ? '<div class="plh">Before</div>' + thumbs(p.photos, "pb:" + i) : ""}${(p.after || []).length ? '<div class="plh">After</div>' + thumbs(p.after, "pa:" + i) : ""}
+      <div class="plh"><b>${esc(p.status)}</b>${p.rb ? "<span>rectified by " + esc(p.rb) + "</span>" : ""}${p.vb && p.status === "Verified Closed" ? "<span>verified by " + esc(p.vb) + "</span>" : ""}${p.da && p.status.startsWith("Deferred") ? "<span>deferred by " + esc(p.da) + "</span>" : ""}<span class="q file" style="margin-left:-8px"><svg class="i"><use href="#i-cam"/></svg>Photo<input type="file" accept="image/*" multiple data-before="${i}"></span></div><div class="act">${act}</div><div class="warn" id="w${i}"></div></article>`; }).join("") || '<p class="msg">No items match.</p>';
   fillThumbs($("plist"));
   $("dlCsv").href = "data:text/csv;charset=utf-8," + encodeURIComponent(toCsv()); }
 function toCsv() { const h = ["punch_id", "area_id", "group", "location_detail", "discipline", "check_ref", "description", "category", "responsible_trade", "rectified_by", "verified_by", "photos_before", "photos_after", "status", "deferral_authority"];
@@ -308,6 +332,9 @@ const setRes = (area, id, patch) => { const r = area.res[id] || {}; Object.assig
 let viewing = null;
 document.addEventListener("click", async e => { const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
   if (d.v) { const r = A().res[d.id] || {}; setRes(A(), d.id, {v: r.v === d.v ? undefined : d.v}); save(); renderGauge(); renderChecks(); renderReq(); }
+  else if (d.jump) { for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", n === "check"); $("v-" + n).hidden = n !== "check"; } jump(d.jump); }
+  else if (d.info) { openInfo.has(d.info) ? openInfo.delete(d.info) : openInfo.add(d.info); renderChecks(); }
+  else if (t.id === "nextBtn") { const c = nextTarget(); if (c) { const r = A().res[c.id]; if (r) r.seen = 1; for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", n === "check"); $("v-" + n).hidden = n !== "check"; } jump(c.id); } }
   else if (d.rem) { openExtra.has(d.rem) ? openExtra.delete(d.rem) : openExtra.add(d.rem); renderChecks(); }
   else if (d.copy) { copyOpen.has(d.copy) ? copyOpen.delete(d.copy) : copyOpen.add(d.copy); renderChecks(); }
   else if (d.cpgo) { const src = A().res[d.cpgo], targets = [...document.querySelectorAll(`input[data-cp="${CSS.escape(d.cpgo)}"]:checked`)].map(x => x.value);
@@ -323,6 +350,7 @@ document.addEventListener("click", async e => { const t = e.target.closest("butt
   else if (d.remdel) { const r = A().remarks.splice(+d.remdel, 1)[0]; (r.photos || []).forEach(delPhoto); save(); renderArea(); }
   else if (d.view) { viewing = {id: d.view, owner: d.owner}; $("lbImg").src = (await getPhoto(d.view)) || ""; $("lb").hidden = false; }
   else if (t.getAttribute("role") === "tab") { for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", "t-" + n === t.id); $("v-" + n).hidden = "t-" + n !== t.id; } if (t.id === "t-data") renderData(); } });
+document.addEventListener("toggle", e => { const d = e.target.dataset && e.target.dataset.sec; if (d) e.target.open ? closedSec.delete(d) : closedSec.add(d); }, true);
 document.addEventListener("input", e => { const t = e.target, d = t.dataset;
   if (d.note) { setRes(A(), d.note, {note: t.value}); save(); renderGauge(); }
   else if (d.f) { S.punch[+d.i][d.f] = t.value; save(); }
