@@ -126,6 +126,7 @@ The checker (`por_tool.py validate`) enforces steps 2, 5 and the entry criteria 
 | Request log | [RFPI_Log.csv](RFPI_Log.csv) | `RFPI-nnn` |
 | Punch list | [Punchlist_Log.csv](Punchlist_Log.csv) | `PL-nnnn` |
 | Heat pump room checklist + sample punchlist | [Samples/](Samples/Heat_Pump_Room_Checklist_and_Sample_Punchlist.md) | illustrative only |
+| Phone/tablet app (offline, one file, results saved on the device) | [App/Grand_Summit_Pre_Punchlist_App.html](App/Grand_Summit_Pre_Punchlist_App.html) | generated preview |
 | Printable kit | [Grand_Summit_Pre_Punchlist_Kit.xlsx](Grand_Summit_Pre_Punchlist_Kit.xlsx) | generated, do not edit as master |
 
 Contractor acknowledgement: ____________________ (Main Contractor PM)   Date: ______

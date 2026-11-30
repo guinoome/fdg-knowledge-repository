@@ -1,0 +1,261 @@
+<title>Grand Summit Pre-Punchlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a site inspection tool for contractors and the hotel's engineers
+   IDEA an engineering inspection datasheet clipped to a board, one row per check, stamped Pass/Fail/N/A
+   PICTURE the live readiness gauge strip: every check as a cell, coloured by result, hold points outlined
+   COLOUR white ground, cobalt title strip, black ink, amber for hold points, red fail, green pass
+   TYPE Space Grotesk 600/700 + Inter
+   LAYOUT laptop: title strip, gauge band, tabs, list with sticky status; phone: same order, one column, sticky status bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mute:light-dark(#5a6070,#9aa3ba);--line:light-dark(#d6dbe8,#2a3150);--zone:light-dark(#eef2ff,#141a30);--cobalt:#1240e0;--hold:light-dark(#fff3c4,#3a3010);--holde:#c99400;--pass:light-dark(#1d8a4a,#4cc77f);--fail:light-dark(#c62828,#ff6b6b);--na:light-dark(#7b8294,#8d95a8);--pill:light-dark(#ffffff,#10152a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--cobalt);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+header h1{font:700 clamp(26px,4.2vw,40px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.sample{display:inline-block;background:#fff;color:var(--cobalt);font-weight:600;font-size:13px;border-radius:4px;padding:2px 8px;margin-top:10px}
+.gauge{background:var(--zone);padding-block:16px;border-bottom:1px solid var(--line)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:14px;height:14px;border-radius:2px;background:var(--pill);border:1px solid var(--line)}
+.cell.h{border:2px solid var(--holde)}
+.cell.Pass{background:var(--pass);border-color:var(--pass)}
+.cell.Fail{background:var(--fail);border-color:var(--fail)}
+.cell.NA{background:var(--na);border-color:var(--na)}
+.verdict{font:700 18px/1.2 "Space Grotesk",sans-serif;padding:10px 14px;border-radius:8px;white-space:nowrap}
+.verdict.yes{background:var(--pass);color:#fff}
+.verdict.no{background:var(--fail);color:#fff}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
+.nums b{color:var(--ink);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{white-space:nowrap;font:600 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 12px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--cobalt)}
+main{padding-block:18px 60px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--pill);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--pill);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.list{display:grid;gap:8px}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.chk.h{background:var(--hold);border-left-color:var(--holde)}
+.chk.Pass{border-left-color:var(--pass)}
+.chk.Fail{border-left-color:var(--fail)}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.meta .id{font-weight:600;color:var(--ink)}
+.tag{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--zone);color:var(--ink)}
+.tag.hp{background:var(--holde);color:#111}
+.txt{margin:4px 0 2px;font-size:16px}
+.ev{font-size:13px;color:var(--mute)}
+.btns{display:flex;gap:6px;align-self:center}
+.rb{font:600 14px Inter,sans-serif;min-width:58px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--pill);color:var(--ink);cursor:pointer}
+.rb[aria-pressed=true].Pass{background:var(--pass);border-color:var(--pass);color:#fff}
+.rb[aria-pressed=true].Fail{background:var(--fail);border-color:var(--fail);color:#fff}
+.rb[aria-pressed=true].NA{background:var(--na);border-color:var(--na);color:#fff}
+.note{grid-column:1/-1}
+.note input{width:100%}
+.warn{color:var(--fail);font-size:13px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--zone)}
+.crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.crit:last-child{border:0}
+.ok{color:var(--pass);font-weight:600;white-space:nowrap}
+.bad{color:var(--fail);font-weight:600;white-space:nowrap}
+.pl{display:grid;gap:4px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px}
+.pl.A{border-left-color:var(--fail)}
+.pl.B{border-left-color:var(--holde)}
+.pl.C{border-left-color:var(--pass)}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:end}
+.act button,.btn{font:600 14px Inter,sans-serif;min-height:40px;border-radius:6px;border:1px solid var(--cobalt);background:var(--pill);color:var(--cobalt);padding:0 12px;cursor:pointer}
+.btn.pri{background:var(--cobalt);color:#fff}
+.st{font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.msg{font-size:14px;color:var(--pass);min-height:20px}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.chip{white-space:nowrap;flex:none}.chk{grid-template-columns:minmax(0,1fr)}.btns{justify-content:stretch}.rb{flex:1}.grow{grid-template-columns:minmax(0,1fr)}.verdict{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .2s}}
+</style>
+
+<header class="pad"><div class="wrap">
+<h1>Grand Summit pre-punchlist</h1>
+<p>Contractor self-inspection before requesting the initial punchlist inspection (GS-POM-005-A)</p>
+<span class="sample" id="sampleTag">Preview with sample data · saved on this device only</span>
+</div></header>
+
+<section class="gauge pad"><div class="wrap grow">
+<div><div class="cells" id="cells" aria-label="One cell per check"></div>
+<div class="nums" id="nums"></div></div>
+<div class="verdict no" id="verdict">Not ready</div>
+</div></section>
+
+<nav class="pad" role="tablist">
+<button role="tab" id="t-check" aria-selected="true">1 Inspect</button>
+<button role="tab" id="t-req" aria-selected="false">2 Request</button>
+<button role="tab" id="t-punch" aria-selected="false">3 Punchlist</button>
+</nav>
+
+<main class="pad"><div class="wrap">
+<section id="v-check">
+<div class="row">
+<label>Area ID<input id="areaId" placeholder="GS-AREA-L01-HPR" size="18"></label>
+<label>Inspected by (contractor QA/QC)<input id="inspector" size="22"></label>
+<label>Show<select id="filter"><option value="all">All checks</option><option value="open">Not done</option><option value="hold">Hold points</option><option value="Fail">Failed</option></select></label>
+<button class="btn" id="reset" type="button">New inspection</button>
+</div>
+<div class="chips" id="areas" aria-label="Area type"></div>
+<p class="ev" id="scope"></p>
+<div class="list" id="list"></div>
+</section>
+
+<section id="v-req" hidden>
+<div class="panel" id="crit"></div>
+<div class="row" style="margin-top:14px"><button class="btn pri" id="mkReq" type="button">Prepare request text</button><button class="btn" id="cpReq" type="button">Copy</button></div>
+<p class="msg" id="reqMsg"></p>
+<textarea id="reqOut" rows="9" style="width:100%" readonly></textarea>
+</section>
+
+<section id="v-punch" hidden>
+<div class="row">
+<label>Category<select id="pfCat"><option value="">All</option><option value="A">A Safety/Critical</option><option value="B">B Functional</option><option value="C">C Cosmetic</option></select></label>
+<label>Status<select id="pfSt"><option value="">All</option><option>Open</option><option>Rectified – Awaiting Verification</option><option>Verified Closed</option><option>Deferred – Approved</option></select></label>
+<button class="btn" id="cpCsv" type="button">Copy as CSV</button>
+<a class="btn" id="dlCsv" download="punchlist.csv" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Download CSV</a>
+</div>
+<p class="msg" id="punchMsg"></p>
+<details class="panel" style="margin-bottom:12px"><summary style="font-weight:600;cursor:pointer">Add a punch item</summary>
+<form id="addForm" class="grid2" style="margin-top:10px">
+<label>Location<input id="nLoc" required></label>
+<label>Check<select id="nRef"></select></label>
+<label>Category<select id="nCat"><option>A – Safety/Critical</option><option selected>B – Functional</option><option>C – Cosmetic/Finishing</option></select></label>
+<label>Responsible trade<input id="nTrade"></label>
+<label style="grid-column:1/-1">Description<input id="nDesc" required></label>
+<div><button class="btn pri" type="submit">Add item</button></div>
+</form></details>
+<div class="list" id="plist"></div>
+</section>
+</div></main>
+
+<script>
+{
+const DATA = __DATA__;
+const CHECKS = DATA.checks, SAMPLE = DATA.sample;
+const KEY = "gs-prepunch-v1";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fresh = () => ({area: DATA.defaultArea, areaId: "", inspector: "", res: {}, crit: {}, punch: SAMPLE.map(s => ({...s, status: "Open"}))});
+let S = {...fresh(), areaId: DATA.demo.areaId, inspector: DATA.demo.inspector, res: JSON.parse(JSON.stringify(DATA.demo.res))};
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.res) S = {...S, ...j}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const areas = [...new Map(CHECKS.map(c => [c.a, c.ad])).entries()];
+const applicable = () => CHECKS.filter(c => c.a === "GEN" || c.a === S.area);
+function tally() {
+  const app = applicable(); let pass = 0, fail = 0, na = 0, blank = 0, holds = 0, naNoReason = 0;
+  for (const c of app) {
+    const r = S.res[c.id] || {}, v = r.v;
+    if (v === "Pass") pass++; else if (v === "Fail") fail++; else if (v === "N/A") { na++; if (!r.note) naNoReason++; } else blank++;
+    if (c.h && v !== "Pass" && v !== "N/A") holds++;
+  }
+  return {total: app.length, pass, fail, na, blank, holds, naNoReason, ready: fail === 0 && blank === 0 && holds === 0 && naNoReason === 0};
+}
+function renderGauge() {
+  const t = tally();
+  $("cells").innerHTML = applicable().map(c => { const v = (S.res[c.id] || {}).v; return `<span class="cell ${c.h ? "h" : ""} ${v === "N/A" ? "NA" : v || ""}" title="${esc(c.id)}"></span>`; }).join("");
+  $("nums").innerHTML = `<span><b>${t.total}</b> checks</span><span><b>${t.pass}</b> pass</span><span><b>${t.fail}</b> fail</span><span><b>${t.na}</b> N/A</span><span><b>${t.blank}</b> not done</span><span><b>${t.holds}</b> open hold points</span>`;
+  const v = $("verdict"); v.className = "verdict " + (t.ready ? "yes" : "no");
+  v.textContent = t.ready ? "Ready to request inspection" : t.fail ? `Not ready: ${t.fail} failed` : t.holds ? `Not ready: ${t.holds} hold points open` : t.naNoReason ? "Not ready: N/A needs a reason" : `Not ready: ${t.blank} not done`;
+}
+function renderChecks() {
+  $("areas").innerHTML = areas.filter(([a]) => a !== "GEN").map(([a, d]) => `<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a === S.area}" title="${esc(d)}">${esc(a)} · ${esc(d.split(" (")[0].split(" - ")[0])}</button>`).join("");
+  const desc = (areas.find(([a]) => a === S.area) || [, ""])[1];
+  $("scope").textContent = "Applies GEN (all areas) + " + S.area + ": " + desc;
+  const f = $("filter").value;
+  const rows = applicable().filter(c => { const v = (S.res[c.id] || {}).v; return f === "all" || (f === "open" && !v) || (f === "hold" && c.h) || v === f; });
+  $("list").innerHTML = rows.map(c => {
+    const r = S.res[c.id] || {}, v = r.v || "";
+    const b = k => `<button class="rb ${k === "N/A" ? "NA" : k}" type="button" data-id="${esc(c.id)}" data-v="${k}" aria-pressed="${v === k}">${k}</button>`;
+    const note = v === "Fail" || v === "N/A" ? `<div class="note"><input data-note="${esc(c.id)}" value="${esc(r.note)}" placeholder="${v === "N/A" ? "Reason it does not apply (required)" : "What is wrong and where"}"></div>` : "";
+    return `<article class="chk ${c.h ? "h" : ""} ${v === "N/A" ? "" : v}"><div><div class="meta"><span class="id">${esc(c.id)}</span><span class="tag">${esc(c.d)}</span><span>${esc(c.m)}</span>${c.h ? '<span class="tag hp">Hold point</span>' : ""}</div><p class="txt">${esc(c.c)}</p><div class="ev">Evidence: ${esc(c.e)} · Criterion from: ${esc(c.r)}</div></div><div class="btns">${b("Pass")}${b("Fail")}${b("N/A")}</div>${note}</article>`;
+  }).join("") || '<p class="ev">Nothing matches this filter.</p>';
+}
+const CRIT = ["Area registered in the Construction and Turnover Register", "Self-inspection complete against GEN + area checklist, signed", "Zero failed checks and zero open hold points", "Concealed works inspected; ceilings released", "Wet-area flood tests and pressure tests passed", "Life-safety devices tested; escape routes clear; emergency lighting tested", "Permanent power on; individual system tests completed", "Builder's clean done; temporary works removed; safe to enter", "Internal snag list closed or remaining items listed", "Document Submission Checklist complete"];
+function critState() {
+  const t = tally();
+  return CRIT.map((c, i) => { const k = "E" + (i + 1);
+    if (i === 1) return {k, c, auto: true, ok: t.blank === 0 && t.naNoReason === 0 && !!S.inspector};
+    if (i === 2) return {k, c, auto: true, ok: t.fail === 0 && t.holds === 0};
+    if (i === 0) return {k, c, auto: true, ok: /^GS-AREA-[A-Z0-9-]+$/.test(S.areaId)};
+    return {k, c, auto: false, ok: !!S.crit[k]}; });
+}
+function renderReq() {
+  $("crit").innerHTML = "<p style='margin:0 0 6px;font-weight:600'>Entry criteria: all ten must be met before the hotel accepts the request</p>" + critState().map(x =>
+    `<div class="crit"><b>${x.k}</b><span>${esc(x.c)}${x.auto ? ' <span class="ev">(from the checklist)</span>' : ""}</span>${x.auto ? `<span class="${x.ok ? "ok" : "bad"}">${x.ok ? "Met" : "Not met"}</span>` : `<label style="flex-direction:row;display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" data-crit="${x.k}" ${x.ok ? "checked" : ""} style="width:22px;height:22px">Confirmed</label>`}</div>`).join("");
+}
+function reqText() {
+  const t = tally(), cs = critState(), miss = cs.filter(x => !x.ok).map(x => x.k);
+  return [`REQUEST FOR INITIAL PUNCHLIST INSPECTION (RFPI)`, `Area: ${S.areaId || "(not set)"}  Type: GEN + ${S.area}`, `Self-inspection by: ${S.inspector || "(not set)"}`,
+    `Checks ${t.total}: pass ${t.pass}, fail ${t.fail}, N/A ${t.na}, not done ${t.blank}, open hold points ${t.holds}`,
+    miss.length ? `ENTRY CRITERIA NOT MET: ${miss.join(", ")}. Do not submit; the request would be returned.` : `All entry criteria E1-E10 confirmed. Submit with the signed certificate and documents D1-D21.`,
+    ...applicable().filter(c => ["Fail", "N/A"].includes((S.res[c.id] || {}).v)).map(c => `- ${c.id} ${S.res[c.id].v}: ${S.res[c.id].note || ""}`)].join("\n");
+}
+const ST = ["Open", "Rectified – Awaiting Verification", "Verified Closed", "Deferred – Approved", "Rejected – Reopened"];
+function renderPunch() {
+  const fc = $("pfCat").value, fs = $("pfSt").value;
+  $("nRef").innerHTML = applicable().map(c => `<option value="${esc(c.id)}">${esc(c.id)} ${esc(c.c.slice(0, 48))}</option>`).join("");
+  const items = S.punch.filter(p => (!fc || p.cat[0] === fc) && (!fs || p.status === fs));
+  const cnt = k => S.punch.filter(p => p.cat[0] === k && p.status !== "Verified Closed" && p.status !== "Deferred – Approved").length;
+  $("punchMsg").textContent = `Open: A ${cnt("A")} · B ${cnt("B")} · C ${cnt("C")}. Category A must be Verified Closed before release.` + (S.punch.some(p => p.sample) ? " Items marked SAMPLE are examples, not site findings." : "");
+  $("plist").innerHTML = items.map(p => {
+    const i = S.punch.indexOf(p), a = p.cat[0];
+    let act = "";
+    if (p.status === "Open" || p.status === "Rejected – Reopened") act = `<label>Rectified by<input data-f="rb" data-i="${i}" value="${esc(p.rb)}" size="14"></label><button type="button" data-go="rect" data-i="${i}">Mark rectified</button>` + (a !== "A" ? `<label>Deferral approved by<input data-f="da" data-i="${i}" value="${esc(p.da)}" size="14"></label><button type="button" data-go="defer" data-i="${i}">Defer</button>` : "");
+    else if (p.status.startsWith("Rectified")) act = `<label>Verified by<input data-f="vb" data-i="${i}" value="${esc(p.vb)}" size="14"></label><label>After photo ref<input data-f="ph" data-i="${i}" value="${esc(p.ph)}" size="12"></label><button type="button" data-go="close" data-i="${i}">Verify closed</button><button type="button" data-go="reopen" data-i="${i}">Reject</button>`;
+    return `<article class="pl ${a}"><div class="meta"><span class="id">${esc(p.id)}</span>${p.sample ? '<span class="tag">SAMPLE</span>' : ""}<span class="tag">${esc(p.cat)}</span><span>${esc(p.d)}</span><span>${esc(p.ref)}</span><span>${esc(p.trade)}</span></div><div><b>${esc(p.loc)}</b>: ${esc(p.desc)}</div><div class="st">${esc(p.status)}${p.rb ? " · rectified by " + esc(p.rb) : ""}${p.vb && p.status === "Verified Closed" ? " · verified by " + esc(p.vb) : ""}${p.da && p.status.startsWith("Deferred") ? " · deferred by " + esc(p.da) : ""}</div><div class="act">${act}</div><div class="warn" id="w${i}"></div></article>`;
+  }).join("") || '<p class="ev">No items match.</p>';
+  const csv = toCsv(); $("dlCsv").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+}
+function toCsv() {
+  const h = ["punch_id", "area_id", "location_detail", "discipline", "check_ref", "description", "category", "responsible_trade", "rectified_by", "verified_by", "photo_after", "status", "deferral_authority"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return [h.join(","), ...S.punch.map(p => [p.id, S.areaId, p.loc, p.d, p.ref, p.desc, p.cat, p.trade, p.rb, p.vb, p.ph, p.status, p.da].map(q).join(","))].join("\n");
+}
+function all() { $("areaId").value = S.areaId; $("inspector").value = S.inspector; renderGauge(); renderChecks(); renderReq(); renderPunch(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.a) { S.area = t.dataset.a; save(); all(); }
+  else if (t.dataset.v) { const id = t.dataset.id, r = S.res[id] || {}; r.v = r.v === t.dataset.v ? undefined : t.dataset.v; S.res[id] = r; save(); renderGauge(); renderChecks(); renderReq(); }
+  else if (t.dataset.go) { const i = +t.dataset.i, p = S.punch[i], w = $("w" + i), g = t.dataset.go;
+    if (g === "rect") { if (!p.rb) return w.textContent = "Enter who rectified it."; p.status = "Rectified – Awaiting Verification"; }
+    if (g === "defer") { if (!p.da) return w.textContent = "Enter who approved the deferral (MD-009)."; p.status = "Deferred – Approved"; }
+    if (g === "close") { if (!p.vb || !p.ph) return w.textContent = "Verifier and after photo are required."; if (p.vb.trim().toLowerCase() === (p.rb || "").trim().toLowerCase()) return w.textContent = "The verifier cannot be the person who rectified it."; p.status = "Verified Closed"; }
+    if (g === "reopen") { p.status = "Rejected – Reopened"; p.vb = ""; }
+    save(); renderPunch(); }
+  else if (t.getAttribute("role") === "tab") { for (const n of ["check", "req", "punch"]) { $("t-" + n).setAttribute("aria-selected", "t-" + n === t.id); $("v-" + n).hidden = "t-" + n !== t.id; } }
+});
+document.addEventListener("input", e => { const t = e.target;
+  if (t.dataset.note) { S.res[t.dataset.note].note = t.value; save(); renderGauge(); }
+  else if (t.dataset.f) { S.punch[+t.dataset.i][t.dataset.f] = t.value; save(); }
+  else if (t.id === "areaId") { S.areaId = t.value.trim().toUpperCase(); save(); renderReq(); }
+  else if (t.id === "inspector") { S.inspector = t.value; save(); renderReq(); } });
+document.addEventListener("change", e => { const t = e.target;
+  if (t.dataset.crit) { S.crit[t.dataset.crit] = t.checked; save(); }
+  else if (t.id === "filter") renderChecks(); else if (t.id === "pfCat" || t.id === "pfSt") renderPunch();
+  else if (t.dataset.note) renderChecks(); });
+$("reset").addEventListener("click", () => { if ($("reset").dataset.armed) { S = {...fresh(), area: S.area}; delete $("reset").dataset.armed; $("reset").textContent = "New inspection"; save(); all(); } else { $("reset").dataset.armed = 1; $("reset").textContent = "Tap again to clear all results"; } });
+$("mkReq").addEventListener("click", () => { $("reqOut").value = reqText(); $("reqMsg").textContent = ""; });
+const copy = (text, el) => { try { navigator.clipboard.writeText(text).then(() => el.textContent = "Copied.", () => el.textContent = "Copy is blocked here; select the text and copy it."); } catch (e) { el.textContent = "Copy is blocked here; select the text and copy it."; } };
+$("cpReq").addEventListener("click", () => { $("reqOut").value = reqText(); copy($("reqOut").value, $("reqMsg")); });
+$("cpCsv").addEventListener("click", () => copy(toCsv(), $("punchMsg")));
+$("addForm").addEventListener("submit", e => { e.preventDefault(); const n = S.punch.filter(p => !p.sample).length + 1;
+  const c = CHECKS.find(x => x.id === $("nRef").value) || {};
+  S.punch.unshift({id: "PL-" + String(n).padStart(4, "0"), loc: $("nLoc").value, d: c.d || "", ref: $("nRef").value, desc: $("nDesc").value, cat: $("nCat").value, trade: $("nTrade").value, status: "Open"});
+  e.target.reset(); save(); renderPunch(); });
+try { if (window.self !== window.top) $("dlCsv").hidden = true; } catch (e) { $("dlCsv").hidden = true; }
+all();
+}
+</script>

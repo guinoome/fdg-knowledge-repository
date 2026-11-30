@@ -350,3 +350,34 @@ def test_kit_ready_flag_recalculates(pkg, tmp_path):
     assert results["all_pass"] == ("YES - may request", 0, 0, 0)
     assert results["one_fail"][0].startswith("NO") and results["one_fail"][1] == 1
     assert results["hold_na_blank"][0].startswith("NO") and results["hold_na_blank"][2] == 1 and results["hold_na_blank"][3] == 1
+
+
+def test_app_embeds_library_and_runs(tmp_path):
+    html = t.app_html(PKG)
+    assert html.startswith("<!doctype html>") and "__DATA__" not in html
+    lib = t.load(PKG)[t.PPC]
+    assert f'"{lib[-1]["check_id"]}"' in html  # every check embedded
+    assert "SAMPLE-HPR-01" in html
+    frag = t.app_html(PKG, standalone=False)
+    assert "<!doctype" not in frag
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        pytest.skip("playwright not installed")
+    out = tmp_path / "app.html"
+    out.write_text(html, encoding="utf-8")
+    errs = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 390, "height": 844})
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(out.as_uri())
+        assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+        assert "failed" in pg.text_content("#verdict")
+        pg.click('[data-id="PPC-GEN-006"][data-v="Pass"]')
+        pg.click('[data-id="PPC-HPR-014"][data-v="Pass"]')
+        assert "hold points open" in pg.text_content("#verdict")
+        pg.click("#t-punch")
+        assert pg.locator('[data-go="defer"][data-i="0"]').count() == 0  # sample item 1 is category A
+        b.close()
+    assert errs == []

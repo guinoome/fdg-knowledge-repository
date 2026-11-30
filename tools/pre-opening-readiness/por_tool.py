@@ -11,6 +11,7 @@ This tool never edits them. It:
                                       dropdown validation, live COUNTIF dashboard)
   kit       <package> <out.xlsx>      build the printable contractor pre-punchlist kit
                                       (one checklist sheet per area type + logs)
+  app       <package> <out.html>      build the offline single-file checklist/punchlist app
 
 Standard library only, except `workbook` which needs openpyxl.
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = usage problem.
@@ -803,6 +804,44 @@ def kit(pkg: Path, out: Path) -> None:
     wb.save(out)
 
 
+# ----------------------------------------------------------------- offline single-file app
+APP_TEMPLATE = Path(__file__).with_name("pre_punchlist_app.html")
+SAMPLE_PUNCH = "03_Construction-and-Turnover/Pre-Punchlist/Samples/Sample_Punchlist_Heat_Pump_Room.csv"
+
+
+def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> str:
+    """Self-contained HTML checklist/punchlist app built from the checklist library (data embedded, works offline)."""
+    import json
+    data = load(pkg)
+    checks = [{"id": r["check_id"], "a": r["area_type"], "ad": r["area_type_description"], "d": r["discipline"],
+               "c": r["check_item"], "m": r["method"], "e": r["evidence_required"], "r": r["acceptance_reference"],
+               "h": r["hold_point"] == "Yes"} for r in data.get(PPC, [])]
+    if not checks:
+        raise ValueError(f"checklist library missing or empty: {PPC}")
+    sample = []
+    sp = pkg / SAMPLE_PUNCH
+    if sp.exists():
+        with sp.open(newline="", encoding="utf-8") as f:
+            sample = [{"id": r["sample_id"], "loc": r["location_detail"], "d": r["discipline"], "ref": r["check_ref"],
+                       "desc": r["description"], "cat": r["category"], "trade": r["responsible_trade"], "sample": True}
+                      for r in csv.DictReader(f)]
+    # demo state so the preview opens mid-use; cleared by "New inspection"
+    res = {}
+    for c in checks:
+        if c["a"] == "GEN" or (c["a"] == default_area and len([x for x in res if x.startswith(f"PPC-{default_area}")]) < 20):
+            res[c["id"]] = {"v": "Pass"}
+    res.update({f"PPC-GEN-006": {"v": "Fail", "note": "Packaging left behind tank (sample)"},
+                f"PPC-{default_area}-014": {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}})
+    payload = {"checks": checks, "sample": sample, "defaultArea": default_area,
+               "demo": {"areaId": f"GS-AREA-SAMPLE-{default_area}", "inspector": "Sample inspector", "res": res}}
+    body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
+    if not standalone:
+        return body
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+            + body.replace("</style>", "</style>\n</head><body>", 1) + "\n</body></html>\n")
+
+
 # ----------------------------------------------------------------- cli
 def qa_report(pkg: Path, res: Result) -> str:
     data = load(pkg)
@@ -836,6 +875,7 @@ def main(argv=None) -> int:
     d = sub.add_parser("dashboard"); d.add_argument("package"); d.add_argument("--out"); d.add_argument("--as-of")
     x = sub.add_parser("workbook"); x.add_argument("package"); x.add_argument("out")
     k = sub.add_parser("kit"); k.add_argument("package"); k.add_argument("out")
+    h = sub.add_parser("app"); h.add_argument("package"); h.add_argument("out"); h.add_argument("--fragment", action="store_true")
     a = ap.parse_args(argv)
     pkg = Path(a.package)
     if not pkg.is_dir():
@@ -857,6 +897,14 @@ def main(argv=None) -> int:
             Path(a.out).write_text(md, encoding="utf-8")
         else:
             print(md)
+        return 0
+    if a.cmd == "app":
+        res = validate(pkg)
+        if res.errors:
+            print("refusing to build app: registers fail validation", file=sys.stderr)
+            return 1
+        Path(a.out).write_text(app_html(pkg, standalone=not a.fragment), encoding="utf-8")
+        print(f"wrote {a.out}")
         return 0
     if a.cmd in ("workbook", "kit"):
         res = validate(pkg)

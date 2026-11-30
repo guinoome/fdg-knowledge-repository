@@ -38,6 +38,7 @@ P="16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_
 python3 tools/pre-opening-readiness/por_tool.py validate  "$P" --report "$P/10_QA-and-Handover/QA_Report.md"
 python3 tools/pre-opening-readiness/por_tool.py dashboard "$P" --out "$P/08_Schedule-and-Reporting/Management_Readiness_Dashboard.md"
 python3 tools/pre-opening-readiness/por_tool.py workbook  "$P" "$P/08_Schedule-and-Reporting/Grand_Summit_Readiness_Workbook.xlsx"
+python3 tools/pre-opening-readiness/por_tool.py app       "$P" "$P/03_Construction-and-Turnover/Pre-Punchlist/App/Grand_Summit_Pre_Punchlist_App.html"
 python3 tools/pre-opening-readiness/por_tool.py kit       "$P" "$P/03_Construction-and-Turnover/Pre-Punchlist/Grand_Summit_Pre_Punchlist_Kit.xlsx"
 ```
 

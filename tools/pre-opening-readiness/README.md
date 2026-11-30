@@ -8,6 +8,7 @@ python3 tools/pre-opening-readiness/por_tool.py validate  <package> [--report QA
 python3 tools/pre-opening-readiness/por_tool.py dashboard <package> [--out Dashboard.md] [--as-of YYYY-MM-DD]
 python3 tools/pre-opening-readiness/por_tool.py workbook  <package> <out.xlsx>   # needs openpyxl
 python3 tools/pre-opening-readiness/por_tool.py kit       <package> <out.xlsx>   # printable contractor pre-punchlist kit
+python3 tools/pre-opening-readiness/por_tool.py app       <package> <out.html>   # offline single-file checklist/punchlist app
 python3 -m pytest tools/pre-opening-readiness -q                              # LibreOffice optional (formula recalculation test)
 ```
 
