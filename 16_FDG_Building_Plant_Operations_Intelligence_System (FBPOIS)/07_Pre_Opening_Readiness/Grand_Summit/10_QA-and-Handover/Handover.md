@@ -1,4 +1,6 @@
-# Grand Summit — Handover (Rev 1, 2026-11-30)
+# Grand Summit — Handover (Rev 2, 2026-11-30)
+
+**Rev 2 update:** contractor pre-punchlist kit [GS-POM-005-A](../03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Procedure.md) added: 169 self-inspection checks over 15 area types (90 hold points), entry criteria E1–E10 the contractor must meet before requesting the initial punchlist, certificate / RFPI / document templates, three logs, printable Excel kit (`por_tool.py kit`). MRR now 110 items (GS-WS01-CON-013); decision MD-013 (adopt criteria and A/B/C categories) pending. Checker: 41 tests pass, 13 new for the pre-punchlist rules and the kit's live 'ready to request' flag (LibreOffice recalculation). Next for this kit: issue it to the Main Contractor for acknowledgement, management decides MD-013, and register areas as `GS-AREA-` rows when the room list arrives. Inspection dates to follow with the construction schedule.
 
 **Rev 1 update:** [GS-POM-001 Rev 1 Master Plan](../00_Project-Control/GS-POM-001_Rev1_Pre-Opening_Master_Plan.md) issued; timeline now 50 linked activities with gates TL-118 / TL-157 / TL-160 (indicative windows, no critical path); engineering readiness and final handover checklists added; checker covers timeline logic (28 tests). Next action unchanged: collect the Critical records, then replace indicative windows with sourced dates and calculate the critical path.
 

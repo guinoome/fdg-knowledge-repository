@@ -7,7 +7,8 @@ FBPOIS POR instance · standard [[16_FDG_Building_Plant_Operations_Intelligence_
 0. [**GS-POM-001 Rev 1 — Pre-Opening Master Plan**](00_Project-Control/GS-POM-001_Rev1_Pre-Opening_Master_Plan.md) — the plan itself: executive summary, phased release, responsibilities, workstream plans, timeline, controls, decisions.
 1. [Baseline Summary and management questions](02_Baseline-and-Gaps/Baseline_Summary.md) — what is known, assumed, unknown, and what management must decide.
 2. [Management Readiness Dashboard](08_Schedule-and-Reporting/Management_Readiness_Dashboard.md) — computed from the registers.
-3. [Information Request List](01_Source-Documents/Information_Request_List.csv) — the 52 documents to collect, Critical first.
+3. [Contractor Pre-Punchlist Procedure](03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Procedure.md) — what Construction must self-inspect and submit before asking for the initial punchlist.
+4. [Information Request List](01_Source-Documents/Information_Request_List.csv) — the 52 documents to collect, Critical first.
 
 ## Contents
 
@@ -16,7 +17,7 @@ FBPOIS POR instance · standard [[16_FDG_Building_Plant_Operations_Intelligence_
 | `00_Project-Control/` | **GS-POM-001 Rev 1 Master Plan** · GS-POM-001 brief Rev 0 (original, unmodified) · GS-POM-015 Management Decision Log · Change History |
 | `01_Source-Documents/` | GS-POM-013 Source Document Inventory · Source Audit Summary · Information Request List |
 | `02_Baseline-and-Gaps/` | GS-POM-002 **Master Readiness Register (authoritative status)** · GS-POM-014 Information Gap Register · Baseline Summary |
-| `03_Construction-and-Turnover/` | GS-POM-005 Construction & Turnover Register (template — needs area list, IG-002) |
+| `03_Construction-and-Turnover/` | GS-POM-005 Construction & Turnover Register (template — needs area list, IG-002) · **`Pre-Punchlist/` GS-POM-005-A contractor self-inspection kit**: procedure, 169-check library by area type, certificate, RFPI form, document checklist, self-inspection / RFPI / punchlist logs, printable Excel kit |
 | `04_Engineering-and-Commissioning/` | Utility Readiness Register · MEPF System Register · GS-POM-004 MEPF Commissioning Register (integrated tests) · Technical Review & Integrated Testing Plan · Engineering Operational Readiness Checklist |
 | `05_Guestrooms-and-Facilities/` | GS-POM-006 Guestroom Acceptance Register (template — needs room list, IG-002/003) · acceptance checklist |
 | `06_Hotel-Operations/` | GS-POM-007 Departmental Readiness Register · GS-POM-009 Manpower & Training Matrix · Operational Trial Plan |
@@ -37,6 +38,7 @@ P="16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_
 python3 tools/pre-opening-readiness/por_tool.py validate  "$P" --report "$P/10_QA-and-Handover/QA_Report.md"
 python3 tools/pre-opening-readiness/por_tool.py dashboard "$P" --out "$P/08_Schedule-and-Reporting/Management_Readiness_Dashboard.md"
 python3 tools/pre-opening-readiness/por_tool.py workbook  "$P" "$P/08_Schedule-and-Reporting/Grand_Summit_Readiness_Workbook.xlsx"
+python3 tools/pre-opening-readiness/por_tool.py kit       "$P" "$P/03_Construction-and-Turnover/Pre-Punchlist/Grand_Summit_Pre_Punchlist_Kit.xlsx"
 ```
 
 The workbook is a convenience copy with dropdowns and live formulas. **Edit the CSVs, not the workbook**; regenerate the workbook after each change. A register that fails validation is not reported and the workbook is not rebuilt.

@@ -7,27 +7,27 @@
 
 | Indicator | Value | Calculation |
 |---|---|---|
-| Applicable readiness requirements | 109 | MRR rows minus Not Applicable/Superseded (0 excluded) |
-| Accepted | 0/109 (0%) | status = Accepted / applicable |
-| Open | 109 | applicable minus Accepted |
+| Applicable readiness requirements | 110 | MRR rows minus Not Applicable/Superseded (0 excluded) |
+| Accepted | 0/110 (0%) | status = Accepted / applicable |
+| Open | 110 | applicable minus Accepted |
 | Open opening-blocker candidates | 55 | blocker_candidate = Yes and not Accepted |
-| Open items rated Critical / High | 0 / 0 | risk_rating; 109 open items still Unassessed |
-| Overdue | 0 | target_date < as-of date and not Accepted; 109 open items have no target date |
-| Unresolved dependencies | 82 | dependency links to items not yet Accepted |
+| Open items rated Critical / High | 0 / 0 | risk_rating; 110 open items still Unassessed |
+| Overdue | 0 | target_date < as-of date and not Accepted; 110 open items have no target date |
+| Unresolved dependencies | 85 | dependency links to items not yet Accepted |
 | Open information gaps (Critical) | 34 (17) | Information Gap Register status != Resolved |
-| Management decisions pending | 12 | Decision Log status = Pending |
+| Management decisions pending | 13 | Decision Log status = Pending |
 
 ## Status bands (applicable items, mutually exclusive)
 
 | Band | Items | Share |
 |---|---|---|
-| Accepted | 0 | 0/109 (0%) |
-| Verified, awaiting acceptance | 0 | 0/109 (0%) |
-| Reported / for inspection | 0 | 0/109 (0%) |
-| In progress | 0 | 0/109 (0%) |
-| Blocked / rework / on hold | 0 | 0/109 (0%) |
-| Not started (no work evidenced) | 75 | 75/109 (69%) |
-| Unknown (Not Provided / TBC) | 34 | 34/109 (31%) |
+| Accepted | 0 | 0/110 (0%) |
+| Verified, awaiting acceptance | 0 | 0/110 (0%) |
+| Reported / for inspection | 0 | 0/110 (0%) |
+| In progress | 0 | 0/110 (0%) |
+| Blocked / rework / on hold | 0 | 0/110 (0%) |
+| Not started (no work evidenced) | 76 | 76/110 (69%) |
+| Unknown (Not Provided / TBC) | 34 | 34/110 (31%) |
 
 ## Readiness by area
 
@@ -35,7 +35,7 @@
 |---|---|---|---|
 | Utility readiness | 12 | 0/12 (0%) | 12 |
 | MEPF commissioning | 19 | 0/19 (0%) | 8 |
-| Construction and area turnover | 12 | 0/12 (0%) | 5 |
+| Construction and area turnover | 13 | 0/13 (0%) | 5 |
 | Fire and life safety | 9 | 0/9 (0%) | 0 |
 | Guestrooms and facilities | 10 | 0/10 (0%) | 1 |
 | IT / BMS | 7 | 0/7 (0%) | 0 |
@@ -84,3 +84,4 @@ Undated activities: TL-162
 - **MD-010** — Formal escalation route for schedule, technical, statutory and resource blockers
 - **MD-011** — Approve status, evidence-class and risk definitions (FBPOIS-POR-0001) for project use
 - **MD-012** — Confidentiality of Grand Summit records and permitted storage (including public repositories)
+- **MD-013** — Adopt the pre-punchlist entry criteria (GS-POM-005-A) and the punch item categories A Safety/Critical, B Functional, C Cosmetic, including which categories may be deferred past release

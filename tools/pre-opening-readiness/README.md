@@ -7,7 +7,8 @@ Checks and reports on a POR project package (CSV registers) per
 python3 tools/pre-opening-readiness/por_tool.py validate  <package> [--report QA_Report.md]
 python3 tools/pre-opening-readiness/por_tool.py dashboard <package> [--out Dashboard.md] [--as-of YYYY-MM-DD]
 python3 tools/pre-opening-readiness/por_tool.py workbook  <package> <out.xlsx>   # needs openpyxl
+python3 tools/pre-opening-readiness/por_tool.py kit       <package> <out.xlsx>   # printable contractor pre-punchlist kit
 python3 -m pytest tools/pre-opening-readiness -q                              # LibreOffice optional (formula recalculation test)
 ```
 
-The tool reads registers and never edits them. `workbook` refuses to run if validation fails.
+The tool reads registers and never edits them. `workbook` and `kit` refuse to run if validation fails. The kit has one checklist sheet per area type with Pass/Fail/N/A dropdowns, hold points highlighted, and a live "ready to request inspection" flag (0 fails, 0 blanks, 0 open hold points).

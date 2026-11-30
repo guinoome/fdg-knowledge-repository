@@ -233,3 +233,120 @@ def test_cli_exit_codes(pkg):
     assert t.main(["validate", str(pkg)]) == 0
     edit(pkg, t.MRR, "GS-WS01-CON-001", status="Done")
     assert t.main(["validate", str(pkg)]) == 1
+
+
+# ---------- contractor pre-punchlist (GS-POM-005-A)
+AREA = {"area_id": "GS-AREA-L05-GRM", "building": "Grand Summit", "floor_zone": "L05", "area_description": "test floor",
+        "completion_status": "Reported complete", "status": "For Inspection", "mrr_item_id": "GS-WS01-CON-013"}
+GOOD_SIR = {"sir_id": "SIR-001", "area_id": "GS-AREA-L05-GRM", "area_types": "GEN;GRM;GRB", "checklist_rev": "Rev 0",
+            "items_total": "61", "items_pass": "58", "items_fail": "0", "items_na": "3", "open_hold_points": "0",
+            "internal_snags_open": "0", "inspected_by_contractor": "Contractor QA/QC", "contractor_qaqc_signoff": "Contractor PM",
+            "inspection_date": "2026-12-20", "status": "Signed", "evidence_reference": "SIR-001 pack"}
+GOOD_RFPI = {"rfpi_id": "RFPI-001", "area_id": "GS-AREA-L05-GRM", "sir_refs": "SIR-001", "docs_complete": "Yes",
+             "access_confirmed": "Yes", "submitted_by": "Contractor PM", "submission_date": "2026-12-21",
+             "reviewed_by": "Project Management", "review_date": "2026-12-22", "status": "Inspected",
+             "inspection_date": "2026-12-23", "punch_items_raised": "1"}
+GOOD_PL = {"punch_id": "PL-0001", "rfpi_ref": "RFPI-001", "area_id": "GS-AREA-L05-GRM", "location_detail": "Room bathroom",
+           "discipline": "PLMB", "check_ref": "PPC-GRB-009", "description": "Silicone gap at shower tray",
+           "category": "C – Cosmetic/Finishing", "photo_before": "PL-0001-a.jpg", "raised_by": "Engineering",
+           "raised_date": "2026-12-23", "date_basis": "Not Set", "status": "Open"}
+
+
+def ppl(pkg, sir=None, rfpi=None, pl=None):
+    append(pkg, t.TURNOVER, AREA)
+    append(pkg, t.SIR, {**GOOD_SIR, **(sir or {})})
+    append(pkg, t.RFPI, {**GOOD_RFPI, **(rfpi or {})})
+    if pl is not False:
+        append(pkg, t.PUNCH, {**GOOD_PL, **(pl or {})})
+    return errors(pkg)
+
+
+def test_library_covers_every_area_type_and_holds():
+    lib = t.load(PKG)[t.PPC]
+    assert {r["area_type"] for r in lib} == set(t.PPC_AREAS)
+    assert all(r["acceptance_reference"] for r in lib)  # every check says where its criterion comes from
+    assert any(r["hold_point"] == "Yes" for r in lib)
+
+
+def test_valid_pre_punchlist_chain_passes(pkg):
+    assert ppl(pkg) == []
+
+
+def test_rfpi_rejected_when_self_inspection_has_open_hold_point(pkg):
+    e = ppl(pkg, sir={"open_hold_points": "1", "items_pass": "57", "items_fail": "0", "items_na": "4"})
+    assert any("E3" in x for x in e)
+
+
+def test_rfpi_rejected_when_self_inspection_not_signed(pkg):
+    assert any("E2" in x for x in ppl(pkg, sir={"status": "Draft"}))
+
+
+def test_rfpi_needs_documents_and_review(pkg):
+    e = ppl(pkg, rfpi={"docs_complete": "No", "reviewed_by": ""})
+    assert any("E10" in x for x in e) and any("reviewed_by" in x for x in e)
+
+
+def test_sir_counts_must_add_up(pkg):
+    assert any("pass + fail" in x for x in ppl(pkg, sir={"items_pass": "50"}))
+
+
+def test_returned_rfpi_needs_reason(pkg):
+    e = ppl(pkg, rfpi={"status": "Returned – Entry Criteria Not Met"}, pl=False)
+    assert any("return_reason" in x for x in e)
+
+
+def test_punch_against_uninspected_request_rejected(pkg):
+    assert any("not been inspected" in x for x in ppl(pkg, rfpi={"status": "Accepted for Inspection", "inspection_date": ""}))
+
+
+def test_verified_closed_needs_independent_verifier_and_photo(pkg):
+    e = ppl(pkg, pl={"status": "Verified Closed", "rectified_by": "Tiler", "rectified_date": "2026-12-27",
+                     "verified_by": "Tiler", "verified_date": "2026-12-28", "photo_after": ""})
+    assert any("photo_after" in x for x in e) and any("cannot be the person" in x for x in e)
+
+
+def test_category_a_cannot_be_deferred(pkg):
+    e = ppl(pkg, pl={"category": "A – Safety/Critical", "status": "Deferred – Approved",
+                     "deferral_authority": "GM", "deferral_reference": "MD-009"})
+    assert any("cannot be deferred" in x for x in e)
+
+
+def test_rfpi_cannot_close_with_open_punch(pkg):
+    assert any("still open" in x for x in ppl(pkg, rfpi={"status": "Closed"}))
+
+
+def test_unregistered_area_rejected(pkg):
+    append(pkg, t.SIR, GOOD_SIR)
+    assert any("GS-AREA-L05-GRM" in x and "not found" in x for x in errors(pkg))
+
+
+def test_kit_ready_flag_recalculates(pkg, tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    doc = "03_Construction-and-Turnover/Pre-Punchlist/Document_Submission_Checklist.md"
+    shutil.copy(PKG / doc, pkg / doc)  # fixture skips Markdown; the kit reads this one
+    out = tmp_path / "kit.xlsx"
+    t.kit(pkg, out)
+    wb = openpyxl.load_workbook(out)
+    assert set(t.PPC_AREAS) <= set(wb.sheetnames)
+    assert {"Certificate", "RFPI", "Documents", "Punchlist_Log"} <= set(wb.sheetnames)
+    assert wb["Documents"].max_row == 22  # D1..D21 read from the Markdown checklist
+    soffice = shutil.which("soffice")
+    if not soffice:
+        pytest.skip("LibreOffice not installed")
+    ws = wb["STR"]
+    n = len([r for r in t.load(pkg)[t.PPC] if r["area_type"] == "STR"])
+    results = {}
+    for case, fill in (("all_pass", ["Pass"] * n), ("one_fail", ["Fail"] + ["Pass"] * (n - 1)),
+                       ("hold_na_blank", [None] + ["Pass"] * (n - 1))):
+        for i, v in enumerate(fill):
+            ws.cell(row=9 + i, column=8).value = v  # cell(value=None) would not clear
+        f = tmp_path / f"{case}.xlsx"
+        wb.save(f)
+        conv = tmp_path / f"conv_{case}"
+        subprocess.run([soffice, "--headless", "--convert-to", "xlsx", "--outdir", str(conv), str(f)],
+                       check=True, capture_output=True, timeout=120)
+        c = openpyxl.load_workbook(conv / f.name, data_only=True)["STR"]
+        results[case] = (c["C6"].value, c["F4"].value, c["D5"].value, c["F5"].value)
+    assert results["all_pass"] == ("YES - may request", 0, 0, 0)
+    assert results["one_fail"][0].startswith("NO") and results["one_fail"][1] == 1
+    assert results["hold_na_blank"][0].startswith("NO") and results["hold_na_blank"][2] == 1 and results["hold_na_blank"][3] == 1

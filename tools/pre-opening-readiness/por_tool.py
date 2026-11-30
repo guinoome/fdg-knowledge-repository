@@ -9,6 +9,8 @@ This tool never edits them. It:
   dashboard <package> [--out file.md] compute management metrics from the registers
   workbook  <package> <out.xlsx>      build an Excel workbook (one sheet per register,
                                       dropdown validation, live COUNTIF dashboard)
+  kit       <package> <out.xlsx>      build the printable contractor pre-punchlist kit
+                                      (one checklist sheet per area type + logs)
 
 Standard library only, except `workbook` which needs openpyxl.
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = usage problem.
@@ -39,6 +41,15 @@ DATE_BASIS = ["Approved", "Forecast", "Provisional", "Indicative (SRC-001 s7.1)"
 GAP_STATUSES = ["Open", "Requested", "Received", "Under Review", "Resolved"]
 WORKSTREAMS = ["PGM"] + [f"WS-{i:02d}" for i in range(1, 15)]
 YES_NO = ["Yes", "No"]
+# pre-punchlist (GS-POM-005-A)
+PPC_AREAS = ["GEN", "GRM", "GRB", "COR", "STR", "PUB", "TOI", "KIT", "BOH", "MPR", "ELR", "FPR", "ROF", "LFT", "EXT"]
+PPC_DISCIPLINES = ["ARCH", "MECH", "PLMB", "ELEC", "FIRE", "ELV", "VT", "HSE", "DOC"]
+PPC_METHODS = ["Visual", "Operational", "Measured", "Test record", "Document"]
+SIR_STATUSES = ["Draft", "Signed", "Superseded"]
+RFPI_STATUSES = ["Submitted", "Returned – Entry Criteria Not Met", "Accepted for Inspection", "Inspected", "Closed"]
+PL_CATEGORIES = ["A – Safety/Critical", "B – Functional", "C – Cosmetic/Finishing"]
+PL_STATUSES = ["Open", "Rectified – Awaiting Verification", "Verified Closed", "Rejected – Reopened", "Disputed",
+               "Deferred – Approved"]
 # statuses that claim verification/acceptance progress and therefore need evidence
 NEEDS_EVIDENCE = {"For Acceptance", "Accepted", "Not Applicable"}
 
@@ -62,10 +73,19 @@ REGISTERS = {
     "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": ("room_area_id", r"^GS-RM-[A-Z0-9-]+$"),
     "09_Phased-Opening-and-Handover/Operational_Handover_Register.csv": ("handover_id", r"^HO-\d{3}$"),
     "09_Phased-Opening-and-Handover/Post_Opening_Deficiency_Register.csv": ("deficiency_id", r"^POD-\d{3}$"),
+    "03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Library.csv": ("check_id", r"^PPC-[A-Z]{3}-\d{3}$"),
+    "03_Construction-and-Turnover/Pre-Punchlist/Self_Inspection_Log.csv": ("sir_id", r"^SIR-\d{3}$"),
+    "03_Construction-and-Turnover/Pre-Punchlist/RFPI_Log.csv": ("rfpi_id", r"^RFPI-\d{3}$"),
+    "03_Construction-and-Turnover/Pre-Punchlist/Punchlist_Log.csv": ("punch_id", r"^PL-\d{4}$"),
 }
 MRR = "02_Baseline-and-Gaps/Master_Readiness_Register.csv"
 GAPS = "02_Baseline-and-Gaps/Information_Gap_Register.csv"
 SOURCES = "01_Source-Documents/Source_Document_Inventory.csv"
+TURNOVER = "03_Construction-and-Turnover/Construction_Turnover_Register.csv"
+PPC = "03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Library.csv"
+SIR = "03_Construction-and-Turnover/Pre-Punchlist/Self_Inspection_Log.csv"
+RFPI = "03_Construction-and-Turnover/Pre-Punchlist/RFPI_Log.csv"
+PUNCH = "03_Construction-and-Turnover/Pre-Punchlist/Punchlist_Log.csv"
 
 # columns holding ;-separated references -> register they must resolve in
 LINKS = {
@@ -90,6 +110,10 @@ LINKS = {
     "03_Construction-and-Turnover/Construction_Turnover_Register.csv": {"mrr_item_id": MRR},
     "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": {"mrr_item_id": MRR},
     "09_Phased-Opening-and-Handover/Operational_Handover_Register.csv": {"mrr_item_id": MRR},
+    PPC: {"mrr_item_id": MRR},
+    SIR: {"area_id": TURNOVER},
+    RFPI: {"area_id": TURNOVER, "sir_refs": SIR},
+    PUNCH: {"area_id": TURNOVER, "rfpi_ref": RFPI, "check_ref": PPC},
 }
 # controlled-value columns -> allowed list (applied wherever the column exists)
 CONTROLLED = {
@@ -102,12 +126,17 @@ CONTROLLED = {
     "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv": {"date_basis": DATE_BASIS, "milestone": YES_NO,
                                                                   "critical_path_candidate": YES_NO},
     "06_Hotel-Operations/Departmental_Readiness_Register.csv": {"status": STATUSES, "date_basis": DATE_BASIS},
+    PPC: {"area_type": PPC_AREAS, "discipline": PPC_DISCIPLINES, "method": PPC_METHODS, "hold_point": YES_NO},
+    SIR: {"status": SIR_STATUSES},
+    RFPI: {"status": RFPI_STATUSES, "docs_complete": YES_NO, "access_confirmed": YES_NO},
+    PUNCH: {"category": PL_CATEGORIES, "status": PL_STATUSES, "discipline": PPC_DISCIPLINES, "date_basis": DATE_BASIS},
 }
 DATE_COLS = {"planned_start", "target_date", "actual_completion_date", "required_by_date", "planned_finish",
              "expected_availability_date", "actual_availability_date", "date_issued", "raised_date",
              "decision_date", "submission_date", "inspection_date", "test_date", "due_date",
              "last_updated", "assessment_date", "authorization_date", "turnover_date", "handover_date",
-             "date_requested", "date_received", "resolved_by_date", "actual_start", "actual_finish", "forecast_finish"}
+             "date_requested", "date_received", "resolved_by_date", "actual_start", "actual_finish", "forecast_finish",
+             "review_date", "rectified_date", "verified_date"}
 # columns whose dates must carry a basis label (committed vs provisional)
 PLAN_DATE_COLS = {"planned_start", "target_date", "required_by_date", "planned_finish",
                   "expected_availability_date", "forecast_finish"}
@@ -270,7 +299,89 @@ def validate(pkg: Path) -> Result:
             res.err(f"release:{p['release_row_id']}: {p['status']} requires evidence_reference and assessed_by")
         if p.get("status") == "Authorized" and not (p.get("authorized_by") and p.get("authorization_date")):
             res.err(f"release:{p['release_row_id']}: Authorized requires authorized_by and authorization_date")
+    _validate_pre_punchlist(data, res)
     return res
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _validate_pre_punchlist(data: dict, res: Result) -> None:
+    """GS-POM-005-A rules: signed self-inspection, entry criteria before inspection, verified close-out."""
+    sirs = {r["sir_id"]: r for r in data.get(SIR, [])}
+    for sid, r in sirs.items():
+        counts = {c: _int(r.get(c)) for c in ("items_total", "items_pass", "items_fail", "items_na", "open_hold_points")}
+        for c, v in counts.items():
+            if r.get(c, "") != "" and (v is None or v < 0):
+                res.err(f"sir:{sid}: {c}={r.get(c)!r} is not a whole number")
+        if None not in counts.values() and counts["items_pass"] + counts["items_fail"] + counts["items_na"] != counts["items_total"]:
+            res.err(f"sir:{sid}: pass + fail + n/a != items_total")
+        if r.get("status") == "Signed":
+            for c in ("inspected_by_contractor", "contractor_qaqc_signoff", "inspection_date", "evidence_reference", "items_total"):
+                if not r.get(c):
+                    res.err(f"sir:{sid}: Signed requires {c}")
+    entered = ("Accepted for Inspection", "Inspected", "Closed")
+    rfpis = {r["rfpi_id"]: r for r in data.get(RFPI, [])}
+    for rid, r in rfpis.items():
+        st = r.get("status")
+        if st == "Returned – Entry Criteria Not Met" and not r.get("return_reason"):
+            res.err(f"rfpi:{rid}: Returned requires return_reason")
+        if st in entered:
+            refs = split_refs(r.get("sir_refs", ""))
+            if not refs:
+                res.err(f"rfpi:{rid}: {st} requires a signed self-inspection (sir_refs)")
+            for ref in refs:
+                s_ = sirs.get(ref)
+                if not s_:
+                    continue
+                if s_.get("status") != "Signed":
+                    res.err(f"rfpi:{rid}: {ref} is {s_.get('status')!r}, not Signed (entry criterion E2)")
+                if _int(s_.get("items_fail")) != 0 or _int(s_.get("open_hold_points")) != 0:
+                    res.err(f"rfpi:{rid}: {ref} has failed checks or open hold points (entry criterion E3)")
+                if s_.get("area_id") != r.get("area_id"):
+                    res.err(f"rfpi:{rid}: {ref} is for area {s_.get('area_id')!r}, request is for {r.get('area_id')!r}")
+            if r.get("docs_complete") != "Yes":
+                res.err(f"rfpi:{rid}: {st} requires docs_complete = Yes (entry criterion E10)")
+            for c in ("reviewed_by", "review_date"):
+                if not r.get(c):
+                    res.err(f"rfpi:{rid}: {st} requires {c}")
+        if st in ("Inspected", "Closed") and not r.get("inspection_date"):
+            res.err(f"rfpi:{rid}: {st} requires inspection_date")
+    punch_by_rfpi: dict[str, list] = {}
+    for r in data.get(PUNCH, []):
+        pid, st = r["punch_id"], r.get("status")
+        punch_by_rfpi.setdefault(r.get("rfpi_ref", ""), []).append(r)
+        for c in ("rfpi_ref", "area_id", "description", "category", "raised_by", "raised_date"):
+            if not r.get(c):
+                res.err(f"punch:{pid}: missing {c}")
+        parent = rfpis.get(r.get("rfpi_ref", ""))
+        if parent and parent.get("status") not in ("Inspected", "Closed"):
+            res.err(f"punch:{pid}: raised against {r['rfpi_ref']} which has not been inspected ({parent.get('status')!r})")
+        if st in ("Rectified – Awaiting Verification", "Verified Closed"):
+            for c in ("rectified_by", "rectified_date"):
+                if not r.get(c):
+                    res.err(f"punch:{pid}: {st} requires {c}")
+        if st == "Verified Closed":
+            for c in ("verified_by", "verified_date", "photo_after"):
+                if not r.get(c):
+                    res.err(f"punch:{pid}: Verified Closed requires {c}")
+            if r.get("verified_by") and r.get("verified_by") == r.get("rectified_by"):
+                res.err(f"punch:{pid}: verifier cannot be the person who rectified")
+        if st == "Deferred – Approved":
+            if r.get("category", "").startswith("A"):
+                res.err(f"punch:{pid}: category A (Safety/Critical) cannot be deferred")
+            for c in ("deferral_authority", "deferral_reference"):
+                if not r.get(c):
+                    res.err(f"punch:{pid}: Deferred – Approved requires {c}")
+    for rid, r in rfpis.items():
+        if r.get("status") == "Closed":
+            still = [p["punch_id"] for p in punch_by_rfpi.get(rid, []) if p.get("status") not in ("Verified Closed", "Deferred – Approved")]
+            if still:
+                res.err(f"rfpi:{rid}: Closed but punch items still open: {', '.join(still)}")
 
 
 # ----------------------------------------------------------------- dashboard
@@ -386,9 +497,13 @@ def workbook(pkg: Path, out: Path) -> None:
     dash = wb.active
     dash.title = "Dashboard"
     lists = wb.create_sheet("Lists")
-    for ci, (name, vals) in enumerate([("status", STATUSES), ("evidence_class", EVIDENCE_CLASSES), ("risk_rating", RISK_RATINGS),
-                                       ("priority", PRIORITIES), ("date_basis", DATE_BASIS), ("gap_status", GAP_STATUSES),
-                                       ("yes_no", YES_NO), ("workstream", WORKSTREAMS)], 1):
+    named = [("status", STATUSES), ("evidence_class", EVIDENCE_CLASSES), ("risk_rating", RISK_RATINGS),
+             ("priority", PRIORITIES), ("date_basis", DATE_BASIS), ("gap_status", GAP_STATUSES),
+             ("yes_no", YES_NO), ("workstream", WORKSTREAMS), ("ppc_area", PPC_AREAS), ("discipline", PPC_DISCIPLINES),
+             ("method", PPC_METHODS), ("sir_status", SIR_STATUSES), ("rfpi_status", RFPI_STATUSES),
+             ("pl_category", PL_CATEGORIES), ("pl_status", PL_STATUSES)]
+    by_list = {id(vals): f"L_{name}" for name, vals in named}
+    for ci, (name, vals) in enumerate(named, 1):
         L = get_column_letter(ci)
         lists[f"{L}1"] = name
         for ri, v in enumerate(vals, 2):
@@ -415,9 +530,8 @@ def workbook(pkg: Path, out: Path) -> None:
         maxrow = max(len(rows) + 1, 500)
         for ci, h in enumerate(header, 1):
             ws.column_dimensions[get_column_letter(ci)].width = min(max(12, len(h) + 2), 45)
-            lname = colmap.get(h)
-            if rel == GAPS and h == "status":
-                lname = "L_gap_status"
+            allowed = CONTROLLED.get(rel, {}).get(h)
+            lname = by_list.get(id(allowed)) if allowed is not None else colmap.get(h)
             if lname:
                 dv = DataValidation(type="list", formula1=f"={lname}", allow_blank=True, showErrorMessage=True)
                 ws.add_data_validation(dv)
@@ -476,6 +590,219 @@ def workbook(pkg: Path, out: Path) -> None:
     wb.save(out)
 
 
+# ----------------------------------------------------------------- contractor pre-punchlist kit
+def kit(pkg: Path, out: Path) -> None:
+    """Printable Excel kit for GS-POM-005-A, generated from the checklist library and log CSVs."""
+    from openpyxl import Workbook
+    from openpyxl.formatting.rule import CellIsRule
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    data = load(pkg)
+    lib = data.get(PPC, [])
+    if not lib:
+        raise ValueError(f"checklist library missing or empty: {PPC}")
+    head, fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1F3A5F")
+    hold_fill = PatternFill("solid", fgColor="FFF2CC")
+    thin = Side(style="thin", color="999999")
+    box = Border(left=thin, right=thin, top=thin, bottom=thin)
+    wrap = Alignment(wrap_text=True, vertical="top")
+    bold = Font(bold=True)
+
+    def header_row(ws, row, values):
+        for ci, v in enumerate(values, 1):
+            c = ws.cell(row=row, column=ci, value=v)
+            c.font, c.fill, c.alignment, c.border = head, fill, wrap, box
+
+    def landscape(ws, repeat=None):
+        ws.page_setup.orientation = "landscape"
+        ws.page_setup.paperSize = ws.PAPERSIZE_A4
+        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+        if repeat:
+            ws.print_title_rows = repeat
+
+    wb = Workbook()
+    guide = wb.active
+    guide.title = "How to use"
+    lines = [
+        ("Grand Summit — Contractor Pre-Punchlist Kit (GS-POM-005-A Rev 0)", Font(bold=True, size=14)),
+        ("Complete this BEFORE asking the hotel for the initial punchlist inspection. Dates to follow.", bold),
+        ("", None),
+        ("1. SELF-INSPECT: fill the GEN sheet plus every area-type sheet that applies. Result = Pass / Fail / N/A. Blank counts as not done.", None),
+        ("2. CERTIFY: when each sheet shows 'YES - may request', complete the Certificate sheet and sign (QA/QC + PM).", None),
+        ("3. REQUEST: complete the RFPI sheet (entry criteria E1-E10) and attach the Documents list.", None),
+        ("4. ENTRY CHECK: the hotel's Project Management team accepts or returns the request. Returned = nobody walks the area.", None),
+        ("5. INSPECTION: joint walk; every item goes in the Punchlist_Log with category A / B / C.", None),
+        ("", None),
+        ("Yellow rows are HOLD POINTS. One open hold point or one Fail means you may not request the inspection.", bold),
+        ("Acceptance values (tolerances, temperatures, pressures, light levels) come from the approved drawings, specification and "
+         "test procedures named in each row, never from this kit.", None),
+        ("Master data: the CSV files in 03_Construction-and-Turnover/Pre-Punchlist/. This workbook is generated; print and fill it, "
+         "then enter results in the logs.", None),
+        ("", None),
+        ("Sheet", bold), ("", None),
+    ]
+    for text, font in lines:
+        guide.append([text])
+        if font:
+            guide.cell(row=guide.max_row, column=1).font = font
+    guide.column_dimensions["A"].width = 130
+    for r in guide.iter_rows():
+        r[0].alignment = Alignment(wrap_text=True)
+
+    lists = wb.create_sheet("Lists")
+    for ci, (name, vals) in enumerate([("result", ["Pass", "Fail", "N/A"]), ("yes_no", YES_NO), ("sir_status", SIR_STATUSES),
+                                       ("rfpi_status", RFPI_STATUSES), ("pl_category", PL_CATEGORIES),
+                                       ("pl_status", PL_STATUSES), ("discipline", PPC_DISCIPLINES),
+                                       ("date_basis", DATE_BASIS)], 1):
+        L = get_column_letter(ci)
+        lists[f"{L}1"] = name
+        for ri, v in enumerate(vals, 2):
+            lists[f"{L}{ri}"] = v
+        wb.defined_names[f"K_{name}"] = __import__("openpyxl").workbook.defined_name.DefinedName(
+            f"K_{name}", attr_text=f"Lists!${L}$2:${L}${len(vals) + 1}")
+
+    def dropdown(ws, rng, lname):
+        dv = DataValidation(type="list", formula1=f"=K_{lname}", allow_blank=True, showErrorMessage=True)
+        ws.add_data_validation(dv)
+        dv.add(rng)
+
+    red = PatternFill("solid", fgColor="F4CCCC")
+    green = PatternFill("solid", fgColor="D9EAD3")
+    sheet_list = []
+    cols = ["Check ID", "Discipline", "Check", "Method", "Hold point", "Evidence required", "Acceptance reference",
+            "Result (Pass/Fail/N/A)", "Evidence ref / photo", "Remarks (N/A reason, defect found)", "Re-checked by / date"]
+    widths = [13, 11, 60, 11, 8, 32, 30, 12, 22, 30, 16]
+    for code in PPC_AREAS:
+        rows = [r for r in lib if r["area_type"] == code]
+        if not rows:
+            continue
+        ws = wb.create_sheet(code)
+        sheet_list.append((code, rows[0]["area_type_description"], len(rows)))
+        ws["A1"] = f"{code} — {rows[0]['area_type_description']}"
+        ws["A1"].font = Font(bold=True, size=13)
+        ws["A2"] = "Area ID: GS-AREA-____________   Floor/zone: __________   Rooms: ______________________   SIR no.: SIR-____"
+        ws["A3"] = f"Checklist {rows[0]['checklist_rev']} · Inspected by (QA/QC): ____________________   Date: ________   Signature: __________"
+        first, last = 9, 8 + len(rows)
+        R = lambda c: f"${c}${first}:${c}${last}"  # noqa: E731
+        summary = [
+            ("Checks", f"=ROWS({R('A')})"),
+            ("Pass", f'=COUNTIF({R("H")},"Pass")'),
+            ("Fail", f'=COUNTIF({R("H")},"Fail")'),
+            ("N/A", f'=COUNTIF({R("H")},"N/A")'),
+            ("Not done", f'=COUNTBLANK({R("H")})'),
+            ("Open hold points", f'=COUNTIFS({R("E")},"Yes",{R("H")},"<>Pass",{R("H")},"<>N/A")'),
+        ]
+        for i, (label, formula) in enumerate(summary):
+            col = get_column_letter(1 + 2 * (i % 3))
+            row = 4 + i // 3
+            ws[f"{col}{row}"] = label
+            ws[f"{col}{row}"].font = bold
+            ws[f"{get_column_letter(2 + 2 * (i % 3))}{row}"] = formula
+        ws["A6"] = "Ready to request inspection?"
+        ws["A6"].font = bold
+        ws["C6"] = '=IF(AND(F4=0,D5=0,F5=0),"YES - may request","NO - fix before requesting")'
+        ws["C6"].font = Font(bold=True, size=12)
+        ws.conditional_formatting.add("C6", CellIsRule(operator="equal", formula=['"YES - may request"'], fill=green))
+        ws.conditional_formatting.add("C6", CellIsRule(operator="notEqual", formula=['"YES - may request"'], fill=red))
+        header_row(ws, 8, cols)
+        for ri, r in enumerate(rows, first):
+            vals = [r["check_id"], r["discipline"], r["check_item"], r["method"], r["hold_point"], r["evidence_required"],
+                    r["acceptance_reference"], None, None, None, None]
+            for ci, v in enumerate(vals, 1):
+                c = ws.cell(row=ri, column=ci, value=v)
+                c.alignment, c.border = wrap, box
+                if r["hold_point"] == "Yes":
+                    c.fill = hold_fill
+        dropdown(ws, f"H{first}:H{last}", "result")
+        ws.conditional_formatting.add(f"H{first}:H{last}", CellIsRule(operator="equal", formula=['"Fail"'], fill=red))
+        for ci, wdt in enumerate(widths, 1):
+            ws.column_dimensions[get_column_letter(ci)].width = wdt
+        ws.freeze_panes = f"A{first}"
+        landscape(ws, "8:8")
+
+    for code, desc, n in sheet_list:
+        guide.append([f"{code} — {desc} ({n} checks)"])
+    guide.append(["Certificate · RFPI · Documents · Self_Inspection_Log · RFPI_Log · Punchlist_Log"])
+
+    cert = wb.create_sheet("Certificate")
+    cert_rows = [["Contractor Self-Inspection Certificate (one per area)"], [],
+                 ["SIR number", "SIR-____"], ["Area ID", "GS-AREA-"], ["Building / floor / zone", ""], ["Rooms included", ""],
+                 ["Checklists applied", "GEN + "], ["Checklist revision", "Rev 0"], ["Inspection date(s)", ""], [],
+                 ["Checks applied (total)", ""], ["Pass", ""], ["Fail (must be 0)", ""], ["N/A (reason on sheet)", ""],
+                 ["Open hold points (must be 0)", ""], ["Internal snags still open (list on RFPI)", ""], [],
+                 ["We confirm every applicable check is Pass or justified N/A, no hold point is open, and the evidence is attached and genuine."],
+                 [], ["Contractor QA/QC Engineer", "Name / signature / date"], ["Contractor Project Manager", "Name / signature / date"],
+                 ["Subcontractor representative(s)", "Name / signature / date"]]
+    for r in cert_rows:
+        cert.append(r)
+    cert["A1"].font = Font(bold=True, size=13)
+    cert.column_dimensions["A"].width, cert.column_dimensions["B"].width = 45, 60
+
+    rf = wb.create_sheet("RFPI")
+    rf.append(["Request for Initial Punchlist Inspection — RFPI-____   Area: GS-AREA-________   SIR: SIR-____"])
+    rf["A1"].font = Font(bold=True, size=13)
+    rf.append([])
+    header_row(rf, 3, ["#", "Entry criterion (all must be Yes)", "Yes / No", "Reference"])
+    criteria = ["Area registered in the Construction and Turnover Register",
+                "Self-inspection against GEN + all applicable checklists, current revision, signed",
+                "Zero failed checks and zero open hold points",
+                "Concealed works inspected; ceilings released",
+                "Wet-area flood tests and pressure tests passed",
+                "Life-safety devices installed and tested; escape routes clear; emergency lighting tested",
+                "Permanent power on; individual system tests completed",
+                "Builder's clean done; temporary works removed; safe to enter",
+                "Internal snag list closed or remaining items listed",
+                "Document Submission Checklist complete"]
+    for i, c in enumerate(criteria, 1):
+        rf.append([f"E{i}", c, "", ""])
+    dropdown(rf, "C4:C13", "yes_no")
+    rf.append([])
+    rf.append(["Submitted by (Contractor PM):", "", "Date:", ""])
+    rf.append(["Entry check by (Project Management / Construction):", "", "Decision:", "Accepted for Inspection / Returned"])
+    rf.append(["Engineering review (MEPF/FLS/plant):", "", "Return reason:", ""])
+    for col, wdt in zip("ABCD", (8, 80, 14, 40)):
+        rf.column_dimensions[col].width = wdt
+    landscape(rf)
+
+    doc = wb.create_sheet("Documents")
+    header_row(doc, 1, ["#", "Document", "Applies to", "Attached / ref", "N/A reason"])
+    md = pkg / "03_Construction-and-Turnover/Pre-Punchlist/Document_Submission_Checklist.md"
+    if md.exists():
+        for line in md.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if cells and re.match(r"^D\d+$", cells[0]):
+                doc.append(cells[:3] + ["", ""])
+    for col, wdt in zip("ABCDE", (6, 70, 34, 24, 24)):
+        doc.column_dimensions[col].width = wdt
+    landscape(doc, "1:1")
+
+    for rel, lname_map in ((SIR, {"status": "sir_status"}),
+                           (RFPI, {"status": "rfpi_status", "docs_complete": "yes_no", "access_confirmed": "yes_no"}),
+                           (PUNCH, {"category": "pl_category", "status": "pl_status", "discipline": "discipline",
+                                    "date_basis": "date_basis"})):
+        ws = wb.create_sheet(Path(rel).stem)
+        with (pkg / rel).open(newline="", encoding="utf-8") as f:
+            hdr = next(csv.reader(f))
+        header_row(ws, 1, hdr)
+        for r in data.get(rel, []):
+            ws.append([r.get(h, "") for h in hdr])
+        for ci, h in enumerate(hdr, 1):
+            L = get_column_letter(ci)
+            ws.column_dimensions[L].width = min(max(12, len(h) + 2), 40)
+            if h in lname_map:
+                dropdown(ws, f"{L}2:{L}1000", lname_map[h])
+        ws.freeze_panes = "B2"
+        landscape(ws, "1:1")
+
+    lists.sheet_state = "hidden"
+    wb.move_sheet("Lists", offset=len(wb.sheetnames))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out)
+
+
 # ----------------------------------------------------------------- cli
 def qa_report(pkg: Path, res: Result) -> str:
     data = load(pkg)
@@ -493,7 +820,10 @@ def qa_report(pkg: Path, res: Result) -> str:
               "- For Acceptance / Accepted / Not Applicable need evidence; Accepted also needs verifier, approver, date.",
               "- Verified/accepted evidence classes need an evidence reference; Resolved gaps need evidence + resolution.",
               "- No risk rating before the risk method is accepted; no critical path without duration + calendar.",
-              "- Package conditions cannot be Satisfied/Authorized without evidence and authority.", ""]
+              "- Package conditions cannot be Satisfied/Authorized without evidence and authority.",
+              "- Pre-punchlist (GS-POM-005-A): no inspection request accepted without a signed self-inspection with zero fails "
+              "and zero open hold points, complete documents and a reviewer; punch items need an inspected request; "
+              "Verified Closed needs an independent verifier, date and after photo; category A cannot be deferred.", ""]
     lines += ["## Errors", ""] + ([f"- {e}" for e in res.errors] or ["- none"])
     lines += ["", "## Warnings", ""] + ([f"- {w}" for w in res.warnings] or ["- none"])
     return "\n".join(lines) + "\n"
@@ -505,6 +835,7 @@ def main(argv=None) -> int:
     v = sub.add_parser("validate"); v.add_argument("package"); v.add_argument("--report")
     d = sub.add_parser("dashboard"); d.add_argument("package"); d.add_argument("--out"); d.add_argument("--as-of")
     x = sub.add_parser("workbook"); x.add_argument("package"); x.add_argument("out")
+    k = sub.add_parser("kit"); k.add_argument("package"); k.add_argument("out")
     a = ap.parse_args(argv)
     pkg = Path(a.package)
     if not pkg.is_dir():
@@ -527,12 +858,12 @@ def main(argv=None) -> int:
         else:
             print(md)
         return 0
-    if a.cmd == "workbook":
+    if a.cmd in ("workbook", "kit"):
         res = validate(pkg)
         if res.errors:
-            print("refusing to build workbook: registers fail validation", file=sys.stderr)
+            print(f"refusing to build {a.cmd}: registers fail validation", file=sys.stderr)
             return 1
-        workbook(pkg, Path(a.out))
+        (workbook if a.cmd == "workbook" else kit)(pkg, Path(a.out))
         print(f"wrote {a.out}")
         return 0
     return 2

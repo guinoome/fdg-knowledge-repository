@@ -8,11 +8,11 @@
 
 | Register | Rows |
 |---|---|
-| `02_Baseline-and-Gaps/Master_Readiness_Register.csv` | 109 |
+| `02_Baseline-and-Gaps/Master_Readiness_Register.csv` | 110 |
 | `02_Baseline-and-Gaps/Information_Gap_Register.csv` | 34 |
 | `01_Source-Documents/Source_Document_Inventory.csv` | 5 |
 | `01_Source-Documents/Information_Request_List.csv` | 52 |
-| `00_Project-Control/Management_Decision_Log.csv` | 12 |
+| `00_Project-Control/Management_Decision_Log.csv` | 13 |
 | `04_Engineering-and-Commissioning/Utility_Readiness_Register.csv` | 16 |
 | `04_Engineering-and-Commissioning/MEPF_System_Register.csv` | 44 |
 | `04_Engineering-and-Commissioning/MEPF_Commissioning_Register.csv` | 16 |
@@ -26,6 +26,10 @@
 | `05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv` | 0 |
 | `09_Phased-Opening-and-Handover/Operational_Handover_Register.csv` | 0 |
 | `09_Phased-Opening-and-Handover/Post_Opening_Deficiency_Register.csv` | 0 |
+| `03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Library.csv` | 169 |
+| `03_Construction-and-Turnover/Pre-Punchlist/Self_Inspection_Log.csv` | 0 |
+| `03_Construction-and-Turnover/Pre-Punchlist/RFPI_Log.csv` | 0 |
+| `03_Construction-and-Turnover/Pre-Punchlist/Punchlist_Log.csv` | 0 |
 
 ## Rules enforced
 
@@ -38,6 +42,7 @@
 - Verified/accepted evidence classes need an evidence reference; Resolved gaps need evidence + resolution.
 - No risk rating before the risk method is accepted; no critical path without duration + calendar.
 - Package conditions cannot be Satisfied/Authorized without evidence and authority.
+- Pre-punchlist (GS-POM-005-A): no inspection request accepted without a signed self-inspection with zero fails and zero open hold points, complete documents and a reviewer; punch items need an inspected request; Verified Closed needs an independent verifier, date and after photo; category A cannot be deferred.
 
 ## Errors
 
