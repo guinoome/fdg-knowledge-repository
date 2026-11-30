@@ -352,6 +352,17 @@ def test_kit_ready_flag_recalculates(pkg, tmp_path):
     assert results["hold_na_blank"][0].startswith("NO") and results["hold_na_blank"][2] == 1 and results["hold_na_blank"][3] == 1
 
 
+def test_programme_dashboard_counts_match_registers():
+    d = t.programme(PKG)
+    data = t.load(PKG)
+    assert d["applicable"] == len([r for r in data[t.MRR] if r["status"] not in t.EXCLUDED])
+    assert sum(sum(a["n"]) for a in d["areas"]) == d["applicable"]  # every requirement in exactly one band and area
+    assert len(d["reqs"]) == len(data["01_Source-Documents/Information_Request_List.csv"])
+    assert d["counts"]["testsRun"] == 0  # 'Not Tested' is not a run
+    assert all(len(p["c"]) == 5 for p in d["packages"].values())
+    assert '"prog"' in t.app_html(PKG)
+
+
 def test_app_demo_guestrooms_use_room_and_bathroom_checks():
     checks = [{"id": r["check_id"], "a": r["area_type"]} for r in t.load(PKG)[t.PPC]]
     rooms, rtypes = t._demo_guestrooms(checks)
@@ -387,6 +398,8 @@ def test_app_embeds_library_and_runs(tmp_path):
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(out.as_uri())
         assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+        assert "readiness requirements accepted" in pg.text_content("#pVerdict")
+        pg.click("#t-ov")
         assert "guestrooms" in pg.text_content("#kpis")
         pg.click("#t-check")
         assert "failed" in pg.text_content("#verdict")

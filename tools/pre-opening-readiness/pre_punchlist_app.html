@@ -1,4 +1,4 @@
-<title>Grand Summit Pre-Punchlist</title>
+<title>Grand Summit Pre-Opening</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -133,8 +133,39 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 .rep>b{font:700 22px/1 "Space Grotesk",Inter,system-ui,sans-serif;color:var(--fail);font-variant-numeric:tabular-nums}
 .rep .act{grid-column:2}
 .rtl{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0 0 6px}
-body[data-tab=ov] .strip,body[data-tab=ov] .nums,body[data-tab=ov] .bar,body[data-tab=ov] .areabar{display:none}
-body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-tab=ov] .strip,body[data-tab=ov] .nums,body[data-tab=ov] .bar,body[data-tab=ov] .areabar,body[data-tab=pre] .strip,body[data-tab=pre] .nums,body[data-tab=pre] .bar,body[data-tab=pre] .areabar{display:none}
+body[data-tab=ov],body[data-tab=pre]{padding-bottom:env(safe-area-inset-bottom,0px)}
+.big{font:700 22px/1.25 "Space Grotesk",Inter,system-ui,sans-serif;margin:4px 0 14px;display:flex;gap:10px;align-items:baseline}
+.big .dot{width:14px;height:14px;transform:translateY(-1px)}
+.big small{display:block;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin-top:6px}
+.ask{border-bottom:1px solid var(--rule)}
+.ask>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0}
+.ask>summary::-webkit-details-marker{display:none}
+.ask>summary b{font-size:16px}
+.ask>summary span{font-size:14px;color:var(--mute);white-space:nowrap}
+.li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.li code{font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.li .plh{grid-column:2}
+.pri-Critical{color:var(--fail);font-weight:600}.pri-High{color:var(--hold);font-weight:600}
+.arow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.track{display:flex;gap:2px;height:14px}
+.seg2{border-radius:3px;min-width:4px}
+.b0{background:var(--pass)}.b1{background:var(--act)}.b2{background:var(--fail)}.b3{background:var(--na)}.b4{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 5px);outline:1px solid var(--mute);outline-offset:-1px}
+.arow .n{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.tl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 0;font-size:15px}
+.tltrack{position:relative;height:26px;background:var(--soft);border-radius:4px}
+.tlbar{position:absolute;top:4px;bottom:4px;border-radius:4px;border:2px solid var(--act);background:var(--bg);font-size:12px;color:var(--mute);overflow:hidden;white-space:nowrap;padding:0 4px;line-height:14px}
+.tlbar.on{background:var(--act);color:#fff}
+.today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fail)}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.ptab th,.ptab td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;vertical-align:top}
+.ptab th{font-weight:600;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:12px}
+.card b{display:block;font:700 22px/1.1 "Space Grotesk",Inter,system-ui,sans-serif}
+.card p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.arow{grid-template-columns:minmax(0,1fr) 5.5em}.arow .track{grid-column:1/-1;grid-row:2}.tl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}h1 small{display:none}}
 @media(prefers-reduced-motion:no-preference){.chk{transition:background .6s}.cell{transition:background .2s}}
 </style>
@@ -148,7 +179,7 @@ body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 <header class="pad"><div class="wrap">
-<div class="top"><h1>Pre-punchlist check<small>Grand Summit · contractor self-inspection before asking for the initial punchlist</small></h1><span class="sample">Sample data · offline · this device only</span></div>
+<div class="top"><h1>Grand Summit pre-opening<small>Programme readiness from the registers · contractor self-inspection on site</small></h1><span class="sample">Inspection data on this device is sample</span></div>
 <div class="areabar">
 <select id="areaSel" aria-label="Area being inspected"></select>
 <button class="btn" id="addAreaBtn" type="button"><svg class="i"><use href="#i-plus"/></svg>Area</button>
@@ -173,7 +204,8 @@ body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
 </div></header>
 
 <nav class="pad"><div class="wrap tabs" role="tablist">
-<button role="tab" id="t-ov" aria-selected="true">Overview</button>
+<button role="tab" id="t-pre" aria-selected="true">Pre-opening</button>
+<button role="tab" id="t-ov" aria-selected="false">Rooms and areas</button>
 <button role="tab" id="t-check" aria-selected="false">Inspect</button>
 <button role="tab" id="t-req" aria-selected="false">Request</button>
 <button role="tab" id="t-punch" aria-selected="false">Punchlist</button>
@@ -181,7 +213,23 @@ body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
 </div></nav>
 
 <main class="pad"><div class="wrap">
-<section id="v-ov">
+<section id="v-pre">
+<div class="big" id="pVerdict"></div>
+<div class="kpis" id="pKpis"></div>
+<h2>Who to ask, and for what<span>document requests by holder</span></h2><div id="pAsk"></div>
+<h2>Readiness by area<span id="pAreaNote"></span></h2><div class="legend" id="pLeg"></div><div id="pAreas"></div>
+<h2>Timeline<span>indicative windows, not commitments</span></h2><div id="pTl"></div>
+<h2>Phased opening release<span>every condition must be met per package</span></h2><div id="pPkg"></div>
+<h2>Decisions needed from management</h2><div id="pDec"></div>
+<h2>Site inspection<span>from this device</span></h2><div id="pSite"></div>
+<h2>Engineering, compliance and departments</h2><div id="pEng"></div>
+<h2>Find any item<span>requirements, gaps, documents, decisions</span></h2>
+<input id="pFind" type="search" placeholder="Type an ID or a word, e.g. fire, IG-002, chiller" style="width:100%">
+<div id="pRes"></div>
+<p class="msg" id="pFoot" style="margin-top:28px"></p>
+</section>
+
+<section id="v-ov" hidden>
 <div class="kpis" id="kpis"></div>
 <div class="row" style="margin-top:12px">
 <label style="flex:1 1 160px">Room type<select id="ofType"></select></label>
@@ -266,7 +314,7 @@ body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
 <script>
 {
 const DATA = __DATA__;
-const CHECKS = DATA.checks, KEY = "gs-prepunch-v3", OLDKEY = "gs-prepunch-v2", TABS = ["ov", "check", "req", "punch", "data"];
+const CHECKS = DATA.checks, P = DATA.prog, KEY = "gs-prepunch-v3", OLDKEY = "gs-prepunch-v2", TABS = ["pre", "ov", "check", "req", "punch", "data"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const TYPES = [["GR", "Guestroom: room and bathroom (GRM + GRB)"], ...[...new Map(CHECKS.map(c => [c.a, c.ad])).entries()].filter(([a]) => a !== "GEN")];
@@ -422,7 +470,44 @@ function renderOv() { const ids = Object.keys(S.areas), sts = Object.fromEntries
 function toStatusCsv() { const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   return [["area_id", "floor", "room_type", "status", "checks", "pass", "fail", "na", "not_done", "hold_points_open", "self_inspection_by"].join(","), ...Object.keys(S.areas).sort().map(id => { const a = S.areas[id], t = tally(a);
     return [id, a.floor, a.type === "GR" ? (S.rtypes[a.rt] || {}).name : a.type, ST[status(a)], t.total, t.pass, t.fail, t.na, t.blank, t.holds, a.inspector].map(q).join(","); })].join("\n"); }
-function showTab(n) { for (const x of TABS) { $("t-" + x).setAttribute("aria-selected", x === n); $("v-" + x).hidden = x !== n; } document.body.dataset.tab = n; if (n === "data") renderData(); if (n === "ov") renderOv(); }
+// ---- programme dashboard (read-only, from the registers)
+const fmtD = d => d ? new Date(d + "T00:00:00").toLocaleDateString(undefined, {day: "numeric", month: "short"}) : "";
+function renderPre() { const it = P.items, gapsOpen = P.gaps.filter(g => g.st !== "Resolved"), crit = gapsOpen.filter(g => g.p === "Critical"), rcv = P.reqs.filter(r => r.rcv).length, pend = P.decisions.filter(d => d.st === "Pending");
+  const conds = Object.values(P.packages).flatMap(p => Object.values(p.c)), assessed = conds.filter(c => c[1] !== "Not Assessed").length, depN = Object.values(P.depts).reduce((a, d) => a + d.n, 0), depD = Object.values(P.depts).reduce((a, d) => a + d.done, 0);
+  const ok = P.accepted === P.applicable && P.applicable > 0;
+  $("pVerdict").innerHTML = `<i class="dot" style="background:var(${ok ? "--pass" : "--fail"})"></i><span>${ok ? "All readiness requirements accepted" : `Not ready to open: ${P.accepted} of ${P.applicable} readiness requirements accepted`}<small>Target opening February 2027 (brief GS-POM-001); exact date waits on decision MD-001. Opening needs management authorisation per package; this page never authorises it.</small></span>`;
+  $("pKpis").innerHTML = [[`${P.accepted}/${P.applicable}`, "requirements accepted", P.accepted ? "kgood" : ""], [P.blockers, "opening-blocker candidates open", P.blockers ? "kbad" : ""], [crit.length, `critical information gaps (${gapsOpen.length} open)`, crit.length ? "kbad" : ""], [`${rcv}/${P.reqs.length}`, "documents received"], [pend.length, "decisions pending"], [`${assessed}/${conds.length}`, "release conditions assessed"], [`${P.counts.testsRun}/${P.counts.tests}`, "integrated tests run"], [`${depD}/${depN}`, "department checklist items done"]]
+    .map(([v, l, c]) => `<div class="kpi ${c || ""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  const by = {}; for (const r of P.reqs.filter(r => !r.rcv)) (by[r.from] = by[r.from] || []).push(r);
+  const rank = {Critical: 0, High: 1, Medium: 2, Low: 3};
+  $("pAsk").innerHTML = Object.entries(by).sort((a, b) => b[1].filter(r => r.p === "Critical").length - a[1].filter(r => r.p === "Critical").length || b[1].length - a[1].length).map(([who, l]) => { l.sort((a, b) => rank[a.p] - rank[b.p]); const c = l.filter(r => r.p === "Critical").length;
+    return `<details class="ask"><summary><b>${esc(who)}</b><span>${l.length} document${l.length === 1 ? "" : "s"}${c ? ` · <span class="pri-Critical">${c} critical</span>` : ""}</span></summary>${l.map(r => `<div class="li"><code>${esc(r.id)}</code><div>${esc(r.t)}</div><div class="plh"><span class="pri-${esc(r.p)}">${esc(r.p)}</span><span>${esc(r.st)}</span>${r.gaps ? `<span>closes ${esc(r.gaps)}</span>` : ""}</div></div>`).join("")}</details>`; }).join("") || '<p class="msg">Every requested document has been received.</p>';
+  $("pAreaNote").textContent = `${P.applicable} requirements; status as recorded`;
+  $("pLeg").innerHTML = P.bands.map((b, i) => `<span><i class="b${i}" style="border:0"></i>${esc(b)}</span>`).join("");
+  $("pAreas").innerHTML = P.areas.map(a => { const tot = a.n.reduce((x, y) => x + y, 0); if (!tot) return "";
+    return `<div class="arow"><span>${esc(a.name)}</span><div class="track" role="img" aria-label="${esc(a.name)}: ${a.n.map((v, i) => v + " " + P.bands[i]).join(", ")}">${a.n.map((v, i) => v ? `<span class="seg2 b${i}" style="flex:${v}" title="${esc(a.name)}: ${v} ${esc(P.bands[i])}"></span>` : "").join("")}</div><span class="n">${a.n[0]} of ${tot} accepted</span></div>`; }).join("");
+  const ds = P.phases.filter(p => p.s && p.f), t0 = Math.min(...ds.map(p => +new Date(p.s))), t1 = Math.max(...ds.map(p => +new Date(p.f) + 864e5)), x = d => ((+new Date(d) - t0) / (t1 - t0) * 100).toFixed(2), now = Date.now();
+  $("pTl").innerHTML = ds.map(p => { const on = now >= +new Date(p.s) && now < +new Date(p.f) + 864e5, ms = P.miles.filter(m => m.s >= p.s && m.s <= p.f);
+    return `<div class="tl"><span>${esc(p.d.split(",")[0].replace(/ and .*/, ""))}<small class="msg" style="display:block;margin:0">${fmtD(p.s)} – ${fmtD(p.f)} · ${p.n} activities</small></span><div class="tltrack" title="${esc(p.d)} · ${esc(p.basis)}">${now >= t0 && now <= t1 ? `<i class="today" style="left:${x(new Date(now).toISOString().slice(0, 10))}%" title="Today"></i>` : ""}<span class="tlbar ${on ? "on" : ""}" style="left:${x(p.s)}%;width:${(x(new Date(+new Date(p.f) + 864e5).toISOString().slice(0, 10)) - x(p.s)).toFixed(2)}%">${ms.length ? "◆ " + ms.length : ""}</span></div></div>`; }).join("")
+    + `<div class="legend"><span><i style="background:var(--act);border-color:var(--act)"></i>Current window</span><span><i style="background:var(--fail);border-color:var(--fail);width:3px"></i>Today</span><span>◆ gate inside the window</span></div>`
+    + P.miles.map(m => `<div class="li"><code>${esc(m.id)}</code><div>◆ ${esc(m.d)}</div><div class="plh"><span>${fmtD(m.s)} – ${fmtD(m.f)} (indicative)</span><span>${esc(m.st)}</span></div></div>`).join("");
+  const cs = [...new Set(Object.values(P.packages).flatMap(p => Object.keys(p.c)))].sort(), first = Object.values(P.packages)[0] || {c: {}};
+  $("pPkg").innerHTML = `<div class="scroll"><table class="ptab"><thead><tr><th>Package</th>${cs.map(c => `<th>${esc(c)} ${esc((first.c[c] || [""])[0])}</th>`).join("")}</tr></thead><tbody>${Object.entries(P.packages).map(([n, p]) => `<tr><td><b>${esc(n)}</b><div class="msg" style="margin:0">${esc(p.scope)}</div></td>${cs.map(c => { const st = (p.c[c] || ["", "–"])[1]; return `<td class="${/Met|Satisf/.test(st) ? "ok" : /Not Met|Fail/.test(st) ? "bad" : "msg"}">${esc(st)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("pDec").innerHTML = pend.map(d => `<div class="li"><code>${esc(d.id)}</code><div>${esc(d.t)}</div><div class="plh"><span>Decides: ${esc(d.auth)}</span></div></div>`).join("") || '<p class="msg">No decisions pending.</p>';
+  const ids = Object.keys(S.areas), sts = ids.map(id => status(S.areas[id])), rooms = ids.filter(id => S.areas[id].type === "GR").length, openP = S.punch.filter(p => p.status !== "Verified Closed" && p.status !== "Deferred – Approved").length;
+  $("pSite").innerHTML = `<div class="cards"><div class="card"><b>${ids.length}</b><p>areas on this device (${rooms} guestrooms): ${sts.filter(s => s === "ready").length} ready to request, ${sts.filter(s => s === "fail").length} with failures, ${sts.filter(s => s === "new").length} not started</p></div><div class="card"><b>${openP}</b><p>open punch items on this device</p></div><div class="card"><b>${P.counts.turnover}</b><p>areas registered for turnover in GitHub · ${P.counts.sir} self-inspections, ${P.counts.rfpi} requests, ${P.counts.punch} punch items logged · ${P.counts.ppc} checks in the library</p></div></div><p><button class="btn pri" type="button" data-tabgo="ov">Open rooms and areas</button></p>`;
+  const cnt = (l, f) => { const c = {}; for (const r of l) c[r[f]] = (c[r[f]] || 0) + 1; return Object.entries(c).map(([k, v]) => `${v} ${k}`).join(", "); };
+  const deps = Object.entries(P.depts);
+  $("pEng").innerHTML = `<div class="cards">${[[P.util.length, "utilities", cnt(P.util, "st")], [P.counts.mepf, "MEPF systems", "commissioning: " + Object.entries(P.counts.mepfComm).map(([k, v]) => v + " " + k).join(", ")], [P.counts.tests, "integrated tests", `${P.counts.testsRun} run`], [P.reg.length, "statutory approvals", cnt(P.reg, "st")], [P.risks.length, "risks and issues", cnt(P.risks, "st") + " · method not yet approved"], [P.counts.manpower, "manpower and training lines", "numbers awaited from HR"]]
+    .map(([v, l, n]) => `<div class="card"><b>${v}</b><p>${esc(l)}: ${esc(n)}</p></div>`).join("")}</div>
+    <div style="margin-top:12px">${deps.map(([d, v]) => `<div class="arow"><span>${esc(d)}</span><div class="track" role="img" aria-label="${esc(d)}: ${v.done} of ${v.n} done">${v.done ? `<span class="seg2 b0" style="flex:${v.done}" title="${v.done} done"></span>` : ""}${v.n - v.done ? `<span class="seg2 b3" style="flex:${v.n - v.done}" title="${v.n - v.done} not done"></span>` : ""}</div><span class="n">${v.done} of ${v.n} done</span></div>`).join("")}</div>`;
+  $("pFoot").textContent = `Built from ${P.total} readiness requirements, ${P.gaps.length} information gaps, ${P.reqs.length} document requests, ${P.decisions.length} decisions and ${P.phases.length} timeline windows in the GitHub registers, as of ${P.asOf}. Regenerate with por_tool.py app after any register change.`;
+  renderFind(); }
+function renderFind() { const q = $("pFind").value.trim().toLowerCase(); if (q.length < 2) { $("pRes").innerHTML = ""; return; }
+  const all = [...P.items.map(r => [r.id, r.t, `${r.st}${r.b ? " · opening-blocker candidate" : ""} · ${r.who}`, r.next]), ...P.gaps.map(r => [r.id, r.t, `${r.p} gap · ${r.st} · owner ${r.who}`, r.why]), ...P.reqs.map(r => [r.id, r.t, `${r.p} document · ${r.st} · from ${r.from}`, ""]), ...P.decisions.map(r => [r.id, r.t, `${r.st} · ${r.auth}`, ""])];
+  const hit = all.filter(r => r.join(" ").toLowerCase().includes(q));
+  $("pRes").innerHTML = `<p class="msg">${hit.length} found${hit.length > 40 ? ", first 40 shown" : ""}</p>` + hit.slice(0, 40).map(([id, t, m, n]) => `<div class="li"><code>${esc(id)}</code><div>${esc(t)}</div><div class="plh"><span>${esc(m)}</span>${n ? `<span>Next: ${esc(n)}</span>` : ""}</div></div>`).join(""); }
+function showTab(n) { for (const x of TABS) { $("t-" + x).setAttribute("aria-selected", x === n); $("v-" + x).hidden = x !== n; } document.body.dataset.tab = n; if (n === "data") renderData(); if (n === "ov") renderOv(); if (n === "pre") renderPre(); }
 function openArea(id) { S.cur = id; save(); all(); showTab("check"); scrollTo(0, 0); }
 function applyTpl(area) { const r = S.rtypes[area.rt]; if (!r) return 0; let n = 0;
   for (const [cid, why] of Object.entries(r.na)) if (!(area.res[cid] || {}).v && applicable(area).some(c => c.id === cid)) { setRes(area, cid, {v: "N/A", note: why}); n++; } return n; }
@@ -433,6 +518,7 @@ document.addEventListener("click", async e => { const t = e.target.closest("butt
   if (d.v) { const r = A().res[d.id] || {}; setRes(A(), d.id, {v: r.v === d.v ? undefined : d.v}); save(); renderGauge(); renderChecks(); renderReq(); }
   else if (d.jump) { showTab("check"); jump(d.jump); }
   else if (d.open) openArea(d.open);
+  else if (d.tabgo) { showTab(d.tabgo); scrollTo(0, 0); }
   else if (d.raise) { const l = Object.keys(S.areas).filter(id => (S.areas[id].res[d.raise] || {}).v === "Fail"), c = CHECKS.find(x => x.id === d.raise) || {}, cat = document.querySelector(`select[data-repcat="${CSS.escape(d.raise)}"]`).value, group = "G-" + String(++S.gseq).padStart(3, "0");
     for (const id of l) { const r = S.areas[id].res[d.raise]; S.punch.unshift({id: "PL-" + String(++S.seq).padStart(4, "0"), area: id, group, loc: (r.note || "").replace(/ \(same problem as .*\)$/, "") || "See check " + d.raise, d: c.d || "", ref: d.raise, desc: c.c || d.raise, cat, trade: "", status: "Open", photos: [...(r.photos || [])], after: []}); }
     S.raised[d.raise] = group; save(); renderOv(); renderPunch(); $("ovMsg").textContent = `Raised ${l.length} punch items as group ${group}.`; }
@@ -459,6 +545,7 @@ document.addEventListener("click", async e => { const t = e.target.closest("butt
   else if (t.getAttribute("role") === "tab") showTab(t.id.slice(2)); });
 document.addEventListener("toggle", e => { const d = e.target.dataset && e.target.dataset.sec; if (d) e.target.open ? closedSec.delete(d) : closedSec.add(d); }, true);
 document.addEventListener("input", e => { const t = e.target, d = t.dataset;
+  if (t.id === "pFind") return renderFind();
   if (d.note) { setRes(A(), d.note, {note: t.value}); save(); renderGauge(); }
   else if (d.f) { S.punch[+d.i][d.f] = t.value; save(); }
   else if (t.id === "inspector") { A().inspector = t.value; save(); renderReq(); } });
@@ -524,6 +611,6 @@ $("bkIn").addEventListener("change", async e => { const f = e.target.files[0]; e
 $("wipe").addEventListener("click", () => { const b = $("wipe"); if (b.dataset.armed) { const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 if (framed) { document.querySelectorAll(".dl").forEach(a => a.hidden = true); $("bkMsg").textContent = "Backup files are saved from the offline HTML file; inside this preview link, data stays in this browser."; }
-all(); showTab("ov");
+all(); showTab("pre");
 }
 </script>

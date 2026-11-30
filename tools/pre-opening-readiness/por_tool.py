@@ -809,6 +809,67 @@ APP_TEMPLATE = Path(__file__).with_name("pre_punchlist_app.html")
 SAMPLE_PUNCH = "03_Construction-and-Turnover/Pre-Punchlist/Samples/Sample_Punchlist_Heat_Pump_Room.csv"
 
 
+PROG_BANDS = [("Accepted", {"Accepted"}),
+              ("Under way", {"For Acceptance", "Reported Complete – Evidence Pending", "For Inspection", "Pending Verification", "In Progress"}),
+              ("Blocked", {"Pending Dependency", "Rejected / Rework", "On Hold"}),
+              ("Not started", {"Not Started"}),
+              ("Unknown", {"Not Provided", "To Be Confirmed"})]
+
+
+def programme(pkg: Path, today: dt.date | None = None) -> dict:
+    """Everything the pre-opening dashboard shows, read from the CSV registers. Blank stays blank; nothing is estimated."""
+    m = metrics(pkg, today)
+    data = load(pkg)
+    g = lambda rel: data.get(rel, [])
+    mrr = [r for r in g(MRR) if r["status"] not in EXCLUDED]
+    band = lambda st: next((n for n, ss in PROG_BANDS if st in ss), "Unknown")
+    areas = [{"name": name, "ws": ws, "n": [sum(r["workstream"] in ws and band(r["status"]) == b for r in mrr) for b, _ in PROG_BANDS]}
+             for name, ws in GROUPS.items()]
+    tl = g("08_Schedule-and-Reporting/Integrated_Master_Timeline.csv")
+    phases = [{"id": t["activity_id"], "d": t["activity_description"], "s": t["planned_start"], "f": t["planned_finish"], "basis": t["date_basis"],
+               "n": sum(x.get("phase_window") == t["activity_id"] and x is not t for x in tl),
+               "done": sum(x.get("phase_window") == t["activity_id"] and x is not t and x["status"] == "Complete" for x in tl)}
+              for t in tl if t["activity_id"] == t.get("phase_window")]
+    miles = [{"id": t["activity_id"], "d": t["activity_description"].replace("MILESTONE: ", ""), "s": t["planned_start"], "f": t["planned_finish"], "st": t["status"]}
+             for t in tl if t["milestone"] == "Yes" and t["activity_id"] != t.get("phase_window")]
+    rel = g("09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv")
+    pk = {}
+    for r in rel:
+        pk.setdefault(r["package"], {"scope": r["proposed_scope"], "c": {}})["c"][r["condition"]] = [r["condition_description"], r["status"]]
+    cnt = lambda rows, col: dict(Counter((r.get(col) or "No status recorded") for r in rows))
+    mepf = g("04_Engineering-and-Commissioning/MEPF_System_Register.csv")
+    depts = {}
+    for r in g("06_Hotel-Operations/Departmental_Readiness_Register.csv"):
+        d = depts.setdefault(r["department"], {"n": 0, "done": 0})
+        d["n"] += 1; d["done"] += r["status"] in ("Complete", "Accepted", "Verified")
+    return {
+        "asOf": m["as_of"], "total": m["total"], "applicable": m["applicable"], "accepted": m["accepted"],
+        "blockers": m["blockers_open"], "undated": m["undated"], "bands": [b for b, _ in PROG_BANDS], "areas": areas,
+        "items": [{"id": r["item_id"], "ws": r["workstream"], "t": r["requirement"], "st": r["status"], "b": r["blocker_candidate"] == "Yes",
+                   "who": r["responsible_party"], "next": r.get("outstanding_action", ""), "gaps": r.get("gap_refs", ""), "pkg": r.get("opening_package", "")} for r in mrr],
+        "gaps": [{"id": x["gap_id"], "p": x["priority"], "cat": x["category"], "t": x["missing_or_conflicting_information"], "why": x["why_required"],
+                  "who": x["request_owner"], "st": x["status"]} for x in g(GAPS)],
+        "reqs": [{"id": x["request_id"], "p": x["priority"], "t": x["document_requested"], "from": x["requested_from"], "st": x["status"],
+                  "gaps": x["linked_gap_ids"], "rcv": bool(x.get("date_received"))} for x in g("01_Source-Documents/Information_Request_List.csv")],
+        "decisions": [{"id": x["decision_id"], "t": x["decision_required"], "auth": x["required_authority"], "st": x["status"]}
+                      for x in g("00_Project-Control/Management_Decision_Log.csv")],
+        "phases": phases, "miles": miles, "packages": pk,
+        "risks": [{"id": x["risk_id"], "t": x["description"], "p": x["candidate_priority"], "st": x["status"], "who": x["owner"]} for x in g("07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv")],
+        "util": [{"id": x["utility_id"], "t": x["service"], "st": x["status"]} for x in g("04_Engineering-and-Commissioning/Utility_Readiness_Register.csv")],
+        "reg": [{"id": x["requirement_id"], "t": x["description"], "st": x["approval_status"]} for x in g("07_Compliance-and-Risk/Regulatory_Compliance_Register.csv")],
+        "depts": depts,
+        "counts": {"mepf": len(mepf), "mepfComm": cnt(mepf, "commissioning_status"),
+                   "tests": len(g("04_Engineering-and-Commissioning/MEPF_Commissioning_Register.csv")),
+                   "testsRun": sum(x.get("result", "") not in ("", "Not Tested") for x in g("04_Engineering-and-Commissioning/MEPF_Commissioning_Register.csv")),
+                   "manpower": len(g("06_Hotel-Operations/Manpower_and_Training_Matrix.csv")),
+                   "turnover": len(g(TURNOVER)), "rooms": len(g("05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv")),
+                   "ppc": len(g(PPC)), "sir": len(g(SIR)), "rfpi": len(g(RFPI)), "punch": len(g(PUNCH)),
+                   "handover": len(g("09_Phased-Opening-and-Handover/Operational_Handover_Register.csv")),
+                   "deficiency": len(g("09_Phased-Opening-and-Handover/Post_Opening_Deficiency_Register.csv")),
+                   "sources": len(g(SOURCES))},
+    }
+
+
 def _demo_guestrooms(checks):
     """Illustrative guestroom floors so the dashboard opens with something to read. Not the hotel's room inventory (IG-002)."""
     rtypes = {"K": {"name": "Typical King", "na": {"PPC-GRM-003": "No connecting door in this room type",
@@ -865,7 +926,7 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> s
     res2 = {k: v for k, v in res.items() if k.startswith("PPC-GEN")}
     res2[f"PPC-{default_area}-014"] = {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}
     rooms, rtypes = _demo_guestrooms(checks)
-    payload = {"checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": rooms, "areas": [
+    payload = {"prog": programme(pkg), "checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": rooms, "areas": [
         {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
          "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
         {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
