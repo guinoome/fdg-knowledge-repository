@@ -19,7 +19,7 @@
 | `07_Compliance-and-Risk/Regulatory_Compliance_Register.csv` | 15 |
 | `07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv` | 12 |
 | `09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv` | 20 |
-| `08_Schedule-and-Reporting/Integrated_Master_Timeline.csv` | 6 |
+| `08_Schedule-and-Reporting/Integrated_Master_Timeline.csv` | 56 |
 | `06_Hotel-Operations/Departmental_Readiness_Register.csv` | 120 |
 | `06_Hotel-Operations/Manpower_and_Training_Matrix.csv` | 20 |
 | `03_Construction-and-Turnover/Construction_Turnover_Register.csv` | 0 |

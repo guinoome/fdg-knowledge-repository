@@ -57,6 +57,19 @@
 | Package B | Not Assessed: 5 |
 | Package C | Not Assessed: 5 |
 
+## Schedule (indicative windows; critical path not calculated)
+
+| Window | Dates (basis) | Activities | Milestones | Critical-path candidates | Not started |
+|---|---|---|---|---|---|
+| TL-001 Mobilization, scope confirmation, document colle | 2026-11-28 → 2026-11-30 (Indicative (SRC-001 s7.1)) | 0 | 0 | 0 | 0 |
+| TL-002 Joint inspections, utility assessment, commissio | 2026-12-01 → 2026-12-15 (Indicative (SRC-001 s7.1)) | 16 | 1 | 8 | 16 |
+| TL-003 Critical construction completion, permanent util | 2026-12-16 → 2026-12-31 (Indicative (SRC-001 s7.1)) | 12 | 0 | 8 | 12 |
+| TL-004 Commissioning, integrated testing, system turnov | 2027-01-01 → 2027-01-15 (Indicative (SRC-001 s7.1)) | 11 | 0 | 7 | 11 |
+| TL-005 Departmental readiness, training, operational tr | 2027-01-16 → 2027-01-31 (Indicative (SRC-001 s7.1)) | 8 | 1 | 3 | 8 |
+| TL-006 Controlled phased opening | 2027-02-01 → 2027-02-28 (Indicative (SRC-001 s7.1)) | 2 | 1 | 1 | 2 |
+
+Undated activities: TL-162
+
 ## Decisions required from management
 
 - **MD-001** — Exact approved opening date in February 2027

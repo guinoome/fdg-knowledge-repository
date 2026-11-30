@@ -1,9 +1,10 @@
-# Grand Summit Hotel — Pre-Opening Readiness Package (Rev 0)
+# Grand Summit Hotel — Pre-Opening Readiness Package (Rev 1)
 
 FBPOIS POR instance · standard [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/FBPOIS-POR-0001 - Readiness Register Data Standard|FBPOIS-POR-0001]] · prepared 2026-11-30 · **planning baseline, not an approved construction or opening schedule**
 
 ## Read first
 
+0. [**GS-POM-001 Rev 1 — Pre-Opening Master Plan**](00_Project-Control/GS-POM-001_Rev1_Pre-Opening_Master_Plan.md) — the plan itself: executive summary, phased release, responsibilities, workstream plans, timeline, controls, decisions.
 1. [Baseline Summary and management questions](02_Baseline-and-Gaps/Baseline_Summary.md) — what is known, assumed, unknown, and what management must decide.
 2. [Management Readiness Dashboard](08_Schedule-and-Reporting/Management_Readiness_Dashboard.md) — computed from the registers.
 3. [Information Request List](01_Source-Documents/Information_Request_List.csv) — the 52 documents to collect, Critical first.
@@ -12,16 +13,16 @@ FBPOIS POR instance · standard [[16_FDG_Building_Plant_Operations_Intelligence_
 
 | Folder | Controlled documents (GS-POM IDs per brief §10) |
 |---|---|
-| `00_Project-Control/` | GS-POM-001 brief Rev 0 (original, unmodified) · GS-POM-015 Management Decision Log · Change History |
+| `00_Project-Control/` | **GS-POM-001 Rev 1 Master Plan** · GS-POM-001 brief Rev 0 (original, unmodified) · GS-POM-015 Management Decision Log · Change History |
 | `01_Source-Documents/` | GS-POM-013 Source Document Inventory · Source Audit Summary · Information Request List |
 | `02_Baseline-and-Gaps/` | GS-POM-002 **Master Readiness Register (authoritative status)** · GS-POM-014 Information Gap Register · Baseline Summary |
 | `03_Construction-and-Turnover/` | GS-POM-005 Construction & Turnover Register (template — needs area list, IG-002) |
-| `04_Engineering-and-Commissioning/` | Utility Readiness Register · MEPF System Register · GS-POM-004 MEPF Commissioning Register (integrated tests) · Technical Review & Integrated Testing Plan |
+| `04_Engineering-and-Commissioning/` | Utility Readiness Register · MEPF System Register · GS-POM-004 MEPF Commissioning Register (integrated tests) · Technical Review & Integrated Testing Plan · Engineering Operational Readiness Checklist |
 | `05_Guestrooms-and-Facilities/` | GS-POM-006 Guestroom Acceptance Register (template — needs room list, IG-002/003) · acceptance checklist |
 | `06_Hotel-Operations/` | GS-POM-007 Departmental Readiness Register · GS-POM-009 Manpower & Training Matrix · Operational Trial Plan |
 | `07_Compliance-and-Risk/` | GS-POM-008 Regulatory Compliance Register · GS-POM-010 Master Risk & Issue Register · Fire/Life Safety & Security Checklist |
-| `08_Schedule-and-Reporting/` | GS-POM-003 Integrated Master Timeline (indicative windows only) · GS-POM-012 Dashboard (Markdown + Excel workbook) · Weekly report template |
-| `09_Phased-Opening-and-Handover/` | GS-POM-011 Phased Opening Release Register · GS-POM-016 Operational Handover Register (template) · Post-Opening Deficiency Register (template) · Opening Authorization Checklist |
+| `08_Schedule-and-Reporting/` | GS-POM-003 Integrated Master Timeline (50 linked activities, indicative windows, no critical path yet) · GS-POM-012 Dashboard (Markdown + Excel workbook) · Weekly report template |
+| `09_Phased-Opening-and-Handover/` | GS-POM-011 Phased Opening Release Register · GS-POM-016 Operational Handover Register (template) · Post-Opening Deficiency Register (template) · Opening Authorization Checklist · Final Operational Handover Checklist |
 | `10_QA-and-Handover/` | QA Report (generated) · Handover |
 
 ## Update workflow

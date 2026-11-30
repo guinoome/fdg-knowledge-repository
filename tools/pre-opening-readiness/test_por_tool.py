@@ -152,6 +152,32 @@ def test_critical_path_without_logic(pkg):
     assert any("critical_path=Yes" in e for e in errors(pkg))
 
 
+TL = "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv"
+
+
+def test_timeline_asymmetric_link(pkg):
+    edit(pkg, TL, "TL-120", predecessor_ids="TL-118;TL-101")
+    assert any("does not list TL-120 as successor" in e for e in errors(pkg))
+
+
+def test_timeline_successor_before_predecessor(pkg):
+    edit(pkg, TL, "TL-160", planned_start="2026-12-01")
+    assert any("before predecessor TL-157" in e for e in errors(pkg))
+
+
+def test_timeline_cycle(pkg):
+    edit(pkg, TL, "TL-101", predecessor_ids="TL-115", successor_ids="TL-103;TL-104;TL-115")
+    edit(pkg, TL, "TL-115", successor_ids="TL-116;TL-151;TL-101")
+    assert any("timeline: dependency cycle" in e for e in errors(pkg))
+
+
+def test_timeline_activities_link_to_mrr():
+    rows = t.load(PKG)[TL]
+    acts = [r for r in rows if r["activity_id"] >= "TL-100"]
+    assert len(acts) >= 40 and all(r["mrr_item_ids"] for r in acts)
+    assert all(r["critical_path"] == "Not calculated" and not r["duration_days"] for r in rows)
+
+
 def test_package_authorized_without_authority(pkg):
     edit(pkg, "09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv", "PKG-A-C5", status="Authorized")
     e = errors(pkg)

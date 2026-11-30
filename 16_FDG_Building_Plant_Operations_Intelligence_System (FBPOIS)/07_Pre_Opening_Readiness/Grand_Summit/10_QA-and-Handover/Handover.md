@@ -1,4 +1,6 @@
-# Grand Summit — Handover (Rev 0, 2026-11-30)
+# Grand Summit — Handover (Rev 1, 2026-11-30)
+
+**Rev 1 update:** [GS-POM-001 Rev 1 Master Plan](../00_Project-Control/GS-POM-001_Rev1_Pre-Opening_Master_Plan.md) issued; timeline now 50 linked activities with gates TL-118 / TL-157 / TL-160 (indicative windows, no critical path); engineering readiness and final handover checklists added; checker covers timeline logic (28 tests). Next action unchanged: collect the Critical records, then replace indicative windows with sourced dates and calculate the critical path.
 
 ## Working result
 

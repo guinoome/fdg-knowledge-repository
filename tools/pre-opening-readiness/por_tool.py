@@ -82,7 +82,9 @@ LINKS = {
     "09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv": {"linked_mrr_ids": MRR},
     "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv": {
         "predecessor_ids": "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv",
-        "successor_ids": "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv"},
+        "successor_ids": "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv",
+        "phase_window": "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv",
+        "mrr_item_ids": MRR},
     "06_Hotel-Operations/Departmental_Readiness_Register.csv": {"mrr_item_id": MRR},
     "06_Hotel-Operations/Manpower_and_Training_Matrix.csv": {"mrr_item_id": MRR},
     "03_Construction-and-Turnover/Construction_Turnover_Register.csv": {"mrr_item_id": MRR},
@@ -97,7 +99,8 @@ CONTROLLED = {
     "01_Source-Documents/Information_Request_List.csv": {"priority": PRIORITIES},
     "04_Engineering-and-Commissioning/Utility_Readiness_Register.csv": {"status": STATUSES, "risk_rating": RISK_RATINGS, "date_basis": DATE_BASIS},
     "07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv": {"initial_rating": RISK_RATINGS},
-    "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv": {"date_basis": DATE_BASIS},
+    "08_Schedule-and-Reporting/Integrated_Master_Timeline.csv": {"date_basis": DATE_BASIS, "milestone": YES_NO,
+                                                                  "critical_path_candidate": YES_NO},
     "06_Hotel-Operations/Departmental_Readiness_Register.csv": {"status": STATUSES, "date_basis": DATE_BASIS},
 }
 DATE_COLS = {"planned_start", "target_date", "actual_completion_date", "required_by_date", "planned_finish",
@@ -229,6 +232,33 @@ def validate(pkg: Path) -> Result:
     for t in data.get("08_Schedule-and-Reporting/Integrated_Master_Timeline.csv", []):
         if t.get("critical_path") == "Yes" and (not t.get("duration_days") or t.get("calendar") in ("", "Not Set")):
             res.err(f"timeline:{t['activity_id']}: critical_path=Yes without duration and calendar")
+    # timeline logic: links symmetric, no cycles, start <= finish, no successor starting before a predecessor
+    tl = {t["activity_id"]: t for t in data.get("08_Schedule-and-Reporting/Integrated_Master_Timeline.csv", [])}
+    for a, t in tl.items():
+        for p in split_refs(t.get("predecessor_ids", "")):
+            if p in tl and a not in split_refs(tl[p].get("successor_ids", "")):
+                res.err(f"timeline:{a}: predecessor {p} does not list {a} as successor")
+        for q in split_refs(t.get("successor_ids", "")):
+            if q in tl and a not in split_refs(tl[q].get("predecessor_ids", "")):
+                res.err(f"timeline:{a}: successor {q} does not list {a} as predecessor")
+            if q in tl and t.get("planned_start") and tl[q].get("planned_start") and tl[q]["planned_start"] < t["planned_start"]:
+                res.err(f"timeline:{q}: starts {tl[q]['planned_start']} before predecessor {a} ({t['planned_start']})")
+        if t.get("planned_start") and t.get("planned_finish") and t["planned_finish"] < t["planned_start"]:
+            res.err(f"timeline:{a}: planned_finish before planned_start")
+    seen_tl: dict[str, int] = {}
+
+    def tvisit(n, stack):
+        seen_tl[n] = 1
+        for m in split_refs(tl[n].get("predecessor_ids", "")):
+            if seen_tl.get(m) == 1:
+                res.err(f"timeline: dependency cycle {' -> '.join(stack + [n, m])}")
+            elif m in tl and not seen_tl.get(m):
+                tvisit(m, stack + [n])
+        seen_tl[n] = 2
+
+    for n in tl:
+        if not seen_tl.get(n):
+            tvisit(n, [])
     # risk ratings must follow an adopted method
     method_ok = any(r["item_id"] == "GS-PGM-GOV-005" and r["status"] == "Accepted" for r in data.get(MRR, []))
     for k in data.get("07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv", []):
@@ -326,6 +356,19 @@ def dashboard_md(pkg: Path, today: dt.date | None = None) -> str:
     for (p, s), n in sorted(m["packages"].items()):
         by_pkg.setdefault(p, []).append(f"{s}: {n}")
     out += [f"| {p} | {', '.join(v)} |" for p, v in by_pkg.items()]
+    tl = load(pkg).get("08_Schedule-and-Reporting/Integrated_Master_Timeline.csv", [])
+    phases = [t for t in tl if t["activity_id"] == t.get("phase_window")]
+    if phases:
+        out += ["", "## Schedule (indicative windows; critical path not calculated)", "",
+                "| Window | Dates (basis) | Activities | Milestones | Critical-path candidates | Not started |", "|---|---|---|---|---|---|"]
+        for ph in phases:
+            acts = [t for t in tl if t.get("phase_window") == ph["activity_id"] and t is not ph]
+            out.append(f"| {ph['activity_id']} {ph['activity_description'][:48]} | {ph['planned_start']} → {ph['planned_finish']} ({ph['date_basis']}) | "
+                       f"{len(acts)} | {sum(a['milestone'] == 'Yes' for a in acts)} | {sum(a.get('critical_path_candidate') == 'Yes' for a in acts)} | "
+                       f"{sum(a['status'] == 'Not Started' for a in acts)} |")
+        undated = [t["activity_id"] for t in tl if not t.get("planned_start")]
+        if undated:
+            out.append(f"\nUndated activities: {', '.join(undated)}")
     out += ["", "## Decisions required from management", ""]
     out += [f"- **{d['decision_id']}** — {d['decision_required']}" for d in m["decisions_pending"]]
     return "\n".join(out) + "\n"
