@@ -352,6 +352,23 @@ def test_kit_ready_flag_recalculates(pkg, tmp_path):
     assert results["hold_na_blank"][0].startswith("NO") and results["hold_na_blank"][2] == 1 and results["hold_na_blank"][3] == 1
 
 
+def test_google_sheets_script_self_test_and_no_secret():
+    gs = (HERE / "google_sheets_sync.gs").read_text(encoding="utf-8")
+    assert "const SYNC_KEY = 'CHANGE-ME-" in gs  # the public repo never carries a real key
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, str(HERE / "gas_sync_selftest.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    assert "PASS" in r.stdout
+
+
+def test_app_has_backup_layers():
+    html = t.app_html(PKG)
+    for marker in ('id="snaps"', 'id="xlsxBtn"', 'id="gSync"', 'id="gPull"', '"snaps"', "script.google"):
+        assert marker in html
+
+
 def test_programme_dashboard_counts_match_registers():
     d = t.programme(PKG)
     data = t.load(PKG)

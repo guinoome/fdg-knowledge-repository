@@ -39,7 +39,7 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .nums b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
 nav{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:5;overflow-x:auto;padding-top:env(safe-area-inset-top,0px)}
 .tabs{display:flex}
-nav button{white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:15px 14px 13px 0;margin-right:14px;cursor:pointer}
+nav button{flex:none;white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:15px 14px 13px 0;margin-right:14px;cursor:pointer}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 main{padding-block:14px 24px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
@@ -136,8 +136,10 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 .rep>b{font:700 22px/1 "Space Grotesk",Inter,system-ui,sans-serif;color:var(--fail);font-variant-numeric:tabular-nums}
 .rep .act{grid-column:2}
 .rtl{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0 0 6px}
-body[data-tab=ov] .strip,body[data-tab=ov] .nums,body[data-tab=ov] .bar,body[data-tab=ov] .areabar,body[data-tab=pre] .strip,body[data-tab=pre] .nums,body[data-tab=pre] .bar,body[data-tab=pre] .areabar{display:none}
-body[data-tab=ov],body[data-tab=pre]{padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-tab=ov] .strip,body[data-tab=ov] .nums,body[data-tab=ov] .bar,body[data-tab=ov] .areabar,body[data-tab=pre] .strip,body[data-tab=pre] .nums,body[data-tab=pre] .bar,body[data-tab=pre] .areabar,body[data-tab=data] .strip,body[data-tab=data] .nums,body[data-tab=data] .bar,body[data-tab=data] .areabar{display:none}
+body[data-tab=ov],body[data-tab=pre],body[data-tab=data]{padding-bottom:env(safe-area-inset-bottom,0px)}
+#bkDot.due::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fail);margin-left:6px;vertical-align:2px}
+.snap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .big{font:700 22px/1.25 "Space Grotesk",Inter,system-ui,sans-serif;margin:4px 0 14px;display:flex;gap:10px;align-items:baseline}
 .big .dot{width:14px;height:14px;transform:translateY(-1px)}
 .big small{display:block;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin-top:6px}
@@ -213,7 +215,7 @@ body[data-tab=ov],body[data-tab=pre]{padding-bottom:env(safe-area-inset-bottom,0
 <button role="tab" id="t-check" aria-selected="false">Inspect</button>
 <button role="tab" id="t-req" aria-selected="false">Request</button>
 <button role="tab" id="t-punch" aria-selected="false">Punchlist</button>
-<button role="tab" id="t-data" aria-selected="false">Backup</button>
+<button role="tab" id="t-data" aria-selected="false">Backup<span id="bkDot"></span></button>
 </div></nav>
 
 <main class="pad"><div class="wrap">
@@ -304,12 +306,26 @@ body[data-tab=ov],body[data-tab=pre]{padding-bottom:env(safe-area-inset-bottom,0
 </section>
 
 <section id="v-data" hidden>
-<div class="box">
-<p style="margin-top:0"><b>Everything stays on this device</b> (results, remarks and photos), so the app works with no signal. Clearing the browser's site data deletes it. Save a backup file regularly and send it to the project team.</p>
+<div class="big" id="bkState"></div>
 <p class="msg" id="usage"></p>
-<div class="row"><a class="btn pri dl" id="bkDl" href="#" download="grand-summit-prepunch-backup.json">Save backup file</a><span class="btn file">Restore from backup file<input type="file" accept="application/json,.json" id="bkIn"></span><button class="btn" type="button" id="wipe">Start empty (remove sample data)</button></div>
+<h2>1 · Copies on this device<span>automatic</span></h2>
+<p class="msg" style="margin:6px 0">The app keeps the last 20 copies of your work on this phone, taken every 10 minutes of activity and before any restore or clear. Use them to undo a mistake. They do not survive losing the phone or clearing the browser: use 2 or 3 as well.</p>
+<div id="snaps"></div>
+<h2>2 · Files you keep<span>backup file and spreadsheet</span></h2>
+<p class="msg" style="margin:6px 0">The backup file holds everything, photos included, and restores the app exactly. The spreadsheet holds the same records as tables for Excel or Google Sheets (no photos) and is for reading and reporting.</p>
+<div class="row"><a class="btn pri dl" id="bkDl" href="#" download="grand-summit-prepunch-backup.json">Save backup file</a><button class="btn dl" type="button" id="xlsxBtn">Save spreadsheet (.xlsx)</button><span class="btn file">Restore from backup file<input type="file" accept="application/json,.json" id="bkIn"></span></div>
 <p class="msg" id="bkMsg"></p>
+<h2>3 · Google Sheets<span>off the device, automatic when online</span></h2>
+<p class="msg" style="margin:6px 0">Sends every change to a Google Sheet you own (one tab per table) and the photos and full backups to a Drive folder beside it. Works offline: changes wait on the phone and go when there is signal. One-time setup: follow the Google Sheets sync guide in the project files, then paste the two values here.</p>
+<div class="grid2">
+<label>Web app URL (from Apps Script, Deploy)<input id="gUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<label>Sync key (the same text as in the script)<input id="gKey" type="password" autocomplete="off"></label>
 </div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin:10px 0"><input type="checkbox" id="gAuto" style="width:22px;height:22px;min-height:0">Sync automatically when online</label>
+<div class="row"><button class="btn pri" type="button" id="gSync">Sync now</button><button class="btn" type="button" id="gPull">Restore from Google</button></div>
+<p class="msg" id="gMsg"></p>
+<h2>Start again</h2>
+<p><button class="btn" type="button" id="wipe">Start empty (remove sample data)</button></p>
 </section>
 </div></main>
 <div class="bar pad"><div class="wrap barin"><div class="verdict" id="verdict"><i class="dot"></i><span>Not ready</span></div><button class="btn pri" id="nextBtn" type="button">Next<svg class="i"><use href="#i-next"/></svg></button></div></div>
@@ -331,12 +347,13 @@ const fix = j => { j.rtypes = j.rtypes || {}; j.raised = j.raised || {}; return 
 let S = demo();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.areas && j.cur && j.areas[j.cur]) S = fix(j);
   else { const o = JSON.parse(localStorage.getItem(OLDKEY)); if (o && o.areas && o.cur && o.areas[o.cur]) { S = fix(o); S.rtypes = {...clone(DATA.demo.rtypes), ...S.rtypes}; for (const [id, a] of Object.entries(demoAreas())) if (a.type === "GR" && !S.areas[id]) S.areas[id] = a; } } } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { $("punchMsg").textContent = "Could not save on this device (storage full or blocked)."; } };
+const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); ls.set("gs-changed", Date.now()); afterSave(); } catch (e) { $("punchMsg").textContent = "Could not save on this device (storage full or blocked)."; } };
 const A = () => S.areas[S.cur];
 // ---- photos: IndexedDB on the device, memory fallback
 const mem = new Map(); let idb = null;
-const dbp = new Promise(res => { try { const r = indexedDB.open("gs-prepunch", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => { idb = r.result; res(); }; r.onerror = () => res(); } catch (e) { res(); } });
-const tx = (mode, fn) => dbp.then(() => idb ? new Promise((res, rej) => { const t = idb.transaction("photos", mode); const q = fn(t.objectStore("photos")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }) : null);
+const dbp = new Promise(res => { try { const r = indexedDB.open("gs-prepunch", 2); r.onupgradeneeded = () => { for (const n of ["photos", "snaps"]) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); }; r.onsuccess = () => { idb = r.result; res(); }; r.onerror = () => res(); r.onblocked = () => res(); } catch (e) { res(); } });
+const tx = (mode, fn, store = "photos") => dbp.then(() => idb ? new Promise((res, rej) => { const t = idb.transaction(store, mode); const q = fn(t.objectStore(store)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }) : null);
 const putPhoto = (id, url) => { mem.set(id, url); return tx("readwrite", s => s.put(url, id)).catch(() => {}); };
 const getPhoto = id => mem.has(id) ? Promise.resolve(mem.get(id)) : tx("readonly", s => s.get(id)).then(u => { if (u) mem.set(id, u); return u; }).catch(() => null);
 const delPhoto = id => { mem.delete(id); return tx("readwrite", s => s.delete(id)).catch(() => {}); };
@@ -435,13 +452,81 @@ function renderPunch() {
       <div class="plh"><b>${esc(p.status)}</b>${p.rb ? "<span>rectified by " + esc(p.rb) + "</span>" : ""}${p.vb && p.status === "Verified Closed" ? "<span>verified by " + esc(p.vb) + "</span>" : ""}${p.da && p.status.startsWith("Deferred") ? "<span>deferred by " + esc(p.da) + "</span>" : ""}<span class="q file" style="margin-left:-8px"><svg class="i"><use href="#i-cam"/></svg>Photo<input type="file" accept="image/*" multiple data-before="${i}"></span></div><div class="act">${act}</div><div class="warn" id="w${i}"></div></article>`; }).join("") || '<p class="msg">No items match.</p>';
   fillThumbs($("plist"));
   $("dlCsv").href = "data:text/csv;charset=utf-8," + encodeURIComponent(toCsv()); }
-function toCsv() { const h = ["punch_id", "area_id", "group", "location_detail", "discipline", "check_ref", "description", "category", "responsible_trade", "rectified_by", "verified_by", "photos_before", "photos_after", "status", "deferral_authority"];
-  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  return [h.join(","), ...S.punch.map(p => [p.id, p.area, p.group, p.loc, p.d, p.ref, p.desc, p.cat, p.trade, p.rb, p.vb, (p.photos || []).join(" "), (p.after || []).join(" "), p.status, p.da].map(q).join(","))].join("\n"); }
+const PUNCH_H = ["punch_id", "area_id", "group", "location_detail", "discipline", "check_ref", "description", "category", "responsible_trade", "rectified_by", "verified_by", "photos_before", "photos_after", "status", "deferral_authority"];
+const punchRows = () => S.punch.map(p => [p.id, p.area, p.group, p.loc, p.d, p.ref, p.desc, p.cat, p.trade, p.rb, p.vb, (p.photos || []).join(" "), (p.after || []).join(" "), p.status, p.da].map(v => v ?? ""));
+function toCsv() { const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`; return [PUNCH_H.join(","), ...punchRows().map(r => r.map(q).join(","))].join("\n"); }
 async function backupBlobUrl() { const ids = new Set(); const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") Object.values(x).forEach(walk); else if (typeof x === "string" && x.startsWith("IMG-")) ids.add(x); }; walk(S);
   const photos = {}; for (const id of ids) { const u = await getPhoto(id); if (u) photos[id] = u; }
   return {url: URL.createObjectURL(new Blob([JSON.stringify({app: "gs-prepunch", v: 3, saved: new Date().toISOString(), state: S, photos})], {type: "application/json"})), n: Object.keys(photos).length}; }
-async function renderData() { try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); $("usage").textContent = `Using about ${(e.usage / 1048576).toFixed(1)} MB on this device.`; } } catch (e) {}
+// ---- protection against data loss: device snapshots, files, Google Sheets
+const photoIds = st => { const ids = new Set(); const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") Object.values(x).forEach(walk); else if (typeof x === "string" && x.startsWith("IMG-")) ids.add(x); }; walk(st); return [...ids]; };
+const stamp = t => t ? new Date(+t).toLocaleString(undefined, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "never";
+async function snapshot(why) { const t = Date.now(); try { await tx("readwrite", st => st.put({t, why, areas: Object.keys(S.areas).length, punch: S.punch.length, state: JSON.stringify(S)}, t), "snaps");
+  const keys = (await tx("readonly", st => st.getAllKeys(), "snaps")) || []; for (const k of keys.sort((a, b) => a - b).slice(0, Math.max(0, keys.length - 20))) await tx("readwrite", st => st.delete(k), "snaps");
+  ls.set("gs-snap", t); } catch (e) {} }
+let snapTimer = null, syncTimer = null;
+function afterSave() { if (Date.now() - (+ls.get("gs-snap") || 0) > 6e5) snapshot("Automatic"); markDue(); const c = gcfg(); if (c.auto && c.url) { clearTimeout(syncTimer); syncTimer = setTimeout(() => gSync(false), 20000); } }
+document.addEventListener("visibilitychange", () => { if (document.hidden && +ls.get("gs-changed") > +(ls.get("gs-snap") || 0)) snapshot("On leaving the app"); });
+async function renderSnaps() { let l = []; try { l = (await tx("readonly", st => st.getAll(), "snaps")) || []; } catch (e) {}
+  $("snaps").innerHTML = l.sort((a, b) => b.t - a.t).map(x => `<div class="snap"><span>${stamp(x.t)} <span class="msg">· ${esc(x.why)} · ${x.areas} areas, ${x.punch} punch items</span></span><button class="q" type="button" data-snap="${x.t}">Restore</button></div>`).join("") || '<p class="msg">No copies yet. The first one is taken at your next change.</p>'; }
+const offDevice = () => Math.max(+ls.get("gs-file") || 0, +ls.get("gs-synced") || 0);
+function markDue() { const due = +ls.get("gs-changed") > offDevice() && Date.now() - offDevice() > 864e5; $("bkDot").className = due ? "due" : ""; $("bkDot").title = due ? "Changes not backed up off this device for over a day" : ""; }
+function bkHead() { const off = offDevice(), ch = +ls.get("gs-changed") || 0, safe = off && off >= ch;
+  $("bkState").innerHTML = `<i class="dot" style="background:var(${safe ? "--pass" : "--fail"})"></i><span>${safe ? "Everything is backed up off this device" : off ? "Changes since the last off-device backup" : "Not yet backed up off this device"}<small>Last backup file or spreadsheet: ${stamp(ls.get("gs-file"))} · Last Google sync: ${stamp(ls.get("gs-synced"))}${ls.get("gs-pending") ? " · " + ls.get("gs-pending") + " photos waiting to upload" : ""}</small></span>`; }
+function tables() { const T = {};
+  T.Areas = [["area_id", "floor", "area_type", "room_type", "status", "checks", "pass", "fail", "na", "not_done", "hold_points_open", "self_inspection_by", "remarks"], ...Object.keys(S.areas).sort().map(id => { const a = S.areas[id], t = tally(a); return [id, a.floor || "", kinds(a).join("+"), a.type === "GR" ? (S.rtypes[a.rt] || {}).name || "" : "", ST[status(a)], t.total, t.pass, t.fail, t.na, t.blank, t.holds, a.inspector || "", a.remarks.length]; })];
+  T.Results = [["area_id", "check_id", "discipline", "check", "hold_point", "result", "note", "photos"]];
+  for (const id of Object.keys(S.areas).sort()) { const a = S.areas[id]; for (const c of applicable(a)) { const r = a.res[c.id] || {}; T.Results.push([id, c.id, c.d, c.c, c.h ? "Yes" : "No", r.v || "", r.note || "", (r.photos || []).join(" ")]); } }
+  T.Punchlist = [PUNCH_H, ...punchRows()];
+  T.Remarks = [["area_id", "when", "remark", "photos"], ...Object.entries(S.areas).flatMap(([id, a]) => a.remarks.map(r => [id, r.t, r.text, (r.photos || []).join(" ")]))];
+  T.RoomTypes = [["code", "name", "typical_na_check", "reason"], ...Object.entries(S.rtypes).flatMap(([k, r]) => Object.keys(r.na).length ? Object.entries(r.na).map(([c, w]) => [k, r.name, c, w]) : [[k, r.name, "", ""]])];
+  return T; }
+// minimal .xlsx writer (stored zip, inline strings): no library, works offline
+const crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = v => [v & 255, v >>> 8 & 255], u32 = v => [v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255];
+  for (const [name, text] of files) { const n = enc.encode(name), d = enc.encode(text), c = crc32(d);
+    const head = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(33), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)];
+    parts.push(new Uint8Array([...u32(0x04034b50), ...head]), n, d);
+    cen.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...head, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), n);
+    off += 30 + n.length + d.length; }
+  const cl = cen.reduce((a, x) => a + x.length, 0);
+  return new Blob([...parts, ...cen, new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cl), ...u32(off), ...u16(0)])], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); }
+function xlsxBlob(T) { const x = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  const col = i => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; };
+  const names = Object.keys(T), sheet = rows => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => typeof v === "number" ? `<c r="${col(ci)}${ri + 1}"><v>${v}</v></c>` : `<c r="${col(ci)}${ri + 1}" t="inlineStr"${ri ? "" : ' s="1"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  return zip([["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((n, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${x(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((n, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${names.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`],
+    ...names.map((n, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(T[n])])]); }
+const fileStamp = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
+function saveBlob(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+// Google Sheets via the owner's own Apps Script web app (text/plain POST: no CORS preflight)
+const gcfg = () => { try { return JSON.parse(ls.get("gs-sync-cfg")) || {}; } catch (e) { return {}; } };
+async function gCall(body) { const c = gcfg(); const r = await fetch(c.url, {method: "POST", body: JSON.stringify({...body, key: c.key, device: navigator.userAgent.slice(0, 60)})}); const j = await r.json(); if (!j.ok) throw new Error(j.error || "rejected by the script"); return j; }
+let syncing = false;
+async function gSync(manual) { const c = gcfg(), m = $("gMsg");
+  if (!c.url || !c.key) { if (manual) m.textContent = "Paste the web app URL and sync key first."; return; }
+  if (!navigator.onLine) { m.textContent = "No signal. Changes are kept on this phone and sent when you are online."; return; }
+  if (syncing) return; syncing = true; m.textContent = "Syncing…";
+  try { const res = await gCall({kind: "state", saved: new Date().toISOString(), tables: tables(), state: S});
+    const have = new Set(res.photos || []), need = photoIds(S).filter(id => !have.has(id)); let sent = 0;
+    ls.set("gs-pending", need.length || "");
+    for (let i = 0; i < need.length; i += 4) { const photos = {}; for (const id of need.slice(i, i + 4)) { const u = await getPhoto(id); if (u) photos[id] = u; }
+      if (Object.keys(photos).length) await gCall({kind: "photos", photos}); sent += Object.keys(photos).length; ls.set("gs-pending", need.length - i - 4 > 0 ? need.length - i - 4 : ""); }
+    ls.set("gs-synced", Date.now()); ls.set("gs-pending", ""); m.textContent = `Synced ${stamp(Date.now())}: ${Object.keys(S.areas).length} areas, ${S.punch.length} punch items${sent ? `, ${sent} new photos` : ""}.`; }
+  catch (e) { m.textContent = "Sync did not finish: " + e.message + ". Nothing was lost on this phone; it will try again."; }
+  finally { syncing = false; bkHead(); markDue(); } }
+async function gPull() { const m = $("gMsg"), c = gcfg(); if (!c.url || !c.key) return m.textContent = "Paste the web app URL and sync key first.";
+  try { m.textContent = "Fetching the latest copy from Google…"; const j = await gCall({kind: "pull"}); if (!j.state || !j.state.areas) throw new Error("no backup in Google yet");
+    await snapshot("Before restore from Google"); const ids = photoIds(j.state); let got = 0;
+    for (const id of ids) if (!(await getPhoto(id))) { try { const p = await gCall({kind: "photo", id}); if (p.data) { await putPhoto(id, p.data); got++; } } catch (e) {} }
+    S = fix(j.state); save(); all(); m.textContent = `Restored the copy saved ${stamp(Date.parse(j.saved))}: ${Object.keys(S.areas).length} areas, ${got} photos downloaded.`; }
+  catch (e) { m.textContent = "Could not restore: " + e.message; } }
+async function renderData() { bkHead(); renderSnaps(); const c = gcfg(); $("gUrl").value = c.url || ""; $("gKey").value = c.key || ""; $("gAuto").checked = !!c.auto; try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); $("usage").textContent = `Using about ${(e.usage / 1048576).toFixed(1)} MB on this device.`; } } catch (e) {}
   try { const b = await backupBlobUrl(); $("bkDl").href = b.url; if (window.self === window.top) $("bkMsg").textContent = `Backup includes ${Object.keys(S.areas).length} areas, ${S.punch.length} punch items and ${b.n} photos.`; } catch (e) {} }
 // ---- overview dashboard
 const ST = {ready: "Ready", fail: "Has failures", prog: "In progress", new: "Not started"};
@@ -522,6 +607,8 @@ document.addEventListener("click", async e => { const t = e.target.closest("butt
   if (d.v) { const r = A().res[d.id] || {}; setRes(A(), d.id, {v: r.v === d.v ? undefined : d.v}); save(); renderGauge(); renderChecks(); renderReq(); }
   else if (d.jump) { showTab("check"); jump(d.jump); }
   else if (d.open) openArea(d.open);
+  else if (d.snap) { if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "Tap again to restore"; return; } const x = await tx("readonly", st => st.get(+d.snap), "snaps").catch(() => null); if (!x) return;
+    await snapshot("Before restoring an earlier copy"); S = fix(JSON.parse(x.state)); save(); all(); await renderData(); $("bkMsg").textContent = `Restored the copy from ${stamp(x.t)}.`; }
   else if (d.tabgo) { showTab(d.tabgo); scrollTo(0, 0); }
   else if (d.raise) { const l = Object.keys(S.areas).filter(id => (S.areas[id].res[d.raise] || {}).v === "Fail"), c = CHECKS.find(x => x.id === d.raise) || {}, cat = document.querySelector(`select[data-repcat="${CSS.escape(d.raise)}"]`).value, group = "G-" + String(++S.gseq).padStart(3, "0");
     for (const id of l) { const r = S.areas[id].res[d.raise]; S.punch.unshift({id: "PL-" + String(++S.seq).padStart(4, "0"), area: id, group, loc: (r.note || "").replace(/ \(same problem as .*\)$/, "") || "See check " + d.raise, d: c.d || "", ref: d.raise, desc: c.c || d.raise, cat, trade: "", status: "Open", photos: [...(r.photos || [])], after: []}); }
@@ -610,11 +697,19 @@ $("addForm").addEventListener("submit", e => { e.preventDefault(); const areas =
   pendingNew = []; $("nPending").textContent = ""; $("nMsg").textContent = ""; e.target.reset(); save(); renderPunch(); $("punchMsg").textContent = `Added ${areas.length} item(s)${group ? " as group " + group : ""}.`; });
 $("bkIn").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (j.app !== "gs-prepunch" || !j.state || !j.state.areas || !j.state.areas[j.state.cur]) throw new Error("not a backup from this app");
-    for (const [id, u] of Object.entries(j.photos || {})) await putPhoto(id, u); S = fix(j.state); save(); all(); renderOv(); $("bkMsg").textContent = `Restored ${Object.keys(S.areas).length} areas and ${Object.keys(j.photos || {}).length} photos.`; }
+    await snapshot("Before restore from file"); for (const [id, u] of Object.entries(j.photos || {})) await putPhoto(id, u); S = fix(j.state); save(); all(); renderOv(); $("bkMsg").textContent = `Restored ${Object.keys(S.areas).length} areas and ${Object.keys(j.photos || {}).length} photos.`; }
   catch (err) { $("bkMsg").textContent = "Could not restore: " + err.message; } });
-$("wipe").addEventListener("click", () => { const b = $("wipe"); if (b.dataset.armed) { const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
+$("bkDl").addEventListener("click", () => { $("bkDl").download = `grand-summit-prepunch-backup-${fileStamp()}.json`; ls.set("gs-file", Date.now()); setTimeout(() => { bkHead(); markDue(); }, 50); });
+$("xlsxBtn").addEventListener("click", () => { saveBlob(xlsxBlob(tables()), `grand-summit-prepunch-${fileStamp()}.xlsx`); ls.set("gs-file", Date.now()); bkHead(); markDue(); $("bkMsg").textContent = "Spreadsheet saved: Areas, Results, Punchlist, Remarks and RoomTypes tabs."; });
+const saveCfg = () => { const url = $("gUrl").value.trim(); if (url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { $("gMsg").textContent = "The URL must start with https://script.google.com/"; return false; } ls.set("gs-sync-cfg", JSON.stringify({url, key: $("gKey").value, auto: $("gAuto").checked})); return true; };
+for (const id of ["gUrl", "gKey", "gAuto"]) $(id).addEventListener("change", saveCfg);
+$("gSync").addEventListener("click", () => { if (saveCfg()) gSync(true); });
+$("gPull").addEventListener("click", () => { const b = $("gPull"); if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Tap again: replaces this phone's data (a copy is kept)"; return; } delete b.dataset.armed; b.textContent = "Restore from Google"; if (saveCfg()) gPull(); });
+addEventListener("online", () => { const c = gcfg(); if (c.auto && c.url && +ls.get("gs-changed") > (+ls.get("gs-synced") || 0)) gSync(false); });
+$("wipe").addEventListener("click", async () => { const b = $("wipe"); if (b.dataset.armed) { await snapshot("Before start empty"); const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-if (framed) { document.querySelectorAll(".dl").forEach(a => a.hidden = true); $("bkMsg").textContent = "Backup files are saved from the offline HTML file; inside this preview link, data stays in this browser."; }
+if (framed) { document.querySelectorAll(".dl").forEach(a => a.hidden = true); $("bkMsg").textContent = "Backup files, spreadsheets and Google sync work in the offline HTML file on the phone or laptop; inside this preview link, data stays in this browser and only the copies on this device (1) apply."; }
+markDue();
 all(); showTab("pre");
 }
 </script>
