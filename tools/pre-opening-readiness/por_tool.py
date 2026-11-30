@@ -809,6 +809,36 @@ APP_TEMPLATE = Path(__file__).with_name("pre_punchlist_app.html")
 SAMPLE_PUNCH = "03_Construction-and-Turnover/Pre-Punchlist/Samples/Sample_Punchlist_Heat_Pump_Room.csv"
 
 
+def _demo_guestrooms(checks):
+    """Illustrative guestroom floors so the dashboard opens with something to read. Not the hotel's room inventory (IG-002)."""
+    rtypes = {"K": {"name": "Typical King", "na": {"PPC-GRM-003": "No connecting door in this room type",
+                                                   "PPC-GRB-017": "No pull cord specified for this room type"}},
+              "T": {"name": "Typical Twin", "na": {"PPC-GRM-003": "No connecting door in this room type",
+                                                   "PPC-GRB-017": "No pull cord specified for this room type"}},
+              "S": {"name": "Corner Suite", "na": {"PPC-GRB-017": "No pull cord specified for this room type"}},
+              "A": {"name": "Accessible King", "na": {}}}
+    room = [c["id"] for c in checks if c["a"] in ("GEN", "GRM", "GRB")]
+    fails = {"PPC-GRB-009": "Silicone gap at shower tray, bathroom wall side",
+             "PPC-GRM-017": "Condensate tray overflows on pour test",
+             "PPC-GEN-007": "Paint spots on carpet near wardrobe"}
+    out = []
+    for fl, done in (("L05", True), ("L06", False)):
+        for n in range(1, 13):
+            rt = "S" if n in (1, 12) else "A" if n == 6 else "T" if n % 2 == 0 else "K"
+            num = f"{fl[1:]}{n:02d}"
+            res = {k: {"v": "N/A", "note": v} for k, v in rtypes[rt]["na"].items()}
+            if done and n <= 9:
+                res.update({c: {"v": "Pass"} for c in room if c not in res})
+                hit = [c for c, rng in (("PPC-GRB-009", range(5, 10)), ("PPC-GRM-017", range(7, 10)), ("PPC-GEN-007", (9,))) if n in rng]
+                res.update({c: {"v": "Fail", "note": fails[c]} for c in hit})
+            elif done or n <= 3:
+                upto = 40 if done else 18
+                res.update({c: {"v": "Pass"} for c in room[:upto] if c not in res})
+            out.append({"id": f"GS-AREA-SAMPLE-{num}", "type": "GR", "rt": rt, "floor": fl, "inspector": "Sample inspector",
+                        "res": res, "remarks": []})
+    return out, rtypes
+
+
 def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> str:
     """Self-contained HTML checklist/punchlist app built from the checklist library (data embedded, works offline)."""
     import json
@@ -834,7 +864,8 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR") -> s
                 f"PPC-{default_area}-014": {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}})
     res2 = {k: v for k, v in res.items() if k.startswith("PPC-GEN")}
     res2[f"PPC-{default_area}-014"] = {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}
-    payload = {"checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"areas": [
+    rooms, rtypes = _demo_guestrooms(checks)
+    payload = {"checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": rooms, "areas": [
         {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
          "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
         {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}

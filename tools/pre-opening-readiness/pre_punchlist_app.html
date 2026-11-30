@@ -104,7 +104,38 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.file:focus-within{
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:grid;place-items:center;padding:16px}
 .lb img{max-width:100%;max-height:78vh;border-radius:8px}
 .lb .row{justify-content:center;margin-top:12px}
-@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}h1 small{display:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.kpi{background:var(--bg);padding:10px 12px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.kbad b{color:var(--fail)}
+.kpi.kgood b{color:var(--pass)}
+h2{font-size:17px;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+.floor{margin-top:14px}
+.floor h3{font-size:15px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.floor h3 span{font-weight:400;font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.tile{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:56px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);font:600 15px/1.15 Inter,system-ui,sans-serif;color:var(--ink);padding:6px 4px;cursor:pointer;text-align:center}
+.tile small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.ready{background:var(--pass);border-color:var(--pass);color:#fff}
+.tile.ready small{color:#fff}
+.tile.fail{border:2px solid var(--fail);background:color-mix(in srgb,var(--fail) 10%,var(--bg))}
+.tile.fail small{color:var(--fail);font-weight:600}
+.tile.prog{border:2px solid var(--act)}
+.tile.new{color:var(--mute);background:var(--soft)}
+.tile.cur{outline:2px solid var(--ink);outline-offset:2px}
+.tile.dim{opacity:.22}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:2px solid var(--rule)}
+.legend .ready{background:var(--pass);border-color:var(--pass)}.legend .fail{border-color:var(--fail)}.legend .prog{border-color:var(--act)}.legend .new{background:var(--soft)}
+.rep{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rep>b{font:700 22px/1 "Space Grotesk",Inter,system-ui,sans-serif;color:var(--fail);font-variant-numeric:tabular-nums}
+.rep .act{grid-column:2}
+.rtl{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0 0 6px}
+body[data-tab=ov] .strip,body[data-tab=ov] .nums,body[data-tab=ov] .bar,body[data-tab=ov] .areabar{display:none}
+body[data-tab=ov]{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}h1 small{display:none}}
 @media(prefers-reduced-motion:no-preference){.chk{transition:background .6s}.cell{transition:background .2s}}
 </style>
 
@@ -142,18 +173,47 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.file:focus-within{
 </div></header>
 
 <nav class="pad"><div class="wrap tabs" role="tablist">
-<button role="tab" id="t-check" aria-selected="true">Inspect</button>
+<button role="tab" id="t-ov" aria-selected="true">Overview</button>
+<button role="tab" id="t-check" aria-selected="false">Inspect</button>
 <button role="tab" id="t-req" aria-selected="false">Request</button>
 <button role="tab" id="t-punch" aria-selected="false">Punchlist</button>
 <button role="tab" id="t-data" aria-selected="false">Backup</button>
 </div></nav>
 
 <main class="pad"><div class="wrap">
-<section id="v-check">
+<section id="v-ov">
+<div class="kpis" id="kpis"></div>
+<div class="row" style="margin-top:12px">
+<label style="flex:1 1 160px">Room type<select id="ofType"></select></label>
+<label style="flex:1 1 160px">Show<select id="ofSt"><option value="">Everything</option><option value="fail">With failures</option><option value="prog">In progress</option><option value="new">Not started</option><option value="ready">Ready to request</option></select></label>
+<button class="btn" type="button" id="addRoomsBtn"><svg class="i"><use href="#i-plus"/></svg>Rooms</button>
+<button class="btn" type="button" id="cpStatus">Copy status (CSV)</button>
+</div>
+<form id="addRooms" class="box grid2" hidden>
+<p style="grid-column:1/-1;margin:0;font-weight:600">Add a run of guestrooms. Each gets the general, room and bathroom checks, plus the typical N/A lines of its room type.</p>
+<label>Floor<input id="arFloor" placeholder="L07" required autocapitalize="characters"></label>
+<label>First room number<input id="arFrom" inputmode="numeric" placeholder="0701" required></label>
+<label>Last room number<input id="arTo" inputmode="numeric" placeholder="0730" required></label>
+<label>Room type<select id="arType"></select></label>
+<label id="arNewL" hidden>New room type name<input id="arNew" placeholder="e.g. Typical Queen"></label>
+<div class="row" style="margin:0;grid-column:1/-1"><button class="btn pri" type="submit">Add rooms</button><button class="btn" type="button" id="arCancel">Cancel</button></div>
+<p class="warn" id="arMsg" style="grid-column:1/-1;margin:0"></p>
+</form>
+<p class="msg" id="ovMsg"></p>
+<div class="legend"><span><i class="new"></i>Not started</span><span><i class="prog"></i>In progress</span><span><i class="fail"></i>Has failures</span><span><i class="ready"></i>Ready to request</span><span>Tap a room to inspect it</span></div>
+<div id="floors"></div>
+<h2>Same failure in several areas<span>raise one linked punch item per area</span></h2>
+<div id="reps"></div>
+<h2>Room types<span>most rooms are typical: set the N/A lines once</span></h2>
+<div id="rtypes"></div>
+</section>
+
+<section id="v-check" hidden>
 <div class="row">
 <label style="flex:1 1 200px">Show<select id="filter"><option value="all">All checks</option><option value="open">Not done yet</option><option value="hold">Hold points only</option><option value="Fail">Failed</option><option value="rem">With notes or photos</option></select></label>
 </div>
 <p class="msg" id="scope"></p>
+<div class="rtl" id="rtLine"></div>
 <div id="list"></div>
 <p style="margin-top:28px"><button class="q" id="reset" type="button">Clear all results for this area</button></p>
 </section>
@@ -206,15 +266,19 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.file:focus-within{
 <script>
 {
 const DATA = __DATA__;
-const CHECKS = DATA.checks, KEY = "gs-prepunch-v2";
+const CHECKS = DATA.checks, KEY = "gs-prepunch-v3", OLDKEY = "gs-prepunch-v2", TABS = ["ov", "check", "req", "punch", "data"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
-const TYPES = [...new Map(CHECKS.map(c => [c.a, c.ad])).entries()].filter(([a]) => a !== "GEN");
+const TYPES = [["GR", "Guestroom: room and bathroom (GRM + GRB)"], ...[...new Map(CHECKS.map(c => [c.a, c.ad])).entries()].filter(([a]) => a !== "GEN")];
+const kinds = area => area.type === "GR" ? ["GRM", "GRB"] : [area.type];
 const short = d => d.split(" (")[0].split(" - ")[0];
-const demo = () => { const areas = {}; for (const a of DATA.demo.areas) areas[a.id] = {type: a.type, inspector: a.inspector, res: JSON.parse(JSON.stringify(a.res)), remarks: a.remarks || [], crit: {}};
-  return {cur: DATA.demo.areas[0].id, areas, punch: DATA.sample.map(s => ({...s, area: DATA.demo.areas[0].id, status: "Open", photos: [], after: []})), seq: 0, gseq: 0}; };
+const clone = x => JSON.parse(JSON.stringify(x));
+const demoAreas = () => { const areas = {}; for (const a of [...DATA.demo.areas, ...DATA.demo.rooms]) areas[a.id] = {type: a.type, rt: a.rt, floor: a.floor, inspector: a.inspector, res: clone(a.res), remarks: a.remarks || [], crit: {}}; return areas; };
+const demo = () => ({cur: DATA.demo.areas[0].id, areas: demoAreas(), rtypes: clone(DATA.demo.rtypes), raised: {}, punch: DATA.sample.map(s => ({...s, area: DATA.demo.areas[0].id, status: "Open", photos: [], after: []})), seq: 0, gseq: 0});
+const fix = j => { j.rtypes = j.rtypes || {}; j.raised = j.raised || {}; return j; };
 let S = demo();
-try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.areas && j.cur && j.areas[j.cur]) S = j; } catch (e) {}
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.areas && j.cur && j.areas[j.cur]) S = fix(j);
+  else { const o = JSON.parse(localStorage.getItem(OLDKEY)); if (o && o.areas && o.cur && o.areas[o.cur]) { S = fix(o); S.rtypes = {...clone(DATA.demo.rtypes), ...S.rtypes}; for (const [id, a] of Object.entries(demoAreas())) if (a.type === "GR" && !S.areas[id]) S.areas[id] = a; } } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { $("punchMsg").textContent = "Could not save on this device (storage full or blocked)."; } };
 const A = () => S.areas[S.cur];
 // ---- photos: IndexedDB on the device, memory fallback
@@ -232,15 +296,19 @@ async function addPhotos(files) { const ids = []; for (const f of files) { try {
 const thumbs = (ids, owner) => ids && ids.length ? `<div class="thumbs">${ids.map((id, i) => `<button class="thumb" type="button" data-view="${esc(id)}" data-owner="${esc(owner)}"><img data-pid="${esc(id)}" alt="Photo ${i + 1}"><span>${i + 1}</span></button>`).join("")}</div>` : "";
 function fillThumbs(root) { root.querySelectorAll("img[data-pid]").forEach(im => getPhoto(im.dataset.pid).then(u => { if (u) im.src = u; else im.alt = "Photo not on this device"; })); }
 // ---- tallies
-const applicable = (area = A()) => CHECKS.filter(c => c.a === "GEN" || c.a === area.type);
+const applicable = (area = A()) => { const k = kinds(area); return CHECKS.filter(c => c.a === "GEN" || k.includes(c.a)); };
 function tally(area = A()) { let pass = 0, fail = 0, na = 0, blank = 0, holds = 0, naNoReason = 0; const app = applicable(area);
   for (const c of app) { const r = area.res[c.id] || {}, v = r.v;
     if (v === "Pass") pass++; else if (v === "Fail") fail++; else if (v === "N/A") { na++; if (!r.note) naNoReason++; } else blank++;
     if (c.h && v !== "Pass" && v !== "N/A") holds++; }
   return {total: app.length, pass, fail, na, blank, holds, naNoReason, ready: fail === 0 && blank === 0 && holds === 0 && naNoReason === 0}; }
+function status(area) { const t = tally(area); return t.ready && area.inspector ? "ready" : t.fail ? "fail" : t.pass === 0 ? "new" : "prog"; }
+const roomNo = id => id.replace(/^GS-AREA-(SAMPLE-)?/, "").replace(/^L\d+-/, "");
 function renderArea() {
   $("areaSel").innerHTML = Object.entries(S.areas).map(([id, a]) => `<option value="${esc(id)}" ${id === S.cur ? "selected" : ""}>${esc(id)}</option>`).join("");
   $("naType").innerHTML = TYPES.map(([a, d]) => `<option value="${esc(a)}" ${a === A().type ? "selected" : ""}>${esc(a)} · ${esc(short(d))}</option>`).join("");
+  const rt = A().type === "GR" && S.rtypes[A().rt], naN = rt ? Object.keys(rt.na).length : 0;
+  $("rtLine").innerHTML = A().type !== "GR" ? "" : `<span>Room type: <b style="color:var(--ink)">${esc(rt ? rt.name : "not set")}</b>${rt ? ` · ${naN} typical N/A line${naN === 1 ? "" : "s"}` : ""}</span>${rt ? `<button class="q" type="button" id="mkTpl">Use this room's N/A lines as the ${esc(rt.name)} template</button>` : ""}<span class="msg" id="tplMsg" style="margin:0"></span>`;
   $("inspector").value = A().inspector || "";
   $("remBtn").innerHTML = `<svg class="i"><use href="#i-note"/></svg>Remarks${A().remarks.length ? " (" + A().remarks.length + ")" : ""}`;
   $("remTitle").textContent = "Remarks for " + S.cur;
@@ -260,7 +328,7 @@ function renderGauge() { const t = tally(), done = t.total - t.blank;
   $("nextBtn").hidden = t.ready; }
 const openExtra = new Set(), copyOpen = new Set(), openInfo = new Set(), closedSec = new Set();
 function renderChecks() { const area = A(), f = $("filter").value;
-  $("scope").textContent = `${area.type}: ${(TYPES.find(([a]) => a === area.type) || [, ""])[1].replace(/;?\s*boundary per IG-\d+/, "")}. General checks for every area come first.`;
+  $("scope").textContent = `${(TYPES.find(([a]) => a === area.type) || [, area.type])[1].replace(/;?\s*boundary per IG-\d+/, "")}. ${applicable().length} checks; general checks for every area come first.`;
   const others = Object.keys(S.areas).filter(id => id !== S.cur);
   const keep = c => { const r = area.res[c.id] || {}, v = r.v; return f === "all" || (f === "open" && !v) || (f === "hold" && c.h) || (f === "rem" && (r.note || (r.photos || []).length)) || v === f; };
   const app = applicable(), order = [...new Set(app.map(c => c.d))];
@@ -289,7 +357,7 @@ function renderReq() {
   $("crit").innerHTML = `<p style='margin:0 0 6px;font-weight:600'>${esc(S.cur)}: all ten entry criteria must be met before the hotel accepts the request</p>` + critState().map(x =>
     `<div class="crit"><b>${x.k}</b><span>${esc(x.c)}${x.auto ? ' <span class="msg">(from the checklist)</span>' : ""}</span>${x.auto ? `<span class="${x.ok ? "ok" : "bad"}">${x.ok ? "Met" : "Not met"}</span>` : `<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" data-crit="${x.k}" ${x.ok ? "checked" : ""} style="width:22px;height:22px">Confirmed</label>`}</div>`).join(""); }
 function reqText() { const t = tally(), a = A(), miss = critState().filter(x => !x.ok).map(x => x.k);
-  return [`REQUEST FOR INITIAL PUNCHLIST INSPECTION (RFPI)`, `Area: ${S.cur}  Type: GEN + ${a.type}`, `Self-inspection by: ${a.inspector || "(not set)"}`,
+  return [`REQUEST FOR INITIAL PUNCHLIST INSPECTION (RFPI)`, `Area: ${S.cur}  Type: GEN + ${kinds(a).join(" + ")}${a.rt && S.rtypes[a.rt] ? "  Room type: " + S.rtypes[a.rt].name : ""}`, `Self-inspection by: ${a.inspector || "(not set)"}`,
     `Checks ${t.total}: pass ${t.pass}, fail ${t.fail}, N/A ${t.na}, not done ${t.blank}, open hold points ${t.holds}`,
     miss.length ? `ENTRY CRITERIA NOT MET: ${miss.join(", ")}. Do not submit; the request would be returned.` : `All entry criteria E1-E10 confirmed. Submit with the signed certificate and documents D1-D21.`,
     ...applicable().filter(c => (a.res[c.id] || {}).note).map(c => `- ${c.id} ${a.res[c.id].v || "remark"}: ${a.res[c.id].note}${(a.res[c.id].photos || []).length ? " [" + a.res[c.id].photos.length + " photo(s)]" : ""}`),
@@ -320,17 +388,60 @@ function toCsv() { const h = ["punch_id", "area_id", "group", "location_detail",
   return [h.join(","), ...S.punch.map(p => [p.id, p.area, p.group, p.loc, p.d, p.ref, p.desc, p.cat, p.trade, p.rb, p.vb, (p.photos || []).join(" "), (p.after || []).join(" "), p.status, p.da].map(q).join(","))].join("\n"); }
 async function backupBlobUrl() { const ids = new Set(); const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") Object.values(x).forEach(walk); else if (typeof x === "string" && x.startsWith("IMG-")) ids.add(x); }; walk(S);
   const photos = {}; for (const id of ids) { const u = await getPhoto(id); if (u) photos[id] = u; }
-  return {url: URL.createObjectURL(new Blob([JSON.stringify({app: "gs-prepunch", v: 2, saved: new Date().toISOString(), state: S, photos})], {type: "application/json"})), n: Object.keys(photos).length}; }
+  return {url: URL.createObjectURL(new Blob([JSON.stringify({app: "gs-prepunch", v: 3, saved: new Date().toISOString(), state: S, photos})], {type: "application/json"})), n: Object.keys(photos).length}; }
 async function renderData() { try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); $("usage").textContent = `Using about ${(e.usage / 1048576).toFixed(1)} MB on this device.`; } } catch (e) {}
   try { const b = await backupBlobUrl(); $("bkDl").href = b.url; if (window.self === window.top) $("bkMsg").textContent = `Backup includes ${Object.keys(S.areas).length} areas, ${S.punch.length} punch items and ${b.n} photos.`; } catch (e) {} }
-function all() { renderArea(); renderGauge(); renderChecks(); renderReq(); renderPunch(); }
+// ---- overview dashboard
+const ST = {ready: "Ready", fail: "Has failures", prog: "In progress", new: "Not started"};
+function renderOv() { const ids = Object.keys(S.areas), sts = Object.fromEntries(ids.map(id => [id, status(S.areas[id])])), ft = $("ofType").value, fs = $("ofSt").value;
+  const rooms = ids.filter(id => S.areas[id].type === "GR"), others = ids.filter(id => S.areas[id].type !== "GR");
+  let fails = 0, holds = 0; for (const id of ids) { const t = tally(S.areas[id]); fails += t.fail; if (sts[id] !== "new") holds += t.holds; }
+  const open = S.punch.filter(p => p.status !== "Verified Closed" && p.status !== "Deferred – Approved"), oc = k => open.filter(p => p.cat[0] === k).length;
+  const n = s => ids.filter(id => sts[id] === s).length;
+  $("kpis").innerHTML = [[ids.length, `areas (${rooms.length} guestrooms)`], [n("ready"), "ready to request", "kgood"], [n("fail"), "with failures", n("fail") ? "kbad" : ""], [n("prog"), "in progress"], [n("new"), "not started"], [fails, "failed checks", fails ? "kbad" : ""], [holds, "hold points open in started areas"], [`${oc("A")}·${oc("B")}·${oc("C")}`, "open punch A·B·C"]]
+    .map(([v, l, c]) => `<div class="kpi ${c || ""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("ofType").innerHTML = `<option value="">All</option>` + Object.entries(S.rtypes).map(([k, r]) => `<option value="${esc(k)}" ${k === ft ? "selected" : ""}>${esc(r.name)} (${rooms.filter(id => S.areas[id].rt === k).length})</option>`).join("") + `<option value="~" ${ft === "~" ? "selected" : ""}>Other areas (${others.length})</option>`;
+  const at = $("arType").value; $("arType").innerHTML = Object.entries(S.rtypes).map(([k, r]) => `<option value="${esc(k)}" ${k === at ? "selected" : ""}>${esc(r.name)}</option>`).join("") + `<option value="+" ${at === "+" ? "selected" : ""}>New room type…</option>`;
+  $("arNewL").hidden = $("arType").value !== "+";
+  const keep = id => (!ft || (ft === "~" ? S.areas[id].type !== "GR" : S.areas[id].rt === ft)) && (!fs || sts[id] === fs);
+  const tile = id => { const a = S.areas[id], t = tally(a), s = sts[id];
+    const sub = s === "ready" ? "ready" : s === "fail" ? `${t.fail} failed` : s === "new" ? (a.rt && S.rtypes[a.rt] ? S.rtypes[a.rt].name.split(" ").pop() : "–") : `${t.total - t.blank}/${t.total}`;
+    return `<button type="button" class="tile ${s} ${id === S.cur ? "cur" : ""} ${keep(id) ? "" : "dim"}" data-open="${esc(id)}" aria-label="${esc(id)}: ${ST[s]}${t.fail ? ", " + t.fail + " failed" : ""}">${esc(roomNo(id))}<small>${esc(sub)}</small></button>`; };
+  const floors = [...new Set(rooms.map(id => S.areas[id].floor || "No floor"))].sort();
+  const block = (label, list) => { const r = list.filter(id => sts[id] === "ready").length, f = list.filter(id => sts[id] === "fail").length;
+    return `<div class="floor"><h3>${esc(label)}<span>${list.length} area${list.length === 1 ? "" : "s"} · ${r} ready${f ? " · " + f + " with failures" : ""}</span></h3><div class="tiles">${list.sort().map(tile).join("")}</div></div>`; };
+  $("floors").innerHTML = floors.map(fl => block("Floor " + fl, rooms.filter(id => (S.areas[id].floor || "No floor") === fl))).join("") + (others.length ? block("Plant rooms and other areas", others) : "") || '<p class="msg">No areas yet. Add rooms above.</p>';
+  const by = {}; for (const id of ids) for (const [cid, r] of Object.entries(S.areas[id].res)) if (r.v === "Fail") (by[cid] = by[cid] || []).push(id);
+  const reps = Object.entries(by).filter(([, l]) => l.length > 1).sort((x, y) => y[1].length - x[1].length);
+  $("reps").innerHTML = reps.map(([cid, l]) => { const c = CHECKS.find(x => x.id === cid) || {c: cid}, g = S.raised[cid];
+    return `<div class="rep"><b>${l.length}</b><div><div style="font-size:16px">${esc(c.c)}</div><div class="plh"><span>${esc(cid)}</span>${c.h ? '<span class="holdlbl">Hold point</span>' : ""}<span>${l.map(id => esc(S.areas[id].type === "GR" ? roomNo(id) : id)).join(", ")}</span></div></div>
+      <div class="act">${g ? `<span class="msg" style="margin:0">Raised as ${esc(g)}.</span><button class="grp" type="button" data-showgrp="${esc(g)}">Show in punchlist</button>` : `<select data-repcat="${esc(cid)}" aria-label="Category"><option ${c.h ? "selected" : ""}>A – Safety/Critical</option><option ${c.h ? "" : "selected"}>B – Functional</option><option>C – Cosmetic/Finishing</option></select><button class="btn" type="button" data-raise="${esc(cid)}">Raise ${l.length} linked punch items</button>`}</div></div>`; }).join("") || '<p class="msg">No check has failed in more than one area.</p>';
+  $("rtypes").innerHTML = Object.entries(S.rtypes).map(([k, r]) => { const cnt = rooms.filter(id => S.areas[id].rt === k).length, na = Object.entries(r.na);
+    return `<div class="rep" style="grid-template-columns:3.2em minmax(0,1fr)"><b style="color:var(--ink)">${cnt}</b><div><div style="font-size:16px;font-weight:600">${esc(r.name)}</div><div class="plh">${na.length ? na.map(([cid, why]) => `<span>${esc(cid)} N/A: ${esc(why)}</span>`).join("") : "<span>No typical N/A lines: every check applies</span>"}</div></div>
+      <div class="act">${cnt && na.length ? `<button class="q" type="button" data-applytpl="${esc(k)}">Apply N/A lines to unchecked lines in all ${cnt} rooms</button>` : ""}</div></div>`; }).join("") || '<p class="msg">No room types yet.</p>'; }
+function toStatusCsv() { const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return [["area_id", "floor", "room_type", "status", "checks", "pass", "fail", "na", "not_done", "hold_points_open", "self_inspection_by"].join(","), ...Object.keys(S.areas).sort().map(id => { const a = S.areas[id], t = tally(a);
+    return [id, a.floor, a.type === "GR" ? (S.rtypes[a.rt] || {}).name : a.type, ST[status(a)], t.total, t.pass, t.fail, t.na, t.blank, t.holds, a.inspector].map(q).join(","); })].join("\n"); }
+function showTab(n) { for (const x of TABS) { $("t-" + x).setAttribute("aria-selected", x === n); $("v-" + x).hidden = x !== n; } document.body.dataset.tab = n; if (n === "data") renderData(); if (n === "ov") renderOv(); }
+function openArea(id) { S.cur = id; save(); all(); showTab("check"); scrollTo(0, 0); }
+function applyTpl(area) { const r = S.rtypes[area.rt]; if (!r) return 0; let n = 0;
+  for (const [cid, why] of Object.entries(r.na)) if (!(area.res[cid] || {}).v && applicable(area).some(c => c.id === cid)) { setRes(area, cid, {v: "N/A", note: why}); n++; } return n; }
+function all() { renderArea(); renderGauge(); renderChecks(); renderReq(); renderPunch(); if (document.body.dataset.tab === "ov") renderOv(); }
 const setRes = (area, id, patch) => { const r = area.res[id] || {}; Object.assign(r, patch); area.res[id] = r; };
 let viewing = null;
 document.addEventListener("click", async e => { const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
   if (d.v) { const r = A().res[d.id] || {}; setRes(A(), d.id, {v: r.v === d.v ? undefined : d.v}); save(); renderGauge(); renderChecks(); renderReq(); }
-  else if (d.jump) { for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", n === "check"); $("v-" + n).hidden = n !== "check"; } jump(d.jump); }
+  else if (d.jump) { showTab("check"); jump(d.jump); }
+  else if (d.open) openArea(d.open);
+  else if (d.raise) { const l = Object.keys(S.areas).filter(id => (S.areas[id].res[d.raise] || {}).v === "Fail"), c = CHECKS.find(x => x.id === d.raise) || {}, cat = document.querySelector(`select[data-repcat="${CSS.escape(d.raise)}"]`).value, group = "G-" + String(++S.gseq).padStart(3, "0");
+    for (const id of l) { const r = S.areas[id].res[d.raise]; S.punch.unshift({id: "PL-" + String(++S.seq).padStart(4, "0"), area: id, group, loc: (r.note || "").replace(/ \(same problem as .*\)$/, "") || "See check " + d.raise, d: c.d || "", ref: d.raise, desc: c.c || d.raise, cat, trade: "", status: "Open", photos: [...(r.photos || [])], after: []}); }
+    S.raised[d.raise] = group; save(); renderOv(); renderPunch(); $("ovMsg").textContent = `Raised ${l.length} punch items as group ${group}.`; }
+  else if (d.showgrp) { groupFilter = d.showgrp; renderPunch(); showTab("punch"); }
+  else if (d.applytpl) { let n = 0; for (const a of Object.values(S.areas)) if (a.type === "GR" && a.rt === d.applytpl) n += applyTpl(a); save(); all(); $("ovMsg").textContent = `Set ${n} line${n === 1 ? "" : "s"} to N/A with the typical reason. Lines already checked were left alone.`; }
+  else if (t.id === "mkTpl") { const a = A(), na = {}; for (const c of applicable(a)) { const r = a.res[c.id] || {}; if (r.v === "N/A" && r.note) na[c.id] = r.note; }
+    S.rtypes[a.rt].na = na; save(); renderArea(); $("tplMsg").textContent = `Template saved: ${Object.keys(na).length} N/A line(s). Apply it from Overview, Room types.`; }
   else if (d.info) { openInfo.has(d.info) ? openInfo.delete(d.info) : openInfo.add(d.info); renderChecks(); }
-  else if (t.id === "nextBtn") { const c = nextTarget(); if (c) { const r = A().res[c.id]; if (r) r.seen = 1; for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", n === "check"); $("v-" + n).hidden = n !== "check"; } jump(c.id); } }
+  else if (t.id === "nextBtn") { const c = nextTarget(); if (c) { const r = A().res[c.id]; if (r) r.seen = 1; showTab("check"); jump(c.id); } }
   else if (d.rem) { openExtra.has(d.rem) ? openExtra.delete(d.rem) : openExtra.add(d.rem); renderChecks(); }
   else if (d.copy) { copyOpen.has(d.copy) ? copyOpen.delete(d.copy) : copyOpen.add(d.copy); renderChecks(); }
   else if (d.cpgo) { const src = A().res[d.cpgo], targets = [...document.querySelectorAll(`input[data-cp="${CSS.escape(d.cpgo)}"]:checked`)].map(x => x.value);
@@ -345,7 +456,7 @@ document.addEventListener("click", async e => { const t = e.target.closest("butt
   else if (d.grp) { groupFilter = d.grp; renderPunch(); }
   else if (d.remdel) { const r = A().remarks.splice(+d.remdel, 1)[0]; (r.photos || []).forEach(delPhoto); save(); renderArea(); }
   else if (d.view) { viewing = {id: d.view, owner: d.owner}; $("lbImg").src = (await getPhoto(d.view)) || ""; $("lb").hidden = false; }
-  else if (t.getAttribute("role") === "tab") { for (const n of ["check", "req", "punch", "data"]) { $("t-" + n).setAttribute("aria-selected", "t-" + n === t.id); $("v-" + n).hidden = "t-" + n !== t.id; } if (t.id === "t-data") renderData(); } });
+  else if (t.getAttribute("role") === "tab") showTab(t.id.slice(2)); });
 document.addEventListener("toggle", e => { const d = e.target.dataset && e.target.dataset.sec; if (d) e.target.open ? closedSec.delete(d) : closedSec.add(d); }, true);
 document.addEventListener("input", e => { const t = e.target, d = t.dataset;
   if (d.note) { setRes(A(), d.note, {note: t.value}); save(); renderGauge(); }
@@ -355,6 +466,7 @@ let pendingRem = [], pendingNew = [];
 document.addEventListener("change", async e => { const t = e.target, d = t.dataset;
   if (d.crit) { A().crit[d.crit] = t.checked; save(); }
   else if (t.id === "filter") renderChecks();
+  else if (t.id === "ofType" || t.id === "ofSt" || t.id === "arType") renderOv();
   else if (["pfArea", "pfCat", "pfSt"].includes(t.id)) renderPunch();
   else if (t.id === "areaSel") { S.cur = t.value; save(); all(); }
   else if (d.note) renderChecks();
@@ -377,10 +489,23 @@ $("naCancel").addEventListener("click", () => { $("addArea").hidden = true; });
 $("addArea").addEventListener("submit", e => { e.preventDefault(); const id = $("naId").value.trim().toUpperCase();
   if (!/^GS-AREA-[A-Z0-9-]+$/.test(id)) return $("naMsg").textContent = "Use the register format GS-AREA-<code>, e.g. GS-AREA-L01-HPR.";
   if (S.areas[id]) return $("naMsg").textContent = "That area already exists.";
-  S.areas[id] = {type: $("naType").value, inspector: A() ? A().inspector : "", res: {}, remarks: [], crit: {}}; S.cur = id; e.target.reset(); $("addArea").hidden = true; save(); all(); });
+  S.areas[id] = {type: $("naType").value, inspector: A() ? A().inspector : "", res: {}, remarks: [], crit: {}};
+  if (S.areas[id].type === "GR") { S.areas[id].rt = Object.keys(S.rtypes)[0]; applyTpl(S.areas[id]); } S.cur = id; e.target.reset(); $("addArea").hidden = true; save(); all(); });
 $("remBtn").addEventListener("click", () => { $("remPanel").hidden = !$("remPanel").hidden; });
 $("remAdd").addEventListener("click", () => { const text = $("remText").value.trim(); if (!text && !pendingRem.length) return;
   A().remarks.push({t: new Date().toLocaleString(), text, photos: pendingRem}); pendingRem = []; $("remText").value = ""; $("remPending").textContent = ""; save(); renderArea(); });
+$("addRoomsBtn").addEventListener("click", () => { $("addRooms").hidden = !$("addRooms").hidden; $("arMsg").textContent = ""; renderOv(); });
+$("arCancel").addEventListener("click", () => { $("addRooms").hidden = true; });
+$("addRooms").addEventListener("submit", e => { e.preventDefault(); const fl = $("arFloor").value.trim().toUpperCase(), a = $("arFrom").value.trim(), b = $("arTo").value.trim(), w = $("arMsg");
+  if (!/^[A-Z0-9]{1,6}$/.test(fl)) return w.textContent = "Floor: letters and numbers only, e.g. L07.";
+  if (!/^\d{1,6}$/.test(a) || !/^\d{1,6}$/.test(b) || +b < +a) return w.textContent = "Room numbers: digits only, last not lower than first.";
+  if (+b - +a >= 200) return w.textContent = "Add at most 200 rooms at a time.";
+  let rt = $("arType").value;
+  if (rt === "+") { const name = $("arNew").value.trim(); if (!name) return w.textContent = "Name the new room type."; rt = "RT" + Date.now().toString(36); S.rtypes[rt] = {name, na: {}}; }
+  let made = 0, skip = 0; for (let n = +a; n <= +b; n++) { const no = String(n).padStart(a.length, "0"), id = `GS-AREA-${fl}-${no}`;
+    if (S.areas[id]) { skip++; continue; } const ar = {type: "GR", rt, floor: fl, inspector: "", res: {}, remarks: [], crit: {}}; applyTpl(ar); S.areas[id] = ar; made++; }
+  save(); e.target.reset(); $("addRooms").hidden = true; all(); renderOv(); $("ovMsg").textContent = `Added ${made} room${made === 1 ? "" : "s"} on floor ${fl}${skip ? `; ${skip} already existed` : ""}.`; });
+$("cpStatus").addEventListener("click", () => copy(toStatusCsv(), $("ovMsg")));
 $("reset").addEventListener("click", () => { const b = $("reset"); if (b.dataset.armed) { A().res = {}; A().crit = {}; delete b.dataset.armed; b.textContent = "Clear this area's results"; save(); all(); } else { b.dataset.armed = 1; b.textContent = "Tap again to clear " + S.cur; } });
 $("pfClear").addEventListener("click", () => { groupFilter = ""; renderPunch(); });
 $("mkReq").addEventListener("click", () => { $("reqOut").value = reqText(); $("reqMsg").textContent = ""; });
@@ -394,11 +519,11 @@ $("addForm").addEventListener("submit", e => { e.preventDefault(); const areas =
   pendingNew = []; $("nPending").textContent = ""; $("nMsg").textContent = ""; e.target.reset(); save(); renderPunch(); $("punchMsg").textContent = `Added ${areas.length} item(s)${group ? " as group " + group : ""}.`; });
 $("bkIn").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (j.app !== "gs-prepunch" || !j.state || !j.state.areas || !j.state.areas[j.state.cur]) throw new Error("not a backup from this app");
-    for (const [id, u] of Object.entries(j.photos || {})) await putPhoto(id, u); S = j.state; save(); all(); $("bkMsg").textContent = `Restored ${Object.keys(S.areas).length} areas and ${Object.keys(j.photos || {}).length} photos.`; }
+    for (const [id, u] of Object.entries(j.photos || {})) await putPhoto(id, u); S = fix(j.state); save(); all(); renderOv(); $("bkMsg").textContent = `Restored ${Object.keys(S.areas).length} areas and ${Object.keys(j.photos || {}).length} photos.`; }
   catch (err) { $("bkMsg").textContent = "Could not restore: " + err.message; } });
-$("wipe").addEventListener("click", () => { const b = $("wipe"); if (b.dataset.armed) { const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
+$("wipe").addEventListener("click", () => { const b = $("wipe"); if (b.dataset.armed) { const id = "GS-AREA-NEW"; S = {cur: id, areas: {[id]: {type: DATA.defaultArea, inspector: "", res: {}, remarks: [], crit: {}}}, rtypes: {}, raised: {}, punch: [], seq: 0, gseq: 0}; delete b.dataset.armed; b.textContent = "Start empty (remove sample data)"; save(); all(); renderData(); } else { b.dataset.armed = 1; b.textContent = "Tap again: this removes everything on this device"; } });
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 if (framed) { document.querySelectorAll(".dl").forEach(a => a.hidden = true); $("bkMsg").textContent = "Backup files are saved from the offline HTML file; inside this preview link, data stays in this browser."; }
-all();
+all(); showTab("ov");
 }
 </script>

@@ -352,6 +352,20 @@ def test_kit_ready_flag_recalculates(pkg, tmp_path):
     assert results["hold_na_blank"][0].startswith("NO") and results["hold_na_blank"][2] == 1 and results["hold_na_blank"][3] == 1
 
 
+def test_app_demo_guestrooms_use_room_and_bathroom_checks():
+    checks = [{"id": r["check_id"], "a": r["area_type"]} for r in t.load(PKG)[t.PPC]]
+    rooms, rtypes = t._demo_guestrooms(checks)
+    gr = {c["id"] for c in checks if c["a"] in ("GEN", "GRM", "GRB")}
+    assert len(gr) == 61 and len(rooms) == 24
+    assert all(r["id"].startswith("GS-AREA-SAMPLE-") and r["type"] == "GR" and r["rt"] in rtypes for r in rooms)
+    assert all(set(r["res"]) <= gr for r in rooms)  # never a check outside GEN/GRM/GRB
+    for r in rooms:  # typical N/A lines carry the room type's reason
+        for cid, why in rtypes[r["rt"]]["na"].items():
+            assert r["res"][cid] == {"v": "N/A", "note": why}
+    fails = [cid for r in rooms for cid, v in r["res"].items() if v["v"] == "Fail"]
+    assert fails.count("PPC-GRB-009") == 5  # a repeat failure for the dashboard to group
+
+
 def test_app_embeds_library_and_runs(tmp_path):
     html = t.app_html(PKG)
     assert html.startswith("<!doctype html>") and "__DATA__" not in html
@@ -373,6 +387,8 @@ def test_app_embeds_library_and_runs(tmp_path):
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(out.as_uri())
         assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+        assert "guestrooms" in pg.text_content("#kpis")
+        pg.click("#t-check")
         assert "failed" in pg.text_content("#verdict")
         pg.click('[data-id="PPC-GEN-006"][data-v="Pass"]')
         pg.click('[data-id="PPC-HPR-014"][data-v="Pass"]')
