@@ -58,3 +58,21 @@ npx impeccable install
 - Executed: repo clone at pinned commits, file inventory, grep for hooks/network/exec/secrets patterns, copy with exclusions, skill discovery in this session (the new skills appeared in the available-skills list).
 - NOT executed: any skill's behaviour, `unslop`/`hallmark` scripts (need Playwright/Chrome), Windows behaviour, independent review. Upstream repos were not audited line by line — only the committed subset was scanned with patterns.
 - Skills are third-party prompts that steer agent behaviour. Treat as candidate tooling; FDG standards win on conflict. Ponytail ("laziest senior dev") and Hallmark/unslop (taste) must not override FPIS premium identity, security gates or professional-review requirements.
+
+## Update 2026-11-30 — Founder decision: GitHub canonical, local and cloud installed from it
+
+Founder directed that everything be installed for both local and cloud Claude Code, with this repository on GitHub as the source of truth (rule recorded in `CLAUDE.md`). Cloud sessions see only what is committed, so the committed items below are the cloud install.
+
+**COMMITTED to `main` (local and cloud receive these from GitHub):**
+- PR #32 merged: the 23 skills above, with the `THIRD_PARTY_NOTICES.md` provenance.
+- `unlazy` — Leonxlnx/unlazy `16671491f667` (MIT). Stop-hook installer and hook omitted, tests/research omitted (hooks need Founder consent).
+- 45 OmniRoute operation skills — cheaper-inference/OmniRoute `a805b064c2c0` (MIT). Markdown documentation for operating a gateway that is **not deployed**; `ponytail` duplicate excluded. Founder explicitly approved this bulk addition on 2026-11-30, overriding the earlier bulk-install caution for this one set; OmniRoute itself stays `INSTALL_PENDING` under the 2026-10-22 workflow.
+- `.claude/settings.json` — enables the `superpowers` plugin and registers the `superpowers-marketplace` and `anthropic-agent-skills` marketplaces. No plugin from `anthropic-agent-skills` is enabled yet; marketplace records alone are not evidence of a working skill.
+
+**LOCAL ONLY (cannot be committed; programs, not skills):** Agent Reach 1.6.1 installed with `uv` from commit `8d9ecc1f5521` — `agent-reach setup` was **not** run; the user-level copies of `unlazy` and the OmniRoute skills in `~/.claude/skills`.
+
+**Still `HANDOFF` / not done:** CLI-Anything (needs a chosen target project), Impeccable, `everything-claude-code` (not recommended as bulk), SkillSpector scan (read-only vetting done; not run).
+
+**Verification:** the committed files are byte-exact from the pinned upstream commits and were scanned for hooks, network, exec and secret patterns. `unlazy` and the OmniRoute skills were observed in a local session's available-skills list from the user-level install. **Not yet verified:** discovery of the committed project skills in a fresh clone, activation in a cloud session, and any skill's behaviour. Status: `INSTALLED_UNVERIFIED` until a fresh session runs `/skills` and a cloud session confirms.
+
+**Known tension:** `ponytail` ("laziest solution on any coding task") and `unlazy` (completion discipline for substantial work) pull in opposite directions and both now load. FDG `CLAUDE.md` governs on conflict; the Founder should choose which to keep or scope.
