@@ -24,8 +24,9 @@ const TABS = ['Areas', 'Results', 'Punchlist', 'Remarks', 'RoomTypes'];
 
 /** Run once from the editor to create the sync key; run again to replace it (all phones need the new key). */
 function newSyncKey() {
-  const hex = (Utilities.getUuid() + Utilities.getUuid()).replace(/[^0-9a-f]/gi, '').toLowerCase().slice(0, 24);
-  const key = hex.match(/.{4}/g).join('-');
+  // a version-4 UUID has 32 hex digits, 30 of them random (digit 13 is the version, digit 17 the variant): use those
+  const h = Utilities.getUuid().replace(/-/g, '').toLowerCase();
+  const key = (h.slice(0, 12) + h.slice(13, 16) + h.slice(17)).slice(0, 24).match(/.{4}/g).join('-');
   PropertiesService.getScriptProperties().setProperty('SYNC_KEY', key);
   Logger.log('Sync key for the app (keep it private): ' + key);
   return key;
@@ -42,7 +43,7 @@ function doPost(e) {
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: false, error: 'bad request'}); }
   const key = syncKey_();
   if (!key) return out_({ok: false, error: 'no sync key yet: run newSyncKey in the script editor'});
-  if (!body || body.key !== key) return out_({ok: false, error: 'wrong sync key'});
+  if (!body || String(body.key || '').trim() !== key) return out_({ok: false, error: 'wrong sync key'});
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(25000)) return out_({ok: false, error: 'busy, try again'});
   try {

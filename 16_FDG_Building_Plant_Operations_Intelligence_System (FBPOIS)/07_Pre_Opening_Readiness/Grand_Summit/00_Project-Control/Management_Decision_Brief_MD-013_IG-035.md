@@ -44,13 +44,17 @@ Two items need management before the contractor pre-punchlist can be issued and 
 
 | Option | Effect |
 |---|---|
-| **Adopt (recommended)** | The kit is issued to the Main Contractor for acknowledgement. The app and checker already enforce E2, E3 and E10 and block deferral of category A |
+| **Adopt (recommended)** | The kit is issued to the Main Contractor for acknowledgement. The app and checker already enforce E2, E3 and E10, never allow category A to be deferred, and allow no deferral at all until MD-009 is decided (1.3) |
 | Adopt with changes | State the change below. The procedure, checklist library and checker are updated to match before issue |
 | Not adopt / defer | The contractor may request inspections on any area; the punch list will mix unfinished work with genuine defects; GS-WS01-CON-013 stays Not Started |
 
 ### 1.3 Interim rule until MD-007 and MD-009 are decided
 
-The deferral rule for B and C points to the residual-defect process (MD-009) and the release authority (MD-007). Neither is decided yet. **Until they are, no punch item of any category can be deferred.** Every item stays open until it is Verified Closed. This is what the checker already does: `Deferred – Approved` needs a deferral authority and reference, and none exists yet. It is the cautious default, and it needs no extra decision. It is stated here so nobody is surprised by it.
+The deferral rule for B and C points to the residual-defect process (MD-009) and the release authority (MD-007). Neither is decided yet. **Until they are, no punch item of any category can be deferred.** Every item stays open until it is Verified Closed. The tools enforce this:
+- **Checker:** it rejects any `Deferred – Approved` item while the Decision Log does not show MD-009 decided, with the decision and who made it recorded. It also rejects every deferral of category A.
+- **App:** it shows no Defer button until then. It says "No deferral until management decides MD-009" instead.
+
+This follows from GS-POM-005-A §6, which allows a deferral only under the residual-defect process. It is the cautious default, and it needs no extra decision. It is stated here so nobody is surprised by it.
 
 ### 1.4 Also asked of the same meeting (linked, not required for MD-013)
 

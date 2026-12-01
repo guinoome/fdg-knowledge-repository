@@ -19,7 +19,8 @@ PKG = REPO / "16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)" / "
 @pytest.fixture
 def pkg(tmp_path):
     dst = tmp_path / "pkg"
-    shutil.copytree(PKG, dst, ignore=shutil.ignore_patterns("*.md", "*.xlsx"))
+    # without a real room list, so sample-mode tests hold even after MD-012 lets Room_Inventory.csv into the package
+    shutil.copytree(PKG, dst, ignore=shutil.ignore_patterns("*.md", "*.xlsx", "Room_Inventory.csv"))
     return dst
 
 
@@ -394,13 +395,13 @@ def test_app_demo_guestrooms_use_room_and_bathroom_checks():
     assert fails.count("PPC-GRB-009") == 5  # a repeat failure for the dashboard to group
 
 
-def test_app_embeds_library_and_runs(tmp_path):
-    html = t.app_html(PKG)
+def test_app_embeds_library_and_runs(pkg, tmp_path):
+    html = t.app_html(pkg)
     assert html.startswith("<!doctype html>") and "__DATA__" not in html
-    lib = t.load(PKG)[t.PPC]
+    lib = t.load(pkg)[t.PPC]
     assert f'"{lib[-1]["check_id"]}"' in html  # every check embedded
     assert "SAMPLE-HPR-01" in html
-    frag = t.app_html(PKG, standalone=False)
+    frag = t.app_html(pkg, standalone=False)
     assert "<!doctype" not in frag
     try:
         from playwright.sync_api import sync_playwright
@@ -528,15 +529,96 @@ def test_rooms_cli_rows_skip_registered(pkg, tmp_path, capsys):
     assert t.main(["rooms", str(pkg), str(bad)]) == 1
 
 
-def test_app_built_from_inventory_has_no_sample_data(tmp_path):
+def test_app_built_from_inventory_has_no_sample_data(pkg, tmp_path):
     inv = rooms_file(tmp_path, GOOD_ROOMS)
-    html = t.app_html(PKG, rooms=inv)
+    html = t.app_html(pkg, rooms=inv)
     assert '"id": "GS-AREA-SAMPLE-' not in html and '"sample": []' in html  # no sample area in the embedded data
     assert '"inventory": {"name": "inv.csv", "rooms": 4, "floors": 2}' in html
     for rid in ("GS-AREA-L05-0501", "GS-AREA-L06-0601"):
         assert f'"{rid}"' in html
     bad = rooms_file(tmp_path, "0501,L05,K,King,,,,\n0501,L05,K,King,,,,\n", "bad.csv")
     with pytest.raises(ValueError, match="listed 2 times"):
-        t.app_html(PKG, rooms=bad)
-    assert t.main(["app", str(PKG), str(tmp_path / "x.html"), "--rooms", str(bad)]) == 1
-    assert '"id": "GS-AREA-SAMPLE-' in t.app_html(PKG)  # without a room list the preview keeps its marked sample floors
+        t.app_html(pkg, rooms=bad)
+    assert t.main(["app", str(pkg), str(tmp_path / "x.html"), "--rooms", str(bad)]) == 1
+    assert t.main(["app", str(pkg), str(tmp_path / "x.html"), "--rooms", str(tmp_path / "typo.csv")]) == 2
+    assert '"id": "GS-AREA-SAMPLE-' in t.app_html(pkg)  # without a room list the preview keeps its marked sample floors
+    # an inventory build carries the preview's room types so phones can drop their invented N/A lines
+    assert '"sampleRtypes": {"K": {"name": "Typical King"' in html
+
+
+def test_package_room_inventory_is_picked_up(pkg):
+    (pkg / t.ROOM_INVENTORY).write_text(ROOMS_HEAD + GOOD_ROOMS, encoding="utf-8")
+    html = t.app_html(pkg)
+    assert '"inventory": {"name": "Room_Inventory.csv", "rooms": 4' in html and '"id": "GS-AREA-SAMPLE-' not in html
+
+
+def test_embedded_text_cannot_break_out_of_the_script(pkg, tmp_path):
+    inv = rooms_file(tmp_path, "0501,L05,K,<!--<script></script>,A,No,,\n")
+    html = t.app_html(pkg, rooms=inv)
+    data = html.split("const DATA = ", 1)[1].split(";\n", 1)[0]
+    assert "<" not in data  # every '<' in the data is <
+    import json
+    assert json.loads(data)["demo"]["rtypes"]["K"]["name"] == "<!--<script></script>"
+
+
+def test_rooms_review_findings(tmp_path):
+    # self-connection, ids that collide once floor and room are joined with '-'
+    res = t.validate_rooms(t.read_rooms(rooms_file(tmp_path, "0501,L05,K,King,,,0501,\n5-01,L0,K,King,,,,\n01,L0-5,K,King,,,,\n")))
+    assert any("names the room itself" in e for e in res.errors)
+    assert any("GS-AREA-L0-5-01 would be the id of" in e for e in res.errors)
+    # a blank type name takes the name from the other rows everywhere, with a warning
+    rows = t.read_rooms(rooms_file(tmp_path, "0501,L05,K,Deluxe King,,,,\n0502,L05,K,,,,,\n", "names.csv"))
+    res = t.validate_rooms(rows)
+    assert res.errors == [] and any("1 row(s) have no room_type_name" in w for w in res.warnings)
+    assert t.rooms_summary(rows)["types"] == {"K Deluxe King": 2}
+    assert {r["area_description"] for r in t.room_register_rows(rows)[t.TURNOVER]} == {"Guestroom 0501 (Deluxe King)", "Guestroom 0502 (Deluxe King)"}
+    assert t._inventory_guestrooms(rows)[1] == {"K": {"name": "Deluxe King", "na": {}}}
+    # error rows point at the real line in the file even with blank separator rows
+    p = tmp_path / "gaps.csv"
+    p.write_text(ROOMS_HEAD + "0501,L05,K,King,,,,\n,,,,,,,\n0601,Level 6,K,King,,,,\n", encoding="utf-8")
+    assert any(e.startswith("row 4 (room 0601)") for e in t.validate_rooms(t.read_rooms(p)).errors)
+
+
+def test_rooms_unreadable_files_give_clear_errors(pkg, tmp_path, capsys):
+    p = tmp_path / "excel.csv"  # Excel 'CSV (Comma delimited)' on Windows: cp1252
+    p.write_bytes((ROOMS_HEAD + "0501,L05,K,Caf\xe9 King – sea view,,,,\n").encode("cp1252"))
+    rows = t.read_rooms(p)
+    assert rows[0]["room_type_name"] == "Café King – sea view"
+    for name, data, needle in (("old.xls", b"\xd0\xcf\x11\xe0", "old Excel format"), ("renamed.xlsx", b"room_no,floor\n", "not a readable .xlsx")):
+        q = tmp_path / name
+        q.write_bytes(data)
+        with pytest.raises(t.RoomListError, match=needle):
+            t.read_rooms(q)
+        assert t.main(["rooms", str(pkg), str(q)]) == 1
+        assert needle in capsys.readouterr().out
+
+
+def test_rooms_xlsx_zero_padded_format_and_number_warning(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["room_no", "floor", "room_type_code", "room_type_name", "opening_package", "accessible", "connecting_to"])
+    ws.append([501, "L05", "K", "King", None, None, 502])
+    ws.append([502, "L05", "K", "King", None, None, 501])
+    for row in ws.iter_rows(min_row=2):
+        row[0].number_format = row[6].number_format = "0000"
+    ws.append([601, "L06", "K", "King"])  # plain number cell: zeros may be lost
+    p = tmp_path / "fmt.xlsx"
+    wb.save(p)
+    rows = t.read_rooms(p)
+    assert [r["room_no"] for r in rows] == ["0501", "0502", "601"] and rows[0]["connecting_to"] == "0502"
+    res = t.validate_rooms(rows)
+    assert res.errors == [] and any("number cell in 1 row(s) (e.g. 601)" in w for w in res.warnings)
+
+
+def test_deferral_blocked_until_md009_decided(pkg):
+    e = ppl(pkg, pl={"category": "B – Functional", "status": "Deferred – Approved",
+                     "deferral_authority": "site PM", "deferral_reference": "verbal"})
+    assert any("until management decides the residual-defect process (MD-009)" in x for x in e)
+    assert not any(d["made"] for d in t.programme(pkg)["decisions"] if d["id"] == "MD-009")
+    edit(pkg, t.DECISIONS, "MD-009", status="Decided", decision="Residual-defect process adopted (test)",
+         decided_by="General Manager (test)", decision_date="2026-12-01")
+    e = ppl(pkg, pl={"category": "B – Functional", "status": "Deferred – Approved",
+                     "deferral_authority": "GM", "deferral_reference": "MD-009"})
+    assert not any("MD-009" in x for x in e)
+    assert any(d["made"] for d in t.programme(pkg)["decisions"] if d["id"] == "MD-009")

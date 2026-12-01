@@ -1,5 +1,21 @@
 # Grand Summit — Handover (Rev 2, 2026-12-01)
 
+**Rev 2.9 update (2026-12-01): live Google sync verified; review findings fixed.**
+
+**Live Google test.** On a TEST sheet in the owner's Google account the web app passed 13/13. The tabs read back through the Google Sheets API were formula-safe and had no extra tab. The real app synced from a browser, and Restore brought the data back with its photo. Evidence: [Live_Sync_Test_Evidence_2026-12-01.json](Live_Sync_Test_Evidence_2026-12-01.json).
+
+**Review findings.** An independent review of commit 2e7d104 confirmed 21 findings: 4 important, the rest minor, some duplicates. All are fixed and covered by tests:
+- Phones that used the preview no longer give real room types its invented "no connecting door" N/A lines.
+- A newer room list now moves existing rooms to its floor and room type, and a restore re-applies the list.
+- The live-test guard decides by content, not by a marker, and the app will not restore a live-test copy.
+- The script compares the key with stray spaces trimmed, and the key has 96 random bits.
+- The brief's no-deferral statement is now true. The checker and the app allow no deferral until MD-009 is decided.
+- Room lists: clear errors for unreadable files, Excel's Windows CSV is read, the real row number is shown, leading zeros are kept from '0000' cells, and the checks add ID collisions, a room connecting to itself, and one name per room type.
+
+Version 2 of the script was redeployed and passed 13/13 on Google, under the same URL. Tests: 79 passed, 3 skipped.
+
+**The TEST sheet and its deployment are still live**, and the test key was handled in this session. Archive the deployment, or run `newSyncKey` again, when they are no longer needed.
+
 **Rev 2.8 update (2026-12-01, local desktop session):** the four open items are now ready to close. The remaining steps belong to people, not code.
 
 | Open item | State now | What closes it |
@@ -7,7 +23,7 @@
 | MD-013 entry criteria + A/B/C categories | [Decision brief](../00_Project-Control/Management_Decision_Brief_MD-013_IG-035.md) with recommendation (adopt), interim no-deferral rule until MD-007/MD-009, sign-off block | Management signs; record in the Decision Log; issue kit to Main Contractor |
 | IG-035 heat pump arrangement | Same brief: REQ-053 information request ready to send, boundary at the outlet isolation valve proposed | Management directs and sets the due date; records arrive and are logged as SRC rows |
 | IG-002 room list | [Request + template](../05_Guestrooms-and-Facilities/Room_Inventory_Request.md); `por_tool.py rooms` checks it and drafts `GS-AREA-` / `GS-RM-` rows; `app --rooms` loads the real rooms (no sample data; phones keep their work) | Project Management sends the approved inventory. Keep it outside the public repo until MD-012 |
-| Live Google Sheets sync | Key generated in the script (`newSyncKey`, instant revocation). `gas_live_test.py` gives 13 checks against a real deployment. It is proven against a local server running the real script behind Google's redirect pattern; app sync and restore (with photo download) were verified in a browser against that server | Owner signs in to Google, deploys a TEST sheet ([guide](../03_Construction-and-Turnover/Pre-Punchlist/App/Backup_and_Google_Sheets_Sync_Guide.md) steps 1–4), runs the live test |
+| Live Google Sheets sync | **Done 2026-12-01 (Rev 2.9):** 13/13 on a real TEST deployment (versions 1 and 2), tabs checked, app sync and restore against Google | Owner repeats steps 1–5 of the [guide](../03_Construction-and-Turnover/Pre-Punchlist/App/Backup_and_Google_Sheets_Sync_Guide.md) on the production sheet |
 
 A search of the workstation's local folders found no Grand Summit room list or heat pump schedule. It turned up only unrelated files and a generic heat pump user manual with no model identified, so nothing was logged as a source. Tests: 67 passed, 3 skipped (LibreOffice and Python Playwright not installed on this PC).
 
@@ -35,7 +51,7 @@ A maintained pre-opening control system for Grand Summit, under FBPOIS `07_Pre_O
 ## Verification
 
 - `por_tool.py validate` on this package: PASS, 0 errors, 0 warnings ([QA_Report.md](QA_Report.md)).
-- `pytest tools/pre-opening-readiness`: 67 passed, 3 skipped (2026-12-01; skips need LibreOffice or Python Playwright). Rev 2.8 added room-inventory checks (duplicates, codes, names, connecting rooms, xlsx numbers, register rows that validate) and the live-sync harness against the protocol server. The first run (24 tests, 2026-11-30) included 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
+- `pytest tools/pre-opening-readiness`: 79 passed, 3 skipped (2026-12-01, Rev 2.9; skips need LibreOffice or Python Playwright). Rev 2.9 added regression tests for each confirmed review finding. Rev 2.8 added room-inventory checks (duplicates, codes, names, connecting rooms, xlsx numbers, register rows that validate) and the live-sync harness against the protocol server. The first run (24 tests, 2026-11-30) included 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
 - All wikilinks and relative links in the new documents resolve.
 - **Not verified:** any Grand Summit project fact. Only the brief was available.
 
@@ -62,5 +78,5 @@ Collect the Critical items in the Information Request List (construction schedul
 | Unresolved source | All project records (IG-029) |
 | UI scope | NO_UI_SCOPE (registers, documents, CLI tool; workbook is generated output) |
 | Security | No secrets, credentials, payment or customer personal data; one personal name from the brief is kept only inside the unmodified original brief |
-| Dispatch / independent review | Not used: single-session documentation work; cross-provider review not run |
+| Dispatch / independent review | Rev 2.9: 25-agent same-provider review workflow (finders + one skeptic per finding) on commit 2e7d104; 21 confirmed, all fixed. Cross-provider (Codex) review not run |
 | Avoidable question repeated | No |

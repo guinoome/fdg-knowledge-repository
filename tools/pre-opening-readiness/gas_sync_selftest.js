@@ -1,6 +1,6 @@
 // Runs the real google_sheets_sync.gs against in-memory stand-ins for SpreadsheetApp / DriveApp / etc.
 const fs = require('fs');
-function load(path, key) {
+function load(path, key, uuid) {
   const sheets = {}, props = {}; let fid = 0;
   const mkFolder = name => { const f = {name, id: 'F' + (++fid), files: [], folders: [],
     createFile(n, content, mime) { const blob = typeof n === 'object' ? n : {name: n, bytes: Buffer.from(content)}; const file = {getName: () => blob.name, getBlob: () => ({getDataAsString: () => blob.bytes.toString(), getBytes: () => blob.bytes}), setTrashed() { f.files = f.files.filter(x => x !== file); }}; f.files.push(file); return file; },
@@ -17,7 +17,7 @@ function load(path, key) {
     PropertiesService: {getScriptProperties: () => ({getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }})},
     LockService: {getScriptLock: () => ({tryLock: () => true, releaseLock() {}})},
     Utilities: {base64Decode: s => Buffer.from(s, 'base64'), base64Encode: b => Buffer.from(b).toString('base64'), newBlob: (bytes, mime, name) => ({name, bytes: Buffer.from(bytes)}),
-      getUuid: () => require('crypto').randomUUID()},
+      getUuid: uuid || (() => require('crypto').randomUUID())},
     Logger: {log: m => { logs.push(String(m)); }},
     ContentService: {createTextOutput: t => ({text: t, setMimeType() { return this; }}), MimeType: {JSON: 'json'}},
   };
@@ -76,5 +76,10 @@ if (require.main === module) {
   assert.equal(legacy.post(JSON.stringify({key: 'typed-key', kind: 'pull'})).error, 'wrong sync key');
   assert.equal(legacy.post(JSON.stringify({key: k3, kind: 'pull'})).ok, true);
   assert.equal(fresh.get().app, 'gs-prepunch-sync');
+  // a key pasted with stray spaces still works (the app and the live test trim it too)
+  assert.equal(freq({key: `  ${k2} `, kind: 'pull'}).ok, true);
+  // the key skips the UUID's fixed version (13th) and variant (17th) digits, so all 24 characters are random
+  const fixed = load(require('path').join(__dirname, 'google_sheets_sync.gs'), null, () => '01234567-89ab-4cde-8f01-23456789abcd');
+  assert.equal(fixed.newSyncKey(), '0123-4567-89ab-cdef-0123-4567');
   console.log('google_sheets_sync.gs self-test: PASS');
 }

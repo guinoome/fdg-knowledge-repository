@@ -2,9 +2,10 @@
 """Live contract test for a deployed google_sheets_sync.gs web app (Grand Summit pre-punchlist sync).
 
 Sends the same requests the app sends to the real Google endpoint and checks every answer:
-key handling, bad input, formula-safe tables, photos to Drive (no duplicates), latest-backup restore,
-photo download. It refuses to run against an endpoint that already holds real inspection data,
-so point it at a test sheet, or at a new deployment before the first real sync.
+key handling, bad input, state sync, photos to Drive (no duplicates), latest-backup restore,
+photo download. The tabs and the Drive folder are not visible to it: it lists what to confirm there.
+It refuses to run against an endpoint whose latest backup holds anything but live-test or sample data.
+Use a separate TEST sheet and deployment: after a run, the newest backup there is test data.
 
     python tools/pre-opening-readiness/gas_live_test.py --config <file outside the repository>
     python tools/pre-opening-readiness/gas_live_test.py --url <.../exec>     (key from GS_SYNC_KEY)
@@ -20,6 +21,7 @@ import base64
 import datetime as dt
 import json
 import os
+import re
 import secrets
 import sys
 import time
@@ -60,17 +62,22 @@ class Endpoint:
         return self.raw(json.dumps({**body, "key": self.key if key is None else key, "device": "live-test"}).encode("utf-8"))
 
 
+TEST_AREAS = ("GS-AREA-LT-", "GS-AREA-SAMPLE-")
+
+
 def holds_no_real_data(state) -> bool:
-    """True when the endpoint's latest backup is empty, a previous live test, or only the app's sample data."""
+    """True when the endpoint's latest backup is empty, or every area and punch item in it is live-test or sample
+    data. The content decides, not the `livetest` marker: a marker survives a restore onto a phone that then adds
+    real work, and the next sync would carry it on top of that work."""
     if state is None:
         return True
     if not isinstance(state, dict):
         return False
-    if state.get("livetest"):
-        return True
-    areas = state.get("areas") or {}
-    punch = state.get("punch") or []
-    return all(str(a).startswith("GS-AREA-SAMPLE-") for a in areas) and all(isinstance(p, dict) and p.get("sample") for p in punch)
+    areas, punch = state.get("areas") or {}, state.get("punch") or []
+    if not isinstance(areas, dict) or not isinstance(punch, list):
+        return False
+    return (all(str(a).startswith(TEST_AREAS) for a in areas)
+            and all(isinstance(p, dict) and (p.get("sample") is True or str(p.get("id", "")).startswith("PL-LT-")) for p in punch))
 
 
 def read_config(path: Path) -> tuple[str, str]:
@@ -78,7 +85,7 @@ def read_config(path: Path) -> tuple[str, str]:
     if p == REPO or REPO in p.parents:
         raise NotRun(f"config file is inside the repository ({p}); keep the URL and key outside it")
     vals = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in p.read_text(encoding="utf-8-sig").splitlines():  # PowerShell 5.1 writes a BOM
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
@@ -89,8 +96,16 @@ def read_config(path: Path) -> tuple[str, str]:
 
 
 def short(url: str) -> str:
-    head, sep, tail = url.partition("/macros/s/")
-    return f"{head}{sep}{tail[:6]}…/exec" if sep else url
+    """The URL with the deployment id cut to 6 characters and a Workspace domain hidden, for logs and evidence."""
+    url = re.sub(r"/a/macros/[^/]+/", "/a/macros/…/", url, count=1)
+    return re.sub(r"/s/([A-Za-z0-9_-]{6})[A-Za-z0-9_-]*", r"/s/\1…", url, count=1)
+
+
+def check_url(url: str) -> str:
+    url = url.strip()
+    if not (url.startswith("https://") or re.match(r"^http://(127\.0\.0\.1|localhost)[:/]", url)):  # local protocol mock only
+        raise NotRun("the URL must start with https:// - copy the whole Web app URL from Deploy > Manage deployments")
+    return url
 
 
 def run(ep: Endpoint, log=print) -> dict:
@@ -205,6 +220,7 @@ def main(argv=None) -> int:
             url, key = a.url or os.environ.get("GS_SYNC_URL", ""), os.environ.get("GS_SYNC_KEY", "")
             if not url or not key:
                 raise NotRun("give --config FILE, or --url/GS_SYNC_URL plus GS_SYNC_KEY")
+        url, key = check_url(url), key.strip()
         print(f"endpoint {short(url)}")
         result = run(Endpoint(url, key))
     except NotRun as e:
@@ -215,7 +231,8 @@ def main(argv=None) -> int:
         return 2
     print(f"\n{'LIVE TEST PASS' if result['passed'] == result['total'] else 'LIVE TEST FAIL'}: "
           f"{result['passed']}/{result['total']} checks, run {result['run_id']}")
-    print("Then confirm in Google:\n  - " + "\n  - ".join(result["verify_in_google"]))
+    print("These checks cover the web app's answers. The tabs and Drive folder are not visible to this test; "
+          "confirm in Google:\n  - " + "\n  - ".join(result["verify_in_google"]))
     if a.evidence:
         a.evidence.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0 if result["passed"] == result["total"] else 1

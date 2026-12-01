@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import io
 import re
 import sys
 from collections import Counter
@@ -90,6 +91,13 @@ PPC = "03_Construction-and-Turnover/Pre-Punchlist/Pre_Punchlist_Checklist_Librar
 SIR = "03_Construction-and-Turnover/Pre-Punchlist/Self_Inspection_Log.csv"
 RFPI = "03_Construction-and-Turnover/Pre-Punchlist/RFPI_Log.csv"
 PUNCH = "03_Construction-and-Turnover/Pre-Punchlist/Punchlist_Log.csv"
+DECISIONS = "00_Project-Control/Management_Decision_Log.csv"
+
+
+def decision_made(data: dict, decision_id: str) -> bool:
+    """A management decision counts once its log row is no longer Pending and records the decision and who made it."""
+    row = next((r for r in data.get(DECISIONS, []) if r.get("decision_id") == decision_id), None)
+    return bool(row and row.get("status", "") not in ("", "Pending") and row.get("decision") and row.get("decided_by"))
 
 # columns holding ;-separated references -> register they must resolve in
 LINKS = {
@@ -378,6 +386,8 @@ def _validate_pre_punchlist(data: dict, res: Result) -> None:
         if st == "Deferred – Approved":
             if r.get("category", "").startswith("A"):
                 res.err(f"punch:{pid}: category A (Safety/Critical) cannot be deferred")
+            if not decision_made(data, "MD-009"):  # GS-POM-005-A s6: B/C deferral only under the residual-defect process
+                res.err(f"punch:{pid}: no item can be deferred until management decides the residual-defect process (MD-009)")
             for c in ("deferral_authority", "deferral_reference"):
                 if not r.get(c):
                     res.err(f"punch:{pid}: Deferred – Approved requires {c}")
@@ -854,8 +864,8 @@ def programme(pkg: Path, today: dt.date | None = None) -> dict:
                   "who": x["request_owner"], "st": x["status"]} for x in g(GAPS)],
         "reqs": [{"id": x["request_id"], "p": x["priority"], "t": x["document_requested"], "from": x["requested_from"], "st": x["status"],
                   "gaps": x["linked_gap_ids"], "rcv": bool(x.get("date_received"))} for x in g("01_Source-Documents/Information_Request_List.csv")],
-        "decisions": [{"id": x["decision_id"], "t": x["decision_required"], "auth": x["required_authority"], "st": x["status"]}
-                      for x in g("00_Project-Control/Management_Decision_Log.csv")],
+        "decisions": [{"id": x["decision_id"], "t": x["decision_required"], "auth": x["required_authority"], "st": x["status"],
+                       "made": decision_made(data, x["decision_id"])} for x in g(DECISIONS)],
         "phases": phases, "miles": miles, "packages": pk,
         "risks": [{"id": x["risk_id"], "t": x["description"], "p": x["candidate_priority"], "st": x["status"], "who": x["owner"]} for x in g("07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv")],
         "util": [{"id": x["utility_id"], "t": x["service"], "st": x["status"]} for x in g("04_Engineering-and-Commissioning/Utility_Readiness_Register.csv")],
@@ -912,22 +922,68 @@ ROOM_INVENTORY = "05_Guestrooms-and-Facilities/Room_Inventory.csv"
 ROOM_PACKAGES = ["", "A", "B", "C", "F"]
 
 
+class RoomListError(ValueError):
+    """The room inventory file cannot be read; the message says why in plain words."""
+
+
+def _xlsx_cell(c) -> tuple[str, bool, bool]:
+    """(text, held a number, number lost possible leading zeros). Whole numbers lose '.0'; a zero-padded number
+    format such as '0000' is applied, so 501 shown as 0501 in Excel reads as '0501'."""
+    v = getattr(c, "value", None)
+    if v is None:
+        return "", False, False
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        if not float(v).is_integer():
+            return str(v), True, False
+        s, fmt = str(int(v)), getattr(c, "number_format", "") or ""
+        if re.fullmatch(r"0+", fmt):
+            return s.zfill(len(fmt)), True, False
+        return s, True, True
+    return str(v).strip(), False, False
+
+
 def read_rooms(path: Path) -> list[dict]:
     """Room inventory rows from .csv or .xlsx (first sheet, headers in row 1). Headers and values are trimmed;
-    room numbers, floors, codes and packages are upper-cased. Empty rows are skipped."""
-    if path.suffix.lower() in (".xlsx", ".xlsm"):
+    room numbers, floors, codes and packages are upper-cased. Empty rows are skipped. Each row keeps `_row`, its
+    line in the file, and `_num_room`, True when room_no came from a number cell that may have lost leading zeros.
+    Raises RoomListError when the file cannot be read."""
+    suffix = path.suffix.lower()
+    if suffix == ".xls":
+        raise RoomListError(f"{path.name}: old Excel format (.xls); save it as .xlsx or .csv")
+    raw = []
+    if suffix in (".xlsx", ".xlsm"):
+        from zipfile import BadZipFile
         from openpyxl import load_workbook
-        ws = load_workbook(path, read_only=True, data_only=True).worksheets[0]
-        cells = lambda v: "" if v is None else (str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)).strip()
-        grid = [[cells(v) for v in r] for r in ws.iter_rows(values_only=True)]
-        grid = [r for r in grid if any(r)]
-        raw = [dict(zip(grid[0], r)) for r in grid[1:]] if grid else []
+        try:
+            ws = load_workbook(path, read_only=True, data_only=True).worksheets[0]
+            grid = [(n, [_xlsx_cell(c) for c in r]) for n, r in enumerate(ws.iter_rows(), start=1)]
+        except (BadZipFile, KeyError, OSError, ValueError) as e:  # a renamed CSV, a damaged or locked file
+            raise RoomListError(f"{path.name}: not a readable .xlsx workbook ({type(e).__name__})") from e
+        grid = [(n, cells) for n, cells in grid if any(t for t, _, _ in cells)]
+        if grid:
+            head = [t for t, _, _ in grid[0][1]]
+            for n, cells in grid[1:]:
+                d = {h: t for h, (t, _, _) in zip(head, cells)}
+                d["_row"], d["_lossy"] = n, [h for h, (_, _, lossy) in zip(head, cells) if lossy]
+                raw.append(d)
     else:
-        with path.open(newline="", encoding="utf-8-sig") as f:
-            raw = list(csv.DictReader(f))
+        for enc in ("utf-8-sig", "cp1252"):  # Excel's "CSV (Comma delimited)" on Windows writes cp1252
+            try:
+                text = path.read_text(encoding=enc)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            raise RoomListError(f"{path.name}: text encoding not recognised; save it as CSV UTF-8 or .xlsx")
+        reader = csv.DictReader(io.StringIO(text, newline=""))
+        for d in reader:
+            d = dict(d)
+            d["_row"], d["_lossy"] = reader.line_num, []
+            raw.append(d)
     rows = []
     for r in raw:
-        row = {(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items() if k}
+        line, lossy = r.pop("_row"), {(h or "").strip().lower().replace(" ", "_") for h in r.pop("_lossy")}
+        row = {(k or "").strip().lower().replace(" ", "_"): (v.strip() if isinstance(v, str) else "") for k, v in r.items() if k}
         if not any(row.values()):
             continue
         for c in ("room_no", "floor", "room_type_code", "opening_package", "connecting_to"):
@@ -936,8 +992,18 @@ def read_rooms(path: Path) -> list[dict]:
         if "accessible" in row:
             acc = row["accessible"].capitalize()
             row["accessible"] = {"Y": "Yes", "N": "No"}.get(acc, acc)
+        row["_row"], row["_num_room"] = line, "room_no" in lossy
         rows.append(row)
     return rows
+
+
+def room_type_names(rows: list[dict]) -> dict[str, str]:
+    """One name per room type code: the name given on any row of that code, else the code itself."""
+    out: dict[str, str] = {}
+    for r in rows:
+        if r.get("room_type_name") and r["room_type_code"] not in out:
+            out[r["room_type_code"]] = r["room_type_name"]
+    return {r["room_type_code"]: out.get(r["room_type_code"], r["room_type_code"]) for r in rows}
 
 
 def validate_rooms(rows: list[dict]) -> Result:
@@ -954,9 +1020,20 @@ def validate_rooms(rows: list[dict]) -> Result:
     for n, k in seen.items():
         if k > 1:
             res.err(f"room {n!r} listed {k} times (if towers repeat numbers, prefix them, e.g. T1-0501)")
+    by_id: dict[str, list] = {}
+    for r in rows:
+        by_id.setdefault(room_area_id(r), []).append(r)
+    for aid, rs in by_id.items():
+        if len({(r["floor"], r["room_no"]) for r in rs}) > 1:  # different rows, same id once '-' joins them
+            res.err(f"{aid} would be the id of " + " and of ".join(f"floor {r['floor']} room {r['room_no']}" for r in rs)
+                    + "; change a floor or room code so each room gets its own id")
+    lossy = [r for r in rows if r.get("_num_room")]
+    if lossy:
+        res.warn(f"room_no was a number cell in {len(lossy)} row(s) (e.g. {lossy[0]['room_no']}): Excel drops leading zeros "
+                 "there. If door signs read 0501, format the column as Text and send the list again")
     names: dict[str, set] = {}
     for i, r in enumerate(rows, start=2):
-        where = f"row {i} (room {r['room_no'] or '?'})"
+        where = f"row {r.get('_row', i)} (room {r['room_no'] or '?'})"
         if not re.match(r"^[A-Z0-9][A-Z0-9-]{0,11}$", r["room_no"]):
             res.err(f"{where}: room_no {r['room_no']!r} must be 1-12 letters, digits or '-'")
         if not re.match(r"^[A-Z0-9][A-Z0-9-]{0,5}$", r["floor"]):
@@ -968,7 +1045,9 @@ def validate_rooms(rows: list[dict]) -> Result:
         if r.get("accessible", "") not in ("", "Yes", "No"):
             res.err(f"{where}: accessible {r['accessible']!r} must be Yes, No or blank")
         con = r.get("connecting_to", "")
-        if con and con not in seen:
+        if con and con == r["room_no"]:
+            res.err(f"{where}: connecting_to names the room itself")
+        elif con and con not in seen:
             res.err(f"{where}: connecting_to {con!r} is not a room in the list")
         elif con and next((x.get("connecting_to") for x in rows if x["room_no"] == con), "") != r["room_no"]:
             res.warn(f"{where}: connects to {con} but {con} does not list {r['room_no']} back")
@@ -979,6 +1058,9 @@ def validate_rooms(rows: list[dict]) -> Result:
             res.err(f"room type {code!r} has different names: {sorted(named)}")
         elif not named:
             res.warn(f"room type {code!r} has no room_type_name; the code is shown instead")
+        elif "" in ns:
+            blank = sum(1 for r in rows if r["room_type_code"] == code and not r.get("room_type_name"))
+            res.warn(f"room type {code!r}: {blank} row(s) have no room_type_name; {next(iter(named))!r} from the other rows is used")
     return res
 
 
@@ -986,7 +1068,7 @@ def rooms_summary(rows: list[dict]) -> dict:
     """The facts IG-002 asks for, counted from the list (nothing estimated)."""
     floors = Counter(r["floor"] for r in rows)
     types = Counter(r["room_type_code"] for r in rows)
-    tname = {r["room_type_code"]: r.get("room_type_name") or r["room_type_code"] for r in rows}
+    tname = room_type_names(rows)
     return {"rooms": len(rows), "floors": dict(sorted(floors.items())),
             "types": {f"{c} {tname[c]}": n for c, n in sorted(types.items())},
             "accessible": sum(r.get("accessible") == "Yes" for r in rows),
@@ -1002,7 +1084,8 @@ def room_area_id(r: dict) -> str:
 
 def room_register_rows(rows: list[dict]) -> dict[str, list[dict]]:
     """Draft rows for the turnover and guestroom acceptance registers, statuses honest (nothing reported yet)."""
-    tname = lambda r: r.get("room_type_name") or r["room_type_code"]
+    names = room_type_names(rows)
+    tname = lambda r: names[r["room_type_code"]]
     pkg_ = lambda r: f"Package {r['opening_package']}" if r.get("opening_package") else "To Be Confirmed"
     turnover = [{"area_id": room_area_id(r), "building": "Grand Summit", "floor_zone": r["floor"],
                  "area_description": f"Guestroom {r['room_no']} ({tname(r)})", "completion_status": "Not Provided",
@@ -1018,9 +1101,7 @@ def room_register_rows(rows: list[dict]) -> dict[str, list[dict]]:
 
 
 def _inventory_guestrooms(rows: list[dict]):
-    rtypes = {}
-    for r in rows:
-        rtypes.setdefault(r["room_type_code"], {"name": r.get("room_type_name") or r["room_type_code"], "na": {}})
+    rtypes = {code: {"name": name, "na": {}} for code, name in room_type_names(rows).items()}
     rooms = [{"id": room_area_id(r), "type": "GR", "rt": r["room_type_code"], "floor": r["floor"], "inspector": "",
               "res": {}, "remarks": []} for r in sorted(rows, key=lambda x: (x["floor"], x["room_no"]))]
     return rooms, rtypes
@@ -1061,8 +1142,10 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
     res2[f"PPC-{default_area}-014"] = {"v": "Fail", "note": "T&P relief discharge not piped to drain (sample)"}
     if inv_rows:
         groom, rtypes = _inventory_guestrooms(inv_rows)
+        # the preview's invented room types, so a phone that used the preview drops their typical-N/A lines
         payload = {"prog": programme(pkg), "checks": checks, "sample": [], "defaultArea": default_area,
                    "inventory": {"name": rooms.name, "rooms": len(inv_rows), "floors": len({r["floor"] for r in inv_rows})},
+                   "sampleRtypes": _demo_guestrooms(checks)[1],
                    "demo": {"rtypes": rtypes, "rooms": groom, "areas": []}}
     else:
         groom, rtypes = _demo_guestrooms(checks)
@@ -1070,7 +1153,9 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
             {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
              "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
             {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
-    body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
+    # every '<' inside the embedded JSON becomes < (it only occurs inside strings), so no text from a register or
+    # room list ('</script>', '<!--') can end or alter the script block
+    body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
     if not standalone:
         return body
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
@@ -1098,7 +1183,8 @@ def qa_report(pkg: Path, res: Result) -> str:
               "- Package conditions cannot be Satisfied/Authorized without evidence and authority.",
               "- Pre-punchlist (GS-POM-005-A): no inspection request accepted without a signed self-inspection with zero fails "
               "and zero open hold points, complete documents and a reviewer; punch items need an inspected request; "
-              "Verified Closed needs an independent verifier, date and after photo; category A cannot be deferred.", ""]
+              "Verified Closed needs an independent verifier, date and after photo; category A cannot be deferred, "
+              "and nothing is deferred until the residual-defect process (MD-009) is decided.", ""]
     lines += ["## Errors", ""] + ([f"- {e}" for e in res.errors] or ["- none"])
     lines += ["", "## Warnings", ""] + ([f"- {w}" for w in res.warnings] or ["- none"])
     return "\n".join(lines) + "\n"
@@ -1139,6 +1225,9 @@ def main(argv=None) -> int:
             print(md)
         return 0
     if a.cmd == "app":
+        if a.rooms and not a.rooms.is_file():
+            print(f"no such file: {a.rooms}", file=sys.stderr)
+            return 2
         res = validate(pkg)
         if res.errors:
             print("refusing to build app: registers fail validation", file=sys.stderr)
@@ -1155,7 +1244,11 @@ def main(argv=None) -> int:
         if not a.inventory.is_file():
             print(f"no such file: {a.inventory}", file=sys.stderr)
             return 2
-        rows = read_rooms(a.inventory)
+        try:
+            rows = read_rooms(a.inventory)
+        except RoomListError as e:
+            print(f"ERROR {e}")
+            return 1
         res = validate_rooms(rows)
         for e in res.errors:
             print("ERROR", e)

@@ -29,13 +29,19 @@ Taken automatically every 10 minutes while you work, when you leave the app, and
 
 **Revoking access** (phone lost, someone leaves): run **newSyncKey** again. The old key stops working at once, with no redeploy. Enter the new key on the phones that should keep syncing.
 
-**Live test before first use** (optional, recommended): make a second sheet the same way, e.g. *… sync (TEST)*, and run the contract test against it from a laptop with the repository. Put the URL and key in a text file **outside** the repository, as two lines `URL=…` and `KEY=…`:
+**Live test before first use** (optional, recommended): make a second sheet the same way, e.g. *… sync (TEST)*, with its own deployment. Never use the real sheet for this: after a run, the newest backup there is test data. Run the contract test against the TEST sheet from a laptop with the repository. Put the URL and key in a text file **outside** the repository, as two lines `URL=…` and `KEY=…`:
 
 ```
 python tools/pre-opening-readiness/gas_live_test.py --config <path outside the repository>
 ```
 
-It sends the same requests the app sends and checks 13 answers: key handling, bad input, formula-safe tabs, photos to Drive without duplicates, restore of the latest backup, and photo download. It refuses to run against a sheet that already holds real inspection data. Then check the four items it lists in the sheet and Drive folder.
+It sends the same requests the app sends and checks the web app's 13 answers:
+- key handling and bad input;
+- state sync;
+- photos to Drive without duplicates;
+- restore of the latest backup, and photo download.
+
+It cannot see inside the sheet or the Drive folder, so confirm the four items it lists there by hand. Two of them matter most: formula-looking notes must show as text, and no extra tab may be created. The test refuses to run unless every area and punch item in the newest backup is live-test or sample data. The app likewise refuses to restore a copy that came from the live test.
 
 What appears in Google:
 
@@ -56,4 +62,9 @@ Verification so far:
 - **Protocol (2026-12-01):** `gas_mock_server.js` serves the real script the way Google serves a web app (302 redirect to a one-time URL, CORS header, preflight refused).
   - The live test passes 13/13 against it, refuses an endpoint holding real data, and never prints the key (`test_gas_live.py`).
   - In a browser, the app built from a room list synced through it (5 areas, 1 photo). After the phone was wiped and its photos deleted, Restore from Google brought back the state and downloaded the photo.
-- **Not yet done:** a run against a real Google account. Do the live test, or step 5 once on a test sheet, and check the tabs and Drive folder before relying on it.
+- **Real Google (2026-12-01):** on a TEST sheet set up with steps 1–4 in the owner's account:
+  - Deployment version 1 (commit 2e7d104) passed 13/13. The tabs were read back through the Google Sheets API: `=HYPERLINK("x")` and `@risky` are stored as text, there is no extra tab, and SyncLog has two live-test rows.
+  - The app, served locally, synced 5 rooms and 1 photo in 12 s. After a wipe and the loss of its photos, Restore from Google brought back the rooms and downloaded the photo.
+  - Version 2 (the review fixes) passed 13/13 with the same URL and no new permission prompt. It accepted a key pasted with spaces and refused a key one character off.
+  - The guard refused to test while the newest backup held room data. The app refused to restore the live test's copy, and a restore re-applied the room list.
+- **Still to do on the real sheet:** steps 1–5 on the owner's production sheet, and the 30-backup limit, which only the self-test checks.

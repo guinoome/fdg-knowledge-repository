@@ -1,0 +1,226 @@
+{
+  "what": "Live Google Apps Script test of tools/pre-opening-readiness/google_sheets_sync.gs on a TEST sheet ('Grand Summit pre-punchlist sync (TEST)') in the owner's Google account. No key or full URL recorded.",
+  "deployment_version_1": {
+    "code": "commit 2e7d104",
+    "contract_test": {
+      "run_id": "20261201131618315252",
+      "endpoint": "https://script.google.com/macros/s/AKfycb…/exec",
+      "when_utc": "2026-12-01T13:16:18+00:00",
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        {
+          "check": "web app answers GET (doGet)",
+          "ok": true,
+          "seconds": 1.6,
+          "detail": ""
+        },
+        {
+          "check": "malformed body refused",
+          "ok": true,
+          "seconds": 1.5,
+          "detail": ""
+        },
+        {
+          "check": "wrong key refused",
+          "ok": true,
+          "seconds": 1.6,
+          "detail": ""
+        },
+        {
+          "check": "unknown request refused",
+          "ok": true,
+          "seconds": 1.3,
+          "detail": ""
+        },
+        {
+          "check": "state without app data refused",
+          "ok": true,
+          "seconds": 1.4,
+          "detail": ""
+        },
+        {
+          "check": "state sync writes tabs and a Drive backup",
+          "ok": true,
+          "seconds": 10.2,
+          "detail": ""
+        },
+        {
+          "check": "photo upload: valid saved, bad id and PNG ignored",
+          "ok": true,
+          "seconds": 3.5,
+          "detail": ""
+        },
+        {
+          "check": "same photo not stored twice",
+          "ok": true,
+          "seconds": 2.3,
+          "detail": ""
+        },
+        {
+          "check": "photo listed on next sync",
+          "ok": true,
+          "seconds": 5.9,
+          "detail": ""
+        },
+        {
+          "check": "restore returns the latest backup exactly",
+          "ok": true,
+          "seconds": 2.3,
+          "detail": ""
+        },
+        {
+          "check": "photo download matches upload",
+          "ok": true,
+          "seconds": 3.8,
+          "detail": ""
+        },
+        {
+          "check": "path-like photo id refused",
+          "ok": true,
+          "seconds": 1.6,
+          "detail": ""
+        },
+        {
+          "check": "missing photo returns empty",
+          "ok": true,
+          "seconds": 2.1,
+          "detail": ""
+        }
+      ],
+      "verify_in_google": [
+        "Results tab: notes '=HYPERLINK(\"x\")' and '@risky' show as text, not formulas",
+        "no tab named NotATab was created",
+        "SyncLog: two new rows, device 'live-test', 1 area, 1 punch item",
+        "Drive folder 'Grand Summit pre-punchlist backups': two new backup-*.json files and photos/IMG-LT-20261201131618315252.jpg"
+      ]
+    }
+  },
+  "deployment_version_2": {
+    "code": "review fixes (this commit): trimmed key compare, 96-bit key",
+    "contract_test": {
+      "run_id": "2026120113262810e6ac",
+      "endpoint": "https://script.google.com/macros/s/AKfycb…/exec",
+      "when_utc": "2026-12-01T13:26:28+00:00",
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        {
+          "check": "web app answers GET (doGet)",
+          "ok": true,
+          "seconds": 1.4,
+          "detail": ""
+        },
+        {
+          "check": "malformed body refused",
+          "ok": true,
+          "seconds": 1.7,
+          "detail": ""
+        },
+        {
+          "check": "wrong key refused",
+          "ok": true,
+          "seconds": 1.5,
+          "detail": ""
+        },
+        {
+          "check": "unknown request refused",
+          "ok": true,
+          "seconds": 1.9,
+          "detail": ""
+        },
+        {
+          "check": "state without app data refused",
+          "ok": true,
+          "seconds": 1.3,
+          "detail": ""
+        },
+        {
+          "check": "state sync writes tabs and a Drive backup",
+          "ok": true,
+          "seconds": 7.1,
+          "detail": ""
+        },
+        {
+          "check": "photo upload: valid saved, bad id and PNG ignored",
+          "ok": true,
+          "seconds": 3.0,
+          "detail": ""
+        },
+        {
+          "check": "same photo not stored twice",
+          "ok": true,
+          "seconds": 2.1,
+          "detail": ""
+        },
+        {
+          "check": "photo listed on next sync",
+          "ok": true,
+          "seconds": 6.2,
+          "detail": ""
+        },
+        {
+          "check": "restore returns the latest backup exactly",
+          "ok": true,
+          "seconds": 2.1,
+          "detail": ""
+        },
+        {
+          "check": "photo download matches upload",
+          "ok": true,
+          "seconds": 2.4,
+          "detail": ""
+        },
+        {
+          "check": "path-like photo id refused",
+          "ok": true,
+          "seconds": 1.7,
+          "detail": ""
+        },
+        {
+          "check": "missing photo returns empty",
+          "ok": true,
+          "seconds": 2.2,
+          "detail": ""
+        }
+      ],
+      "verify_in_google": [
+        "Results tab: notes '=HYPERLINK(\"x\")' and '@risky' show as text, not formulas",
+        "no tab named NotATab was created",
+        "SyncLog: two new rows, device 'live-test', 1 area, 1 punch item",
+        "Drive folder 'Grand Summit pre-punchlist backups': two new backup-*.json files and photos/IMG-LT-2026120113262810e6ac.jpg"
+      ]
+    }
+  },
+  "sheet_checks_via_google_sheets_api": {
+    "after_run": "20261201131618315252",
+    "Results!D2": "=HYPERLINK(\"x\") stored as stringValue (text, not formula)",
+    "Results!D3": "@risky stored as stringValue",
+    "tabs": [
+      "Sheet1",
+      "Areas",
+      "Results",
+      "Punchlist",
+      "Remarks",
+      "RoomTypes",
+      "SyncLog"
+    ],
+    "no_NotATab": true,
+    "SyncLog_live_test_rows": 2
+  },
+  "app_in_browser_against_real_google": [
+    "inventory build (synthetic 5-room list) Sync now: 'Synced: 5 areas, 0 punch items, 1 new photos' in 12 s; Areas tab held the 5 rooms with room types; SyncLog row with the browser as device",
+    "after wipe and deleting the photo store: Restore from Google 'Restored ...: 5 areas, 1 photos downloaded' in 6 s",
+    "v2: key entered with spaces stored trimmed; Restore refused the live test's copy ('test data from the connection check'); restore of a copy without the room list re-applied it ('added 5 rooms')"
+  ],
+  "v2_key_handling": {
+    "key_with_spaces": "accepted",
+    "one_character_wrong": "wrong sync key"
+  },
+  "guard_on_real_google": "NOT RUN (exit 2) while the newest backup held room data from the app sync",
+  "not_verified_live": [
+    "30-backup retention (self-test only)",
+    "Drive folder listing (photo round trip only)",
+    "owner's production sheet"
+  ]
+}
