@@ -39,5 +39,6 @@ Domain System
 - [[12_FDG_Security_Intelligence_System/14_Integration/FSIS-1401 - FDG Knowledge Repository Security Integration|FSIS-1401 - FDG Knowledge Repository Security Integration]]
 - [[12_FDG_Security_Intelligence_System/14_Integration/FSIS-1402 - Work Package Security Contract|FSIS-1402 - Work Package Security Contract]]
 - [[12_FDG_Security_Intelligence_System/14_Integration/FSIS-1403 - AI CCTV Camera Integration and Local Surveillance Architecture|FSIS-1403 - AI CCTV Camera Integration and Local Surveillance Architecture]]
+- [[12_FDG_Security_Intelligence_System/14_Integration/FSIS-1404 - Eagle Lens AI CCTV and Industrial Safety Vendor Extraction 2026-12-02|FSIS-1404 - Eagle Lens AI CCTV and Industrial Safety Vendor Extraction]] — commercial AI-CCTV vendor reference and diligence checklist (2026-12-02)
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[12_FDG_Security_Intelligence_System/README|README]] → this document
