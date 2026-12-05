@@ -226,6 +226,7 @@ Register: [Master_Risk_and_Issue_Register.csv](../07_Compliance-and-Risk/Master_
 | MD-010 | Escalation route | Blocker resolution |
 | MD-011 | Approve status/evidence/risk definitions | Register validity |
 | MD-012 | Record confidentiality and storage | Founder decision 2026-11-30: package published to the FDG repository. Formal management position still to be recorded |
+| MD-013 | Adopt pre-punchlist entry criteria E1–E10 and punch categories A/B/C (added Rev 1.1, 2026-12-05; raised in Rev 2) | Issuing GS-POM-005-A; deferral rules (with MD-009). Brief for management: `00_Project-Control/Management_Decision_Brief_MD-013_IG-035.md` |
 
 ---
 
@@ -255,6 +256,9 @@ The program succeeds when: scope and date are confirmed; all facilities and syst
 | GS-POM-014 | Information Gap Register + Baseline Summary | `02_Baseline-and-Gaps/` |
 | GS-POM-015 | Management Decision Log | `00_Project-Control/` |
 | GS-POM-016 | Operational Handover Register + Final Handover Checklist; Post-Opening Deficiency Register | `09_Phased-Opening-and-Handover/` |
+| GS-POM-005-A | Contractor Pre-Punchlist Self-Inspection kit: procedure, 203-check library, logs, field app (added Rev 1.1, 2026-12-05; issued in Rev 2) | `03_Construction-and-Turnover/Pre-Punchlist/` |
+
+**Rev 1.1 note (2026-12-05):** §10 and §12 now list MD-013 and GS-POM-005-A, which were added after Rev 1 was issued. Gap IG-035 (heat pump arrangement) and request REQ-053 were added in Rev 2.1. Nothing else in Rev 1 changes.
 
 ## Revision history
 

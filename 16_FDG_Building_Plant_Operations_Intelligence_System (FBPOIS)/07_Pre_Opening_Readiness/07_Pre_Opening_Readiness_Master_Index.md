@@ -14,4 +14,4 @@ FBPOIS branch for getting a facility, or a phase of it, from construction to an 
 
 | Instance | Status | Start here |
 |---|---|---|
-| Grand Summit Hotel (NUSTAR Resort and Casino) | Rev 0 baseline, 2026-11-30 — awaiting project records and management decisions | [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/Grand_Summit/README|Grand Summit package README]] |
+| Grand Summit Hotel (NUSTAR Resort and Casino) | Rev 0 baseline 2026-11-30 · **Rev 2.9, 2026-12-01**: Rev 1 master plan, pre-punchlist kit and app, live-verified Google sync. Awaiting project records and management decisions (MD-001…MD-013) | [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/Grand_Summit/README|Grand Summit package README]] |

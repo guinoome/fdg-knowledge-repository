@@ -48,6 +48,7 @@ Putting pre-opening items into FWIS concerns or FMIS work orders would mix "not 
 |---|---|
 | Philippine permit/obligation catalogue (sanitary, water, STP discharge, PCO, hazardous waste) | [[13_FDG_Legal_Intelligence_System/15_Regulatory_Compliance_Intelligence_Module/FLIS-RCIM-1504 - Philippine Permit and Obligation Catalog|FRCIM catalogue]] — candidate references only; applicability is confirmed by project Compliance |
 | Commissioning / return-to-service semantics | [[08_FEIS_Engineering_Intelligence_Systems/06_Maintenance_and_Reliability_Intelligence/00_Maintenance_and_Reliability_Intelligence_Master_Index|FEIS Maintenance & Reliability]] |
+| Project-to-maintenance handover gate: maintenance-ready outcomes, turnover completeness matrix, punch classes (added 2026-12-05) | [[08_FEIS_Engineering_Intelligence_Systems/06_Maintenance_and_Reliability_Intelligence/FEIS-MNT-0002 - Asset Maintenance Readiness and Project Handover Standard|FEIS-MNT-0002]] (Proposed Engineering Standard). The POR crosswalk to it is a proposal: see the Grand Summit Engineering Operational Readiness Checklist |
 | Property / building / floor / room hierarchy and naming | [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/03_Sharing_Data_Platform/FBPOIS-SDP-0003 - Organization & Property Hierarchy|FBPOIS-SDP-0003]], [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/03_Sharing_Data_Platform/FBPOIS-SDP-0004 - Data Governance Standards|SDP-0004]] |
 | Project execution and acceptance governance | FPJIS |
 
@@ -66,6 +67,13 @@ At each package release, accepted items transfer once, with their evidence:
 
 The Operational Handover Register (per instance) records each transfer, the receiving party and any open condition. Asset numbering should follow the operations convention so nothing is re-tagged (gap item in the Grand Summit instance: IG-032).
 
+### Receiving-side status — 2026-12-05 (no handover can run yet)
+
+Recorded from the FBPOIS open-items map. None of these is resolved here; owners and decisions are in FBPOIS-GAP-0001.
+- **Room status target:** the table above hands an accepted room over as "available". FWIS-SPEC-0009's statuses (Normal, Inspection Required, …, Released, OOO, OOS) have no "available"; that word is only a dashboard count. Main has no SPEC-0009 module and no room registry. Which state an accepted room takes, and who owns the room registry, is a decision for the FWIS spec owner and the founder (GAP-0001 FWIS-16), aligned with SDP-0003 identifiers and IG-032.
+- **Residual defects and package restrictions:** FWIS has no intake for POR rows. There is no import, no source-reference field on concerns, and no record type for area- or system-level restrictions. Building one needs an authorized work package, and MD-009 must be decided (GAP-0001 FWIS-17).
+- **FMIS work orders:** on main, an FMIS work order or PM can still reach a terminal state with no actor (Issue #11 I11-F02; PR #18 is an unmerged draft; FBPOIS-ROLE-0004 is Draft). Until FMIS closure authority is approved, a "closed" FMIS work order is not acceptable evidence for any POR item (GAP-0001 POR-07).
+
 ## 6. Reuse
 
 POR is written once and instantiated per property or project. An instance is a folder of CSV registers plus Markdown control documents, validated by `tools/pre-opening-readiness/por_tool.py`. The Grand Summit Hotel is the first instance.
@@ -75,3 +83,5 @@ Implementation choice (2026-11-30): **CSV registers are canonical** (diffable in
 ## 7. Status
 
 Architecture and first instance created 2026-11-30 from GS-POM-001 Rev 0. No project records other than the brief have been supplied, so every project fact in the instance is reported information, assumption or open question. Management review of definitions (Grand Summit MD-011) and record confidentiality (MD-012) remain open.
+
+**2026-12-05:** the Grand Summit instance is at Rev 2.9. The tooling and the Google sync are verified, and project records are still awaited; see its Handover. What POR still lacks is recorded in FBPOIS-GAP-0001 (strand "Pre-Opening Readiness"): a reusable instance scaffold, validator gaps, a route from the field app into the CSV logs, and the receiving side in FWIS and FMIS.

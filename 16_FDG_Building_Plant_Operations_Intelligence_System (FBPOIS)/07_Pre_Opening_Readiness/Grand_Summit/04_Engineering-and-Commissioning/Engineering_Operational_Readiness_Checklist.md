@@ -18,3 +18,36 @@ Engineering must be able to operate and maintain the property safely from the fi
 | 12 | BMS alarms routed to a staffed point | Alarm test record (IST-BM-01) | ITB-005 |
 
 **Priority competency topics:** chiller plant · cooling towers and pumps · generators and electrical distribution · boilers/calorifiers and hot water · domestic water and treatment · fire protection · elevators · BMS · STP · other critical equipment (rows TR-ENG-01..10 in the [Manpower and Training Matrix](../06_Hotel-Operations/Manpower_and_Training_Matrix.csv)).
+
+**Note on item 5 (2026-12-05):** on FMIS main, a work order or PM can still be closed with no actor recorded (Issue #11 I11-F02). PR #18 is an unmerged draft, and the approval matrix FBPOIS-ROLE-0004 is Draft. Until FMIS closure authority is approved, a "test work order raised and closed" cannot count as evidence for this item.
+
+## Crosswalk to FEIS-MNT-0002 — Proposal (2026-12-05)
+
+[[08_FEIS_Engineering_Intelligence_Systems/06_Maintenance_and_Reliability_Intelligence/FEIS-MNT-0002 - Asset Maintenance Readiness and Project Handover Standard|FEIS-MNT-0002]] is FDG's project-to-maintenance handover gate (status: Proposed Engineering Standard). The two tables below show where this checklist and the POR registers would feed it. They are **a proposal**: they add no criteria and become binding only when FEIS accepts MNT-0002 and management decides MD-011 and MD-013.
+
+**MNT-0002 §7 Turnover Completeness Matrix → where POR holds the evidence**
+
+| MNT-0002 column | POR source |
+|---|---|
+| Asset, Criticality | Item 2–3 (ENG-002, ENG-003); asset level needs IG-009 and IG-032 (the MEPF System Register is system level) |
+| Asset Master | Item 2 asset register |
+| PM Strategy, Job Plans | Item 4 (ENG-004) |
+| Spares | Item 7 (ENG-006) |
+| Manuals, As-Builts, Warranty | Item 6 (ENG-005, CON-008); Document Submission Checklist |
+| LOTO | Item 9 isolation procedures (ENG-008) |
+| Training | Item 10 (HRT-003) |
+| Baseline | MEPF Commissioning Register test records and setpoints |
+| Compliance | Regulatory Compliance Register |
+| FMIS Loaded | Operational Handover Register (receiving side not yet available; see POR-0000 §5) |
+| Open Items | Punchlist Log; Post-Opening Deficiency Register |
+| Readiness, Owner, Approver | MRR status, responsible party and approver for the items above |
+
+**Punch categories (GS-POM-005-A, proposal under MD-013) → MNT-0002 §9 classes**
+
+| POR category | MNT-0002 §9 class |
+|---|---|
+| A – Safety/Critical | Critical Blocker; also Maintenance Blocker where it prevents safe maintenance |
+| B – Functional | Maintenance Blocker or Operational Limitation, depending on impact |
+| C – Cosmetic/Finishing | Cosmetic / Non-Maintenance |
+| A missing document from the Document Submission Checklist | Documentation Gap |
+| B/C item deferred under MD-009 (none possible until MD-009 is decided) | Deferred Approved Item |

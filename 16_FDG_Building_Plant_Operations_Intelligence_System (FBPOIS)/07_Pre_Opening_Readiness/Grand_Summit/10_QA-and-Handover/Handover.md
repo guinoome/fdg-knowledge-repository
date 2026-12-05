@@ -48,6 +48,13 @@ A maintained pre-opening control system for Grand Summit, under FBPOIS `07_Pre_O
 - Generated management dashboard (Markdown) and Excel workbook (dropdowns + live COUNTIF dashboard), both derived from the CSVs.
 - Reusable FBPOIS standards: POR-0000 (architecture, boundaries, FWIS/FMIS handover) and POR-0001 (data standard enforced by the checker).
 
+**Current counts (2026-12-05, from the QA report; the Rev 0 figures above are kept as history):**
+- MRR 110 items and information gaps 35 (IG-035 added in Rev 2.1);
+- information requests 53 and decisions 13 (REQ-053, MD-013);
+- timeline 56 rows (6 windows + 50 activities);
+- pre-punchlist library 203 checks;
+- self-inspection, RFPI and punch logs: 0 rows each.
+
 ## Verification
 
 - `por_tool.py validate` on this package: PASS, 0 errors, 0 warnings ([QA_Report.md](QA_Report.md)).

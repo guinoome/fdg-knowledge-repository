@@ -41,7 +41,7 @@ GS-POM-001 §9.1 list — Not Started · In Progress · Pending Dependency · Fo
 
 ## 4. Workstreams
 
-`WS-01` … `WS-14` as defined in GS-POM-001 §5, plus **`PGM` (Program Governance)** — a documented extension for items that belong to no single workstream: coordinator appointment, release authority, decision log, risk method, package definition. ✔ every WS-01..WS-14 must have at least one item.
+`WS-01` … `WS-14` as defined in GS-POM-001 §5 (titles copied in Appendix A, so a second instance does not need the Grand Summit brief), plus **`PGM` (Program Governance)** — a documented extension for items that belong to no single workstream: coordinator appointment, release authority, decision log, risk method, package definition. ✔ every WS-01..WS-14 must have at least one item.
 
 ## 5. Dates
 
@@ -68,3 +68,25 @@ Each package has five condition rows (C1 safety/statutory, C2 technical, C3 cons
 ## 10. Dashboard metrics
 
 Computed only from the registers (`por_tool.py dashboard` / workbook formulas). Status bands are mutually exclusive: Accepted · Verified awaiting acceptance · Reported/for inspection · In progress · Blocked/rework/on hold · Not started · Unknown. Every percentage states its denominator; Not Applicable and Superseded are excluded only with a recorded rationale; unknown is never counted as done. No single "% ready" figure.
+
+## Appendix A — Workstream titles (added 2026-12-05)
+
+These titles are copied from the GS-POM-001 Rev 0 brief §5 headings (brief lines 241–761), so a second POR instance can read this standard without the Grand Summit brief. The statuses are already listed in §3. An instance may rename a workstream for its own scope only through its decision log. The standard itself stays proposed until it is approved (Grand Summit MD-011).
+
+| Code | Workstream |
+|---|---|
+| WS-01 | Construction Completion and Project Turnover |
+| WS-02 | Permanent Utilities and Infrastructure |
+| WS-03 | Mechanical, Electrical, Plumbing, and Fire Protection Systems |
+| WS-04 | Testing, Commissioning, and Integrated Systems Validation |
+| WS-05 | Fire and Life Safety Readiness |
+| WS-06 | Guestrooms, Bathrooms, and Hotel Facilities |
+| WS-07 | IT, Telecommunications, and Building Automation |
+| WS-08 | Hotel Departmental Operational Readiness |
+| WS-09 | Engineering Operations and Maintenance Readiness |
+| WS-10 | Manpower, Training, and Competency |
+| WS-11 | Statutory and Regulatory Compliance |
+| WS-12 | Procurement, Inventory, and Supplier Readiness |
+| WS-13 | Safety, Security, and Risk Management |
+| WS-14 | Pre-Opening Trials and Operational Validation |
+| PGM | Program Governance (POR extension, §4) |
