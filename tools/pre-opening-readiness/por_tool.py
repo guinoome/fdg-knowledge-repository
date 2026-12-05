@@ -15,6 +15,10 @@ This tool never edits them. It:
             [--rooms inventory.csv]   ... with the hotel's rooms instead of the sample floors
   rooms     <package> <inventory>     check a room inventory (.csv/.xlsx), print rooms per floor/type
             [--rows DIR]              and write draft turnover / guestroom acceptance register rows
+  init      <new> --from <package>    scaffold another project's package under its own code
+            --code XX --name NAME     (header-only registers + the generic checklist library)
+  import    <package> <backup.json>   turn a pre-punchlist app backup into draft self-inspection and
+            --out DIR                 punchlist log rows, photo files and notes (outside the repository)
 
 Standard library only, except `workbook` which needs openpyxl.
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = usage problem.
@@ -142,6 +146,11 @@ CONTROLLED = {
     SIR: {"status": SIR_STATUSES},
     RFPI: {"status": RFPI_STATUSES, "docs_complete": YES_NO, "access_confirmed": YES_NO},
     PUNCH: {"category": PL_CATEGORIES, "status": PL_STATUSES, "discipline": PPC_DISCIPLINES, "date_basis": DATE_BASIS},
+    # 2026-12-05 (FBPOIS-GAP-0001 POR-10): statuses the POR documents already define, now enforced
+    "09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv": {"status": ["Not Assessed", "Satisfied", "Authorized"]},
+    "03_Construction-and-Turnover/Construction_Turnover_Register.csv": {"status": STATUSES},
+    "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": {"status": STATUSES},
+    "06_Hotel-Operations/Manpower_and_Training_Matrix.csv": {"status": STATUSES},
 }
 DATE_COLS = {"planned_start", "target_date", "actual_completion_date", "required_by_date", "planned_finish",
              "expected_availability_date", "actual_availability_date", "date_issued", "raised_date",
@@ -158,7 +167,100 @@ def split_refs(value: str) -> list[str]:
     return [v.strip() for v in (value or "").split(";") if v.strip()]
 
 
+# ----------------------------------------------------------------- per-package project settings (POR-0000 §6 reuse)
+# A package may carry por_project.json. Without one it is the Grand Summit instance, so existing output is unchanged.
+PROJECT_FILE = "por_project.json"
+GS_PROJECT = {"code": "GS", "name": "Grand Summit", "risk_method_item": "GS-PGM-GOV-005",
+              "residual_defect_decision": "MD-009", "indicative_basis_label": "Indicative (SRC-001 s7.1)",
+              "room_turnover_mrr_item": "GS-WS01-CON-002", "room_acceptance_mrr_item": "GS-WS06-RMS-002"}
+PROJECT: dict = dict(GS_PROJECT)
+_PREFIXED = {  # registers whose IDs carry the project code
+    "02_Baseline-and-Gaps/Master_Readiness_Register.csv": r"-(PGM|WS(0[1-9]|1[0-4]))-[A-Z]{3,4}-\d{3}$",
+    "04_Engineering-and-Commissioning/MEPF_System_Register.csv": r"-SYS-[A-Z]{3,4}-\d{3}$",
+    "06_Hotel-Operations/Departmental_Readiness_Register.csv": r"-DEP-[A-Z]{2}-\d{2}$",
+    "03_Construction-and-Turnover/Construction_Turnover_Register.csv": r"-AREA-[A-Z0-9-]+$",
+    "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": r"-RM-[A-Z0-9-]+$",
+}
+
+
+def project_settings(code: str, name: str | None = None, **over) -> dict:
+    """Settings for a project code: Grand Summit's own values for GS, generic defaults otherwise."""
+    if not re.fullmatch(r"[A-Z]{2,4}", code or ""):
+        raise ValueError(f"project code {code!r} must be 2-4 capital letters")
+    base = dict(GS_PROJECT) if code == "GS" else {
+        "code": code, "name": name or code, "risk_method_item": f"{code}-PGM-GOV-005",
+        "residual_defect_decision": "MD-009", "indicative_basis_label": "Indicative",
+        "room_turnover_mrr_item": "", "room_acceptance_mrr_item": ""}
+    if name:
+        base["name"] = name
+    unknown = set(over) - set(base)
+    if unknown:
+        raise ValueError(f"unknown project setting(s): {', '.join(sorted(unknown))}")
+    base.update(over)
+    return base
+
+
+def configure(pkg: Path) -> dict:
+    """Load the package's settings (or Grand Summit's) and apply them to the ID patterns and controlled lists.
+    Called for every package read, so settings never leak from one package to the next."""
+    import json
+    p = Path(pkg) / PROJECT_FILE
+    if p.exists():
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        settings = project_settings(raw.pop("code", ""), raw.pop("name", None), **raw)
+    else:
+        settings = dict(GS_PROJECT)
+    PROJECT.clear()
+    PROJECT.update(settings)
+    for rel, tail in _PREFIXED.items():
+        REGISTERS[rel] = (REGISTERS[rel][0], rf"^{PROJECT['code']}{tail}")
+    DATE_BASIS[3] = PROJECT["indicative_basis_label"]  # same list object is referenced by CONTROLLED
+    return PROJECT
+
+
+ROOM_TEMPLATE = "05_Guestrooms-and-Facilities/Room_Inventory_Template.csv"
+
+
+def init_package(dest: Path, source: Path, code: str, name: str) -> list[str]:
+    """Scaffold a new POR instance from an existing package: every register with its header only, the generic
+    pre-punchlist checklist library (its links to the source's MRR items blanked, since those items do not exist
+    in the new instance), the room inventory template, and por_project.json. Nothing project-specific is copied."""
+    import json
+    settings = project_settings(code, name)
+    source, dest = Path(source), Path(dest)
+    if not source.is_dir():
+        raise FileNotFoundError(f"source package not found: {source}")
+    if dest.exists() and any(dest.iterdir()):
+        raise FileExistsError(f"{dest} is not empty")
+    written = []
+    for rel in list(REGISTERS) + [ROOM_TEMPLATE]:
+        src = source / rel
+        if not src.exists():
+            continue
+        with src.open(newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            rows = list(reader) if rel == PPC else []
+        if not header:
+            continue
+        out = dest / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(header)
+            link = header.index("mrr_item_id") if "mrr_item_id" in header else None
+            for r in rows:
+                if link is not None and link < len(r):
+                    r[link] = ""
+                w.writerow(r)
+        written.append(rel)
+    (dest / PROJECT_FILE).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    configure(dest)
+    return written
+
+
 def load(pkg: Path) -> dict[str, list[dict]]:
+    configure(pkg)
     data = {}
     for rel in REGISTERS:
         p = pkg / rel
@@ -301,18 +403,70 @@ def validate(pkg: Path) -> Result:
         if not seen_tl.get(n):
             tvisit(n, [])
     # risk ratings must follow an adopted method
-    method_ok = any(r["item_id"] == "GS-PGM-GOV-005" and r["status"] == "Accepted" for r in data.get(MRR, []))
+    method_item = PROJECT["risk_method_item"]
+    method_ok = any(r["item_id"] == method_item and r["status"] == "Accepted" for r in data.get(MRR, []))
     for k in data.get("07_Compliance-and-Risk/Master_Risk_and_Issue_Register.csv", []):
         if k.get("initial_rating") not in ("Unassessed", "") and not method_ok:
-            res.err(f"risk:{k['risk_id']}: rated {k['initial_rating']!r} before the risk method (GS-PGM-GOV-005) is Accepted")
+            res.err(f"risk:{k['risk_id']}: rated {k['initial_rating']!r} before the risk method ({method_item}) is Accepted")
     # package release: authorized rows need evidence and authority
     for p in data.get("09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv", []):
         if p.get("status") in ("Satisfied", "Authorized") and not (p.get("evidence_reference") and p.get("assessed_by")):
             res.err(f"release:{p['release_row_id']}: {p['status']} requires evidence_reference and assessed_by")
         if p.get("status") == "Authorized" and not (p.get("authorized_by") and p.get("authorization_date")):
             res.err(f"release:{p['release_row_id']}: Authorized requires authorized_by and authorization_date")
+    _validate_release_order(data, res)
+    _validate_specialist_registers(data, res)
     _validate_pre_punchlist(data, res)
     return res
+
+
+RELEASE = "09_Phased-Opening-and-Handover/Phased_Opening_Release_Register.csv"
+POD = "09_Phased-Opening-and-Handover/Post_Opening_Deficiency_Register.csv"
+
+
+def _validate_release_order(data: dict, res: Result) -> None:
+    """C5 management authorization only after C1-C4 are Satisfied for the same package
+    (Opening Authorization Checklist; GS-POM-001 Rev 1 §3). Added 2026-12-05 (POR-10)."""
+    by_pkg: dict[str, dict] = {}
+    for p in data.get(RELEASE, []):
+        by_pkg.setdefault(p.get("package", ""), {})[p.get("condition", "")] = p
+    for pkg_name, conds in by_pkg.items():
+        c5 = conds.get("C5")
+        if c5 and c5.get("status") == "Authorized":
+            short = [c for c in ("C1", "C2", "C3", "C4") if (conds.get(c) or {}).get("status") != "Satisfied"]
+            if short:
+                res.err(f"release:{c5['release_row_id']}: {pkg_name} authorized while {', '.join(short)} not Satisfied")
+
+
+def _validate_specialist_registers(data: dict, res: Result) -> None:
+    """Rules POR-0001 states for every register, not only the MRR (added 2026-12-05, POR-10):
+    acceptance claims need evidence, a post-opening deficiency needs the residual-defect process decided, and a
+    specialist register and the MRR item it supports should not disagree about acceptance (warning)."""
+    mrr_status = {r["item_id"]: r.get("status", "") for r in data.get(MRR, [])}
+    linked: dict[str, list] = {}
+    for rel, rows in data.items():
+        if rel == MRR or not rows or "status" not in rows[0]:
+            continue
+        idc = REGISTERS[rel][0]
+        for r in rows:
+            st = r.get("status", "")
+            if "evidence_reference" in r and st in NEEDS_EVIDENCE and not r.get("evidence_reference"):
+                res.err(f"{rel}:{r.get(idc, '?')}: status {st!r} requires evidence_reference")
+            for item in split_refs(r.get("mrr_item_id", "")):
+                linked.setdefault(item, []).append((rel, r.get(idc, "?"), st))
+                if st == "Accepted" and item in mrr_status and mrr_status[item] != "Accepted":
+                    res.warn(f"{rel}:{r.get(idc, '?')}: Accepted, but its MRR item {item} is {mrr_status[item]!r}")
+    for item, st in mrr_status.items():
+        if st == "Accepted":
+            open_rows = [f"{rid} ({s})" for rel, rid, s in linked.get(item, []) if s not in ("Accepted", "Not Applicable", "Superseded", "")
+                         and rel not in (SIR, RFPI, PUNCH, RELEASE)]
+            if open_rows:
+                res.warn(f"{MRR}:{item}: Accepted while linked register rows are not: {', '.join(open_rows[:5])}")
+    rdp = PROJECT["residual_defect_decision"]
+    if data.get(POD) and not decision_made(data, rdp):
+        for r in data[POD]:
+            res.err(f"{POD}:{r.get('deficiency_id', '?')}: a post-opening deficiency needs the residual-defect process "
+                    f"({rdp}) decided first")
 
 
 def _int(v):
@@ -386,8 +540,9 @@ def _validate_pre_punchlist(data: dict, res: Result) -> None:
         if st == "Deferred – Approved":
             if r.get("category", "").startswith("A"):
                 res.err(f"punch:{pid}: category A (Safety/Critical) cannot be deferred")
-            if not decision_made(data, "MD-009"):  # GS-POM-005-A s6: B/C deferral only under the residual-defect process
-                res.err(f"punch:{pid}: no item can be deferred until management decides the residual-defect process (MD-009)")
+            rdp = PROJECT["residual_defect_decision"]
+            if not decision_made(data, rdp):  # GS-POM-005-A s6: B/C deferral only under the residual-defect process
+                res.err(f"punch:{pid}: no item can be deferred until management decides the residual-defect process ({rdp})")
             for c in ("deferral_authority", "deferral_reference"):
                 if not r.get(c):
                     res.err(f"punch:{pid}: Deferred – Approved requires {c}")
@@ -458,7 +613,7 @@ def pct(n, d):
 def dashboard_md(pkg: Path, today: dt.date | None = None) -> str:
     m = metrics(pkg, today)
     a = m["applicable"]
-    out = [f"# Grand Summit — Management Readiness Dashboard (computed {m['as_of']})", "",
+    out = [f"# {PROJECT['name']} — Management Readiness Dashboard (computed {m['as_of']})", "",
            "> Generated by `tools/pre-opening-readiness/por_tool.py dashboard` from the CSV registers. Do not edit by hand.",
            "> **This dashboard does not authorize opening.** Percentages state their denominator. Unknown is never counted as done.", "",
            "## Headline", "",
@@ -556,7 +711,7 @@ def workbook(pkg: Path, out: Path) -> None:
         mh = next(csv.reader(f))
     col = {h: get_column_letter(i + 1) for i, h in enumerate(mh)}
     S = lambda c: f"'{mrr}'!${col[c]}$2:${col[c]}$5000"  # noqa: E731
-    dash["A1"] = "Grand Summit — Management Readiness Dashboard (live formulas from Master_Readiness)"
+    dash["A1"] = f"{PROJECT['name']} — Management Readiness Dashboard (live formulas from Master_Readiness)"
     dash["A1"].font = Font(bold=True, size=14)
     dash["A2"] = "Does not authorize opening. Each % shows its denominator. Unknown is never counted as done."
     dash.append([])
@@ -641,7 +796,7 @@ def kit(pkg: Path, out: Path) -> None:
     guide = wb.active
     guide.title = "How to use"
     lines = [
-        ("Grand Summit — Contractor Pre-Punchlist Kit (GS-POM-005-A Rev 0)", Font(bold=True, size=14)),
+        (f"{PROJECT['name']} — Contractor Pre-Punchlist Kit ({PROJECT['code']}-POM-005-A Rev 0)", Font(bold=True, size=14)),
         ("Complete this BEFORE asking the hotel for the initial punchlist inspection. Dates to follow.", bold),
         ("", None),
         ("1. SELF-INSPECT: fill the GEN sheet plus every area-type sheet that applies. Result = Pass / Fail / N/A. Blank counts as not done.", None),
@@ -697,7 +852,7 @@ def kit(pkg: Path, out: Path) -> None:
         sheet_list.append((code, rows[0]["area_type_description"], len(rows)))
         ws["A1"] = f"{code} — {rows[0]['area_type_description']}"
         ws["A1"].font = Font(bold=True, size=13)
-        ws["A2"] = "Area ID: GS-AREA-____________   Floor/zone: __________   Rooms: ______________________   SIR no.: SIR-____"
+        ws["A2"] = f"Area ID: {PROJECT['code']}-AREA-____________   Floor/zone: __________   Rooms: ______________________   SIR no.: SIR-____"
         ws["A3"] = f"Checklist {rows[0]['checklist_rev']} · Inspected by (QA/QC): ____________________   Date: ________   Signature: __________"
         first, last = 9, 8 + len(rows)
         R = lambda c: f"${c}${first}:${c}${last}"  # noqa: E731
@@ -743,7 +898,7 @@ def kit(pkg: Path, out: Path) -> None:
 
     cert = wb.create_sheet("Certificate")
     cert_rows = [["Contractor Self-Inspection Certificate (one per area)"], [],
-                 ["SIR number", "SIR-____"], ["Area ID", "GS-AREA-"], ["Building / floor / zone", ""], ["Rooms included", ""],
+                 ["SIR number", "SIR-____"], ["Area ID", f"{PROJECT['code']}-AREA-"], ["Building / floor / zone", ""], ["Rooms included", ""],
                  ["Checklists applied", "GEN + "], ["Checklist revision", "Rev 0"], ["Inspection date(s)", ""], [],
                  ["Checks applied (total)", ""], ["Pass", ""], ["Fail (must be 0)", ""], ["N/A (reason on sheet)", ""],
                  ["Open hold points (must be 0)", ""], ["Internal snags still open (list on RFPI)", ""], [],
@@ -756,7 +911,7 @@ def kit(pkg: Path, out: Path) -> None:
     cert.column_dimensions["A"].width, cert.column_dimensions["B"].width = 45, 60
 
     rf = wb.create_sheet("RFPI")
-    rf.append(["Request for Initial Punchlist Inspection — RFPI-____   Area: GS-AREA-________   SIR: SIR-____"])
+    rf.append([f"Request for Initial Punchlist Inspection — RFPI-____   Area: {PROJECT['code']}-AREA-________   SIR: SIR-____"])
     rf["A1"].font = Font(bold=True, size=13)
     rf.append([])
     header_row(rf, 3, ["#", "Entry criterion (all must be Yes)", "Yes / No", "Reference"])
@@ -908,7 +1063,7 @@ def _demo_guestrooms(checks):
             elif done or n <= 3:
                 upto = 40 if done else 18
                 res.update({c: {"v": "Pass"} for c in room[:upto] if c not in res})
-            out.append({"id": f"GS-AREA-SAMPLE-{num}", "type": "GR", "rt": rt, "floor": fl, "inspector": "Sample inspector",
+            out.append({"id": f"{PROJECT['code']}-AREA-SAMPLE-{num}", "type": "GR", "rt": rt, "floor": fl, "inspector": "Sample inspector",
                         "res": res, "remarks": []})
     return out, rtypes
 
@@ -1079,7 +1234,7 @@ def rooms_summary(rows: list[dict]) -> dict:
 
 
 def room_area_id(r: dict) -> str:
-    return f"GS-AREA-{r['floor']}-{r['room_no']}"
+    return f"{PROJECT['code']}-AREA-{r['floor']}-{r['room_no']}"
 
 
 def room_register_rows(rows: list[dict]) -> dict[str, list[dict]]:
@@ -1087,16 +1242,16 @@ def room_register_rows(rows: list[dict]) -> dict[str, list[dict]]:
     names = room_type_names(rows)
     tname = lambda r: names[r["room_type_code"]]
     pkg_ = lambda r: f"Package {r['opening_package']}" if r.get("opening_package") else "To Be Confirmed"
-    turnover = [{"area_id": room_area_id(r), "building": "Grand Summit", "floor_zone": r["floor"],
+    turnover = [{"area_id": room_area_id(r), "building": PROJECT["name"], "floor_zone": r["floor"],
                  "area_description": f"Guestroom {r['room_no']} ({tname(r)})", "completion_status": "Not Provided",
                  "concealed_works_inspected": "", "ceiling_closure_released": "", "leak_test_reference": "",
                  "defects_open": "", "turnover_certificate_reference": "", "turnover_date": "", "accepted_by": "",
-                 "status": "Not Started", "evidence_reference": "", "mrr_item_id": "GS-WS01-CON-002"} for r in rows]
-    acceptance = [{"room_area_id": f"GS-RM-{r['floor']}-{r['room_no']}", "floor": r["floor"], "zone": "",
+                 "status": "Not Started", "evidence_reference": "", "mrr_item_id": PROJECT["room_turnover_mrr_item"]} for r in rows]
+    acceptance = [{"room_area_id": f"{PROJECT['code']}-RM-{r['floor']}-{r['room_no']}", "floor": r["floor"], "zone": "",
                    "opening_package": pkg_(r), "construction_completion_status": "Not Provided", "mepf_test_status": "Not Provided",
                    "fire_life_safety_status": "Not Provided", "it_status": "Not Provided", "housekeeping_status": "Not Started",
                    "defect_list": "", "evidence_reference": "", "acceptance_owner": "", "release_decision": "",
-                   "status": "Not Started", "mrr_item_id": "GS-WS06-RMS-002"} for r in rows]
+                   "status": "Not Started", "mrr_item_id": PROJECT["room_acceptance_mrr_item"]} for r in rows]
     return {TURNOVER: turnover, "05_Guestrooms-and-Facilities/Guestroom_Acceptance_Register.csv": acceptance}
 
 
@@ -1111,6 +1266,7 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
     """Self-contained HTML checklist/punchlist app built from the checklist library (data embedded, works offline).
     With a room inventory (``rooms``, or ROOM_INVENTORY in the package) the app holds those rooms and no sample data."""
     import json
+    configure(pkg)  # project code and name before anything builds an ID
     rooms = rooms or (pkg / ROOM_INVENTORY if (pkg / ROOM_INVENTORY).exists() else None)
     inv_rows = None
     if rooms:
@@ -1150,12 +1306,17 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
     else:
         groom, rtypes = _demo_guestrooms(checks)
         payload = {"prog": programme(pkg), "checks": checks, "sample": sample, "defaultArea": default_area, "demo": {"rtypes": rtypes, "rooms": groom, "areas": [
-            {"id": f"GS-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
+            {"id": f"{PROJECT['code']}-AREA-SAMPLE-{default_area}1", "type": default_area, "inspector": "Sample inspector", "res": res,
              "remarks": [{"t": "sample", "text": "Room locked; key from Engineering store. Heat pump HP-03 isolated during inspection (sample remark).", "photos": []}]},
-            {"id": f"GS-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
+            {"id": f"{PROJECT['code']}-AREA-SAMPLE-{default_area}2", "type": default_area, "inspector": "Sample inspector", "res": res2, "remarks": []}]}}
     # every '<' inside the embedded JSON becomes < (it only occurs inside strings), so no text from a register or
     # room list ('</script>', '<!--') can end or alter the script block
-    body = APP_TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
+    template = APP_TEMPLATE.read_text(encoding="utf-8")
+    if PROJECT["code"] != "GS" or PROJECT["name"] != "Grand Summit":
+        # the template is written for the first instance; another package gets its own code and name
+        template = (template.replace("GS-AREA-", f"{PROJECT['code']}-AREA-").replace("GS-POM-", f"{PROJECT['code']}-POM-")
+                    .replace("Grand Summit", PROJECT["name"]))
+    body = template.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
     if not standalone:
         return body
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
@@ -1163,10 +1324,248 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
             + body.replace("</style>", "</style>\n</head><body>", 1) + "\n</body></html>\n")
 
 
+# ----------------------------------------------------------------- field data import (app backup -> draft log rows)
+APP_ID = "gs-prepunch"
+_PHOTO_ID = re.compile(r"^IMG-[a-z0-9]{1,40}$")
+_PHOTO_URL = re.compile(r"^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$")
+_PHOTO_EXT = {"jpeg": "jpg", "png": "png", "webp": "webp"}
+
+
+class BackupError(ValueError):
+    pass
+
+
+def read_backup(path: Path) -> dict:
+    """The app's backup file ("Save backup file", or a Drive backup from the Google sync): {app, v, saved, state[, photos]}.
+    The file comes from a phone, so nothing in it is trusted: shapes are checked here and every value again on use."""
+    import json
+    if path.suffix.lower() != ".json":
+        raise BackupError(f"{path.name}: give the app's backup file (.json); the spreadsheet export has no area types "
+                          "or photos, so it cannot be imported")
+    try:
+        j = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, ValueError) as e:
+        raise BackupError(f"{path.name}: not a JSON backup ({e})") from None
+    st = j.get("state") if isinstance(j, dict) else None
+    if (not isinstance(j, dict) or j.get("app") != APP_ID or not isinstance(st, dict) or not isinstance(st.get("areas"), dict)
+            or not isinstance(st.get("punch", []), list) or not isinstance(j.get("photos", {}), dict)):
+        raise BackupError(f"{path.name}: not a backup from the pre-punchlist app")
+    return j
+
+
+def _area_tally(area: dict, checks: list[dict]) -> dict:
+    """Python twin of the app's tally(): the checks that apply to the area and how they were answered."""
+    kinds = ["GRM", "GRB"] if area.get("type") == "GR" else [str(area.get("type", ""))]
+    app = [c for c in checks if c["area_type"] == "GEN" or c["area_type"] in kinds]
+    res = area.get("res") if isinstance(area.get("res"), dict) else {}
+    t = {"kinds": kinds, "total": len(app), "pass": 0, "fail": 0, "na": 0, "blank": 0, "holds": 0, "na_no_reason": 0,
+         "revs": sorted({c.get("checklist_rev", "") for c in app} - {""})}
+    for c in app:
+        r = res.get(c["check_id"])
+        r = r if isinstance(r, dict) else {}
+        v = r.get("v")
+        if v == "Pass":
+            t["pass"] += 1
+        elif v == "Fail":
+            t["fail"] += 1
+        elif v == "N/A":
+            t["na"] += 1
+            t["na_no_reason"] += not r.get("note")
+        else:
+            t["blank"] += 1
+        if c.get("hold_point") == "Yes" and v not in ("Pass", "N/A"):
+            t["holds"] += 1
+    return t
+
+
+def _next_ids(rows: list[dict], idc: str, prefix: str, width: int):
+    used = [int(m.group(1)) for r in rows if (m := re.fullmatch(rf"{prefix}-(\d+)", r.get(idc, "")))]
+    n = max(used, default=0)
+    while True:
+        n += 1
+        yield f"{prefix}-{n:0{width}d}"
+
+
+def _header(pkg: Path, rel: str) -> list[str]:
+    with (pkg / rel).open(newline="", encoding="utf-8-sig") as f:
+        return next(csv.reader(f))
+
+
+def _text(v) -> str:
+    return " ".join(str(v).split()) if isinstance(v, (str, int, float)) else ""
+
+
+def import_rows(pkg: Path, backup: dict, label: str):
+    """Map one app backup to draft rows for the Self-Inspection Log and the Punchlist Log.
+
+    Returns (rows per register, notes, photo files {relative path: bytes}). Nothing is invented: a value the phone
+    does not hold stays blank and the notes say so. Self-inspections are Draft (signing is the contractor QA/QC's act,
+    with evidence). No RFPI rows: the app shows whether the entry criteria are met but does not record a submission."""
+    import base64
+    data = load(pkg)
+    checks, st = data.get(PPC, []), backup["state"]
+    area_ok = re.compile(REGISTERS[TURNOVER][1])
+    registered = {r["area_id"] for r in data.get(TURNOVER, [])}
+    photos_in = backup.get("photos") or {}
+    notes: list[str] = []
+    files: dict[str, bytes] = {}
+
+    def photo_refs(ids, what: str) -> str:
+        out = []
+        for pid in ids if isinstance(ids, list) else []:
+            if not isinstance(pid, str) or not _PHOTO_ID.match(pid):
+                notes.append(f"{what}: photo id {str(pid)[:40]!r} is not one the app makes; left out")
+                continue
+            m = _PHOTO_URL.match(photos_in.get(pid, "") if isinstance(photos_in.get(pid), str) else "")
+            if not m:
+                notes.append(f"{what}: photo {pid} is not in this backup (a Drive backup keeps photos as separate files "
+                              "in its folder); the reference is kept")
+                out.append(f"photos/{pid}")
+                continue
+            try:
+                blob = base64.b64decode(m.group(2), validate=True)
+            except ValueError:
+                notes.append(f"{what}: photo {pid} is damaged; left out")
+                continue
+            name = f"photos/{pid}.{_PHOTO_EXT[m.group(1)]}"
+            files[name] = blob
+            out.append(name)
+        return ";".join(out)
+
+    sir_rows, sir_ids = [], _next_ids(data.get(SIR, []), "sir_id", "SIR", 3)
+    skipped = Counter()
+    for aid in sorted(st["areas"]):
+        area = st["areas"][aid]
+        if "-AREA-SAMPLE-" in aid:
+            skipped["sample areas"] += 1
+            continue
+        if not isinstance(area, dict) or not area_ok.match(aid):
+            notes.append(f"area {aid[:60]!r}: not a {PROJECT['code']}-AREA- id; left out")
+            continue
+        t = _area_tally(area, checks)
+        if t["pass"] + t["fail"] + t["na"] == 0:
+            skipped["areas not started"] += 1
+            continue
+        if t["blank"]:
+            notes.append(f"area {aid}: {t['blank']} of {t['total']} checks not done; a self-inspection record needs every check answered")
+            continue
+        if aid not in registered:
+            notes.append(f"area {aid}: not in the Construction Turnover Register (entry criterion E1); register it before adding its rows")
+        if t["na_no_reason"]:
+            notes.append(f"area {aid}: {t['na_no_reason']} N/A answers have no reason (entry criterion E2)")
+        inspector = _text(area.get("inspector"))
+        if not inspector:
+            notes.append(f"area {aid}: the app names no inspector")
+        sir_rows.append({"sir_id": next(sir_ids), "area_id": aid, "area_types": ";".join(["GEN"] + t["kinds"]),
+                         "checklist_rev": ";".join(t["revs"]), "items_total": t["total"], "items_pass": t["pass"],
+                         "items_fail": t["fail"], "items_na": t["na"], "open_hold_points": t["holds"],
+                         "inspected_by_contractor": inspector, "status": "Draft", "evidence_reference": label,
+                         "remarks": f"Imported from the pre-punchlist app ({label}); draft until the contractor's QA/QC signs it"})
+
+    pl_rows, pl_ids = [], _next_ids(data.get(PUNCH, []), "punch_id", "PL", 4)
+    for p in st.get("punch", []):
+        if not isinstance(p, dict):
+            continue
+        if p.get("sample"):
+            skipped["sample punch items"] += 1
+            continue
+        app_id, aid, status, cat = _text(p.get("id")), _text(p.get("area")), _text(p.get("status")), _text(p.get("cat"))
+        what = f"app punch item {app_id or '(no id)'}"
+        if not area_ok.match(aid) or "-AREA-SAMPLE-" in aid:
+            notes.append(f"{what}: area {aid[:60]!r} is not a site area; left out")
+            continue
+        if status not in PL_STATUSES or cat not in PL_CATEGORIES:
+            notes.append(f"{what}: status {status[:40]!r} or category {cat[:40]!r} is not on the controlled list; left out")
+            continue
+        closed = status == "Verified Closed"
+        pl_rows.append({"punch_id": next(pl_ids), "area_id": aid, "location_detail": _text(p.get("loc")),
+                        "discipline": _text(p.get("d")), "check_ref": _text(p.get("ref")), "description": _text(p.get("desc")),
+                        "category": cat, "photo_before": photo_refs(p.get("photos"), what),
+                        "responsible_trade": _text(p.get("trade")), "date_basis": "Not Set",
+                        "rectified_by": _text(p.get("rb")), "verified_by": _text(p.get("vb")) if closed else "",
+                        "photo_after": photo_refs(p.get("after"), what), "status": status,
+                        "deferral_authority": _text(p.get("da")) if status == "Deferred – Approved" else "",
+                        "remarks": f"Imported from the pre-punchlist app ({label}); app id {app_id}"
+                                   + (f"; same issue as group {_text(p.get('group'))}" if p.get("group") else "")})
+    if pl_rows:
+        notes.append("punch items: fill rfpi_ref (the inspected request they were raised against), raised_by and raised_date; "
+                     "rectified and verified items also need their dates. The app does not record these.")
+    notes += [f"skipped {n} {k}" for k, n in skipped.items()]
+    rows = {}
+    for rel, new in ((SIR, sir_rows), (PUNCH, pl_rows)):
+        cols = _header(pkg, rel)
+        rows[rel] = [{c: r.get(c, "") for c in cols} for r in new]
+    return rows, notes, files
+
+
+def check_drafts(pkg: Path, rows: dict[str, list[dict]]) -> list[str]:
+    """What the checker would say if the drafts were appended to the logs as they are (on a copy; the package is untouched)."""
+    import shutil
+    import tempfile
+    ids = {str(r[REGISTERS[rel][0]]) for rel, new in rows.items() for r in new}
+    if not ids:
+        return []
+    with tempfile.TemporaryDirectory() as tmp:
+        cp = Path(tmp) / "pkg"
+        shutil.copytree(pkg, cp, ignore=shutil.ignore_patterns("*.md", "*.xlsx", "*.html", "*.pdf"))
+        for rel, new in rows.items():
+            if new:
+                if not (cp / rel).read_bytes().endswith(b"\n"):
+                    with (cp / rel).open("a", encoding="utf-8") as f:
+                        f.write("\n")
+                with (cp / rel).open("a", newline="", encoding="utf-8") as f:
+                    csv.DictWriter(f, fieldnames=list(new[0])).writerows(new)
+        res = validate(cp)
+    configure(pkg)
+    return [e for e in res.errors if re.search(r"\b(" + "|".join(map(re.escape, ids)) + r")\b", e)]
+
+
+def _git_root(p: Path) -> Path | None:
+    for d in (p, *p.parents):
+        if (d / ".git").exists():
+            return d
+    return None
+
+
+def import_backup(pkg: Path, backup_path: Path, out: Path, allow_repo: bool = False) -> tuple[dict, list[str], list[str]]:
+    """Write the drafts, photo files and notes into ``out``. Field data names people and carries photos; the repository
+    is public, so ``out`` may not be inside the package or the package's repository unless ``allow_repo``."""
+    pkg_r, out_r = pkg.resolve(), out.resolve()
+    if out_r == pkg_r or pkg_r in out_r.parents:
+        raise BackupError("the drafts go in a folder of their own, not inside the package: review them, then append the rows")
+    root = _git_root(pkg_r)
+    if root and not allow_repo and (out_r == root or root in out_r.parents):
+        raise BackupError(f"{out} is inside the repository ({root}); field data names people and carries photos, "
+                          "so write it elsewhere (or pass --allow-repo for a private repository)")
+    backup = read_backup(backup_path)
+    label = f"{backup_path.name} saved {_text(backup.get('saved'))[:30] or 'unknown'}"
+    rows, notes, files = import_rows(pkg, backup, label)
+    findings = check_drafts(pkg, rows)
+    out.mkdir(parents=True, exist_ok=True)
+    for rel, new in rows.items():
+        with (out / (Path(rel).stem + ".draft.csv")).open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=_header(pkg, rel))
+            w.writeheader()
+            w.writerows(new)
+    for name, blob in files.items():
+        dest = (out / name).resolve()
+        if out_r not in dest.parents:  # ids are checked above; this is the second lock
+            raise BackupError(f"refusing to write {name} outside {out}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(blob)
+    lines = [f"# Import of {backup_path.name}", "", f"Package: {PROJECT['name']} ({PROJECT['code']}). Source: {label}.", "",
+             "Drafts only. Review each row, complete the blanks, then append it to the log named in the file name.", "",
+             f"- Self-inspection drafts: {len(rows[SIR])}", f"- Punch item drafts: {len(rows[PUNCH])}",
+             f"- Photo files written: {len(files)}", "", "## Notes", ""] + [f"- {n}" for n in notes or ["none"]]
+    lines += ["", "## What the checker reports if the drafts are appended as they are", ""] + [f"- {e}" for e in findings or ["nothing"]]
+    (out / "import_notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return rows, notes, findings
+
+
 # ----------------------------------------------------------------- cli
 def qa_report(pkg: Path, res: Result) -> str:
     data = load(pkg)
-    lines = ["# Grand Summit — Register QA Report", "",
+    lines = [f"# {PROJECT['name']} — Register QA Report", "",
              "> Generated by `tools/pre-opening-readiness/por_tool.py validate --report`. Re-run after every register change.", "",
              f"- Result: **{'PASS' if not res.errors else 'FAIL'}** — {len(res.errors)} error(s), {len(res.warnings)} warning(s)",
              "", "## Registers checked", "", "| Register | Rows |", "|---|---|"]
@@ -1202,11 +1601,29 @@ def main(argv=None) -> int:
     rm = sub.add_parser("rooms", help="check a room inventory, print the IG-002 facts, optionally write draft register rows")
     rm.add_argument("package"); rm.add_argument("inventory", type=Path)
     rm.add_argument("--rows", type=Path, help="folder for draft turnover and guestroom acceptance register rows")
+    ini = sub.add_parser("init", help="scaffold a new POR instance (header-only registers + generic checklist library)")
+    ini.add_argument("package", help="new, empty folder"); ini.add_argument("--from", dest="source", type=Path, required=True,
+                                                                        help="an existing package to take register headers from")
+    ini.add_argument("--code", required=True, help="2-4 capital letters, e.g. HX"); ini.add_argument("--name", required=True)
+    im = sub.add_parser("import", help="turn a pre-punchlist app backup into draft self-inspection and punchlist log rows")
+    im.add_argument("package"); im.add_argument("backup", type=Path, help="the app's backup file (.json)")
+    im.add_argument("--out", type=Path, required=True, help="folder for the drafts, outside the repository")
+    im.add_argument("--allow-repo", action="store_true", help="allow --out inside the repository (private repositories only)")
     a = ap.parse_args(argv)
     pkg = Path(a.package)
+    if a.cmd == "init":
+        try:
+            written = init_package(pkg, a.source, a.code, a.name)
+        except (ValueError, FileExistsError, FileNotFoundError) as e:
+            print(f"refusing to scaffold: {e}", file=sys.stderr)
+            return 2
+        print(f"scaffolded {pkg} for {a.name} ({a.code}): {len(written)} registers, header only, plus {PROJECT_FILE}")
+        print("validate will report the missing workstream items until the Master Readiness Register is filled")
+        return 0
     if not pkg.is_dir():
         print(f"not a directory: {pkg}", file=sys.stderr)
         return 2
+    configure(pkg)
     if a.cmd == "validate":
         res = validate(pkg)
         for e in res.errors:
@@ -1275,6 +1692,18 @@ def main(argv=None) -> int:
                     w = csv.DictWriter(f, fieldnames=list(new[0]))  # same column order as the register
                     w.writeheader(); w.writerows(fresh)
                 print(f"  wrote {out} ({len(fresh)} new rows, {len(new) - len(fresh)} already registered; append to {rel})")
+        return 0
+    if a.cmd == "import":
+        if not a.backup.is_file():
+            print(f"no such file: {a.backup}", file=sys.stderr)
+            return 2
+        try:
+            rows, notes, findings = import_backup(pkg, a.backup, a.out, a.allow_repo)
+        except BackupError as e:
+            print(f"refusing to import: {e}", file=sys.stderr)
+            return 1
+        print(f"wrote {a.out}: {len(rows[SIR])} self-inspection drafts, {len(rows[PUNCH])} punch item drafts "
+              f"({len(notes)} notes, {len(findings)} checker findings; see import_notes.md)")
         return 0
     if a.cmd in ("workbook", "kit"):
         res = validate(pkg)

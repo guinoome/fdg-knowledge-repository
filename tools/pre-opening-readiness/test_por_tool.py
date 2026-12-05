@@ -1,6 +1,9 @@
 """Tests for por_tool. Run: python -m pytest tools/pre-opening-readiness -q"""
+import base64
 import csv
 import datetime as dt
+import hashlib
+import json
 import shutil
 import subprocess
 import sys
@@ -622,3 +625,201 @@ def test_deferral_blocked_until_md009_decided(pkg):
                      "deferral_authority": "GM", "deferral_reference": "MD-009"})
     assert not any("MD-009" in x for x in e)
     assert any(d["made"] for d in t.programme(pkg)["decisions"] if d["id"] == "MD-009")
+
+
+# ----------------------------------------------------------------- P5: reusable instance (POR-08)
+def scaffold(tmp_path, code="HX", name="Harbour Test", fill=True):
+    dest = tmp_path / code
+    assert t.main(["init", str(dest), "--from", str(PKG), "--code", code, "--name", name]) == 0
+    if fill:  # one minimal readiness item per workstream, under the new prefix
+        for ws in t.WORKSTREAMS:
+            stream = "PGM" if ws == "PGM" else f"WS{ws[3:]}"
+            append(dest, t.MRR, {"item_id": f"{code}-{stream}-GEN-001", "workstream": ws, "requirement": "synthetic",
+                                 "status": "Not Started", "evidence_class": "Open question", "risk_rating": "Unassessed",
+                                 "blocker_candidate": "No", "date_basis": "Not Set"})
+    return dest
+
+
+def test_init_scaffolds_a_second_instance_under_its_own_prefix(tmp_path):
+    dest = scaffold(tmp_path, fill=False)
+    assert (dest / t.PROJECT_FILE).exists()
+    data = t.load(dest)
+    assert all(len(rows) == 0 for rel, rows in data.items() if rel != t.PPC)  # header only, nothing project-specific
+    assert len(data[t.PPC]) == len(t.load(PKG)[t.PPC])                       # the generic checklist library
+    assert all(r["mrr_item_id"] == "" for r in data[t.PPC])                  # GS MRR links blanked
+    assert any("workstream WS-01 has no readiness items" in e for e in t.validate(dest).errors)
+    dest = scaffold(tmp_path, code="HY", name="Hill Test")
+    assert t.validate(dest).errors == []
+    append(dest, t.MRR, {"item_id": "GS-WS01-CON-099", "workstream": "WS-01", "status": "Not Started",
+                         "evidence_class": "Open question", "risk_rating": "Unassessed", "blocker_candidate": "No",
+                         "date_basis": "Not Set"})
+    assert any("GS-WS01-CON-099" in e and "does not match" in e for e in t.validate(dest).errors)
+    assert t.validate(PKG).errors == [] and t.PROJECT["code"] == "GS"        # settings never leak between packages
+
+
+def test_project_settings_are_checked(tmp_path):
+    with pytest.raises(ValueError):
+        t.project_settings("gs")
+    with pytest.raises(ValueError):
+        t.project_settings("HX", "x", colour="blue")
+    dest = scaffold(tmp_path, fill=False)
+    assert t.main(["init", str(dest), "--from", str(PKG), "--code", "HX", "--name", "again"]) == 2  # not empty
+    (dest / t.PROJECT_FILE).write_text('{"code": "HX", "surprise": 1}', encoding="utf-8")
+    with pytest.raises(ValueError, match="surprise"):
+        t.load(dest)
+
+
+def test_second_instance_outputs_use_its_code_and_name(tmp_path):
+    dest = scaffold(tmp_path)
+    html = t.app_html(dest)
+    assert "Harbour Test" in html and "HX-AREA-SAMPLE-" in html
+    assert "GS-AREA-" not in html and "Grand Summit" not in html
+    assert t.dashboard_md(dest).startswith("# Harbour Test")
+    inv = rooms_file(tmp_path, "0101,L01,K,King,,,,\n")
+    rows = t.read_rooms(inv)
+    reg = t.room_register_rows(rows)
+    assert reg[t.TURNOVER][0]["area_id"] == "HX-AREA-L01-0101" and reg[t.TURNOVER][0]["building"] == "Harbour Test"
+    assert reg[t.TURNOVER][0]["mrr_item_id"] == ""                            # no GS item to point at
+    openpyxl = pytest.importorskip("openpyxl")
+    t.kit(dest, tmp_path / "kit.xlsx")
+    first = openpyxl.load_workbook(tmp_path / "kit.xlsx").worksheets[0]
+    assert "Harbour Test" in str(first["A1"].value) and "HX-POM-005-A" in str(first["A1"].value)
+    assert "GS-AREA" in t.app_html(PKG) and t.PROJECT["name"] == "Grand Summit"
+
+
+# ----------------------------------------------------------------- P5: validator rules the documents state (POR-10)
+def test_release_register_status_is_controlled_and_ordered(pkg):
+    rows = t.load(pkg)[t.RELEASE]
+    c1 = next(r["release_row_id"] for r in rows if r["condition"] == "C1")
+    edit(pkg, t.RELEASE, c1, status="Authorised")
+    assert any("Authorised" in e and "controlled list" in e for e in errors(pkg))
+    edit(pkg, t.RELEASE, c1, status="Not Assessed")
+    c5 = next(r for r in rows if r["condition"] == "C5" and r["package"] == next(x for x in rows if x["release_row_id"] == c1)["package"])
+    edit(pkg, t.RELEASE, c5["release_row_id"], status="Authorized", evidence_reference="EV-1", assessed_by="QA",
+         authorized_by="GM", authorization_date="2026-12-05")
+    assert any("authorized while C1, C2, C3, C4 not Satisfied" in e for e in errors(pkg))
+
+
+def test_acceptance_claims_need_evidence_in_every_register(pkg):
+    uid = t.load(pkg)["04_Engineering-and-Commissioning/Utility_Readiness_Register.csv"][0]["utility_id"]
+    edit(pkg, "04_Engineering-and-Commissioning/Utility_Readiness_Register.csv", uid, status="Accepted")
+    assert any(uid in e and "requires evidence_reference" in e for e in errors(pkg))
+
+
+def test_post_opening_deficiency_needs_residual_defect_process(pkg):
+    append(pkg, t.POD, {"deficiency_id": "POD-001", "description": "synthetic", "status": "Open"})
+    assert any("POD-001" in e and "MD-009" in e for e in errors(pkg))
+    edit(pkg, t.DECISIONS, "MD-009", status="Decided", decision="Residual-defect process adopted (test)",
+         decided_by="General Manager (test)", decision_date="2026-12-05")
+    assert not any("POD-001" in e for e in errors(pkg))
+
+
+def test_specialist_and_mrr_acceptance_disagreement_warns(pkg):
+    dep = t.load(pkg)["06_Hotel-Operations/Departmental_Readiness_Register.csv"][0]
+    edit(pkg, "06_Hotel-Operations/Departmental_Readiness_Register.csv", dep["dept_item_id"], status="Accepted",
+         evidence_reference="EV-TEST")
+    res = t.validate(pkg)
+    assert any(dep["dept_item_id"] in w and "its MRR item" in w for w in res.warnings)
+
+
+# ----------------------------------------------------------------- P6: field data import (POR-03)
+JPEG = base64.b64encode(b"\xff\xd8\xff\xe0synthetic-photo\xff\xd9").decode()
+
+
+def backup_file(tmp_path, pkg, **extra):
+    """A synthetic app backup: one finished room, one half-done room, a sample area and four punch items."""
+    lib = t.load(pkg)[t.PPC]
+    done = {c["check_id"]: {"v": "Pass"} for c in lib if c["area_type"] in ("GEN", "GRM", "GRB")}
+    na_id = next(k for k in done if k.startswith("PPC-GRB"))
+    done[na_id] = {"v": "N/A", "note": "no bath in this room type (test)"}
+    half = dict(list(done.items())[:5])
+    state = {"cur": "GS-AREA-L01-0101", "seq": 4, "gseq": 0, "rtypes": {}, "raised": {}, "areas": {
+        "GS-AREA-L01-0101": {"type": "GR", "rt": "K", "floor": "L01", "inspector": "Contractor QA (test)", "res": done, "remarks": [], "crit": {}},
+        "GS-AREA-L01-0102": {"type": "GR", "rt": "K", "floor": "L01", "inspector": "", "res": half, "remarks": [], "crit": {}},
+        "GS-AREA-SAMPLE-HPR1": {"type": "HPR", "inspector": "Sample", "res": {"PPC-GEN-001": {"v": "Pass"}}, "remarks": []},
+        "bad id": {"type": "HPR", "res": {"PPC-GEN-001": {"v": "Pass"}}}},
+        "punch": [
+            {"id": "PL-0001", "area": "GS-AREA-L01-0101", "group": "G-1", "loc": "Bathroom", "d": "PLMB", "ref": "PPC-GEN-001",
+             "desc": "Basin\nwaste leaks", "cat": "B – Functional", "trade": "Plumbing", "status": "Open",
+             "photos": ["IMG-abc1", "IMG-../../escape", "IMG-gone"], "after": []},
+            {"id": "PL-0002", "area": "GS-AREA-L01-0101", "loc": "Desk", "d": "ARCH", "ref": "PPC-GEN-001", "desc": "Scratch",
+             "cat": "C – Cosmetic/Finishing", "status": "Verified Closed", "rb": "Fitter A", "vb": "Hotel QA", "photos": [], "after": ["IMG-abc2"]},
+            {"id": "PL-0003", "area": "GS-AREA-L01-0101", "desc": "odd", "cat": "B – Functional", "status": "Done-ish", "photos": []},
+            {"id": "S-1", "area": "GS-AREA-SAMPLE-HPR1", "desc": "sample", "cat": "A – Safety/Critical", "status": "Open", "sample": True}]}
+    body = {"app": "gs-prepunch", "v": 3, "saved": "2026-12-05T08:00:00Z", "state": state,
+            "photos": {"IMG-abc1": "data:image/jpeg;base64," + JPEG, "IMG-abc2": "data:image/png;base64," + JPEG,
+                       "IMG-../../escape": "data:image/jpeg;base64," + JPEG}}
+    body.update(extra)
+    p = tmp_path / "backup.json"
+    p.write_text(json.dumps(body), encoding="utf-8")
+    return p
+
+
+def digest(folder):
+    return {str(p.relative_to(folder)): hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.rglob("*") if p.is_file()}
+
+
+def read_csv(p):
+    with p.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def test_import_writes_drafts_and_never_touches_the_package(pkg, tmp_path):
+    before, out = digest(pkg), tmp_path / "drafts"
+    assert t.main(["import", str(pkg), str(backup_file(tmp_path, pkg)), "--out", str(out)]) == 0
+    assert digest(pkg) == before
+    sir = read_csv(out / "Self_Inspection_Log.draft.csv")
+    assert [r["area_id"] for r in sir] == ["GS-AREA-L01-0101"]                 # finished room only
+    r = sir[0]
+    applicable = [c for c in t.load(pkg)[t.PPC] if c["area_type"] in ("GEN", "GRM", "GRB")]
+    assert r["sir_id"] == "SIR-001" and r["status"] == "Draft" and r["area_types"] == "GEN;GRM;GRB"
+    assert int(r["items_total"]) == len(applicable) and int(r["items_na"]) == 1 and int(r["items_fail"]) == 0
+    assert int(r["items_pass"]) + 1 == len(applicable) and r["open_hold_points"] == "0"
+    assert r["inspected_by_contractor"] == "Contractor QA (test)" and r["contractor_qaqc_signoff"] == "" and r["inspection_date"] == ""
+    pl = read_csv(out / "Punchlist_Log.draft.csv")
+    assert [p["punch_id"] for p in pl] == ["PL-0001", "PL-0002"]               # odd status and sample left out
+    assert pl[0]["description"] == "Basin waste leaks" and "app id PL-0001" in pl[0]["remarks"] and "G-1" in pl[0]["remarks"]
+    assert pl[0]["photo_before"] == "photos/IMG-abc1.jpg;photos/IMG-gone" and pl[0]["rfpi_ref"] == "" and pl[0]["raised_by"] == ""
+    assert pl[1]["verified_by"] == "Hotel QA" and pl[1]["photo_after"] == "photos/IMG-abc2.png" and pl[1]["verified_date"] == ""
+    assert (out / "photos" / "IMG-abc1.jpg").read_bytes() == base64.b64decode(JPEG)
+    assert sorted(p.name for p in (out / "photos").iterdir()) == ["IMG-abc1.jpg", "IMG-abc2.png"]
+    assert not list(tmp_path.rglob("escape*"))                                  # the traversal id wrote nothing
+    notes = (out / "import_notes.md").read_text(encoding="utf-8")
+    for expect in ("GS-AREA-L01-0102: ", "not in the Construction Turnover Register", "'Done-ish'", "IMG-gone is not in this backup",
+                   "app punch item PL-0001: photo id 'IMG-../../escape' is not one the app makes", "skipped 1 sample areas", "'bad id'", "fill rfpi_ref"):
+        assert expect in notes, expect
+    assert "Self_Inspection_Log.csv:SIR-001: area_id -> 'GS-AREA-L01-0101' not found" in notes
+    assert "punch:PL-0001: missing rfpi_ref" in notes
+
+
+def test_import_continues_numbering_after_the_logs(pkg, tmp_path):
+    append(pkg, t.SIR, {"sir_id": "SIR-007", "area_id": "GS-AREA-X", "status": "Draft"})
+    append(pkg, t.PUNCH, {"punch_id": "PL-0042", "status": "Open"})
+    rows, _, _ = t.import_backup(pkg, backup_file(tmp_path, pkg), tmp_path / "d")
+    assert rows[t.SIR][0]["sir_id"] == "SIR-008" and [r["punch_id"] for r in rows[t.PUNCH]] == ["PL-0043", "PL-0044"]
+
+
+def test_import_refuses_unsafe_destinations_and_foreign_files(pkg, tmp_path):
+    b = backup_file(tmp_path, pkg)
+    assert t.main(["import", str(pkg), str(b), "--out", str(pkg / "drafts")]) == 1
+    assert not (pkg / "drafts").exists()
+    (tmp_path / ".git").mkdir()                                                 # pkg now sits in a repository
+    assert t.main(["import", str(pkg), str(b), "--out", str(tmp_path / "drafts")]) == 1
+    assert t.main(["import", str(pkg), str(b), "--out", str(tmp_path / "drafts"), "--allow-repo"]) == 0
+    other = tmp_path / "other.json"
+    other.write_text(json.dumps({"app": "something-else", "state": {"areas": {}}}), encoding="utf-8")
+    with pytest.raises(t.BackupError, match="not a backup"):
+        t.read_backup(other)
+    with pytest.raises(t.BackupError, match="spreadsheet"):
+        t.read_backup(tmp_path / "export.xlsx")
+    (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
+    with pytest.raises(t.BackupError, match="not a JSON backup"):
+        t.read_backup(tmp_path / "broken.json")
+
+
+def test_import_of_a_drive_backup_without_photos(pkg, tmp_path):
+    b = backup_file(tmp_path, pkg, photos={})
+    b.write_text(json.dumps({k: v for k, v in json.loads(b.read_text(encoding="utf-8")).items() if k != "photos"}), encoding="utf-8")
+    rows, notes, _ = t.import_backup(pkg, b, tmp_path / "d")
+    assert rows[t.PUNCH][0]["photo_before"] == "photos/IMG-abc1;photos/IMG-gone"
+    assert any("IMG-abc1 is not in this backup" in n for n in notes) and not (tmp_path / "d" / "photos").exists()
