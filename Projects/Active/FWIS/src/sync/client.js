@@ -162,7 +162,10 @@ export class SupabaseClient {
     return (await this.#rest(`property_members?${q}`)) || [];
   }
 
-  /** Development helper — grants demo property membership to the new user. */
+  /** Development helper — grants demo property membership to the new user.
+   *  Works only on a development project where supabase/dev-seed.sql was
+   *  applied; the deployable schema has no such function (2026-12-05), so on
+   *  production this call fails with "function not found" by design. */
   async joinDemoProperties() {
     return this.#rest("rpc/dev_join_demo_properties", { method: "POST", body: {} });
   }

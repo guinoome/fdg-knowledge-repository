@@ -160,6 +160,14 @@ node verify/live-test.mjs           # the database contract
 
 Apply `supabase/schema.sql` **and then** `supabase/authority.sql` first. Without the second, `record_workflows` is empty and every write is refused with `WF003` — the suite's preflight says so rather than letting the run fail one assertion at a time.
 
+**2026-12-05 (FBPOIS-GAP-0001 P2):** on a *development* project the live suite also needs `supabase/dev-seed.sql`. The demo self-enrolment helper `dev_join_demo_properties()` was removed from `schema.sql`, because it let any signed-in user make themselves duty-engineer. Never apply the seed to production. A static check of the deployable schema needs no browser or backend:
+
+```bash
+node verify/schema-static-test.mjs     # 9 checks — no self-enrolment in schema.sql; dev seed fenced off
+```
+
+(`authority.sql` and `role-test.mjs` above are on the unpublished local branch, not on main; see FBPOIS-GAP-0001 §3.)
+
 Credentials come from the environment only; they are never written to disk or to `config.js`. The `service_role` key is deliberately unused — everything the suite proves is provable with the same key the browser ships, which is the point. If a caller holding only the anon key could reach another tenant's rows, RLS would have failed.
 
 `smoke-test.mjs` covers:

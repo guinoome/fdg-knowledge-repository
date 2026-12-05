@@ -14,6 +14,10 @@
      SUPABASE_URL       https://<ref>.supabase.co
      SUPABASE_ANON_KEY  the anon / publishable key
 
+   Requires a DEVELOPMENT project with supabase/schema.sql and then
+   supabase/dev-seed.sql applied (the demo self-enrolment helper the test uses
+   is deliberately not in schema.sql since 2026-12-05).
+
    Requires, in the project's Auth settings:
 
      - Email sign-up enabled
@@ -166,7 +170,17 @@ async function register(client, who, { joinDemo }) {
     );
     process.exit(2);
   }
-  if (joinDemo) await client.joinDemoProperties();
+  if (joinDemo) {
+    const joined = await attempt(() => client.joinDemoProperties());
+    if (joined.threw) {
+      console.error(`\nCould not join the demo properties: ${joined.error.message}`);
+      console.error(
+        "Since 2026-12-05 the self-enrolment helper is not in schema.sql. On a DEVELOPMENT project\n" +
+        "only, apply supabase/dev-seed.sql after schema.sql, then re-run. Never apply it to production."
+      );
+      process.exit(2);
+    }
+  }
   return client;
 }
 

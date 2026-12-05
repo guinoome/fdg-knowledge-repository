@@ -220,21 +220,15 @@ create policy records_no_delete
   using (false);
 
 -- ==========================================================================
--- Seed helper — development only.
--- Grants the signed-in user membership of the demo properties so a fresh
--- account can sync immediately. Remove or restrict before real deployment.
+-- No self-enrolment in the deployable schema (2026-12-05, FBPOIS-GAP-0001 P2).
+-- dev_join_demo_properties() used to live here: a SECURITY DEFINER function
+-- that let ANY signed-in user make themselves duty-engineer of the demo
+-- properties. It is now only in supabase/dev-seed.sql, which is applied to
+-- development projects and never to production. Re-applying this schema
+-- removes it from a project that still has it. Membership is granted by an
+-- administrator (FBPOIS-ROLE-0004 / ROLE-0005), never by the user.
 -- ==========================================================================
-create or replace function public.dev_join_demo_properties()
-returns void
-language sql
-security definer
-set search_path = public
-as $$
-  insert into public.property_members (user_id, property_id, role_id)
-  values (auth.uid(), 'prop-riverside', 'duty-engineer'),
-         (auth.uid(), 'prop-harbour',   'duty-engineer')
-  on conflict (user_id, property_id) do nothing;
-$$;
+drop function if exists public.dev_join_demo_properties();
 
 -- ==========================================================================
 -- Error codes

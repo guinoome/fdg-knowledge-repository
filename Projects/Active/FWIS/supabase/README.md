@@ -55,11 +55,13 @@ An "Account" link and a sync chip appear in the top bar once this is set.
 
 Create a user (Supabase **Authentication → Users**, or the sign-up flow). A new user belongs to no properties, so RLS will correctly show them nothing.
 
-For development, grant the demo properties by running this while signed in as that user:
+For development only, first apply [`dev-seed.sql`](dev-seed.sql) after `schema.sql` (never on a production project), then grant the demo properties by running this while signed in as that user:
 
 ```sql
 select public.dev_join_demo_properties();
 ```
+
+Since 2026-12-05 this helper is **not in `schema.sql`**. It let any signed-in user make themselves duty-engineer of the demo properties, so it lives only in the development seed. Re-applying `schema.sql` drops it from a project that still has it.
 
 For real use, insert membership rows directly — this is the multi-tenant boundary from FBPOIS-ROLE-0005:
 
@@ -76,7 +78,7 @@ To put yourself at a specific tier while testing:
 select public.dev_join_property('prop-riverside', 'chief-engineer');
 ```
 
-`dev_join_demo_properties` and `dev_join_property` are development conveniences. Drop both before any real deployment — `dev_join_property` in particular lets a signed-in user choose their own seniority, and role assignment is an Administration workflow in FBPOIS-ROLE-0004, not something a user does to themselves.
+(`dev_join_property` is not in this repository's `schema.sql` on main; as of 2026-12-05 it exists only on an unpublished local branch, see FBPOIS-GAP-0001 §3.) `dev_join_demo_properties` and `dev_join_property` are development conveniences. Drop both before any real deployment — `dev_join_property` in particular lets a signed-in user choose their own seniority, and role assignment is an Administration workflow in FBPOIS-ROLE-0004, not something a user does to themselves.
 
 ---
 
