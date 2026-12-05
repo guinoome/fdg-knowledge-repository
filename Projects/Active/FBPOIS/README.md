@@ -28,7 +28,7 @@ FDG Ecosystem
 
 | File | What it is |
 |---|---|
-| `facility-overview-concept.html` | The Facility Overview concept, as supplied 2026-08-12 |
+| `facility-overview-concept.html` | The Facility Overview concept, as supplied 2026-08-12. **Not on main (2026-12-05):** committed only as `809bc18` (2026-08-13) on the local, never-pushed branch `fbpois/local-completion`; see FBPOIS-GAP-0001 §1 D1 and §3 |
 | `facility-reference.png` | The supplied property reference image (Nustar-style integrated resort, Cebu) |
 
 Open the HTML directly in a browser; it needs no server. The image is referenced relatively, so keep the two together.

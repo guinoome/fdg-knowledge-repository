@@ -94,3 +94,9 @@ The existing [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_
 For reusable field-workflow and reporting UX patterns, consult the [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA competitive study]]. KANNA is a benchmark only, not a dependency or source of FDG engineering authority.
 
 **Status:** product direction and canonical references recorded on main; site approval matrix, actor-bound implementation, tests and facility acceptance remain open under Issue #11.
+
+**Open items and decisions (2026-12-05):** [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/FBPOIS-GAP-0001 - Open Items and Decision Register|FBPOIS-GAP-0001]] is the starting point for what remains in FBPOIS. It covers 140 items across every strand, with blockers and owners, the nine decisions that unblock the most, and the project-start receipt.
+
+**Hotel Edition (branch-only, not on main):**
+- PR #21 holds the Hotel Edition M1 synthetic reference configuration. It is a draft and is not reconciled with E2C (GAP-0001 HOTEL-01/02).
+- Issue #22 (FDGEO-HOTEL-M1-IMPL-001) is the implementation tracker. It is blocked on P0 preflight and build authorization.

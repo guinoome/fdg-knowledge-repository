@@ -49,3 +49,7 @@ Existing FWIS / FMIS implementation
 ```
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)_Master_Index|FBPOIS]] → this index.
+
+## Open items and decisions — 2026-12-05
+
+[[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/FBPOIS-GAP-0001 - Open Items and Decision Register|FBPOIS-GAP-0001 — Open Items and Decision Register]] is the starting point for what remains in FBPOIS. It covers 140 items across every strand, open PR and issue, with blockers, owners, the decisions that unblock the most, and the project-start receipt. It is the FBPOIS-level gap register this index asks for. The per-requirement L1A trace (E2C-L1A-01) is still to be written against it.

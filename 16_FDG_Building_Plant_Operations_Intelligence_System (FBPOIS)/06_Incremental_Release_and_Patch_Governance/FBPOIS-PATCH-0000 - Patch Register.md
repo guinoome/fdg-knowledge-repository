@@ -111,3 +111,5 @@ Potential future implementation patches, **not authorized by this product-defini
 KANNA's published UX patterns may be consulted for each candidate via [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA Competitive Workflow and Field UX Study]]. These are research references, not technical dependencies.
 
 The candidates do not alter the L1A R0.1.0 scope, do not authorize work in the patch ledger and do not declare a baseline implemented. Create individual numbered patch records only after the applicable source, authority and FPJIS work package are approved.
+
+**2026-12-05:** the patch ledger is still empty. The work packages P1–P6 that are ready for authorization, and the decisions they wait on, are listed in [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/FBPOIS-GAP-0001 - Open Items and Decision Register|FBPOIS-GAP-0001]] §1 and §4. None is authorized by that register.

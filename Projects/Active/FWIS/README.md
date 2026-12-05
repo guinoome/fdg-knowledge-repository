@@ -358,3 +358,20 @@ FWIS participates in the founder-directed [[16_FDG_Building_Plant_Operations_Int
 For UX cross-checks on field capture, evidence presentation, returns/resubmission and approval queues, read [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA Competitive Workflow and Field UX Study]]. KANNA is a reference only. Do not introduce a parallel reporting interface or transfer FWIS operational authority to FMIS, KANNA or Nex.
 
 Before any E2C-related implementation, retrieve E2C-0001, the current FBPOIS workflow/authority matrix and Issue #11. Current database-side role enforcement and other FWIS deviations documented earlier in this README remain separate acceptance items; this handover does not mark them resolved.
+
+### Reconciliation note — 2026-12-05 (Issue #11 I11-F04)
+
+Several parts of this README describe code that is **not on main**:
+- the spec coverage, role enforcement and layout sections;
+- the "Last verified" line;
+- the `role-test` and `backup-test` suites;
+- authz, attachments, escalation, reports, timeline, workflows and backup;
+- `supabase/authority.sql`.
+
+That code exists only on the local, never-pushed branch `fbpois/local-completion` (tip `9f0b780`, 2026-08-23), classified LOCAL_ONLY_BRANCH / NOT_ON_MAIN. On main f0d09f7, FWIS-IMPL-0000's implementation table is the accurate statement.
+
+FWIS-IMPL-0001 and FWIS-IMPL-0002 are cited in this README but were never created in any commit; see FWIS-IMPL-0003.
+
+No FWIS suite has been re-run since the recorded runs (work package P3).
+
+See [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/FBPOIS-GAP-0001 - Open Items and Decision Register|FBPOIS-GAP-0001]]: §3 lists the files, §1 D1 is the port decision. The `dev_join_demo_properties()` self-enrolment in `supabase/schema.sql` remains open (package P2).

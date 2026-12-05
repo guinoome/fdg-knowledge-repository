@@ -38,3 +38,7 @@ python -m unittest discover -s tests -v
 ```
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)_Master_Index|16 FDG Building Plant Operations Intelligence System (FBPOIS) Master Index]] → this document
+
+### Reconciliation note — 2026-12-05 (Issue #11 I11-F04 / I11-F10)
+
+The export, backup and audit code that this README and the FMIS evidence register describe (`fmis/exporters.py`, `fmis/backup.py`, `tests/test_fmis_audit.py`, `tests/test_fmis_backup.py`, `tests/test_fmis_exports.py`) is **not on main**. It exists only on the local, never-pushed branch `fbpois/local-completion` (tip `9f0b780`, 2026-08-23), classified LOCAL_ONLY_BRANCH / NOT_ON_MAIN. On main, the export dependencies and export/backup claims above do not apply. On 2026-12-05, `python -m unittest discover -s tests` passed 16/16 (10 core + 6 UI) on a copy of main f0d09f7. In that suite, `tests/test_fmis_core.py:106` closes a work order with `update_work_order_status(work_order_id, "Closed")` and no actor (I11-F02, still open). Whether to port the code is founder decision D1 in [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/FBPOIS-GAP-0001 - Open Items and Decision Register|FBPOIS-GAP-0001]] §1; the file list is in §3.
