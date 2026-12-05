@@ -1,12 +1,40 @@
+import base64
 import hashlib
+import hmac
 import os
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+# Demo accounts exist only in demo mode (FMIS_DEMO_USERS=1 or demo_users=True). Their password is published in
+# this repository, so outside demo mode it is refused for every account, including old databases seeded before
+# 2026-12-05 (Issue #11 I11-F03).
+DEMO_PASSWORD = "password"
+DEMO_USERS = (("superadmin", "Super Admin"), ("chief", "Chief Engineer"), ("tech", "Technician"), ("viewer", "Viewer"))
+MIN_PASSWORD_LENGTH = 10
+_LEGACY_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+class PasswordPolicyError(ValueError):
+    """A new password does not meet the FMIS password rules."""
+
+
+def check_password_policy(password: str) -> None:
+    if password == DEMO_PASSWORD:
+        raise PasswordPolicyError("The published demo password cannot be used.")
+    if not isinstance(password, str) or len(password) < MIN_PASSWORD_LENGTH:
+        raise PasswordPolicyError(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
+
 
 class FMISService:
-    def __init__(self, database_path: Optional[str] = None):
+    # PBKDF2-HMAC-SHA256 work factor for new hashes (OWASP Password Storage Cheat Sheet, 2023). Stored in each
+    # hash, so raising it later does not break existing passwords.
+    PBKDF2_ITERATIONS = 600_000
+
+    def __init__(self, database_path: Optional[str] = None, demo_users: Optional[bool] = None):
+        # demo_users=None follows the FMIS_DEMO_USERS environment variable; anything but "1" means off.
+        self.demo_users = (os.getenv("FMIS_DEMO_USERS") == "1") if demo_users is None else bool(demo_users)
         if database_path is None:
             local_appdata = os.getenv("LOCALAPPDATA")
             base_dir = Path(local_appdata) / "FDG_FMIS" if local_appdata else Path.home() / ".fdg_fmis"
@@ -372,7 +400,8 @@ class FMISService:
         self._ensure_column("pm_plans", "materials", "TEXT")
         self._ensure_column("pm_plans", "reference_document", "TEXT")
 
-        self._seed_users()
+        if self.demo_users:
+            self._seed_demo_users()
 
     def _ensure_column(self, table: str, column: str, definition: str) -> None:
         conn = self._connect()
@@ -382,42 +411,80 @@ class FMISService:
         conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
         conn.commit()
 
-    def _seed_users(self) -> None:
+    def _seed_demo_users(self) -> None:
+        """Demo/test accounts with the published password. Called only in demo mode."""
         conn = self._connect()
-        conn.execute(
-            "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-            ("superadmin", self._hash_password("password"), "Super Admin"),
-        )
-        conn.execute(
-            "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-            ("chief", self._hash_password("password"), "Chief Engineer"),
-        )
-        conn.execute(
-            "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-            ("tech", self._hash_password("password"), "Technician"),
-        )
-        conn.execute(
-            "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-            ("viewer", self._hash_password("password"), "Viewer"),
-        )
+        for username, role in DEMO_USERS:
+            if conn.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone() is None:
+                conn.execute(
+                    "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+                    (username, self._hash_password(DEMO_PASSWORD), role),
+                )
         conn.commit()
 
     def _hash_password(self, password: str) -> str:
-        return hashlib.sha256(password.encode("utf-8")).hexdigest()
+        """pbkdf2_sha256$<iterations>$<salt>$<hash>, with a fresh 16-byte salt per call."""
+        salt = os.urandom(16)
+        digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, self.PBKDF2_ITERATIONS)
+        b64 = lambda b: base64.b64encode(b).decode("ascii")
+        return f"pbkdf2_sha256${self.PBKDF2_ITERATIONS}${b64(salt)}${b64(digest)}"
+
+    @staticmethod
+    def _verify_password(password: str, stored: str) -> bool:
+        """Constant-time check against a PBKDF2 hash or a legacy unsalted SHA-256 hex digest."""
+        candidate = password.encode("utf-8")
+        if stored.startswith("pbkdf2_sha256$"):
+            try:
+                _, iterations, salt, expected = stored.split("$")
+                rounds = int(iterations)
+                if not 1 <= rounds <= 10_000_000:  # a tampered hash must not stall sign-in
+                    return False
+                digest = hashlib.pbkdf2_hmac("sha256", candidate, base64.b64decode(salt, validate=True), rounds)
+                return hmac.compare_digest(digest, base64.b64decode(expected, validate=True))
+            except (ValueError, TypeError):
+                return False
+        if _LEGACY_SHA256.match(stored):
+            return hmac.compare_digest(hashlib.sha256(candidate).hexdigest(), stored)
+        return False
+
+    def _timing_dummy(self) -> str:
+        if getattr(self, "_dummy_hash", None) is None:
+            self._dummy_hash = self._hash_password(os.urandom(16).hex())
+        return self._dummy_hash
+
+    def is_demo_password_refused(self, password: str) -> bool:
+        """True when this password is refused only because it is the published demo password (UI message)."""
+        return not self.demo_users and password == DEMO_PASSWORD
 
     def authenticate(self, username: str, password: str) -> Optional[Dict[str, Any]]:
         conn = self._connect()
         row = conn.execute(
-            "SELECT id, username, role FROM users WHERE username = ? AND password_hash = ? AND active = 1",
-            (username, self._hash_password(password)),
+            "SELECT id, username, role, password_hash FROM users WHERE username = ? AND active = 1", (username,)
         ).fetchone()
-        if row is None:
+        if not isinstance(password, str):
             return None
+        if row is None:
+            # same work as a real check, so response time does not reveal which usernames exist
+            self._verify_password(password, self._timing_dummy())
+            return None
+        if not self._verify_password(password, row["password_hash"]):
+            return None
+        if self.is_demo_password_refused(password):
+            return None
+        if not row["password_hash"].startswith("pbkdf2_sha256$"):
+            # upgrade a legacy unsalted SHA-256 hash now that the plain password is known
+            conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (self._hash_password(password), row["id"]))
+            conn.commit()
         return {"id": row["id"], "username": row["username"], "role": row["role"]}
 
+    def count_users(self) -> int:
+        return self._connect().execute("SELECT COUNT(*) AS n FROM users").fetchone()["n"]
+
     def create_user(self, username: str, password: str, role: str, active: bool = True) -> Optional[Dict[str, Any]]:
+        """Creates an account. Returns None for missing fields; raises PasswordPolicyError for a weak password."""
         if not username or not password or not role:
             return None
+        check_password_policy(password)
         conn = self._connect()
         conn.execute(
             "INSERT INTO users (username, password_hash, role, active) VALUES (?, ?, ?, ?)",
@@ -426,6 +493,24 @@ class FMISService:
         conn.commit()
         user_id = conn.execute("SELECT last_insert_rowid() AS id").fetchone()["id"]
         return self.get_user(user_id)
+
+    def set_password(self, user_id: int, new_password: str) -> None:
+        """Replaces a user's password (raises PasswordPolicyError for a weak one, KeyError if no such user)."""
+        check_password_policy(new_password)
+        conn = self._connect()
+        cur = conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (self._hash_password(new_password), user_id))
+        conn.commit()
+        if cur.rowcount == 0:
+            raise KeyError("user not found")
+
+    def create_first_admin(self, username: str, password: str) -> Dict[str, Any]:
+        """First-run setup: the first Super Admin, allowed only while the database has no accounts at all."""
+        if self.count_users() != 0:
+            raise PermissionError("accounts already exist; ask a Super Admin to create yours")
+        user = self.create_user(username.strip(), password, "Super Admin", True)
+        if user is None:
+            raise ValueError("username and password are required")
+        return user
 
     def list_users(self) -> List[Dict[str, Any]]:
         conn = self._connect()

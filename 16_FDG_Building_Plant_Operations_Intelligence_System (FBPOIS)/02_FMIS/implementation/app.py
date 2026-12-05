@@ -1,13 +1,12 @@
-import os
 import tkinter as tk
-from pathlib import Path
 from tkinter import ttk, messagebox
 
-from fmis.services import FMISService
+from fmis.paths import default_app_database_path
+from fmis.services import DEMO_PASSWORD, PasswordPolicyError, FMISService
 
 
 class FMISApp:
-    def __init__(self, root: tk.Tk, database_path: str | None = None):
+    def __init__(self, root: tk.Tk, database_path: str | None = None, demo_users: bool | None = None):
         self.root = root
         self.root.title("FDG FMIS")
         self.root.geometry("1500x900")
@@ -15,11 +14,9 @@ class FMISApp:
         # database instead of the operator's real one. Left unset, behaviour
         # is unchanged: the local per-user application data directory.
         if database_path is None:
-            local_appdata = os.getenv("LOCALAPPDATA")
-            base_dir = Path(local_appdata) / "FDG_FMIS" if local_appdata else Path.home() / ".fdg_fmis"
-            base_dir.mkdir(parents=True, exist_ok=True)
-            database_path = str(base_dir / "fmis_local.db")
-        self.service = FMISService(database_path=database_path)
+            database_path = default_app_database_path()
+        # demo_users=None follows FMIS_DEMO_USERS; demo accounts exist only in demo mode
+        self.service = FMISService(database_path=database_path, demo_users=demo_users)
         self.service.initialize()
         self.plant_id_map = {}
         self.equipment_id_map = {}
@@ -81,15 +78,42 @@ class FMISApp:
         self.password_var = tk.StringVar()
         ttk.Entry(card, textvariable=self.password_var, show="*").grid(row=1, column=1, sticky="ew", pady=4)
 
+        if self.service.count_users() == 0 and not self.service.demo_users:
+            # First run: no accounts yet. Create the first Super Admin here instead of publishing demo credentials.
+            card.config(text="First run: create the Super Admin account")
+            ttk.Label(card, text="Repeat password").grid(row=2, column=0, sticky="w", pady=4)
+            self.password_repeat_var = tk.StringVar()
+            ttk.Entry(card, textvariable=self.password_repeat_var, show="*").grid(row=2, column=1, sticky="ew", pady=4)
+            ttk.Button(card, text="Create account", command=self.do_create_first_admin).grid(
+                row=3, column=1, sticky="e", pady=(12, 0))
+            return
         ttk.Button(card, text="Sign In", command=self.do_login).grid(row=2, column=1, sticky="e", pady=(12, 0))
-        ttk.Label(card, text="Demo credentials: superadmin / password, chief / password, tech / password").grid(
-            row=3, column=0, columnspan=2, sticky="w", pady=(12, 0)
-        )
+        if self.service.demo_users:
+            ttk.Label(card, text=f"Demo mode. Demo credentials: superadmin / {DEMO_PASSWORD}, chief / {DEMO_PASSWORD}, "
+                                 f"tech / {DEMO_PASSWORD}").grid(row=3, column=0, columnspan=2, sticky="w", pady=(12, 0))
+
+    def do_create_first_admin(self):
+        username = self.username_var.get().strip()
+        password = self.password_var.get()
+        if password != self.password_repeat_var.get():
+            messagebox.showerror("Passwords differ", "The two passwords do not match")
+            return
+        try:
+            self.service.create_first_admin(username, password)
+        except (PasswordPolicyError, ValueError, PermissionError) as e:
+            messagebox.showerror("Account not created", str(e))
+            return
+        self.service.log_audit_event("user.created", username, "First Super Admin created at first run")
+        self.do_login()
 
     def do_login(self):
         user = self.service.authenticate(self.username_var.get().strip(), self.password_var.get())
         if user is None:
-            messagebox.showerror("Authentication failed", "Invalid username or password")
+            if self.service.is_demo_password_refused(self.password_var.get()):
+                messagebox.showerror("Authentication failed", "The published demo password is no longer accepted. "
+                                     "Set a new password with: python -m fmis.admin set-password --username <name>")
+            else:
+                messagebox.showerror("Authentication failed", "Invalid username or password")
             return
         self.current_user = user
         self.user_label.config(text=f"Signed in as {user['username']} ({user['role']})")
@@ -516,13 +540,17 @@ class FMISApp:
         if not self._enforce_permission("manage_users"):
             return
         username = self.new_user_name_var.get().strip()
-        password = self.new_user_password_var.get().strip()
+        password = self.new_user_password_var.get()  # not stripped: sign-in compares the password exactly as typed
         role = self.new_user_role_var.get().strip()
         if not username or not password or not role:
             messagebox.showwarning("Input required", "Please provide a username, password, and role")
             return
 
-        self.service.create_user(username=username, password=password, role=role, active=self.new_user_active_var.get())
+        try:
+            self.service.create_user(username=username, password=password, role=role, active=self.new_user_active_var.get())
+        except PasswordPolicyError as e:
+            messagebox.showwarning("Password not accepted", str(e))
+            return
         self.service.log_audit_event("user.created", self.current_user["username"], f"Created user {username}")
         self.new_user_name_var.set("")
         self.new_user_password_var.set("")

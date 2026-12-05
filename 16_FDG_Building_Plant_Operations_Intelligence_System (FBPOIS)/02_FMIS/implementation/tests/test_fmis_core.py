@@ -13,7 +13,8 @@ class FMISCoreTests(unittest.TestCase):
     def setUp(self):
         self.temp_db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
         self.temp_db.close()
-        self.service = FMISService(database_path=self.temp_db.name)
+        # demo mode seeds the demo accounts these lifecycle tests sign in with (password rules: test_fmis_passwords.py)
+        self.service = FMISService(database_path=self.temp_db.name, demo_users=True)
         self.service.initialize()
 
     def tearDown(self):
@@ -43,7 +44,7 @@ class FMISCoreTests(unittest.TestCase):
         self.assertFalse(self.service.can_perform("Viewer", "create_work_order"))
 
     def test_user_management_workflow(self):
-        created_user = self.service.create_user("planner", "password", "Technician", True)
+        created_user = self.service.create_user("planner", "planner-pass-2026", "Technician", True)
         self.assertTrue(created_user)
         self.assertEqual(created_user["username"], "planner")
 

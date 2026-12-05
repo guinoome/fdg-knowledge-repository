@@ -43,7 +43,7 @@ class FMISUITests(unittest.TestCase):
         self.db_path = os.path.join(self.tmp.name, "fmis_test.db")
         self.root = tk.Tk()
         self.root.withdraw()
-        self.app = FMISApp(self.root, database_path=self.db_path)
+        self.app = FMISApp(self.root, database_path=self.db_path, demo_users=True)
 
     def tearDown(self):
         # The SQLite handle must be closed before the temp dir is removed.
@@ -64,7 +64,7 @@ class FMISUITests(unittest.TestCase):
         self.root.destroy()
         self.root = tk.Tk()
         self.root.withdraw()
-        self.app = FMISApp(self.root, database_path=self.db_path)
+        self.app = FMISApp(self.root, database_path=self.db_path, demo_users=True)
 
     def _sign_in(self, username, password="password"):
         self.app.username_var.set(username)
