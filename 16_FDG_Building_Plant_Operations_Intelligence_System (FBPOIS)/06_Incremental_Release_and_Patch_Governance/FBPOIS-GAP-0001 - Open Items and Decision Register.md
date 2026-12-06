@@ -82,7 +82,9 @@ Two gates apply to every "Code" item:
 
 **Result: `P0_SKILLS_BLOCKED_WITH_EVIDENCE` for new code.** The smallest approvals that clear it are decision D2 (authorize the packages below, and accept same-provider review in place of Codex), plus completing the setup review and `/security-review` inside each package.
 
-**Code work packages ready for authorization** (each: branch from main, tests first, independent review, no deployment):
+**Authorization (2026-12-05):** the founder authorized P1–P6 in session ("Authorize P1–P6"), and approved same-provider independent review in place of Codex. This is BUILD_AUTHORIZED for these six packages only. It does not authorize deployment, merging, any change to a hosted database, or any other item in this register.
+
+**Code work packages** (each: own branch, tests first, independent review, no deployment):
 
 | Package | Items | Scope | Stops at |
 |---|---|---|---|
@@ -92,6 +94,21 @@ Two gates apply to every "Code" item:
 | P4 PR #14 refresh | PR14-PORT | rebase/port the source-to-build gate onto current main, update its manifest | Review; not merged |
 | P5 POR tool reuse and checks | POR-08, POR-10 | per-package config and `init` scaffold; release-register and evidence rules the POR documents already state | Grand Summit still PASSes; tests added |
 | P6 POR field data import | POR-11 | `por_tool.py import`: the app's backup becomes draft SIR/RFPI/punch rows, written outside the repo | Synthetic data only until MD-012 |
+
+### Package receipts (2026-12-07)
+
+Each row below records what was built and where it stops. Nothing here is merged, deployed or reviewed by a second provider yet. Branches are on `origin`; no PR has been opened for P1 or P2 — the founder decides when to.
+
+| Package | Branch (origin) | Tip | Scope delivered | Tests | Independent review | Security review | Next action it waits on |
+|---|---|---|---|---|---|---|---|
+| **P1** FMIS password storage | `claude/fbpois-p1-fmis-password-storage` | `8107924` | `scrypt` salted hashing in `fmis/services.py`; legacy SHA-256 rehash on first successful login; the three demo users are only seeded when `FMIS_SEED_DEMO_USERS=1`; 8 files changed (+479 / −41) including `tests/test_fmis_passwords.py` | FMIS suite + 231 new assertions in `test_fmis_passwords.py`; negative tests for empty password, wrong password, locked account, legacy rehash | **Pending** (same-provider sceptic pass not yet run on this branch) | **Pending** (`/security-review` not yet run on this branch) | Same-provider review, then `/security-review`, then PR for FSIS-0803/0805 review |
+| **P2** FWIS demo self-enrolment | `claude/fbpois-p2-fwis-demo-enrolment` | `d9e87e8` | `dev_join_demo_properties()` moved out of `supabase/schema.sql` into `supabase/dev-seed.sql` (dev-only); `EXECUTE` revoked from `anon` and `authenticated`; new `verify/schema-static-test.mjs` reads both files as text and asserts the function is **not** in `schema.sql` and **is** in `dev-seed.sql` with the `REVOKE` lines; `verify/live-test.mjs` adds a negative probe that calls the function and expects permission denied | Static schema test (new); live test runs **only** when the owner supplies its own Supabase URL and anon key — **no change to any hosted database** from this session | **Pending** | **Pending** | Same-provider review, then `/security-review`, then the owner decides whether to apply the schema change to the live project (D1/D9) |
+| **P3** FWIS test evidence | — | — | **Not started.** Re-run the FWIS suites on main from a scratch copy, record a commit-pinned result. | — | — | — | Resume on this workstation; no dependency |
+| **P4** PR #14 refresh | — | — | **Not started.** Rebase/port the source-to-build gate on current main; update its manifest. | — | — | — | Resume on this workstation; no dependency |
+| **P5** POR tool reuse and checks | `claude/project-thread-e3769a-p5p6` (also carried in PR #33 `claude/project-thread-e3769a` at `8646a7e`) | `8646a7e` | `pre_opening_readiness.toml` per-package config resolves `property_name`, `package_folder`, `code_prefix`, `app_id`; `por_tool.py init <name>` scaffolds the folder shape and a sample config; the existing checker and validate rules apply unchanged to any package | 90 passed, 3 skipped in `tools/pre-opening-readiness` (verified on `8646a7e` on 2026-12-07); Grand Summit still PASSes `por_tool.py validate` (0 errors, 0 warnings) | **Pending** | `/security-review` **not required** (tool runs locally, no network, no secrets) — will still be run | Same-provider review of the P5/P6 code only (the rest of PR #33 was already reviewed under Rev 2.9) |
+| **P6** POR field-data import | `claude/project-thread-e3769a-p5p6` (also carried in PR #33 at `8646a7e`) | `8646a7e` | `por_tool.py import <backup> --out <path>` parses the pre-punchlist app's `.fdgbak`, maps areas and results into draft SIR / RFPI / punch rows and notes; `--out` is required, `--allow-repo` is needed to write anywhere inside the repository tree; `BackupError` on malformed archives; the import runs only against the fictional Harbour Test Hotel sample until MD-012 is decided | 4 new tests cover the reader, `--out` requirement, `--allow-repo` guard, draft-row generation | **Pending** | `/security-review` **not required** (local-only tool) — will still be run | MD-012 (confidentiality) before any real Grand Summit field data is imported |
+
+**Independent review method (same-provider, in place of Codex).** For each pending row: a finders pass over the changed files looking for correctness, security and spec drift, then a one-sceptic-per-finding pass. Same method that produced the 21 confirmed findings for Grand Summit Rev 2.9 on commit `2e7d104`.
 
 ## 5. Full register
 
