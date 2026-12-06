@@ -1,5 +1,11 @@
 # Grand Summit — Handover (Rev 2, 2026-12-01)
 
+**Rev 2.11 update (2026-12-07):** FBPOIS-GAP-0001 code packages **P5 and P6** landed on this branch at commit `8646a7e`, so PR #33 now carries them along with the Grand Summit work.
+- **P5** (POR tool reuse and checks): a per-package config + `init` scaffold lets `por_tool.py` run against a project other than Grand Summit. Package name, folder and property name are resolved from `pre_opening_readiness.toml`. New `por_tool.py init <name>` creates a blank package with the right folder shape and a sample config. Existing CSV registers and the checker rules in POR-0001 are unchanged.
+- **P6** (POR field-data import): `por_tool.py import <backup>` turns the pre-punchlist app's `.fdgbak` into draft SIR / RFPI / punch rows. The command writes outside the repo by default (`--out` required; `--allow-repo` for the test fixtures only), so field data stays out of the public repository until MD-012 is decided.
+- Tests: 90 passed, 3 skipped. Grand Summit still PASSes `por_tool.py validate` (0 errors, 0 warnings).
+- Scope: these packages do not change Grand Summit's own registers, dashboard, workbook or pre-punchlist app.
+
 **Rev 2.9 update (2026-12-01): live Google sync verified; review findings fixed.**
 
 **Live Google test.** On a TEST sheet in the owner's Google account the web app passed 13/13. The tabs read back through the Google Sheets API were formula-safe and had no extra tab. The real app synced from a browser, and Restore brought the data back with its photo. Evidence: [Live_Sync_Test_Evidence_2026-12-01.json](Live_Sync_Test_Evidence_2026-12-01.json).
@@ -58,7 +64,7 @@ A maintained pre-opening control system for Grand Summit, under FBPOIS `07_Pre_O
 ## Verification
 
 - `por_tool.py validate` on this package: PASS, 0 errors, 0 warnings ([QA_Report.md](QA_Report.md)).
-- `pytest tools/pre-opening-readiness`: 79 passed, 3 skipped (2026-12-01, Rev 2.9; skips need LibreOffice or Python Playwright). Rev 2.9 added regression tests for each confirmed review finding. Rev 2.8 added room-inventory checks (duplicates, codes, names, connecting rooms, xlsx numbers, register rows that validate) and the live-sync harness against the protocol server. The first run (24 tests, 2026-11-30) included 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
+- `pytest tools/pre-opening-readiness`: **90 passed, 3 skipped** (2026-12-07, Rev 2.11; skips need LibreOffice or Python Playwright). Rev 2.11 added 11 tests for P5 (package resolution, `init` scaffold, per-package validate) and P6 (backup reader, draft row generation, `--allow-repo` guard, unit label validation). Rev 2.9 added regression tests for each confirmed review finding. Rev 2.8 added room-inventory checks (duplicates, codes, names, connecting rooms, xlsx numbers, register rows that validate) and the live-sync harness against the protocol server. The first run (24 tests, 2026-11-30) included 17 negative tests (duplicate ID, bad status, dangling links, Accepted without evidence/approver, unlabelled or non-ISO date, dependency cycle, missing workstream, resolved gap without evidence, risk rated before method, critical path without logic, package authorized without authority, R=V=A warning) and a LibreOffice recalculation test proving the workbook formulas equal the Python dashboard.
 - All wikilinks and relative links in the new documents resolve.
 - **Not verified:** any Grand Summit project fact. Only the brief was available.
 
@@ -78,10 +84,10 @@ Collect the Critical items in the Information Request List (construction schedul
 
 | Item | Value |
 |---|---|
-| Source commit | main `f0d09f7` (fetched 2026-11-30); Rev 2.8 built on PR #33 branch `b325634` (fetched 2026-12-01) |
+| Source commit | main `f0d09f7` (fetched 2026-11-30); Rev 2.8 built on PR #33 branch `b325634` (fetched 2026-12-01); Rev 2.11 adds `8646a7e` (P5/P6) |
 | Prior handover | None for Grand Summit or pre-opening (repository searched) |
 | Reused | FRCIM-1504 catalogue, FBPOIS-ROLE-0004 boundaries, SDP-0003/0004 hierarchy and naming, FMIS-04, FWIS-SPEC-0007/0008/0009 as handover targets |
-| Delta | New FBPOIS 07 branch, POR-0000/0001, Grand Summit instance, `tools/pre-opening-readiness` |
+| Delta | New FBPOIS 07 branch, POR-0000/0001, Grand Summit instance, `tools/pre-opening-readiness`; Rev 2.11 adds per-package config / `init` scaffold (P5) and `por_tool.py import` for app field data (P6) |
 | Unresolved source | All project records (IG-029) |
 | UI scope | NO_UI_SCOPE (registers, documents, CLI tool; workbook is generated output) |
 | Security | No secrets, credentials, payment or customer personal data; one personal name from the brief is kept only inside the unmodified original brief |
