@@ -29,6 +29,10 @@ Instead:
 - [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-0002 - Common Engineering Practice Workflow and Task Pack Standard|FEIS-MDE-0002 — Common Engineering Practice Workflow and Task Pack Standard]]
 - [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-0900 - Top Tier Cross Model Review Handover|FEIS-MDE-0900 — Top-Tier Cross-Model Review Handover]]
 
+## Research and Evidence Registers
+
+- [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-RSCH-0001 - Urcoursez Free MEP Course Benchmark and Evidence Register 2026-12-08|FEIS-MDE-RSCH-0001 — Urcoursez Free MEP Course Benchmark and Evidence Register (2026-12-08)]]
+
 ## Existing FEIS Capabilities Reused
 
 - [[08_FEIS_Engineering_Intelligence_Systems/01_Engineering_Company_Core/FEIS-ECC-0000 - Engineering Company Core|Engineering Company Core]]
@@ -60,6 +64,6 @@ This branch is an integration and capability-mapping layer. It does not absorb o
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/08_FEIS_Engineering_Intelligence_Systems_Master_Index|FEIS]] → this branch
 
 
-## External reference learning — Urcoursez, 2026-10-13
+## External reference learning — Urcoursez
 
-[[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|Public MEP research]] maps an external curriculum and offer without treating its claims as engineering authority. [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_FDG_Applicability_and_Validation_2026-10-13|Original FDG applicability and validation proposal]] reuses the common Task Pack standard for installation, controls, commissioning and handover; no separate discipline operating system is introduced. Technical adoption awaits project-specific source validation and review.
+[[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|2026-10-13 public MEP research]] maps the paid-package external curriculum and offer without treating its claims as engineering authority. [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_FDG_Applicability_and_Validation_2026-10-13|2026-10-13 FDG applicability and validation proposal]] reuses the common Task Pack standard for installation, controls, commissioning and handover; no separate discipline operating system is introduced. [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-RSCH-0001 - Urcoursez Free MEP Course Benchmark and Evidence Register 2026-12-08|FEIS-MDE-RSCH-0001 (2026-12-08)]] now adds the dedicated free-course landing capture that the 2026-10-13 register left as S5, including lead-capture fields, lecture-count mismatch and trust-signal gaps. Technical adoption still awaits project-specific source validation and engineering review.
