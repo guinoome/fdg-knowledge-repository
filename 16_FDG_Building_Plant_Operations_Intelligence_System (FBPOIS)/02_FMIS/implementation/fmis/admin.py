@@ -35,6 +35,12 @@ def main(argv: Optional[list] = None, stdin: TextIO = sys.stdin, out: TextIO = s
     ap.add_argument("--db", help="database file (default: the app's own database)")
     ap.add_argument("--password-stdin", action="store_true")
     a = ap.parse_args(argv)
+    # the Tk sign-in strips before looking up (app.py do_login), and services.create_first_admin also strips;
+    # match that here so " root " is not stored as a row no sign-in can ever reach
+    username = (a.username or "").strip()
+    if not username:
+        out.write("refused: --username is blank\n")
+        return 1
     if a.db is None:
         from fmis.paths import default_app_database_path  # same location the desktop app uses
         a.db = default_app_database_path()
@@ -43,19 +49,19 @@ def main(argv: Optional[list] = None, stdin: TextIO = sys.stdin, out: TextIO = s
         service.initialize()
         password = _read_password(a.password_stdin, stdin)
         if a.command == "create-admin":
-            existing = [u for u in service.list_users() if u["username"] == a.username]
+            existing = [u for u in service.list_users() if u["username"] == username]
             if existing:
-                out.write(f"user {a.username!r} already exists; use set-password\n")
+                out.write(f"user {username!r} already exists; use set-password\n")
                 return 1
-            service.create_user(a.username, password, "Super Admin", True)
-            out.write(f"created Super Admin {a.username!r}\n")
+            service.create_user(username, password, "Super Admin", True)
+            out.write(f"created Super Admin {username!r}\n")
             return 0
-        user = next((u for u in service.list_users() if u["username"] == a.username), None)
+        user = next((u for u in service.list_users() if u["username"] == username), None)
         if user is None:
-            out.write(f"no user {a.username!r}\n")
+            out.write(f"no user {username!r}\n")
             return 1
         service.set_password(user["id"], password)
-        out.write(f"password set for {a.username!r}\n")
+        out.write(f"password set for {username!r}\n")
         return 0
     except (PasswordPolicyError, ValueError) as e:
         out.write(f"refused: {e}\n")

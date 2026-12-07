@@ -103,6 +103,21 @@ class PasswordTests(unittest.TestCase):
         self.assertTrue(self.stored_hash("old").startswith("pbkdf2_sha256$"), "upgraded on successful sign-in")
         self.assertIsNotNone(s.authenticate("old", STRONG))
 
+    def test_wrong_password_on_legacy_row_also_pays_the_pbkdf2_cost(self):
+        # a legacy unsalted SHA-256 row verifies in microseconds; without the equaliser,
+        # a wrong-password timing probe would single out accounts not yet upgraded past P1
+        s = self.svc()
+        self.sql("INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+                 ("legacy", hashlib.sha256(STRONG.encode()).hexdigest(), "Technician"))
+        with mock.patch.object(FMISService, "_verify_password", wraps=FMISService._verify_password) as spy:
+            self.assertIsNone(s.authenticate("legacy", "wrong-password-1"))
+        self.assertEqual(spy.call_count, 2, "a legacy row with a wrong password also runs the dummy PBKDF2 check")
+        # pbkdf2 branch: a wrong password already pays the cost once; no second verify needed
+        s.create_user("new", STRONG, "Technician")
+        with mock.patch.object(FMISService, "_verify_password", wraps=FMISService._verify_password) as spy:
+            self.assertIsNone(s.authenticate("new", "wrong-password-1"))
+        self.assertEqual(spy.call_count, 1, "a pbkdf2 wrong-password check already matches the dummy cost")
+
     # ---- demo accounts
     def test_no_demo_accounts_unless_demo_mode(self):
         self.assertEqual(self.svc(demo=False).count_users(), 0)
@@ -177,6 +192,26 @@ class PasswordTests(unittest.TestCase):
         self.assertIn("refused", text)
         self.assertEqual(self.run_cli("set-password", "--username", "ghost")[0], 1)
         self.assertEqual(self.svc().count_users(), 0)
+
+    def test_cli_strips_username_before_storing(self):
+        # the Tk sign-in strips before looking up; a stored " root " would lock the account out
+        code, text = self.run_cli("create-admin", "--username", "  root  ")
+        self.assertEqual(code, 0)
+        self.assertIn("'root'", text)
+        row = self.sql("SELECT username FROM users WHERE username = ?", ("root",))
+        self.assertIsNotNone(row, "stored username matches the stripped form the Tk UI looks up")
+        self.assertIsNotNone(self.svc().authenticate("root", STRONG),
+                             "the recovered account is reachable from the Tk UI (stripped sign-in)")
+        # set-password also strips
+        code, _ = self.run_cli("set-password", "--username", "  root  ", password="another-strong-one")
+        self.assertEqual(code, 0)
+        self.assertIsNotNone(self.svc().authenticate("root", "another-strong-one"))
+        # a blank username is refused, not silently stored as an empty row
+        out = io.StringIO()
+        code = admin.main(["create-admin", "--username", "   ", "--db", self.db, "--password-stdin"],
+                          stdin=io.StringIO(STRONG + "\n"), out=out)
+        self.assertEqual(code, 1)
+        self.assertIn("blank", out.getvalue())
 
 
 def tk_available() -> bool:

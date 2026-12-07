@@ -468,6 +468,11 @@ class FMISService:
             self._verify_password(password, self._timing_dummy())
             return None
         if not self._verify_password(password, row["password_hash"]):
+            # a legacy unsalted SHA-256 row verifies in microseconds; burn a PBKDF2 round so
+            # a wrong-password timing probe cannot single out accounts still on the legacy hash
+            # (i.e. the stale/unused operator accounts that have not logged in since P1)
+            if not row["password_hash"].startswith("pbkdf2_sha256$"):
+                self._verify_password(password, self._timing_dummy())
             return None
         if self.is_demo_password_refused(password):
             return None
