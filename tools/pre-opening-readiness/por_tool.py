@@ -183,10 +183,16 @@ _PREFIXED = {  # registers whose IDs carry the project code
 }
 
 
+_NAME_OK = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .\-()&,/]{0,60}")
+
+
 def project_settings(code: str, name: str | None = None, **over) -> dict:
     """Settings for a project code: Grand Summit's own values for GS, generic defaults otherwise."""
     if not re.fullmatch(r"[A-Z]{2,4}", code or ""):
         raise ValueError(f"project code {code!r} must be 2-4 capital letters")
+    if name is not None and not _NAME_OK.fullmatch(name):
+        # app_html substitutes name into the HTML template; keep it to plain, label-safe characters
+        raise ValueError(f"project name {name!r} must be 1-61 chars of letters, digits, space, and . - ( ) & , /")
     base = dict(GS_PROJECT) if code == "GS" else {
         "code": code, "name": name or code, "risk_method_item": f"{code}-PGM-GOV-005",
         "residual_defect_decision": "MD-009", "indicative_basis_label": "Indicative",
@@ -230,8 +236,13 @@ def init_package(dest: Path, source: Path, code: str, name: str) -> list[str]:
     source, dest = Path(source), Path(dest)
     if not source.is_dir():
         raise FileNotFoundError(f"source package not found: {source}")
-    if dest.exists() and any(dest.iterdir()):
-        raise FileExistsError(f"{dest} is not empty")
+    if dest.exists():
+        if not dest.is_dir():
+            # a file (or other non-directory) in the way: iterdir() would raise NotADirectoryError,
+            # which does not descend from FileExistsError and would escape main's handler as a traceback
+            raise FileExistsError(f"{dest} exists and is not a directory")
+        if any(dest.iterdir()):
+            raise FileExistsError(f"{dest} is not empty")
     written = []
     for rel in list(REGISTERS) + [ROOM_TEMPLATE]:
         src = source / rel
@@ -1314,8 +1325,10 @@ def app_html(pkg: Path, standalone: bool = True, default_area: str = "HPR", room
     template = APP_TEMPLATE.read_text(encoding="utf-8")
     if PROJECT["code"] != "GS" or PROJECT["name"] != "Grand Summit":
         # the template is written for the first instance; another package gets its own code and name
+        # (project_settings keeps name to label-safe characters; html-escape as a second lock before substitution)
+        import html as _html
         template = (template.replace("GS-AREA-", f"{PROJECT['code']}-AREA-").replace("GS-POM-", f"{PROJECT['code']}-POM-")
-                    .replace("Grand Summit", PROJECT["name"]))
+                    .replace("Grand Summit", _html.escape(PROJECT["name"], quote=True)))
     body = template.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
     if not standalone:
         return body
@@ -1393,6 +1406,15 @@ def _header(pkg: Path, rel: str) -> list[str]:
 
 def _text(v) -> str:
     return " ".join(str(v).split()) if isinstance(v, (str, int, float)) else ""
+
+
+def _csv_safe(v):
+    """Neutralise CSV formula injection in untrusted field data. Excel/Sheets evaluate a cell that begins with
+    ``=`` ``+`` ``-`` ``@`` ``\\t`` or ``\\r`` as a formula on open, so IMPORTXML/HYPERLINK/DDE in a draft row
+    can exfiltrate neighbouring cells. Prefix with a single quote so the cell renders as literal text instead."""
+    if isinstance(v, str) and v and v[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
 
 
 def import_rows(pkg: Path, backup: dict, label: str):
@@ -1546,7 +1568,9 @@ def import_backup(pkg: Path, backup_path: Path, out: Path, allow_repo: bool = Fa
         with (out / (Path(rel).stem + ".draft.csv")).open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=_header(pkg, rel))
             w.writeheader()
-            w.writerows(new)
+            # draft rows come from an untrusted phone backup; neutralise formula-starting characters so
+            # a reviewer who opens the .draft.csv in Excel/Sheets does not run a cell as a formula
+            w.writerows([{k: _csv_safe(v) for k, v in r.items()} for r in new])
     for name, blob in files.items():
         dest = (out / name).resolve()
         if out_r not in dest.parents:  # ids are checked above; this is the second lock
@@ -1690,7 +1714,9 @@ def main(argv=None) -> int:
                 out = a.rows / (Path(rel).stem + ".rows.csv")
                 with out.open("w", newline="", encoding="utf-8") as f:
                     w = csv.DictWriter(f, fieldnames=list(new[0]))  # same column order as the register
-                    w.writeheader(); w.writerows(fresh)
+                    w.writeheader()
+                    # inventory values come from an untrusted .csv/.xlsx; neutralise formula-starting characters
+                    w.writerows([{k: _csv_safe(v) for k, v in r.items()} for r in fresh])
                 print(f"  wrote {out} ({len(fresh)} new rows, {len(new) - len(fresh)} already registered; append to {rel})")
         return 0
     if a.cmd == "import":

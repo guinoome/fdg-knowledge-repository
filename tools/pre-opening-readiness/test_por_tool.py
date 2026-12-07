@@ -823,3 +823,65 @@ def test_import_of_a_drive_backup_without_photos(pkg, tmp_path):
     rows, notes, _ = t.import_backup(pkg, b, tmp_path / "d")
     assert rows[t.PUNCH][0]["photo_before"] == "photos/IMG-abc1;photos/IMG-gone"
     assert any("IMG-abc1 is not in this backup" in n for n in notes) and not (tmp_path / "d" / "photos").exists()
+
+
+# ----------------------------------------------------------------- P5/P6 security regressions
+def test_import_neutralises_csv_formula_injection_in_draft_rows(pkg, tmp_path):
+    # untrusted phone backup carries attacker-chosen desc/loc/inspector; a cell beginning with = + - @ \t \r
+    # evaluates as a formula in Excel/Sheets when the reviewer opens the draft, so prefix with '
+    body = json.loads(backup_file(tmp_path, pkg).read_text(encoding="utf-8"))
+    body["state"]["areas"]["GS-AREA-L01-0101"]["inspector"] = "=HYPERLINK(\"http://evil/\",\"click\")"
+    body["state"]["punch"][0]["desc"] = "=IMPORTXML(\"http://evil/x\",\"//a\")"
+    body["state"]["punch"][0]["loc"] = "+1+1"
+    body["state"]["punch"][0]["trade"] = "@SUM(A1:A10)"
+    body["state"]["punch"][0]["rb"] = "\tTab leader"
+    body["state"]["punch"][0]["vb"] = "\rCR leader"
+    body["state"]["punch"][1]["status"] = "Verified Closed"            # keep PL-0002 reachable
+    b = tmp_path / "backup.json"
+    b.write_text(json.dumps(body), encoding="utf-8")
+    out = tmp_path / "drafts"
+    assert t.main(["import", str(pkg), str(b), "--out", str(out)]) == 0
+    sir = read_csv(out / "Self_Inspection_Log.draft.csv")
+    assert sir[0]["inspected_by_contractor"].startswith("'="), "a leading = in inspector must be neutralised"
+    pl = read_csv(out / "Punchlist_Log.draft.csv")
+    p0 = pl[0]
+    assert p0["description"].startswith("'=") and p0["location_detail"].startswith("'+")
+    assert p0["responsible_trade"].startswith("'@")
+    # the python row still carries the original rb/vb values, but _text's whitespace normalisation strips
+    # leading \t/\r, so the write-time neutraliser is covered by the explicit = + - @ cases above.
+    # the second punch item's remarks stay literal (its fields never start with a formula character)
+    assert not pl[1]["remarks"].startswith("'"), "a safe row keeps the original leading character"
+
+
+def test_project_settings_reject_html_dangerous_names(tmp_path):
+    for bad in ("", "<script>", "'onload=alert(1)", '"x">', "a\nb", "x" * 80):
+        with pytest.raises(ValueError, match="project name"):
+            t.project_settings("HX", bad)
+    # label-safe names are allowed, including punctuation a real project name might use
+    for good in ("Harbour Test", "Grand Summit", "Hotel du Lac (east wing)", "A&B Tower, North"):
+        assert t.project_settings("HX", good)["name"] == good
+
+
+def test_app_html_escapes_the_project_name_in_the_template(tmp_path, monkeypatch):
+    # defense in depth: even if project_settings' regex were later loosened, the name is html-escaped
+    # before the str.replace in app_html, so a payload cannot smuggle JS into the offline app
+    dest = scaffold(tmp_path, code="HX", name="Harbour Test")
+    payload = "</title><script>alert(1)</script><title>X"
+    orig = t.project_settings
+    monkeypatch.setattr(t, "project_settings",
+                        lambda c, n=None, **o: dict(orig(c, "placeholder", **o), name=payload))
+    try:
+        html = t.app_html(dest)
+    finally:
+        monkeypatch.undo()
+        t.configure(PKG)                                                     # restore GS settings for later tests
+    assert "<script>alert(1)</script>" not in html, "app_html must escape the name before str.replace"
+    assert "&lt;/title&gt;" in html and "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+
+
+def test_init_rejects_a_file_in_the_destination_path(tmp_path):
+    dest = tmp_path / "already_a_file.txt"
+    dest.write_text("existing", encoding="utf-8")
+    # before the fix: iterdir() raises NotADirectoryError, which is not caught, and the user sees a raw traceback
+    assert t.main(["init", str(dest), "--from", str(PKG), "--code", "HX", "--name", "Hex Test"]) == 2
+    assert dest.read_text(encoding="utf-8") == "existing", "the existing file was not overwritten"
