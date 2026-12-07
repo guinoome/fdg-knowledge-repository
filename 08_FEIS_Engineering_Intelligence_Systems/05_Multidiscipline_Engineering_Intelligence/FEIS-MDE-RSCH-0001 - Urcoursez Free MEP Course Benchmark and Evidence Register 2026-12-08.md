@@ -29,7 +29,7 @@ Urcoursez marketing text is a vendor claim, not an audited curriculum or verifie
 ## 2. Capture method and limits
 
 - **Source URL:** `https://urcoursez.com/free-mep-course` — the tracking parameter (`fbclid=…`) in the user-supplied link has been stripped from the canonical URL recorded here. [observed]
-- **Access method:** single public HTTPS fetch of the landing page on 2026-12-08. HTTP 200, `text/html`, approximately 6,563 characters of extracted text. No account was created; no form submitted; no email provided; no WhatsApp number entered; no file downloaded; no paid course accessed. [observed]
+- **Access method:** two public HTTPS fetches of the landing page on 2026-12-08, the second a same-day re-verify with a cache-busting query parameter. Both returned HTTP 200, `text/html`, body-converted text approximately 6,563 characters. No account was created; no form submitted; no email provided; no WhatsApp number entered; no file downloaded; no paid course accessed. See §16 for the re-verify log. [observed]
 - **Scope:** only the free-course landing page itself. The paid courses it references were **not** fetched for this register; those remain covered by the 2026-10-13 research above. The Arabic variant at `mepwiki.com/arabic-free-mep-course/` was linked from the page but not fetched here. [observed]
 - **Not captured in this register:** the funnel platform, the email delivery pipeline, the paid-course video content, the actual free-lecture videos (gated behind the lead form), privacy policy text, terms text, any instructor bio, any testimonial, course assessments, certificate specimen, refund rules and backend architecture. All of those are [unknown] for this capture.
 - **Freshness:** web landing pages change without notice. Re-capture before citing any figure or feature list.
@@ -49,6 +49,7 @@ Urcoursez marketing text is a vendor claim, not an audited curriculum or verifie
 | Address / jurisdiction | Not stated on the page | [unknown] |
 | Privacy policy link / Terms link on this page | Not present in the extracted text | [unknown]; the page text may contain links a text extractor dropped |
 | Hosted-platform host hints | Page images served from `images.leadconnectorhq.com` (a LeadConnector / GoHighLevel CDN host); the page does not name the platform itself | [observed] host; [inferred] funnel platform family |
+| Traffic-source variants seen | Reached via two Facebook-flavoured link variants: a bare `fbclid=…` share and a `utm_source=facebook&utm_medium=page_link&fbclid=…` form | [observed]; [inferred] distribution spans both direct Facebook-page posts and shared/retargeted Facebook links |
 
 ## 4. Course offer, as advertised
 
@@ -161,10 +162,12 @@ On this page:
 
 ## 10. Internal inconsistencies and page defects to flag
 
-- **Lecture count mismatch.** "+14 MEP lectures" in body and FAQ versus 10 topic bullets. [observed]
-- **"How long is this free offer available?"** FAQ answers with an urgency device rather than a date. [observed; [inferred] perpetual campaign urgency, not an actual deadline]
+- **Lecture count mismatch.** "+14 MEP lectures" in body and FAQ versus 10 topic bullets. The FAQ answer to "How many lectures in this free MEP Course?" confirms the number 14 at FAQ depth, so the mismatch is not just header hype but a stated discrepancy. [observed]
+- **"How long is this free offer available?"** FAQ answers with an urgency device rather than a date. [observed]; [inferred] perpetual campaign urgency, not an actual deadline.
 - **Country dropdown appears twice in the extracted text.** Could be a duplicate render or a hidden form variant. [observed]; cause [unknown]
 - **Topic 2 ("Revit MEP Course") overlaps topic 8 ("Revit Arch.")** and topic 9 ("AutoCAD") in advertised scope; the page does not explain segmentation. [observed]
+- **FAQ carries an "Expand/Collapse All" control.** The body-text capture returned all FAQ answers regardless, so inline visibility in a real browser cannot be confirmed from text alone. [observed]
+- **Designation dropdown option order.** "Electrical Engineer, Mechanical Engineer, ICT Engineer, MEP Engineer, Not Engineer, Civil Engineer, Arch. Engineer" — ICT and generic "MEP" appear ranked above Civil and Architectural. [observed]; [inferred] conversion-optimized ordering toward the target MEP persona, with "Not Engineer" sandwiched between target and non-target options.
 
 ## 11. External links present on this page
 
@@ -204,12 +207,38 @@ Not permissible:
 
 ## 14. Change record and next-step guidance
 
-- 2026-12-08 — initial register created from a single public HTTPS fetch of `urcoursez.com/free-mep-course`. No form submitted, no account created, no engineering rule promoted, no application built.
+- 2026-12-08 (first fetch) — initial register created from a single public HTTPS fetch of `urcoursez.com/free-mep-course` via the `fbclid=…` variant. No form submitted, no account created, no engineering rule promoted, no application built.
+- 2026-12-08 (same-day re-verify) — second fetch via the `utm_source=facebook&utm_medium=page_link&fbclid=…` variant with a cache-busting parameter. Confirmed no change to body content; added the dropdown-order observation, the FAQ Expand/Collapse control note, and the dual Facebook traffic-variant finding. Details in §16.
 - Supersedes nothing. Extends [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|URCOURSEZ_MEP_Public_Research_2026-10-13]] by adding the free-page capture that was left as S5 in that register's source table.
-- Next capture only if a project need justifies it (e.g. a demand to compare FDG's own engineer-onboarding materials against Urcoursez's paid tracks). A re-fetch should also attempt the paid-upsell page and the Arabic variant.
+- Next capture only if a project need justifies it (e.g. a demand to compare FDG's own engineer-onboarding materials against Urcoursez's paid tracks), or to resolve the markup-level gaps listed in §15. A re-fetch should also attempt the paid-upsell page and the Arabic variant.
 - Do not create a demo request, email signup or WhatsApp capture at Urcoursez without Francis's explicit authorization.
 
-## 15. Connected knowledge
+## 15. Known capture-method limits
+
+Body-text extraction (what both 2026-12-08 fetches used) cannot see the following, and the register treats them as [unknown] pending a richer capture (headful browser pane with raw-HTML read, or a deliberate `view-source` fetch):
+
+- `<title>`, meta description, `<link rel="canonical">`, Open Graph and Twitter Card tags, favicon, theme-color.
+- Any `<script type="application/ld+json">` structured data (Course, Organization, FAQPage, VideoObject). JSON-LD is usually the richest machine-readable signal and remains unseen here.
+- Form `action=` endpoint, method, hidden `<input type="hidden">` names and values, `pattern=` / `required` attributes, any reCAPTCHA / hCaptcha widget, webhook endpoint hinted at in the markup.
+- Full option list of the Country dropdown and the duplicate-render cause.
+- Thank-you redirect target after form submit.
+- All `<a href>` values other than the two the extractor retained (Arabic variant link and the LeadConnector image host). Any social, legal, WhatsApp deep-link, mailto, tel, blog, paid-course or community links on the page remain invisible to this capture.
+- Analytics and pixel identifiers: Google Analytics / Tag Manager container ID, Facebook Pixel ID, TikTok Pixel, LinkedIn Insight tag, HotJar, Clarity, LeadConnector/GHL widget ID, any chat widget (Tawk, Intercom, Drift).
+- Pop-up, exit-intent modal, cookie banner or consent-prompt copy if gated behind JS.
+- Brand colors (hex), logo image URL, header tagline, any "Est. year" or "Since 20xx" phrase.
+
+A future richer-capture pass should be scoped narrowly — read the HTML source, extract the items above, and either refresh this register under a new §16 entry or supersede it with a successor document. No form should be submitted. Markup-level details are evidence, not authority.
+
+## 16. Second-pass verification log (2026-12-08 same-day re-fetch)
+
+- **Trigger.** Francis asked for a re-fetch after the register was pushed to confirm nothing had changed since the first pull.
+- **URL used.** The same canonical `https://urcoursez.com/free-mep-course`, reached via the `utm_source=facebook&utm_medium=page_link&fbclid=…` variant with a `_cb=` cache-buster appended by the fetch agent.
+- **Result.** HTTP 200, body-converted text size approximately 6,563 characters — identical to the first fetch. All ten topic bullets, all nine FAQ questions, the single Arabic-variant outbound link and the LeadConnector image host match the first capture. No new visible copy and no removed copy were detected.
+- **New observations added to the register from this pass.** (a) the designation-dropdown option order and its conversion-optimization reading; (b) the FAQ Expand/Collapse control; (c) the dual Facebook link-variant finding; (d) the §15 enumeration of what body-text extraction cannot see.
+- **No action taken.** No form submitted, no account created, no paid course accessed, no email captured, no identifier shared.
+- **Honest statement.** "No content change detected since the first pull on 2026-12-08" — scoped to body-visible text only. Markup-level change (new pixel, new hidden field, new JSON-LD) could have occurred and would not be visible to this capture method. §15 lists what would need a richer pass.
+
+## 17. Connected knowledge
 
 - [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/00_Multidiscipline_Engineering_Intelligence_Master_Index|MDE Master Index]]
 - [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-0000 - Multidiscipline Engineering Capability and Role Workbench Architecture|FEIS-MDE-0000 — MDE Architecture]]
