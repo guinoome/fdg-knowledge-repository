@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-13
 **Status:** Proposed FDG adaptations; not a build-authorized implementation package.
-**Evidence:** [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|Public research and claim register]].
+**Evidence:** [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|Public research and claim register]] plus the later free-course capture [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-RSCH-0001 - Urcoursez Free MEP Course Benchmark and Evidence Register 2026-12-08|FEIS-MDE-RSCH-0001 (2026-12-08)]].
 **Basis:** C01–C07 motivate exploration; all designs below are original FDG recommendations, not descriptions of Urcoursez internals.
 
 ## Reuse first
