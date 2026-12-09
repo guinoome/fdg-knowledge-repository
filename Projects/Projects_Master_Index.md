@@ -181,3 +181,8 @@ This direction does not claim existing external application repositories have al
 ## PCSO Historical Lottery Analysis — 2026-11-13
 
 - [[Projects/PCSO_Historical_Lottery_Analysis|PCSO Historical Lottery Analysis & Nex–Francis Prediction Trial]] — full-history PCSO results research, source provenance, data-quality gates, proposed statistical features, leakage-free validation protocol, and a pre-registered 10-draw head-to-head scorecard. Experimental only; no predictive advantage is claimed.
+
+
+## FDG Universal Vehicle Signal Controller — 2026-12-04
+
+- [[Projects/FDG Universal Vehicle Signal Controller/FDG Universal Vehicle Signal Controller — Project Charter and Collaborator Handover|FDG Universal Vehicle Signal Controller — Project Charter and Collaborator Handover]] — founder-directed RPM-first, speed-second universal vehicle signal controller concept; includes modular architecture, signal-source engineering, optional read-only OBD-II/CAN expansion, safety boundaries, collaborator work packages, verification gates and open decisions. **Discovery / requirements baseline only; no hardware or vehicle validation claimed.**

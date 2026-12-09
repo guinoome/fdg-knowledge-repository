@@ -214,3 +214,12 @@ FEIS Mechanical now has a source-backed research extraction and collaborator han
 - [[08_FEIS_Engineering_Intelligence_Systems/00_Mechanical Engineering Intelligence/FEIS-MECH-0900 - AI-Assisted Mechanical Engineering Collaborator Handover|AI-Assisted Mechanical Engineering Collaborator Handover]]
 
 This is an additive research reference under the existing Mechanical Engineering branch. It maps problem decomposition, calculation automation, design-space exploration, CAD rules, drawing pre-checks, failure investigation, sensor analytics and bounded engineering agents to existing FEIS/FEIP/CESV authorities. It does not create a new AI engineering platform or approve any implementation, solver, calculation method or design workflow.
+
+
+## Vehicle Signal Controller — Mechanical Engineering Project Reference — 2026-12-04
+
+The FEIS Mechanical Engineering domain now has a linked project handover for the founder-directed FDG Universal Vehicle Signal Controller:
+
+- [[Projects/FDG Universal Vehicle Signal Controller/FDG Universal Vehicle Signal Controller — Project Charter and Collaborator Handover|FDG Universal Vehicle Signal Controller — Project Charter and Collaborator Handover]]
+
+The project covers RPM-activated switching first, speed-activated switching second, and an optional read-only OBD-II/CAN telemetry interface. This is a project-level engineering concept and collaborator work package reference, not a new FEIS subsystem standard. Signal interfaces, automotive power protection, outputs, MCU selection, compatibility and compliance remain subject to requirements, design review and bench/vehicle evidence. No hardware design, product validation or commercial readiness is claimed.
