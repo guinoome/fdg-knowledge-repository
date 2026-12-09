@@ -80,3 +80,7 @@ Public marketing is retained as reference evidence; original FDG adaptations rem
 ### Automotive sound reference — 2026-10-28
 
 - [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0002 - FDG RPM Synchronized Vehicle Sound Experience|FPJIS-FUTURE-0002 — FDG RPM-Synchronized Vehicle Sound]] now includes evidence record **FPJIS-REF-2026-10-28-TESLA-SOUND-001**, documenting the founder-supplied Tesla Model 3 sound-simulation clip as a problem/reference sample. The mechanism and source app remain unverified; the clip does not authorize live vehicle access or a build.
+
+## Competitor references
+
+- [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/04_reference_competitor/FPJIS-REF-COMP-0001 - BuildWell AI Estimate to Invoice App Reverse Engineering 2026-12-09|FPJIS-REF-COMP-0001 — BuildWell AI Estimate-to-Invoice App Reverse Engineering (2026-12-09)]] — pipeline, inferred architecture, pricing/growth model and FDG reuse map for a contractor estimate-to-invoice app (reference only).

@@ -167,3 +167,7 @@ Why did this project's margin move?
 ```
 
 > **Knowledge path:** [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/00_QTO_and_Drawing_Measurement_Intelligence_Master_Index|QTO Master Index]] → [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|Construction OS]] → this contract.
+
+## Addendum 2026-12-09 — external benchmark
+
+Catalog-constrained AI estimating, price provenance and deposit/progress billing patterns observed in a commercial contractor app: [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/04_reference_competitor/FPJIS-REF-COMP-0001 - BuildWell AI Estimate to Invoice App Reverse Engineering 2026-12-09|FPJIS-REF-COMP-0001 — BuildWell AI Estimate-to-Invoice App Reverse Engineering (2026-12-09)]]. Reference only; this contract is unchanged.
