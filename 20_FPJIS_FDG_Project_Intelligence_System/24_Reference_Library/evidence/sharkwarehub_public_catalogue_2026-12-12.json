@@ -1,0 +1,250 @@
+{
+  "metadata": {
+    "research_date": "2026-12-12",
+    "target": "https://www.sharkwarehub.com/",
+    "scope": "Public-site/frontend only; no authenticated downloads, vehicle access or protected app/firmware analysis",
+    "crawl_pages": 15,
+    "pricebook_version": "au-retail-final-2026-12-11",
+    "currency": "AUD"
+  },
+  "variants": {
+    "premium": {
+      "name": "BYD Shark 6 Premium",
+      "notes": [
+        "Sharkware Hub, SharkSight and Camp Mode require Premium",
+        "SharkTrigger requires Premium"
+      ]
+    },
+    "performance": {
+      "name": "BYD Shark 6 Performance",
+      "supported": [
+        "Performance Test",
+        "Android Phone Installer",
+        "Modified USB Module",
+        "Ambient Light"
+      ],
+      "unavailable": [
+        "Sharkware Hub",
+        "SharkSight",
+        "Camp Mode",
+        "Cluster Pro",
+        "ADB Rescue",
+        "Transfer+",
+        "Waze",
+        "SharkTrigger"
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "hub",
+      "name": "Sharkware / Shark Hub",
+      "price": 54.99,
+      "features": [
+        "Custom home cards, shortcuts, gauges and range",
+        "Off-road pitch/roll and supported Wading shortcut",
+        "Supported seat comfort memory, driver preferences and Pet Mode",
+        "Trailer/tow information and Extended Fuel calculations"
+      ],
+      "planned": [
+        "Up to 200 gauges/custom layout",
+        "Dedicated Energy and power-flow view"
+      ]
+    },
+    {
+      "id": "sight",
+      "name": "SharkSight",
+      "price": 79.99,
+      "features": [
+        "One/two camera views, loop recording, protected clips and export"
+      ],
+      "planned": [
+        "Four-camera live/recording",
+        "Parked Sentry and human detection",
+        "Motion alerts, safe-location suppression and battery safeguards"
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "Camp Mode",
+      "price": 44.99,
+      "features": [
+        "Parked setup and supported cabin-setting restoration",
+        "Roof-tent levelling, SOC threshold and parked driver display"
+      ],
+      "planned": [
+        "Battery runtime estimate"
+      ]
+    },
+    {
+      "id": "cluster",
+      "name": "Cluster Pro",
+      "price": 164.99,
+      "features": [
+        "100 gauge faces and 20 dial styles stated",
+        "Custom driver-display readings and layouts"
+      ],
+      "planned": [
+        "Movable map/camera overlays and indicator-triggered side views"
+      ]
+    },
+    {
+      "id": "adb",
+      "name": "ADB Rescue",
+      "price": 20.99,
+      "features": [
+        "Guided authorized installation/recovery helper"
+      ]
+    },
+    {
+      "id": "guard",
+      "name": "SharkGuard",
+      "price": 20.99,
+      "status": "Coming soon page; pricebook has price",
+      "features": [
+        "App discovery",
+        "Review 100+ permissions",
+        "Compare local baseline"
+      ]
+    },
+    {
+      "id": "transfer",
+      "name": "Shark Transfer+",
+      "price": 24.99,
+      "features": [
+        "User-selected Android APK transfer from Mac/Windows"
+      ]
+    },
+    {
+      "id": "god",
+      "name": "God Mode / Driver Assist",
+      "price": 20,
+      "price_type": "in_app",
+      "features": [
+        "Supported startup/driver preferences"
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Android Phone Installer",
+      "price": 0,
+      "status": "Beta",
+      "requirements": [
+        "Android 11+",
+        "Phone and Shark on same Wi-Fi/hotspot"
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "Performance Test",
+      "price": 0,
+      "status": "Email-verified free test",
+      "requirements": [
+        "ADB unlocked before install"
+      ]
+    },
+    {
+      "id": "waze",
+      "name": "Waze for Shark",
+      "price": 0,
+      "status": "Free eligible-owner download"
+    },
+    {
+      "id": "trigger",
+      "name": "SharkTrigger",
+      "price": 420.99,
+      "requirements": [
+        "Premium"
+      ],
+      "features": [
+        "10 switches and 2 rotary knobs",
+        "Direct Bluetooth pairing claimed",
+        "Configurable switch and knob actions"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Modified USB Module",
+      "price": 215.99,
+      "features": [
+        "Recording storage",
+        "Clip export",
+        "Backup wired setup/recovery where supported"
+      ]
+    },
+    {
+      "id": "ambient",
+      "name": "Ambient Light",
+      "price": 149.99,
+      "features": [
+        "Cabin zone, colour and brightness control through supplied app"
+      ]
+    }
+  ],
+  "bundles": [
+    [
+      "hub",
+      "sight",
+      114.99
+    ],
+    [
+      "hub",
+      "camp",
+      89.99
+    ],
+    [
+      "sight",
+      "camp",
+      115.99
+    ],
+    [
+      "hub",
+      "sight",
+      "camp",
+      150.99
+    ],
+    [
+      "cluster",
+      "sight",
+      219.99
+    ],
+    [
+      "trigger",
+      "hub",
+      439.99
+    ]
+  ],
+  "public_frontend_assets": [
+    "route-policy.js",
+    "storefront/content.js",
+    "shop.mjs",
+    "selector.mjs",
+    "approved-retail-projection.mjs",
+    "customer.mjs",
+    "policies.mjs",
+    "existing-review-dialog.js",
+    "shop.css",
+    "selector.css",
+    "customer.css"
+  ],
+  "download_warning": "Public portal says Windows installer can reject supported vehicles; Windows execution awaiting VM verification.",
+  "unknowns": [
+    "Head-unit SoC/OS/build and app binaries",
+    "Vehicle signals and sensor provenance",
+    "Camera/cluster protocols",
+    "Bluetooth/USB hardware details",
+    "Installer signature/SBOM and measured runtime performance"
+  ],
+  "sources": [
+    "https://www.sharkwarehub.com/",
+    "https://www.sharkwarehub.com/software",
+    "https://www.sharkwarehub.com/hardware",
+    "https://www.sharkwarehub.com/performance",
+    "https://www.sharkwarehub.com/products/sight",
+    "https://www.sharkwarehub.com/products/phone",
+    "https://www.sharkwarehub.com/qa-order-download.html",
+    "https://sharkware-install.vercel.app/",
+    "https://www.sharkwarehub.com/terms.html",
+    "https://www.sharkwarehub.com/privacy.html"
+  ]
+}

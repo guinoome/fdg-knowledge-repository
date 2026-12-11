@@ -80,3 +80,9 @@ Public marketing is retained as reference evidence; original FDG adaptations rem
 ### Automotive sound reference — 2026-10-28
 
 - [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0002 - FDG RPM Synchronized Vehicle Sound Experience|FPJIS-FUTURE-0002 — FDG RPM-Synchronized Vehicle Sound]] now includes evidence record **FPJIS-REF-2026-10-28-TESLA-SOUND-001**, documenting the founder-supplied Tesla Model 3 sound-simulation clip as a problem/reference sample. The mechanism and source app remain unverified; the clip does not authorize live vehicle access or a build.
+
+
+## Automotive Infotainment Benchmarks — 2026-12-12
+
+- [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Reverse Engineering Dossier|FPJIS-FUTURE-0006 — Sharkware BYD Shark 6 Infotainment Benchmark]] — dated public-site and frontend research, product catalogue, Premium/Performance compatibility split, setup, limitations, unknowns and reuse decisions. Reference only; no vehicle access or build authorization.
+- [[08_FEIS_Engineering_Intelligence_Systems/08_Automotive_and_In_Vehicle_Systems_Intelligence/FEIS-AUTO-0000 - Cross-Vehicle Infotainment and In-Vehicle Integration Engineering Architecture|FEIS-AUTO-0000 — Cross-Vehicle Infotainment Engineering Architecture]] — reusable cross-vehicle architecture and evidence/authorization gates.
