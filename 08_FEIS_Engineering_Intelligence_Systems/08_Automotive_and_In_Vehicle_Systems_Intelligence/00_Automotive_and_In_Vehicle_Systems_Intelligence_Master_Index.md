@@ -19,9 +19,11 @@ FEIS owns engineering meaning and verification. FPJIS owns project scope, requir
 ## Canonical architecture
 
 - [[08_FEIS_Engineering_Intelligence_Systems/08_Automotive_and_In_Vehicle_Systems_Intelligence/FEIS-AUTO-0000 - Cross-Vehicle Infotainment and In-Vehicle Integration Engineering Architecture|FEIS-AUTO-0000 — Cross-Vehicle Infotainment and In-Vehicle Integration Engineering Architecture]]
+- [[08_FEIS_Engineering_Intelligence_Systems/08_Automotive_and_In_Vehicle_Systems_Intelligence/FEIS-AUTO-0001 - FDG RealityDrive Spatial Visualization Architecture|FEIS-AUTO-0001 — FDG RealityDrive Spatial Visualization Architecture]]
 
 ## Benchmarks and related projects
 
+- [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0007 - FDG RealityDrive Pickup Spatial Visualization Project Handover|FPJIS-FUTURE-0007 — FDG RealityDrive pickup spatial visualization]]
 - [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Reverse Engineering Dossier|FPJIS-FUTURE-0006 — Sharkware BYD Shark 6 benchmark]]
 - [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0005 - 2023 Hilux Conquest Factory Infotainment Modification Feasibility|FPJIS-FUTURE-0005 — 2023 Hilux factory infotainment feasibility]]
 - [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0004 - FDG Automotive Thin Client and WiFi Content Delivery|FPJIS-FUTURE-0004 — Automotive thin client and Wi-Fi content delivery]]
@@ -37,6 +39,7 @@ FEIS owns engineering meaning and verification. FPJIS owns project scope, requir
 | AAOS/OEM extension | OEM-published interfaces, app eligibility and approvals |
 | Driver cluster | Separate OEM-authorized capability and safety-priority evidence |
 | Cameras | Supported feeds, permissions, format, recording and reverse-view priority |
+| Vehicle spatial visualization | Camera calibration, synchronization, pose/scene provenance, confidence, latency and compute budget |
 | Audio and controls | OEM/OS audio focus, Bluetooth/USB/steering control contracts |
 | Vehicle data | Authorized read-only source, unit, timestamp, freshness and provenance |
 | Updates/recovery | Signed packages, compatibility gates, data preservation and rollback |
@@ -46,4 +49,4 @@ FEIS owns engineering meaning and verification. FPJIS owns project scope, requir
 
 A product page, emulator image, phone projection or head-unit ADB connection does not prove native OEM menu access, cluster access, camera access, vehicle signal availability or firmware modification rights. Each capability is exact-vehicle and exact-firmware evidence-bound. No ECU, transmission, BMS, ADAS, braking, steering, actuator or safety-controller write path is authorized by this branch.
 
-This is a knowledge architecture, not a vehicle-installation or production-release approval.
+Spatial reconstruction is a non-safety visualization only. Simulation, captured footage and reconstructed imagery must be labelled distinctly; unknown or occluded scene regions must not be presented as verified. This is a knowledge architecture, not a vehicle-installation or production-release approval.
