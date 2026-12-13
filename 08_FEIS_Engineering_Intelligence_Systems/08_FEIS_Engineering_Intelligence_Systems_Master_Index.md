@@ -2,6 +2,7 @@
 
 ## Sub-Directories
 - [[00_Mechanical Engineering Intelligence_Master_Index|00_Mechanical Engineering Intelligence]]
+- [[08_Automotive_and_In_Vehicle_Systems_Intelligence/00_Automotive_and_In_Vehicle_Systems_Intelligence_Master_Index|08 Automotive and In-Vehicle Systems Intelligence]]
 
 ## Files
 - [[FEIP-STD-001_PLATFORM_ARCHITECTURE_AND_MODULE_DESIGN_STANDARD]]
@@ -214,3 +215,17 @@ FEIS Mechanical now has a source-backed research extraction and collaborator han
 - [[08_FEIS_Engineering_Intelligence_Systems/00_Mechanical Engineering Intelligence/FEIS-MECH-0900 - AI-Assisted Mechanical Engineering Collaborator Handover|AI-Assisted Mechanical Engineering Collaborator Handover]]
 
 This is an additive research reference under the existing Mechanical Engineering branch. It maps problem decomposition, calculation automation, design-space exploration, CAD rules, drawing pre-checks, failure investigation, sensor analytics and bounded engineering agents to existing FEIS/FEIP/CESV authorities. It does not create a new AI engineering platform or approve any implementation, solver, calculation method or design workflow.
+
+
+---
+
+## Automotive and In-Vehicle Systems Intelligence Extension — 2026-12-12
+
+FEIS adds an evidence-gated automotive capability branch for cross-vehicle infotainment and in-vehicle integration:
+
+- [[08_FEIS_Engineering_Intelligence_Systems/08_Automotive_and_In_Vehicle_Systems_Intelligence/00_Automotive_and_In_Vehicle_Systems_Intelligence_Master_Index|Automotive and In-Vehicle Systems Intelligence Master Index]]
+- [[08_FEIS_Engineering_Intelligence_Systems/08_Automotive_and_In_Vehicle_Systems_Intelligence/FEIS-AUTO-0000 - Cross-Vehicle Infotainment and In-Vehicle Integration Engineering Architecture|FEIS-AUTO-0000 Cross-Vehicle Infotainment and In-Vehicle Integration Engineering Architecture]]
+
+This additive branch extends FPJIS-FUTURE-0002, FPJIS-FUTURE-0004 and FPJIS-FUTURE-0005 without replacing them. It separates centre infotainment, driver cluster, camera, audio, accessory and vehicle-data interfaces. Compatibility remains specific to exact vehicle, head-unit hardware, OS and firmware. Read-only vehicle data is the default; this architecture authorizes no ECU, actuator, safety-controller or firmware writes.
+
+The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Reverse Engineering Dossier|Sharkware BYD Shark 6 benchmark]] is a public reference only, not proof of interoperability or build authorization.

@@ -91,5 +91,7 @@ FDG Solar Tracker is distinct from the FDG Solar Visayas calculator. It shares F
 ## Sungrow Supplier Price Reference — Gerche Solar Solutions (2026-11-02)
 
 - [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0007 - Sungrow Supplier Price Reference Gerche Solar Solutions|FEIS-SOLAR-0007 — Sungrow Supplier Price Reference: Gerche Solar Solutions]]
+- [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0008 - SurgePV Benchmark and Evidence Register|FEIS-SOLAR-0008 — SurgePV Benchmark and Evidence Register]] (captured 2026-12-05)
+- [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0009 - SurgePV Gap Analysis and FDG Solar Update Roadmap|FEIS-SOLAR-0009 — SurgePV Gap Analysis and FDG Solar Update Roadmap]] (proposed backlog, not approved scope)
 
 This is an additive supplier-price observation for MG6RL, MG8RL, MG10RL, MG12RL and MBL160. Historical prices for the exact models were not located during reconciliation; increase/decrease values remain pending until an evidenced prior price is added. These are supplier unit prices, not FDG selling prices.
