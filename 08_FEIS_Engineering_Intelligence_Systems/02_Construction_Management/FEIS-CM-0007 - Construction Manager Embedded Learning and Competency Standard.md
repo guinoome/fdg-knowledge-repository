@@ -206,3 +206,8 @@ A language model may explain or personalize the material but must not be the sol
 - [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0901 - Construction Manager Workbench Upgrade Blueprint|Workbench Upgrade Blueprint]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0000 - Construction Management Master Index|Construction Management]] → this document
+
+
+## Addendum 2026-12-03 — external learning-tool benchmark
+
+Teach-don't-tell whiteboard tutor pattern and free-tier limits for students: [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-RSCH-0002 - ahaboard AI Whiteboard Tutor Extraction for Student Learning 2026-12-03|FEIS-CM-RSCH-0002 — ahaboard AI Whiteboard Tutor Extraction (Student Learning) — 2026-12-03]]. Research input only; this standard is unchanged.

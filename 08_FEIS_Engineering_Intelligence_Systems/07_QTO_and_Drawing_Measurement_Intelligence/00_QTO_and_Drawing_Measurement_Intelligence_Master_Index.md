@@ -104,3 +104,5 @@ Open Drawing
 Everything else remains in architecture for patches after this works.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/08_FEIS_Engineering_Intelligence_Systems_Master_Index|FEIS]] → this index.
+
+- External benchmark (2026-12-09): [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/04_reference_competitor/FPJIS-REF-COMP-0001 - BuildWell AI Estimate to Invoice App Reverse Engineering 2026-12-09|FPJIS-REF-COMP-0001 — BuildWell AI Estimate-to-Invoice App Reverse Engineering (2026-12-09)]]

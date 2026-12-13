@@ -344,3 +344,7 @@ Existing FDG source-of-truth references consulted:
 - [Issue #11 — source-to-build drift and authority reconciliation](https://github.com/guinoome/fdg-knowledge-repository/issues/11)
 - [Draft PR #16 — proposed FMIS approval matrix revision](https://github.com/guinoome/fdg-knowledge-repository/pull/16)
 - [Draft PR #18 — fail-closed actorless terminal transitions](https://github.com/guinoome/fdg-knowledge-repository/pull/18)
+
+## Addendum 2026-12-02
+
+- [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_LANDING_PAGE_EXTRACTION_2026-12-02|KANNA English Landing Page — Extracted Intelligence (2026-12-02)]] — adds vendor identity, scale/outcome claims (unverified), advertised feature names (Sub-Project, Gantt, S-Curve, Punch Listing) and customer proof. Plan gating of features remains untested.

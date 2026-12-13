@@ -367,3 +367,8 @@ Primary sources:
 - Philippine Data Privacy Act: https://privacy.gov.ph/data-privacy-act/
 
 **Evidence status:** Architecture is a research proposal. No camera has been connected, no stream has been tested, no AI accuracy benchmark has been performed, no security penetration test has been completed, and no production deployment is authorized by this document.
+
+
+## Addendum 2026-12-02 — vendor reference
+
+Commercial services-led comparison and diligence checklist: [[12_FDG_Security_Intelligence_System/14_Integration/FSIS-1404 - Eagle Lens AI CCTV and Industrial Safety Vendor Extraction 2026-12-02|FSIS-1404 - Eagle Lens AI CCTV and Industrial Safety Vendor Extraction]]. Reference only; this document's open, local-first pilot direction is unchanged.

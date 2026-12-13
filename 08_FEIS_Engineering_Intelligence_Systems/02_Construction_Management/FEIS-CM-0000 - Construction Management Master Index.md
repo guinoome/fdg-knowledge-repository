@@ -80,6 +80,7 @@ The Construction Management package now includes a provider-replaceable role-int
 - [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0007 - Construction Manager Embedded Learning and Competency Standard|FEIS-CM-0007 — Construction Manager Embedded Learning and Competency]]
 - [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0901 - Construction Manager Workbench Upgrade Blueprint|FEIS-CM-0901 — Construction Manager Workbench Upgrade Blueprint]]
 - [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-RSCH-0001 - Tixu Construction Manager Benchmark Extraction 2026-10-04|FEIS-CM-RSCH-0001 — Tixu Construction Manager Benchmark Extraction]]
+- [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-RSCH-0002 - ahaboard AI Whiteboard Tutor Extraction for Student Learning 2026-12-03|FEIS-CM-RSCH-0002 — ahaboard AI Whiteboard Tutor Extraction (Student Learning) — 2026-12-03]] — external free student-learning tutor benchmark (research input only)
 
 ### Direction
 
