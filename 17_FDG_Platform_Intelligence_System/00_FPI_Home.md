@@ -115,3 +115,10 @@ FPIS may provide the experience shell, responsive patterns, white-label capabili
 [[20_FPJIS_FDG_Project_Intelligence_System/34_Hospitality_Operations_and_Hotel_Management_Blueprints/00_Master_Index|FDG Hospitality Operations & Hotel Management Blueprint Package]].
 
 FPIS does not own reservation, stay, folio, housekeeping, engineering, F&B or financial semantics. The hospitality package remains local-first/property-edge capable and must pass FPJIS release gates before hosted deployment.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Client-facing estimate, signing and payment UX benchmark: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]]
+- Platform reuse synthesis: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]]
+
+Research evidence only; not FDG standards and not build authorization.

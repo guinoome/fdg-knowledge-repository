@@ -122,3 +122,9 @@ These extend existing standards 03 and 10, rather than replacing them. No readin
 ## Android real-device ARTEMIS MCP acceptance — 2026-10-24
 
 - [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/20_ARTEMIS_Real_Android_Device_Testing_and_Agent_Handover_2026-10-24|FPJIS-MOBILE-3520 ARTEMIS Android Testing]] — project-specific source-verified Android automation integration and privacy-governed installation handover for Claude Code, Codex, and compatible collaborators. Stage pinned code on local Android task; separate review of Python runtime, IDE MCP rules, and owner-authorized test phone/emulator. Source staging is NOT live mobile QA or an installed MCP.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Reuse map for projects after FBPOIS (candidates; not a sequence): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]]
+
+Research evidence only; not FDG standards and not build authorization.

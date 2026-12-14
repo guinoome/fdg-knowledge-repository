@@ -167,3 +167,9 @@ Potential services include:
 - managed reporting or review.
 
 Technical project-control truth remains governed by FEIS-CM; Service Intelligence governs the service offer/delivery model.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Service intake and quote-to-cash benchmarks (QR item labels, recurring invoices, job profitability): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog dossier]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]]
+
+Research evidence only; not FDG standards and not build authorization.

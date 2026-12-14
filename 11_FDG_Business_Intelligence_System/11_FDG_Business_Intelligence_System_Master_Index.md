@@ -71,3 +71,11 @@ All canonical folders above are domains of ONE FBIS. None is an independent inte
 - [[11_FDG_Business_Intelligence_System/FOLDER_INDEX|FOLDER INDEX]]
 - [[11_FDG_Business_Intelligence_System/MIGRATION_AUDIT|MIGRATION AUDIT]]
 - [[11_FDG_Business_Intelligence_System/README|README]]
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Contractor estimate-to-invoice benchmark: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell — contractor estimating and invoicing]]
+- Cloud ERP benchmark: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog — cloud ERP modules, packaging, API]]
+- Cross-product reuse map: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]]
+
+Research evidence only; not FDG standards and not build authorization.

@@ -64,3 +64,9 @@ This branch is additive. Existing PM evidence, Fire Pump workflows, FMIS records
 ## FPJIS Linked Fire Pump Requirements Pilot — 2026-10-15
 
 [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/18_FPM-REQ-001_Fire_Pump_Inspection_Evidence_Completeness_Pilot|FPM-REQ-001 Fire Pump Pilot]] is an illustrative record showing how business, functional, software and verification requirements link to one FPJIS source. [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/17_Requirements_View_Compilation_and_Agent_Acceptance_Standard|Linked Requirements Views Standard]] governs the view discipline. FEIS retains engineering method, manufacturer/rule authority and fire-pump technical acceptance criteria; these are **not** established by the example. FBPOIS/FMIS retains field maintenance execution records. No implementation or test has been certified.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Field maintenance benchmark (evidence capture, approval flow, progress curves): [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]]
+
+Research evidence only; not FDG standards and not build authorization.

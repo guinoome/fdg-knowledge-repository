@@ -67,3 +67,9 @@ The founder's incremental **find → reproduce → repair safely → test regres
 ## FAIS-RKA-0302 execution record — 2026-11-17
 
 [[22_FDG_Audit_Intelligence_System/03_Repository_and_Knowledge_Audit/FAIS-RKA-0302-B01 - FBPOIS FMIS Issue 11 Source-to-Build Audit Batch 2026-11-17|FAIS-RKA-0302-B01 — FBPOIS/FMIS Issue #11 audit batch]] records a scoped, read-only FBPOIS/FMIS Issue #11 audit batch against main commit a5ba8ed2a4f15f8bedb0ffcde28750bdfac32410. It is explicitly a **partial audit**, with four preliminary findings, branch-only CI evidence, open owner decisions and independent review pending. It does not claim whole-repository audit completion or authorize code/PR changes.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- External benchmark evidence used by audits: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog]] · [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]]
+
+Research evidence only; not FDG standards and not build authorization.

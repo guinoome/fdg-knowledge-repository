@@ -64,3 +64,9 @@ Technology is selected only after the business workflow and required capability 
 - [[19_FWAIS — FDG Workflow Automation Intelligence System/FWAIS_Integration_Intelligence|FWAIS Integration Intelligence]]
 - [[19_FWAIS — FDG Workflow Automation Intelligence System/PACKAGE_NOTE|PACKAGE NOTE]]
 - [[19_FWAIS — FDG Workflow Automation Intelligence System/Transcript_Analysis|Transcript Analysis]]
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- KANNA field-workflow study and its addendum: [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA competitive workflow study]] · [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|addendum 2026-12-14]]
+
+Research evidence only; not FDG standards and not build authorization.

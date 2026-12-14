@@ -30,3 +30,10 @@
 - [[09_FDG_Ecosystem_Integration_Hub/FDG-PH-STD-010_PLATFORM_OPERATIONS_STANDARD|FDG-PH-STD-010 PLATFORM OPERATIONS STANDARD]]
 - [[09_FDG_Ecosystem_Integration_Hub/FDG-PH-STD-011_SCALABILITY_ARCHITECTURE_STANDARD|FDG-PH-STD-011 SCALABILITY ARCHITECTURE STANDARD]]
 - [[09_FDG_Ecosystem_Integration_Hub/FDG-PH-STD-012_IMPLEMENTATION_ROADMAP_STANDARD|FDG-PH-STD-012 IMPLEMENTATION ROADMAP STANDARD]]
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Safe-by-default integration API patterns (scoped keys, draft orders, signed webhooks): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog dossier §4.3]]
+- Agent/MCP interface caution from KANNA: [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]]
+
+Research evidence only; not FDG standards and not build authorization.

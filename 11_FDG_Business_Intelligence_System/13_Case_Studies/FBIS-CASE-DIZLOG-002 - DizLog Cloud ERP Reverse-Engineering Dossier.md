@@ -160,3 +160,51 @@ https://www.dizlog.com/ · `/pricing` · `/ai` · `/pos` · `/inventory` · `/wm
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell dossier]]
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS_PayMongo_Phase_1_Case|PayMongo Phase 1 case]] (Philippine payment rails: GCash, Maya, QR Ph)
 - [[11_FDG_Business_Intelligence_System/11_FDG_Business_Intelligence_System_Master_Index|FBIS Master Index]]
+
+## 12. Second-pass capture — 2026-12-14 (additive; sections 1–11 above are preserved)
+
+About 20 further pages were read, and the FAQ answers hidden behind accordions were read from the page text. Labels as before.
+
+### 12.1 Open questions from section 9 that are now answered
+
+| Earlier question | Finding |
+|---|---|
+| Construction revenue accounting | **Percentage-of-completion is supported using the cost-to-cost method**; the monthly run shows under- and over-billing and provides for expected losses; the draft is reviewed before posting to the ledger [observed: /construction FAQ] |
+| Variation orders | Added as a **new version on top of the approved base BOQ**; once approved, contract value and budget flow into project figures [observed] |
+| Who validates payroll statutory rules | Not stated; ready-made rules are named (below). Validation responsibility remains **[unknown]** |
+| Offline POS | Selling continues offline with SC/PWD discounts and discount codes, and syncs on reconnect [observed]; **conflict handling remains [unknown]** |
+
+### 12.2 New observed capabilities
+
+| Area | Findings |
+|---|---|
+| **Accounting controls** | "Financial audit controls": review accounting discrepancies and captured changes, export the history, and **require a different person to approve manual journals** (maker–checker); history begins when capture is enabled and does not repair or certify existing accounts. Opening balances are imported; posting rules **and per-product inventory accounts** decide where sales, purchases and stock movements land. Combined reports are management reporting, not statutory consolidation. Balance sheet and cash-flow statements exist beside configurable P&L layouts. |
+| **Philippine POS compliance** | A **BIR POS compliance journal** lists receipts, reprints, voids, refunds and X and Z readings per register and period. |
+| **Payroll** | Ready-made rules named for the Philippines (SSS, PhilHealth, Pag-IBIG, BIR) **and Malaysia (EPF, SOCSO, EIS, PCB)**. An approved payroll can be **reopened, adjusted and re-approved with an audit trail**. Payslip release can be automatic on approval or manual by authorized staff, with location overrides. Multiple shifts per day; paid breaks tracked; ZKTeco devices with cloud push connect directly, other devices via bulk timesheet import. Per-employee approval hierarchies. |
+| **F&B** | KDS tickets with status; table and floor layouts mapped to registers; open tickets and named tickets, merge and **partial-quantity split bills**; recipe costing with yield and batch loss; ingredient stock deducted when a linked menu item sells; kitchen market lists turned into approved purchase requests and grouped PO drafts. |
+| **Distribution** | Central purchasing from many outlets grouped by supplier with approval trail; RFQ and bid comparison; **field reps capture orders offline and sync them as drafts**; **credit holds** stop orders for over-limit or overdue customers; customer price lists apply automatically; **price-check on imported spreadsheets** with a tolerance review; LPG cylinder tracking per customer; dispatch board with rider routes, manifest, shipment weights and COD. |
+| **Retail** | A "Retail Outcomes" dashboard (net sales, margin, basket size, in-stock rate by store) plus a self-refreshing live POS dashboard with staff leaderboard; marketplace sync; partial credit-note tender. |
+| **Healthcare and pharmacy** | Lot and expiry enforced at checkout; senior and PWD discounts; appointments with reminders; assigned physician and member codes on customer profiles. The vendor states **clinical records stay in the customer's clinical system** — an explicit scope boundary. |
+| **Services** | Quote-to-cash with one-click quote to invoice; recurring invoices with reminders; numbered **QR item labels** at counter drop-off for repair and laundry; job profitability; sales targets and commission charts. |
+| **Project costing** | Estimates, invoices, purchases, bills, expenses and labour hours tagged to a project; income, cost and profit side by side; labour costed at each employee's pay rate; bills created straight from supplier receipts. |
+| **Payments** | Stripe, PayPal, GCash, Maya and iPay88 QRIS; QR payment at store checkout and cash on delivery; batch supplier payment runs with credit memos; AP and cheque vouchers; a report of custom-method payments missing a reference. |
+| **Online store** | No-code branded store sharing stock with POS; QR payment at checkout; pre-order links; orders land in the same back office. |
+
+### 12.3 Positioning and references
+
+- **Versus Odoo (vendor's own comparison, Odoo facts taken from Odoo's site per the vendor):** DizLog prices by locations, registers and warehouses with cashiers needing no paid seat, while Odoo charges per paying user; the vendor says Odoo's payroll localizations do not list the Philippines, Malaysia or Singapore; implementation is separate for Odoo and fixed-price packages for DizLog. This is **vendor-authored competitive framing**, unverified by FDG.
+- **Customer references shown:** SGX Building Solutions; ENSO Bali; resort and hotel names including Taps View Resort, Jamboo Kingdom Hotel & Resort, Oryza Hotel, Anam Beach Resort and Loreland Farm Resort; an education segment. No outcome metrics were published on the page read. [observed]
+
+### 12.4 Additional FDG implications
+
+| Pattern | FDG anchor | Action |
+|---|---|---|
+| **Maker–checker on manual journals; reopen-with-audit for payroll** | [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0803 - Agent Generated App Security Verification and Acceptance Pack|FSIS-0803]]; [[11_FDG_Business_Intelligence_System/08_Business_Operating_System/FBIS-OPS-PAYROLL-001 - FDG Payroll Portable Edition|FBIS-OPS-PAYROLL-001]] | **REUSE** as design rules for the Common Business Core |
+| **Explicit scope boundary ("clinical records stay elsewhere")** | [[11_FDG_Business_Intelligence_System/06_Business_Architecture/FBIS-ARCH-CBC-001 - FDG Common Business Core Architecture|FBIS-ARCH-CBC-001]] | **REUSE**: every FDG module should state what it deliberately does not hold |
+| **Drafts from offline reps; credit holds; spreadsheet price checks** | [[Projects/Active/FDG Business Platform/README|FDG Business Platform]] | **EXTEND** as validation-contract examples |
+| **Cost-to-cost revenue and project profitability from one record** | [[Projects/Active/FDG Construction Management Professional Toolkit/README|Management Pro]], [[Projects/Active/FDG Construction Scheduling and Cost Controls/README|Scheduling and Cost]] | **EXTEND**; the method is standard accounting and should be specified by a qualified owner, not copied |
+| **QR item labels for tracked customer items** | [[14_FDG_Service_Intelligence_System/README|FDG Service Intelligence]] | **ADAPT** for service intake flows |
+
+### 12.5 Still unknown after the second pass
+
+Posting-rule configuration and period-change behavior; offline conflict handling; payroll rate maintenance and validation owner; whether Targets and AI Alerts are generally available in the Philippines; real implementation effort behind "2 weeks to live". These need a live demo (no account) or a trial (account; needs the founder's approval).

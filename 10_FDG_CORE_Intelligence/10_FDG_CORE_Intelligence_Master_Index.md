@@ -60,3 +60,9 @@ This capability activates the Predictive Engineering Intelligence direction alre
 ## FPJIS Requirements-to-Evidence Profile — 2026-10-15
 
 [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/17_Requirements_View_Compilation_and_Agent_Acceptance_Standard|Linked Requirements Views Standard]] reuses [[10_FDG_CORE_Intelligence/FDG-CORE-STD-008_EVIDENCE_AND_PROVENANCE_ENGINE_STANDARD|CORE Evidence & Provenance]] for evidence integrity, review and source traceability, without assigning requirements governance to CORE. The [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/18_FPM-REQ-001_Fire_Pump_Inspection_Evidence_Completeness_Pilot|FPM-REQ-001 Fire Pump Pilot]] is a proposed, not executed, consumer of the shared evidence contract.
+
+## Reverse-engineering benchmarks — 2026-12-14
+
+- Shared business primitives and posting rules (one event, many ledgers): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog dossier]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|reuse map]]
+
+Research evidence only; not FDG standards and not build authorization.
