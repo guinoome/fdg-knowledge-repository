@@ -90,3 +90,7 @@ The DizLog lesson—shared business primitives feeding integrated operational/fi
 [[20_FPJIS_FDG_Project_Intelligence_System/34_Hospitality_Operations_and_Hotel_Management_Blueprints/00_Master_Index|FDG Hospitality Operations & Hotel Management Blueprint Package]].
 
 Hospitality does not duplicate customer, supplier, employee, product/service, inventory, purchasing, payment or accounting primitives. It adds hotel-specific room, reservation, stay, folio, housekeeping and distribution semantics.
+
+## Detailed follow-up dossier — 2026-12-14
+
+The current-state reverse-engineering detail (modules, packaging, public API, integrations, hospitality and construction verticals) is in [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|FBIS-CASE-DIZLOG-002]]. The original text above is preserved unchanged. Source note: `https://helpcenter.dizlog.com/en/` listed under External Sources returned HTTP 404 on 2026-12-14.

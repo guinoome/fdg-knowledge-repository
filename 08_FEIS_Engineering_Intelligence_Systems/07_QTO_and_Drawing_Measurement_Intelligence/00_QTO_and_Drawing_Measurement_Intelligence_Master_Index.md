@@ -104,3 +104,7 @@ Open Drawing
 Everything else remains in architecture for patches after this works.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/08_FEIS_Engineering_Intelligence_Systems_Master_Index|FEIS]] → this index.
+
+## External workflow benchmark — 2026-12-14
+
+Reference only; no change to QTO architecture or status. [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|FBIS-CASE-BUILDWELL-001]] records a conversational estimate-to-invoice workflow (clarifying questions, printed assumptions, AI-proposes/data-prices/human-confirms, versioned signed documents); and [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|FBIS-CASE-DIZLOG-002]] records a joined BOQ, job, purchasing, labour and ledger project record.

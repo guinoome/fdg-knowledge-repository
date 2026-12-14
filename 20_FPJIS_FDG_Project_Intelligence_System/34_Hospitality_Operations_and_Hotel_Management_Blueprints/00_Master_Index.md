@@ -139,3 +139,7 @@ The previous combined L1 decision is preserved for history but superseded:
 Governing standards:
 - [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/15_Architecture_Complete_Build_Narrow_Standard|Architecture Complete, Build Narrow]]
 - [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/16_Exist_First_Enhance_by_Traceable_Patches_Standard|Exist First, Enhance by Traceable Patches]].
+
+## External benchmark reference — 2026-12-14
+
+Reference only; no change to this package's scope, status or build authorization. [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|FBIS-CASE-DIZLOG-002]] records a current commercial hospitality suite (native PMS or connected Cloudbeds PMS, Channex channel manager, direct booking engine, outlet charges to guest folios, housekeeping-driven stock use) as evidence for comparison.

@@ -59,3 +59,12 @@ Evidence and remaining candidates: [[docs/audits/2026-09-30-architecture-critica
 ## Business operations, workforce and agent-tool benchmark — 2026-10-26
 
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-GAUZY-001 - Ever Gauzy Business Operations Reference|Ever Gauzy — business operations, payroll authorization, project-costing, offline queue and MCP reference]] — pinned source-code review of organization scoping, payroll run lifecycle, transactional outbox and desktop offline queues, including explicit self-approval verification gap and AGPL/commercial licensing boundaries. **External research only; not an FDG module, imported source or build authorization.**
+
+
+## Reverse-engineering dossiers — BuildWell and DizLog — 2026-12-14
+
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell — contractor estimating and invoicing (public-information reverse engineering)]]
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog Cloud ERP — modules, packaging, API, hospitality and construction (extends FBIS-CASE-DIZLOG-001)]]
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map — shared patterns, FDG anchors, gates and reserved founder decisions]]
+
+Research evidence only; not FDG standards and not build authorization.
