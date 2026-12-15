@@ -1,0 +1,14 @@
+{
+  "dataset_version": "UL658-DS1-946da82ef6ef",
+  "dataset_sha256": "946da82ef6ef0a58d2dabbce25fe26030118e0cf78a688f1e3f6bc67e7497eb6",
+  "raw_table_sha256": "20c9762fb541bb0773de133a1bc71d32efaf4edebf18d00186727171019557b0",
+  "raw_page_html_sha256": "a1f39cf58fd3e887e1f9a40556906458c13b7bad22b9919d953cf07ef6d1acea",
+  "n_raw_rows": 1578,
+  "n_accepted": 1576,
+  "first_draw": "2016-01-03",
+  "last_draw": "2026-12-15",
+  "source_url": "https://www.pcso.gov.ph/SearchLottoResult.aspx",
+  "captured_at_utc": "2026-12-15T16:51:57.310Z",
+  "built_at_utc": "2026-12-15T17:14:32+00:00",
+  "code_sha256": "d44abfabd6fe5efd4b4c8a5c547dee19179d9579fcc31db0e4265ba7081ea4e9"
+}

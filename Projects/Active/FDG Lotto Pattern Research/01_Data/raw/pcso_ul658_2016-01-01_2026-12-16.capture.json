@@ -1,0 +1,17 @@
+{
+  "source": "Philippine Charity Sweepstakes Office - Search Lotto Draw Result by Date",
+  "url": "https://www.pcso.gov.ph/SearchLottoResult.aspx",
+  "query": {"game": "Ultra Lotto 6/58 (option value 18)", "from": "2016-01-01", "to": "2026-12-16"},
+  "archive_coverage_note": "The official search form's year selector starts at 2016. Ultra Lotto 6/58 draws before 2016 are not available from this official source and are not included.",
+  "game_label": "Ultra Lotto 6/58",
+  "captured_at_utc": "2026-12-15T16:51:57.310Z",
+  "captured_by": "Claude Code (FDG research session), in-app browser",
+  "method": "Search form submitted in a browser (scripted HTTP requests are refused by the site's CDN). The results table (cphContainer_cpContent_GridView1) was serialised cell-by-cell as tab-separated text exactly as displayed, header row included, and SHA-256 hashed inside the page. The bytes were exported through the agent harness and re-hashed on disk; both digests matched before the file was written.",
+  "rows_including_header": 1579,
+  "data_rows": 1578,
+  "in_page_format_check": "All 1578 data rows matched: game label 'Ultra Lotto 6/58'; combination NN-NN-NN-NN-NN-NN; date M/D/YYYY; jackpot with thousands separators and 2 decimals; integer winners. 0 non-conforming rows.",
+  "sha256_table_tsv": "20c9762fb541bb0773de133a1bc71d32efaf4edebf18d00186727171019557b0",
+  "sha256_page_html": "a1f39cf58fd3e887e1f9a40556906458c13b7bad22b9919d953cf07ef6d1acea",
+  "page_html_note": "Full DOM serialisation (686,812 characters) verified against sha256_page_html at capture. Not redistributed in this repository; only the factual results table is kept.",
+  "numbers_order_note": "Numbers are kept in the order PCSO publishes them (not sorted). That this is the physical draw order is assumed, not verified."
+}
