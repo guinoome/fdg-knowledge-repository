@@ -90,3 +90,23 @@ def test_battery_detects_serial_dependence(game, small_null):
 def test_fair_data_is_not_rejected(game, small_null):
     res = au.run_audit(uniform_draws(np.random.default_rng(9), 400), game, 300, 11, null=small_null)
     assert res.p_holm.min() > 0.05
+
+
+def test_blocked_subset_generation_valid_and_deterministic(monkeypatch):
+    import lotto_lab.nullsim as ns
+    monkeypatch.setattr(ns, "MAX_KEYS_PER_BLOCK", 58 * 40 * 7)      # force blocks of 7 rows
+    a = ns.random_subset_indices(np.random.default_rng(3), (50, 40), 58, 6)
+    b = ns.random_subset_indices(np.random.default_rng(3), (50, 40), 58, 6)
+    assert np.array_equal(a, b)
+    assert a.shape == (50, 40, 6) and a.min() >= 0 and a.max() <= 57
+    s = np.sort(a, axis=-1)
+    assert (np.diff(s, axis=-1) > 0).all()                           # distinct within a draw
+    counts = np.bincount(a.reshape(-1).astype(np.int64), minlength=58)
+    assert abs(counts.mean() - 50 * 40 * 6 / 58) < 1e-9 and counts.min() > 150   # roughly uniform
+
+
+def test_small_requests_unchanged_by_blocking():
+    import lotto_lab.nullsim as ns
+    a = ns.random_subset_indices(np.random.default_rng(5), (100,), 58, 6)
+    b = ns._subset_block(np.random.default_rng(5), (100,), 58, 6)
+    assert np.array_equal(a, b)

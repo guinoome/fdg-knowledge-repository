@@ -136,3 +136,5 @@ During acquisition the analyst saw, without computing any statistic: raw rows 1-
 ## 9. Deviations
 
 None at registration. Any change after this commit (a code fix, a parameter, a period) is appended here with date, reason and effect, and the original result is kept.
+
+**D1 (2026-12-16, implementation only).** The first development backtest run stopped with an out-of-memory error before producing any result: building the B = 10,000 null for 800 targets needed a 3.5 GB intermediate array. `nullsim.random_subset_indices` now generates large requests in consecutive blocks from the same seeded generator (tests `test_blocked_subset_generation_valid_and_deterministic` and `test_small_requests_unchanged_by_blocking`). No method, parameter, period, metric or decision rule changed. The null replicates are a different (equally valid, still seed-fixed) sample than an unblocked run would have drawn; the audit null (1,576 x 58 keys per dataset) is a single block and is unaffected. Code SHA-256 after the fix: `69e1b896ae44a20edc4c123ff1b828318b0f44f50344f036d48e7440cb2e81d7`.

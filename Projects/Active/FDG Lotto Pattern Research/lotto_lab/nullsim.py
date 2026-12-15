@@ -16,16 +16,37 @@ def rng_for(master: int, *labels: object) -> np.random.Generator:
     return np.random.default_rng(derive_seed(master, *labels))
 
 
+MAX_KEYS_PER_BLOCK = 1 << 24      # 16.7M float32 keys (~64 MB) per block
+
+
+def _subset_block(rng: np.random.Generator, shape: tuple[int, ...], n: int, k: int) -> np.ndarray:
+    keys = rng.random(shape + (n,), dtype=np.float32)
+    sel = np.argpartition(keys, k - 1, axis=-1)[..., :k]
+    order = np.argsort(np.take_along_axis(keys, sel, axis=-1), axis=-1)
+    return np.take_along_axis(sel, order, axis=-1).astype(np.int8 if n < 128 else np.int16)
+
+
 def random_subset_indices(rng: np.random.Generator, shape: tuple[int, ...], n: int, k: int) -> np.ndarray:
     """Uniform random k-subsets of range(n), zero-based, in uniformly random order.
 
     Ordering the k smallest of n iid uniform keys gives a uniform random ordered
     sample without replacement (equivalent to drawing balls one at a time).
+
+    Large requests are generated in consecutive blocks along the first axis from
+    the same generator, so memory stays bounded; the result is still a fixed
+    function of the seed. Requests of at most MAX_KEYS_PER_BLOCK keys are a single
+    block (bit-identical to the unblocked version).
     """
-    keys = rng.random(shape + (n,), dtype=np.float32)
-    sel = np.argpartition(keys, k - 1, axis=-1)[..., :k]
-    order = np.argsort(np.take_along_axis(keys, sel, axis=-1), axis=-1)
-    return np.take_along_axis(sel, order, axis=-1).astype(np.int8 if n < 128 else np.int16)
+    total = int(np.prod(shape)) * n
+    if total <= MAX_KEYS_PER_BLOCK or len(shape) == 0:
+        return _subset_block(rng, shape, n, k)
+    per_row = total // shape[0]
+    rows = max(1, MAX_KEYS_PER_BLOCK // per_row)
+    out = np.empty(shape + (k,), dtype=np.int8 if n < 128 else np.int16)
+    for s in range(0, shape[0], rows):
+        e = min(shape[0], s + rows)
+        out[s:e] = _subset_block(rng, (e - s,) + tuple(shape[1:]), n, k)
+    return out
 
 
 def uniform_draws(rng: np.random.Generator, n_draws: int, n: int = 58, k: int = 6) -> np.ndarray:
