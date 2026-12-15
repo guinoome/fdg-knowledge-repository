@@ -17,3 +17,9 @@ The [FDG Construction Lifecycle Workspace — Philippines Edition](https://githu
 ## FPJIS Functional Product Audit — 2026-10-17
 
 [[22_FDG_Audit_Intelligence_System/05_Project_Audit/FAIS-PRJ-0501 - Functional Product Evidence Audit 2026-10-17|Scoped Functional Product Evidence Audit]] confirms inspectable offline estimating source/distributed HTML and historical 18-check evidence, but **no fresh test execution or qualified estimator acceptance occurred during that audit**. Current claim remains *narrow functional product candidate*, not graphical takeoff/certified engineering or commercially accepted service. Preserve current working code. Next: qualified source/rate/BOQ/print/save/reopen acceptance on exact artifact under [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/02_Module_Roadmap_and_Finished_Session_Standard|FPJIS Functional Completion Gate]].
+
+## Takeoff and markup platform benchmarks — 2026-12-16
+
+- Commercial benchmarks for the next toolkit increment: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|token estimate]]
+
+Research evidence only; not FDG standards and not build authorization.

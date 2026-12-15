@@ -108,3 +108,11 @@ Everything else remains in architecture for patches after this works.
 ## External workflow benchmark — 2026-12-14
 
 Reference only; no change to QTO architecture or status. [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|FBIS-CASE-BUILDWELL-001]] records a conversational estimate-to-invoice workflow (clarifying questions, printed assumptions, AI-proposes/data-prices/human-confirms, versioned signed documents); and [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|FBIS-CASE-DIZLOG-002]] records a joined BOQ, job, purchasing, labour and ledger project record.
+
+## Takeoff and markup platform benchmarks — 2026-12-16
+
+- [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002 — PlanSwift (takeoff-to-estimate benchmark)]]
+- [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003 — Bluebeam Revu (markup, review, collaboration benchmark)]]
+- [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|FEIS-QTO-RSCH-0004 — build effort and token estimate for a similar FDG tool]]
+
+Research evidence only; not FDG standards and not build authorization.

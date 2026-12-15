@@ -50,3 +50,9 @@ FEXIS may observe, analyze, learn, recommend, and optimize authorized external r
 - External product benchmarks: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog]] · [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|reuse map]]
 
 Research evidence only; not FDG standards and not build authorization.
+
+## Takeoff and markup platform benchmarks — 2026-12-16
+
+- External product benchmarks (FEIS QTO): [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam Revu]]
+
+Research evidence only; not FDG standards and not build authorization.

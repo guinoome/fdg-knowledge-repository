@@ -175,3 +175,9 @@ Earlier FDG QTO decisions strengthen this benchmark:
 OpenTakeoff is a **high-value architecture benchmark** for FDG QTO, but FDG should build its own governed multidiscipline kernel and use the source repository as an evidence/reference benchmark rather than as the FDG product codebase.
 
 > **Knowledge path:** [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/00_QTO_and_Drawing_Measurement_Intelligence_Master_Index|QTO Master Index]] → this research record.
+
+## Takeoff and markup platform benchmarks — 2026-12-16
+
+- Sibling commercial benchmarks: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002 PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003 Bluebeam]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|FEIS-QTO-RSCH-0004 estimate]]
+
+Research evidence only; not FDG standards and not build authorization.

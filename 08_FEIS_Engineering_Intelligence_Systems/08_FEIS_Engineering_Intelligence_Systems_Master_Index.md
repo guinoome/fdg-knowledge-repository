@@ -229,3 +229,9 @@ FEIS adds an evidence-gated automotive capability branch for cross-vehicle infot
 This additive branch extends FPJIS-FUTURE-0002, FPJIS-FUTURE-0004 and FPJIS-FUTURE-0005 without replacing them. It separates centre infotainment, driver cluster, camera, audio, accessory and vehicle-data interfaces. Compatibility remains specific to exact vehicle, head-unit hardware, OS and firmware. Read-only vehicle data is the default; this architecture authorizes no ECU, actuator, safety-controller or firmware writes.
 
 The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Reverse Engineering Dossier|Sharkware BYD Shark 6 benchmark]] is a public reference only, not proof of interoperability or build authorization.
+
+## Takeoff and markup platform benchmarks — 2026-12-16
+
+- QTO commercial benchmarks: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam Revu]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|build and token estimate]]
+
+Research evidence only; not FDG standards and not build authorization.
