@@ -22,19 +22,52 @@ def test_context_is_a_read_only_copy_without_the_future(game, history):
     assert ctx.X.shape == (100, 58)
 
 
+def _leaks(strategy, history, game, t_idx, cuts, seed=1, K=3):
+    """For every cut c: change all draws from c onward and regenerate the whole sequence with state
+    carried from the first target. Predictions for every target <= c must be bit-identical.
+    Returns the list of (cut, what) that differed."""
+    base = bt.generate(history, t_idx, strategy, game, K, seed=seed)
+    bad = []
+    for c in cuts:
+        altered = history.copy()
+        altered[c:] = uniform_draws(np.random.default_rng(1000 + int(c)), history.shape[0] - c)
+        sub = t_idx[t_idx <= c]
+        b = bt.generate(altered, sub, strategy, game, K, seed=seed)
+        if not np.array_equal(base.tickets[: sub.size], b.tickets):
+            bad.append((int(c), "tickets"))
+        if base.pi is not None and not np.array_equal(base.pi[: sub.size], b.pi):
+            bad.append((int(c), "pi"))
+    return bad
+
+
 @pytest.mark.parametrize("key", [s.key for fam in registry().values() for s in fam])
 def test_no_method_can_see_the_future(game, history, key):
-    """Change every draw from the target onward: no prediction at or before the target may change."""
+    """Every target, not only the first: altering the future never changes a past prediction."""
     s = next(s for fam in registry().values() for s in fam if s.key == key)
     t_idx = np.arange(250, 262)
-    a = bt.generate(history, t_idx, s, game, 3, seed=1)
-    altered = history.copy()
-    altered[250:] = uniform_draws(np.random.default_rng(99), 70)
-    # predictions for target t depend only on rows < t, so target 250 must be identical
-    b = bt.generate(altered, t_idx[:1], s, game, 3, seed=1)
-    assert np.array_equal(a.tickets[0], b.tickets[0])
-    if a.pi is not None:
-        assert np.allclose(a.pi[0], b.pi[0])
+    assert _leaks(s, history, game, t_idx, cuts=t_idx) == []
+
+
+def test_leakage_check_catches_an_off_by_one_context(game, history, monkeypatch):
+    """Negative control: if the context wrongly included the target row, the check must fail."""
+    from lotto_lab.strategies import Context
+
+    def leaky_context(full, t, game_, rng, label=""):
+        past = np.array(full[: t + 1], copy=True)           # BUG on purpose: includes draw t
+        past.setflags(write=False)
+        return Context(past=past, game=game_, rng=rng, target_label=label)
+
+    monkeypatch.setattr(bt, "make_context", leaky_context)
+    t_idx = np.arange(250, 262)
+    assert _leaks(HotCold(10, 0.3, +1), history, game, t_idx, cuts=t_idx) != []
+
+
+def test_leakage_check_spans_a_logistic_refit_boundary(game):
+    from lotto_lab.strategies import Ensemble, Logistic
+    hist = uniform_draws(np.random.default_rng(42), 420)
+    t_idx = np.arange(250, 360)          # Logistic refits every 100 targets from the first one: refit at 350
+    for s in (Logistic(), Ensemble()):
+        assert _leaks(s, hist, game, t_idx, cuts=[300, 349, 350, 355]) == []
 
 
 @pytest.mark.parametrize("key", [s.key for fam in registry().values() for s in fam])

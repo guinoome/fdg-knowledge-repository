@@ -110,3 +110,46 @@ def test_small_requests_unchanged_by_blocking():
     a = ns.random_subset_indices(np.random.default_rng(5), (100,), 58, 6)
     b = ns._subset_block(np.random.default_rng(5), (100,), 58, 6)
     assert np.array_equal(a, b)
+
+
+def test_confirmatory_rule_requires_beating_uniform():
+    """Red-team finding 1: a high M1 z with a negative gain must not count as an edge."""
+    from lotto_lab.cli import confirmatory
+
+    def sc(key, fam, m1_obs, z, p):
+        m = {"observed": m1_obs, "null_mean": -27.0, "z": z, "p_mc": p}
+        return {"key": key, "family": fam, "m1": m, "m2": {"observed": 100.0, "null_mean": 100.0, "z": 0.0, "p_mc": 0.5},
+                "halves": {"first": {"m1_z": 2.0, "m2_z": 0.0}, "second": {"m1_z": 2.0, "m2_z": 0.0}}}
+    dev = [sc("hot:a", "hot", -10.0, 2.0, 0.02), sc("bayes:a", "bayes", 1.0, 2.0, 0.02)]
+    hold = [sc("hot:a", "hot", -11.3, 5.0, 1e-5), sc("bayes:a", "bayes", 3.0, 5.0, 1e-5)]
+    c = confirmatory(hold, dev)
+    by = {(t["key"], t["metric"]): t for t in c["tests"]}
+    assert not by[("hot:a", "m1")]["edge_supported"]            # strong z, but worse than uniform
+    assert by[("bayes:a", "m1")]["edge_supported"]               # strong z and a positive gain
+    assert c["verdict"] == "EDGE_SUPPORTED_FOR_REVIEW"
+
+
+def test_rule_power_never_exceeds_single_test_power(game):
+    from lotto_lab import power as pw
+    null = np.random.default_rng(0).chisquare(52, size=500)          # stand-in A01 null; not used by the rule columns
+    r = pw.power_curve(game, 400, 250, null, [0.5], 6, 12, 3, 7, dev_start=100)["results"][0]
+    for key in ("hot_all_m1", "hot_all_m2", "bayes_m1", "oracle_m1", "oracle_m2"):
+        assert r["power_rule"][key] <= r["power"][key] + 1e-12
+    qb, qu = r["oracle_inclusion"]["boosted"], r["oracle_inclusion"]["other"]
+    assert abs(6 * qb + 52 * qu - 6) < 1e-9 and qb > 6 / 58 > qu
+
+
+def test_simulated_heterogeneity_bound_is_monotone(game):
+    lo = au.heterogeneity_upper_sim(40.0, game, 400, 3, sims=150, grid=(0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4))
+    hi = au.heterogeneity_upper_sim(70.0, game, 400, 3, sims=150, grid=(0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4))
+    assert lo["relative_spread_upper"] is not None and hi["relative_spread_upper"] is not None
+    assert hi["relative_spread_upper"] > lo["relative_spread_upper"] >= 0
+    assert 0.5 < lo["pl_compression_factor"] < 1.0                   # PL sampling compresses weight differences
+
+
+def test_bridge_cusum_detects_a_mid_series_shift(game):
+    rng = np.random.default_rng(11)
+    fair = uniform_draws(rng, 600)
+    w = np.ones(58); w[:6] = 3.0
+    shifted = np.vstack([uniform_draws(rng, 300), weighted_draws(rng, 300, w)])
+    assert au.bridge_cusum(shifted, 58) > au.bridge_cusum(fair, 58) + 1.0

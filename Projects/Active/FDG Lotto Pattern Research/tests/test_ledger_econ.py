@@ -68,3 +68,39 @@ def test_economics_components(game):
     be1, be8 = ec.break_even_jackpot(game, 1e6), ec.break_even_jackpot(game, 8e6)
     assert be1 is not None and be8 is not None and be8 > be1
     assert ec.expected_value(game, be1, 1e6)["ev_php"] == pytest.approx(25.0, abs=1e-3)
+
+
+def test_late_predictions_are_not_scored(tmp_path):
+    p = tmp_path / "ledger.jsonl"
+    lg.append(p, _pred(date(2020, 1, 3), [[1, 2, 3, 4, 5, 6]]))           # written long after that draw
+    sc = lg.score_entries(p, date(2020, 1, 3), [1, 2, 3, 4, 5, 6])
+    assert [e["kind"] for e in sc] == ["score_excluded"]
+
+
+@pytest.mark.parametrize("bad", [[1, 1, 1, 1, 1, 99], [1, 2, 3, 4, 5], [0, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 59]])
+def test_invalid_official_results_are_rejected(bad):
+    with pytest.raises(ValueError):
+        lg.result_entry(date(2026, 12, 18), bad, "https://www.pcso.gov.ph/SearchLottoResult.aspx", None)
+
+
+def test_timestamp_without_timezone_is_flagged_not_crashed(tmp_path):
+    p = tmp_path / "ledger.jsonl"
+    e = _pred(date.today() + timedelta(days=3), [[1, 2, 3, 4, 5, 6]])
+    e["created_at_utc"] = "2026-12-16T10:00:00"                             # naive: ambiguous
+    lg.append(p, e)
+    v = lg.verify(p)
+    assert not v["ok"] and any("timezone" in x for x in v["problems"])
+
+
+def test_truncation_detected_against_external_head(tmp_path):
+    p = tmp_path / "ledger.jsonl"
+    target = date.today() + timedelta(days=3)
+    for t in ([[1, 2, 3, 4, 5, 6]], [[2, 3, 4, 5, 6, 7]], [[3, 4, 5, 6, 7, 8]]):
+        lg.append(p, _pred(target, t))
+    head, n = lg.verify(p)["head_sha256"], 3
+    assert lg.verify(p, expected_head=head, expected_n=n)["ok"]
+    lines = p.read_text().splitlines()
+    p.write_text("\n".join(lines[:2]) + "\n")                              # drop the last entry
+    assert lg.verify(p)["ok"]                                               # the chain alone cannot see it
+    v = lg.verify(p, expected_head=head, expected_n=n)
+    assert not v["ok"] and any("removed" in x for x in v["problems"])

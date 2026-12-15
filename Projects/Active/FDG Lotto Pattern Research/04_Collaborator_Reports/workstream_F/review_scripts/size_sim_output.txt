@@ -1,0 +1,14 @@
+first sim 8.9 s
+hot:w=10,beta=0.3              m1 n=200 mean z=+0.112 sd z=0.920 rate p_mc<.05=0.040 rate z>1.645=0.040
+hot:w=10,beta=0.3              m2 n=200 mean z=+0.060 sd z=1.033 rate p_mc<.05=0.060 rate z>1.645=0.070
+logistic:refit=100,l2=1.0      m1 n=200 mean z=-0.194 sd z=0.923 rate p_mc<.05=0.030 rate z>1.645=0.030
+logistic:refit=100,l2=1.0      m2 n=200 mean z=-0.078 sd z=1.010 rate p_mc<.05=0.055 rate z>1.645=0.055
+markov:a=10                    m1 n=200 mean z=+0.069 sd z=1.008 rate p_mc<.05=0.060 rate z>1.645=0.060
+markov:a=10                    m2 n=200 mean z=+0.123 sd z=1.010 rate p_mc<.05=0.065 rate z>1.645=0.065
+overdue:beta=0.3               m1 n=200 mean z=-0.085 sd z=0.857 rate p_mc<.05=0.035 rate z>1.645=0.035
+overdue:beta=0.3               m2 n=200 mean z=+0.020 sd z=0.898 rate p_mc<.05=0.045 rate z>1.645=0.045
+pair:w=200                     m2 n=200 mean z=+0.164 sd z=0.959 rate p_mc<.05=0.055 rate z>1.645=0.055
+recency:halflife=10,beta=0.3   m1 n=200 mean z=+0.077 sd z=0.963 rate p_mc<.05=0.030 rate z>1.645=0.030
+recency:halflife=10,beta=0.3   m2 n=200 mean z=+0.180 sd z=1.063 rate p_mc<.05=0.085 rate z>1.645=0.080
+short_gap:beta=0.3             m1 n=200 mean z=+0.085 sd z=0.855 rate p_mc<.05=0.020 rate z>1.645=0.015
+short_gap:beta=0.3             m2 n=200 mean z=+0.057 sd z=0.924 rate p_mc<.05=0.045 rate z>1.645=0.050

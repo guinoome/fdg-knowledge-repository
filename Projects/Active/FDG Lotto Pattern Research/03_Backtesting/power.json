@@ -1,0 +1,189 @@
+{
+  "n_draws": 1576,
+  "t_start": 1000,
+  "dev_start": 200,
+  "n_biased_numbers": 6,
+  "K": 10,
+  "seed": 20261216,
+  "alpha": 0.05,
+  "n_confirmatory": 22,
+  "fair_matches_per_ticket": 0.6206896551724138,
+  "results": [
+    {
+      "delta": 0.05,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 0.06,
+        "hot_all_m1": 0.035,
+        "hot_all_m2": 0.06,
+        "bayes_m1": 0.005,
+        "oracle_m1": 0.21,
+        "oracle_m2": 0.21
+      },
+      "power_rule": {
+        "audit_A01": 0.0,
+        "hot_all_m1": 0.0,
+        "hot_all_m2": 0.0,
+        "bayes_m1": 0.0,
+        "oracle_m1": 0.025,
+        "oracle_m2": 0.025
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6212013888888888,
+        "oracle_m2_per_ticket": 0.6440017361111111
+      },
+      "oracle_inclusion": {
+        "boosted": 0.10794083333333333,
+        "other": 0.10292990384615384
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 1.3153776492999063
+    },
+    {
+      "delta": 0.1,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 0.175,
+        "hot_all_m1": 0.14,
+        "hot_all_m2": 0.08,
+        "bayes_m1": 0.07,
+        "oracle_m1": 0.565,
+        "oracle_m2": 0.565
+      },
+      "power_rule": {
+        "audit_A01": 0.04,
+        "hot_all_m1": 0.0,
+        "hot_all_m2": 0.0,
+        "bayes_m1": 0.005,
+        "oracle_m1": 0.125,
+        "oracle_m2": 0.125
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6230824652777778,
+        "oracle_m2_per_ticket": 0.6730295138888889
+      },
+      "oracle_inclusion": {
+        "boosted": 0.11226291666666666,
+        "other": 0.10243120192307693
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 1.7069303581533652
+    },
+    {
+      "delta": 0.15,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 0.515,
+        "hot_all_m1": 0.39,
+        "hot_all_m2": 0.1,
+        "bayes_m1": 0.28,
+        "oracle_m1": 0.83,
+        "oracle_m2": 0.83
+      },
+      "power_rule": {
+        "audit_A01": 0.165,
+        "hot_all_m1": 0.06,
+        "hot_all_m2": 0.01,
+        "bayes_m1": 0.045,
+        "oracle_m1": 0.445,
+        "oracle_m2": 0.445
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6248350694444444,
+        "oracle_m2_per_ticket": 0.700234375
+      },
+      "oracle_inclusion": {
+        "boosted": 0.11627333333333335,
+        "other": 0.10196846153846155
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 2.1878718161941038
+    },
+    {
+      "delta": 0.2,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 0.785,
+        "hot_all_m1": 0.6,
+        "hot_all_m2": 0.225,
+        "bayes_m1": 0.48,
+        "oracle_m1": 0.96,
+        "oracle_m2": 0.96
+      },
+      "power_rule": {
+        "audit_A01": 0.46,
+        "hot_all_m1": 0.14,
+        "hot_all_m2": 0.01,
+        "bayes_m1": 0.145,
+        "oracle_m1": 0.73,
+        "oracle_m2": 0.73
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6288315972222223,
+        "oracle_m2_per_ticket": 0.7238715277777779
+      },
+      "oracle_inclusion": {
+        "boosted": 0.1209579166666667,
+        "other": 0.10142793269230771
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 2.7728559712520227
+    },
+    {
+      "delta": 0.3,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 0.995,
+        "hot_all_m1": 0.915,
+        "hot_all_m2": 0.505,
+        "bayes_m1": 0.91,
+        "oracle_m1": 1.0,
+        "oracle_m2": 1.0
+      },
+      "power_rule": {
+        "audit_A01": 0.96,
+        "hot_all_m1": 0.565,
+        "hot_all_m2": 0.1,
+        "bayes_m1": 0.625,
+        "oracle_m1": 0.98,
+        "oracle_m2": 0.98
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6369765625,
+        "oracle_m2_per_ticket": 0.7685069444444445
+      },
+      "oracle_inclusion": {
+        "boosted": 0.1292175,
+        "other": 0.10047490384615385
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 4.321142321635625
+    },
+    {
+      "delta": 0.5,
+      "n_sims": 200,
+      "power": {
+        "audit_A01": 1.0,
+        "hot_all_m1": 1.0,
+        "hot_all_m2": 0.925,
+        "bayes_m1": 1.0,
+        "oracle_m1": 1.0,
+        "oracle_m2": 1.0
+      },
+      "power_rule": {
+        "audit_A01": 1.0,
+        "hot_all_m1": 1.0,
+        "hot_all_m2": 0.69,
+        "bayes_m1": 1.0,
+        "oracle_m1": 1.0,
+        "oracle_m2": 1.0
+      },
+      "mean_matches_per_ticket": {
+        "hot_all_m2_per_ticket": 0.6522178819444444,
+        "oracle_m2_per_ticket": 0.8693055555555554
+      },
+      "oracle_inclusion": {
+        "boosted": 0.1444595833333333,
+        "other": 0.09871620192307692
+      },
+      "jackpot_prob_ratio_if_boosted_set_known": 9.484862422674167
+    }
+  ],
+  "run_at_utc": "2026-12-15T18:15:54+00:00",
+  "code_sha256": "f7c6fe7364ea20abd0b8c1abbf3d50aa0878eb0f3aac0d302ba30ea71d9fbcca"
+}

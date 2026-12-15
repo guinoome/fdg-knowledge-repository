@@ -193,10 +193,23 @@ def cmd_audit(a) -> None:
         rows.append({"test_id": tid, "name": name, "description": text, "observed": float(res.observed[j]),
                      "null_mean": nm, "null_sd": nsd, "z": (float(res.observed[j]) - nm) / nsd if nsd > 0 else 0.0,
                      "p_mc": float(res.p_mc[j]), "p_holm": float(res.p_holm[j]), "q_bh": float(res.q_bh[j])})
+    # exploratory, outside the pre-registered family (deviation D2): lower tails, bridge CUSUM, simulated bound
+    for j, r in enumerate(rows):
+        r["p_lower_exploratory"] = au.mc_pvalue_lower(float(res.observed[j]), res.null[:, j])
+        r["p_two_sided_exploratory"] = min(1.0, 2 * min(r["p_mc"], r["p_lower_exploratory"]))
+    p2 = np.array([r["p_two_sided_exploratory"] for r in rows])
+    for r, ph2 in zip(rows, au.holm(p2)):
+        r["p_two_sided_holm_exploratory"] = float(ph2)
+    bc_null = au.bridge_cusum_null(game, ds.n, 2000, a.seed)
+    bc_obs = au.bridge_cusum(ds.draws, game.n_numbers)
+    exploratory = {"bridge_cusum": {"observed": bc_obs, "null_mean": float(bc_null.mean()), "null_sd": float(bc_null.std(ddof=1)),
+                                    "p_mc": au.mc_pvalue(bc_obs, bc_null), "n_sims": int(bc_null.size)},
+                   "heterogeneity_sim": au.heterogeneity_upper_sim(float(res.observed[0]), game, ds.n, a.seed)}
     out = {"dataset_sha256": ds.sha256, "n_draws": ds.n, "n_sims": res.n_sims, "seed": a.seed,
            "first_draw": ds.dates[0].isoformat(), "last_draw": ds.dates[-1].isoformat(),
            "code_sha256": code_sha256(), "run_at_utc": now(), "tests": rows, "heterogeneity": het,
-           "n_reject_holm_0.05": int((res.p_holm < 0.05).sum()), "runtime_s": round(time.time() - t0, 1)}
+           "n_reject_holm_0.05": int((res.p_holm < 0.05).sum()), "exploratory": exploratory,
+           "runtime_s": round(time.time() - t0, 1)}
     wjson(root / "02_Research/hypothesis_tests/randomness_audit.json", out)
     wjson(root / "02_Research/descriptive_statistics/descriptive.json", desc)
     wtext(root / "02_Research/hypothesis_tests/RANDOMNESS_AUDIT.md", render_audit(out))
@@ -218,13 +231,38 @@ def render_audit(o: dict) -> str:
         L.append(f"| {r['test_id']} | {r['description']} | {fmt(r['observed'], 2)} | {fmt(r['null_mean'], 2)} | "
                  f"{fmt(r['null_sd'], 2)} | {r['z']:+.2f} | {pfmt(r['p_mc'])} | {pfmt(r['p_holm'])} | {pfmt(r['q_bh'])} |")
     h = o["heterogeneity"]
+    ex = o.get("exploratory")
     L += ["", "## How unequal could the numbers really be?", "",
           f"Fair inclusion probability per number: {h['p_incl']:.5f} (6/58).",
           f"Method-of-moments estimate of the spread of true per-number probabilities: tau = {h['tau_hat']:.5f} "
-          f"({100 * h['relative_tau_hat']:.1f}% of 6/58).",
-          f"One-sided 95% upper bound: tau <= {h['tau_upper95']:.5f} ({100 * h['relative_tau_upper95']:.1f}% of 6/58).", "",
-          "A spread inside this bound cannot be distinguished from luck with this many draws. See the power analysis "
+          f"({100 * h['relative_tau_hat']:.1f}% of 6/58)."]
+    if ex and ex["heterogeneity_sim"]["relative_spread_upper"] is not None:
+        hs = ex["heterogeneity_sim"]
+        L += [f"One-sided 95% upper bound, by simulation (deviation D2): spread <= {hs['absolute_spread_upper']:.5f} "
+              f"(**{100 * hs['relative_spread_upper']:.1f}% of 6/58**), from {hs['sims_per_point']:,} simulated lotteries "
+              "per grid point. The registered method-of-moments bound "
+              f"({100 * h['relative_tau_upper95']:.1f}%) is too tight because the observed frequencies are more even than "
+              "typical (A01 below its null mean) and is superseded."]
+    else:
+        L += [f"One-sided 95% upper bound (method of moments): tau <= {h['tau_upper95']:.5f} "
+              f"({100 * h['relative_tau_upper95']:.1f}% of 6/58)."]
+    L += ["", "A spread inside this bound cannot be distinguished from luck with this many draws. See the power analysis "
           "for what that means for any strategy that tries to exploit it.", ""]
+    if ex:
+        bc = ex["bridge_cusum"]
+        L += ["## Exploratory checks (not part of the pre-registered family)", "",
+              "Added after red-team review (deviation D2). They cannot change the verdict above; they are reported so "
+              "that nothing is hidden.", "",
+              "**Too regular?** The registered tests are upper-tail only. Lower-tail p-values ask whether the draws are "
+              "more even or regular than chance would produce:", "",
+              "| ID | p (upper, registered) | p (lower) | p (two-sided) | two-sided, Holm over 19 |", "|---|---|---|---|---|"]
+        for r in o["tests"]:
+            L.append(f"| {r['test_id']} | {pfmt(r['p_mc'])} | {pfmt(r['p_lower_exploratory'])} | "
+                     f"{pfmt(r['p_two_sided_exploratory'])} | {pfmt(r['p_two_sided_holm_exploratory'])} |")
+        L += ["", f"**Drift against each number's own rate (Brownian-bridge CUSUM).** A17 measures drift against the fixed "
+              f"rate 6/58, so it partly re-tests overall frequency. The bridge version: observed {bc['observed']:.3f}, "
+              f"null mean {bc['null_mean']:.3f} (SD {bc['null_sd']:.3f}), p = {pfmt(bc['p_mc'])} "
+              f"({bc['n_sims']:,} simulations).", ""]
     return "\n".join(L)
 
 
@@ -310,20 +348,52 @@ def cmd_backtest(a) -> None:
     reg = registry()
     labels = [d.isoformat() for d in ds.dates]
     selection = None
+    run_id = f"{a.phase}_{ds.sha256[:12]}_seed{PROTOCOL['master_seed']}"
+    run_dir = root / f"03_Backtesting/runs/{run_id}"
     if a.phase == "holdout":
+        if (run_dir / "run.json").exists() or (run_dir / "predictions_manifest.json").exists():
+            sys.exit(f"the holdout is opened once: {run_dir} already exists. Never re-run or overwrite it.")
         dev = json.loads(Path(a.dev_run).read_text(encoding="utf-8"))
         if dev["dataset_sha256"] != ds.sha256:
             sys.exit("development run used a different dataset")
         selection = select_variants(dev["scores"])
         keys = set(selection.values())
         strategies = [s for fam in reg.values() for s in fam if s.key in keys]
+        if dev["code_sha256"] != code_sha256():
+            # the code changed since the development run: prove the selected methods did not, by
+            # regenerating their development predictions and comparing digests
+            dev_idx = phase_indices("dev", ds.n)
+            want = {s["key"]: s["predictions_sha256"] for s in dev["scores"]}
+            for st in strategies:
+                ps = bt.generate(ds.draws, dev_idx, st, game, PROTOCOL["K"], PROTOCOL["master_seed"], labels)
+                if ps.sha256 != want[st.key]:
+                    sys.exit(f"{st.key}: development predictions differ under the current code; stop and investigate")
+            log(f"development predictions of all {len(strategies)} selected methods reproduce bit-for-bit under current code")
     else:
         strategies = [s for fam in reg.values() for s in fam]
+
+    def freeze(preds):
+        run_dir.mkdir(parents=True, exist_ok=True)
+        wjson(run_dir / "predictions_manifest.json",
+              {"run_id": run_id, "frozen_at_utc": now(), "code_sha256": code_sha256(), "dataset_sha256": ds.sha256,
+               "note": "written after every prediction set was generated and before any was scored",
+               "predictions": {ps.key: ps.sha256 for ps in preds}})
+        if a.phase == "holdout":
+            arrs = {}
+            for i, ps in enumerate(preds):
+                arrs[f"tickets_{i}"] = ps.tickets.astype(np.int8)
+                if ps.pi is not None:
+                    arrs[f"pi_{i}"] = ps.pi
+            arrs["keys"] = np.array([ps.key for ps in preds])
+            arrs["t_index"] = preds[0].t_index
+            np.savez_compressed(run_dir / "predictions.npz", **arrs)
+        log(f"{len(preds)} prediction sets frozen and written before scoring")
+
     t0 = time.time()
     preds, scores = bt.run_period(ds.draws, t_idx, strategies, game, PROTOCOL["K"], PROTOCOL["master_seed"],
-                                  a.B, a.phase, labels, tier_mc=a.phase == "holdout", progress=log)
+                                  a.B, a.phase, labels, tier_mc=a.phase == "holdout", progress=log,
+                                  on_frozen=freeze)
     sd = [score_to_dict(s) for s in scores]
-    run_id = f"{a.phase}_{ds.sha256[:12]}_seed{PROTOCOL['master_seed']}"
     run = {"run_id": run_id, "phase": a.phase, "protocol": PROTOCOL, "dataset_sha256": ds.sha256,
            "code_sha256": code_sha256(), "run_at_utc": now(), "B": a.B,
            "targets": {"first_index": int(t_idx[0]), "last_index": int(t_idx[-1]), "n": int(t_idx.size),
@@ -331,7 +401,7 @@ def cmd_backtest(a) -> None:
            "selection": selection, "scores": sd, "runtime_s": round(time.time() - t0, 1)}
     if a.phase == "holdout":
         run["confirmatory"] = confirmatory(sd, json.loads(Path(a.dev_run).read_text(encoding="utf-8"))["scores"])
-    wjson(root / f"03_Backtesting/runs/{run_id}/run.json", run)
+    wjson(run_dir / "run.json", run)
     name = {"dev": "BACKTEST_DEVELOPMENT.md", "holdout": "BACKTEST_HOLDOUT_CONFIRMATORY.md",
             "full": "BACKTEST_FULL_EXPLORATORY.md"}[a.phase]
     wtext(root / f"03_Backtesting/{name}", render_backtest(run, game))
@@ -348,14 +418,19 @@ def confirmatory(hold: list[dict], dev: list[dict]) -> dict:
             if s[metric] is None:
                 continue
             d = devmap[s["key"]][metric]
+            # beats uniform in absolute terms: M1 gain > 0 nats; M2 more matches than the fair expectation
+            beats = s[metric]["observed"] > (0.0 if metric == "m1" else s[metric]["null_mean"])
             tests.append({"key": s["key"], "family": s["family"], "metric": metric, "z": s[metric]["z"],
-                          "p_mc": s[metric]["p_mc"], "dev_z": d["z"],
+                          "p_mc": s[metric]["p_mc"], "dev_z": d["z"], "observed": s[metric]["observed"],
+                          "beats_uniform": bool(beats),
                           "half_z": [s["halves"]["first"][f"{metric}_z"], s["halves"]["second"][f"{metric}_z"]]})
     p = np.array([t["p_mc"] for t in tests])
     ph, qb = au.holm(p), au.benjamini_hochberg(p)
     for t, a, b in zip(tests, ph, qb):
         t["p_holm"], t["q_bh"] = float(a), float(b)
-        t["edge_supported"] = bool(a < PROTOCOL["alpha"] and t["dev_z"] > 0 and min(t["half_z"]) > 0)
+        # PREREG-v1 section 4.6 conditions 1-3, plus deviation D2 condition 4 (beats_uniform)
+        t["edge_supported"] = bool(a < PROTOCOL["alpha"] and t["dev_z"] > 0 and min(t["half_z"]) > 0
+                                   and t["beats_uniform"])
     return {"n_tests": len(tests), "tests": tests, "n_supported": sum(t["edge_supported"] for t in tests),
             "verdict": "EDGE_SUPPORTED_FOR_REVIEW" if any(t["edge_supported"] for t in tests) else "NO_PREDICTIVE_EDGE_DEMONSTRATED"}
 
@@ -380,17 +455,21 @@ def render_backtest(run: dict, game) -> str:
         L += [f"## Verdict: **{c['verdict']}**", "",
               f"{c['n_tests']} confirmatory tests, Holm family-wise correction at {run['protocol']['alpha']}. "
               "A method counts only if its Holm-adjusted p < 0.05 **and** it was also ahead in development **and** "
-              "ahead in both halves of the holdout.", "",
-              "| Method (selected on development) | Metric | z | p (MC) | p (Holm) | q (BH) | Dev z | Holdout halves z | Edge? |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "ahead in both halves of the holdout **and** it actually beat the uniform baseline (M1 gain > 0; "
+              "M2 matches above the fair expectation; deviation D2).", "",
+              "| Method (selected on development) | Metric | Observed | z | p (MC) | p (Holm) | q (BH) | Dev z | Holdout halves z | Beats uniform? | Edge? |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
         for t in sorted(c["tests"], key=lambda t: t["p_mc"]):
-            L.append(f"| {t['key']} | {t['metric'].upper()} | {t['z']:+.2f} | {pfmt(t['p_mc'])} | {pfmt(t['p_holm'])} | "
-                     f"{pfmt(t['q_bh'])} | {t['dev_z']:+.2f} | {t['half_z'][0]:+.2f} / {t['half_z'][1]:+.2f} | "
+            L.append(f"| {t['key']} | {t['metric'].upper()} | {t['observed']:+.2f} | {t['z']:+.2f} | {pfmt(t['p_mc'])} | "
+                     f"{pfmt(t['p_holm'])} | {pfmt(t['q_bh'])} | {t['dev_z']:+.2f} | "
+                     f"{t['half_z'][0]:+.2f} / {t['half_z'][1]:+.2f} | {'yes' if t['beats_uniform'] else 'no'} | "
                      f"{'YES' if t['edge_supported'] else 'no'} |")
         L.append("")
     L += ["## M1: forecast skill (log-score gain vs the uniform forecast)", "",
-          "Positive = the method's probabilities fitted the actual draws better than '6/58 for every number'. "
-          "Under a fair draw every non-uniform forecast has negative expected gain, so the test is conservative.", "",
+          "Gain > 0 = the method's probabilities fitted the actual draws better than '6/58 for every number'. "
+          "Under a fair draw every non-uniform forecast has a negative expected gain (the null mean). The z and p "
+          "compare the gain with that null: a high z means the forecast tracked the draws more than chance allows, "
+          "but it beats the uniform forecast only if the gain itself is positive.", "",
           "| Method | Gain (nats) | per draw | Null mean | Null SD | z | p (MC) |", "|---|---|---|---|---|---|---|"]
     for s in sorted([s for s in run["scores"] if s["m1"]], key=lambda s: -s["m1"]["z"]):
         m = s["m1"]
@@ -481,7 +560,28 @@ def render_power(pw_: dict, cal: dict | None, game) -> str:
                  f"{p['oracle_m1']:.2f} | {p['oracle_m2']:.2f} | {m['hot_all_m2_per_ticket']:.4f} | {m['oracle_m2_per_ticket']:.4f} | "
                  f"{jr:.2f} |")
     L += ["", f"Fair expectation: {pw_['fair_matches_per_ticket']:.4f} matches per ticket. 'Oracle' is told which numbers are "
-          "favoured; it is the ceiling for any method. 'Hot' and 'Bayes' must learn the bias from history, as a real method would.", ""]
+          "favoured (and their true inclusion probabilities); it is the ceiling for any method. 'Hot' and 'Bayes' must learn "
+          "the bias from history, as a real method would.", ""]
+    if pw_["results"] and "power_rule" in pw_["results"][0]:
+        m = pw_.get("n_confirmatory", 22)
+        L += ["## 3. Power under the actual decision rule", "",
+              "The single-test columns above are optimistic. The pre-registered rule (section 4.6 plus deviation D2) needs the "
+              f"holdout p below Holm's first threshold 0.05/{m} = {0.05 / m:.5f}, development z > 0, z > 0 in both halves of "
+              "the holdout, and an actual win over the uniform baseline. Fraction of simulations that pass the whole rule:", "",
+              "| delta | Audit A01 (p < 0.05/19) | Hot M1 | Hot M2 | Bayes M1 | Oracle M1 | Oracle M2 | Oracle inclusion prob. (favoured / other) |",
+              "|---|---|---|---|---|---|---|---|"]
+        for r in pw_["results"]:
+            q = r["power_rule"]
+            oi = r["oracle_inclusion"]
+            L.append(f"| {r['delta']} | {q['audit_A01']:.2f} | {q['hot_all_m1']:.2f} | {q['hot_all_m2']:.2f} | {q['bayes_m1']:.2f} | "
+                     f"{q['oracle_m1']:.2f} | {q['oracle_m2']:.2f} | {oi['boosted']:.4f} / {oi['other']:.4f} |")
+        mde = {}
+        for key in ("audit_A01", "hot_all_m1", "bayes_m1", "oracle_m1"):
+            hit = [r["delta"] for r in pw_["results"] if r["power_rule"][key] >= 0.8]
+            mde[key] = min(hit) if hit else None
+        L += ["", "Smallest planted bias detected in at least 80% of simulations under the full rule: "
+              + "; ".join(f"{k.replace('_all', '').replace('_', ' ')}: {('delta = ' + str(v)) if v is not None else 'none in the grid'}"
+                          for k, v in mde.items()) + ".", ""]
     return "\n".join(L)
 
 
@@ -552,6 +652,8 @@ def cmd_predict(a) -> None:
     reg = {s.key: s for fam in registry().values() for s in fam}
     path = root / "05_Draw_Records/predictions/ledger.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
+    if any(e.get("kind") == "prediction" and e.get("target_draw_date") == target.isoformat() for e in lg.read(path)):
+        sys.exit(f"the ledger already holds predictions for {target}; predictions are written once and never replaced")
     from .nullsim import rng_for
     from .strategies import make_context
     n_written = 0
@@ -586,7 +688,8 @@ def cmd_score(a) -> None:
 
 
 def cmd_verify(a) -> None:
-    v = lg.verify(Path(a.root) / "05_Draw_Records/predictions/ledger.jsonl")
+    v = lg.verify(Path(a.root) / "05_Draw_Records/predictions/ledger.jsonl",
+                  expected_head=a.expected_head, expected_n=a.expected_n)
     print(json.dumps(v, indent=2))
     sys.exit(0 if v["ok"] else 1)
 
@@ -656,7 +759,9 @@ def main(argv=None) -> None:
     s.add_argument("--target", required=True)
     s.add_argument("--numbers", required=True, help="official result in published order, e.g. 05-12-33-41-47-58")
     s.add_argument("--source", default="https://www.pcso.gov.ph/SearchLottoResult.aspx")
-    sub.add_parser("verify")
+    s = sub.add_parser("verify")
+    s.add_argument("--expected-head", dest="expected_head", help="head hash recorded externally (e.g. a commit message)")
+    s.add_argument("--expected-n", dest="expected_n", type=int, help="entry count recorded with that head")
     a = ap.parse_args(argv)
     {"ingest": cmd_ingest, "audit": cmd_audit, "backtest": cmd_backtest, "calibrate": cmd_calibrate,
      "power": cmd_power, "economics": cmd_economics, "predict": cmd_predict, "score": cmd_score,

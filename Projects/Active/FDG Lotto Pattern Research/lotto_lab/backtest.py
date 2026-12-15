@@ -4,15 +4,22 @@ Protocol per target draw t: the method sees only draws before t, outputs its
 forecast and K tickets; all predictions for a period are generated and hashed
 before any of them is scored. Scoring is a separate pass.
 
-Why the null is exact for any method: if draws are fair, the target draw is a
-uniformly random k-subset independent of everything before it, whatever the method
-did with the past. So holding the method's predictions fixed and redrawing the
-targets at random gives the distribution of its score under "no edge". A method
-"beats random" only if its real score is in the far upper tail of that distribution.
+The null: if draws are fair, each target draw is a uniformly random k-subset
+independent of everything before it. Holding the method's predictions fixed and
+redrawing the targets at random gives the distribution of its score under "no
+edge". This is valid for methods whose forecast at t depends only on draws before
+t through a fixed rule (all registered methods). It is NOT automatically valid for
+a method that changes behaviour in reaction to its own running score (for example
+"switch to uniform once ahead"): such a method makes the score's conditional
+variance path-dependent and can inflate the false-positive rate. Calibration on
+simulated fair lotteries checks the size empirically.
 
 Metrics (pre-registered):
   M1  total log-score gain vs the uniform forecast, in nats (marginal forecasters).
-      Proper scoring rule: under H0 its expectation is <= 0 for every forecast.
+      Proper scoring rule: under H0 its expectation is -sum KL(p || pi) <= 0 for
+      every forecast. Its z / p-value measure whether the forecast tracks the draws
+      better than chance would allow (a test of H0); whether it actually BEATS the
+      uniform forecast is the sign of the gain itself, checked separately.
   M2  total main-number matches over K tickets per draw (all methods).
   Secondary: tickets with >=3, >=4, >=5, 6 matches; conviction-ticket matches.
 """
@@ -219,7 +226,9 @@ def null_indices(game: GameSpec, T: int, B: int, seed: int, label: str) -> np.nd
 
 def run_period(draws: np.ndarray, t_indices: np.ndarray, strategies: list[Strategy], game: GameSpec,
                K: int, seed: int, B: int, label: str, labels: list[str] | None = None,
-               tier_mc: bool = False, progress=None) -> tuple[list[PredictionSet], list[Score]]:
+               tier_mc: bool = False, progress=None, on_frozen=None) -> tuple[list[PredictionSet], list[Score]]:
+    """Generate every prediction set, call on_frozen(preds) (e.g. to write digests and
+    predictions to disk), and only then score."""
     nidx = null_indices(game, len(t_indices), B, seed, label) if B > 0 else None
     preds, scores = [], []
     for s in strategies:
@@ -228,6 +237,8 @@ def run_period(draws: np.ndarray, t_indices: np.ndarray, strategies: list[Strate
         if progress:
             progress(f"generated {s.key}")
     # every prediction set is frozen (hashed) before any scoring happens
+    if on_frozen is not None:
+        on_frozen(preds)
     for ps in preds:
         scores.append(score(ps, draws, game, nidx, tier_mc=tier_mc))
     return preds, scores

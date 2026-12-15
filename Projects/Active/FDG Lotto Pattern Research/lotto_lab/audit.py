@@ -19,7 +19,7 @@ from math import comb
 import numpy as np
 
 from .game import GameSpec
-from .nullsim import incidence, rng_for, uniform_draws
+from .nullsim import incidence, rng_for, uniform_draws, weighted_draws
 
 TESTS: list[tuple[str, str, str]] = [
     ("A01", "freq_chi2", "Number frequencies vs k/N (chi-square form, all draws)"),
@@ -262,6 +262,76 @@ def heterogeneity_bound(audit: AuditResult, game: GameSpec, n_draws: int) -> dic
     return {"tau_hat": tau2_hat ** 0.5, "tau_upper95": tau2_up ** 0.5,
             "relative_tau_hat": tau2_hat ** 0.5 / p, "relative_tau_upper95": tau2_up ** 0.5 / p,
             "p_incl": p}
+
+
+def mc_pvalue_lower(observed: float, null: np.ndarray) -> float:
+    """Lower-tail Monte Carlo p-value: is the statistic unusually SMALL (draws 'too regular')?"""
+    return (1.0 + float((null <= observed + 1e-12).sum())) / (null.size + 1.0)
+
+
+def bridge_cusum(draws: np.ndarray, n_numbers: int) -> float:
+    """Exploratory change-point statistic (outside the pre-registered family): for each number,
+    the largest |S_t - (t/n) S_n| / sqrt(n p (1-p)), i.e. drift measured against that number's own
+    overall rate (a Brownian-bridge CUSUM), maximised over numbers. Unlike A17 it does not re-test
+    the overall frequency."""
+    X = incidence(draws, n_numbers).astype(np.float64)
+    n = X.shape[0]
+    S = np.cumsum(X, axis=0)
+    t = np.arange(1, n + 1)[:, None] / n
+    p = draws.shape[1] / n_numbers
+    return float(np.abs(S - t * S[-1]).max() / np.sqrt(n * p * (1 - p)))
+
+
+def bridge_cusum_null(game: GameSpec, n_draws: int, n_sims: int, seed: int) -> np.ndarray:
+    rng = rng_for(seed, "audit-bridge-cusum")
+    return np.array([bridge_cusum(uniform_draws(rng, n_draws, game.n_numbers, game.k_drawn), game.n_numbers)
+                     for _ in range(n_sims)])
+
+
+def heterogeneity_upper_sim(a01_observed: float, game: GameSpec, n_draws: int, seed: int,
+                            sims: int = 2000, grid: tuple[float, ...] | None = None, level: float = 0.05) -> dict:
+    """Simulation-based one-sided upper bound for the spread of true per-number inclusion probabilities.
+
+    For a grid of log-weight scales s, simulate lotteries whose 58 balls have weights exp(s * z)
+    (z: fresh standardised normal scores each simulation; Plackett-Luce draws), compute A01, and find
+    the smallest spread at which P(A01 <= observed) <= level. Spread is reported relative to 6/58,
+    via the PL compression factor c (relative inclusion spread = c * s for small s), estimated once
+    by a large simulation. Replaces the method-of-moments shift bound, which collapses towards zero
+    when the observed A01 is below its null mean (red-team finding 5; deviation D2)."""
+    N, k, p = game.n_numbers, game.k_drawn, game.p_incl
+    grid = grid or tuple(round(0.002 * i, 3) for i in range(0, 16))
+    # compression factor of PL sampling: d(inclusion/p)/d(log weight) near equal weights
+    rng_c = rng_for(seed, "tau-bound-compression")
+    zc = rng_c.standard_normal(N)
+    zc = (zc - zc.mean()) / zc.std()
+    wc = np.exp(0.05 * zc)
+    inc = np.zeros(N)
+    for _ in range(10):                                   # 2M draws in memory-bounded chunks
+        inc += np.bincount(weighted_draws(rng_c, 200_000, wc, k).reshape(-1).astype(np.int64) - 1, minlength=N)
+    inc /= 2_000_000
+    c = float(np.polyfit(zc, inc / p - 1.0, 1)[0] / 0.05)
+    rows = []
+    for sc in grid:
+        rng = rng_for(seed, "tau-bound", sc)
+        le = 0
+        for _ in range(sims):
+            z = rng.standard_normal(N)
+            z = (z - z.mean()) / z.std()
+            d = weighted_draws(rng, n_draws, np.exp(sc * z), k)
+            cnt = np.bincount(d.reshape(-1).astype(np.int64) - 1, minlength=N)
+            le += ((cnt - n_draws * p) ** 2 / (n_draws * p)).sum() <= a01_observed + 1e-12
+        rows.append({"log_weight_scale": sc, "relative_spread": c * sc, "p_a01_le_observed": le / sims})
+    upper = None
+    for r0, r1 in zip(rows, rows[1:]):
+        if r0["p_a01_le_observed"] > level >= r1["p_a01_le_observed"]:
+            f = (r0["p_a01_le_observed"] - level) / (r0["p_a01_le_observed"] - r1["p_a01_le_observed"])
+            upper = r0["relative_spread"] + f * (r1["relative_spread"] - r0["relative_spread"])
+            break
+    if upper is None and rows[0]["p_a01_le_observed"] <= level:
+        upper = 0.0
+    return {"method": "simulation inversion of A01", "level": level, "sims_per_point": sims,
+            "pl_compression_factor": c, "grid": rows, "relative_spread_upper": upper,
+            "absolute_spread_upper": None if upper is None else upper * p}
 
 
 def describe(draws: np.ndarray, game: GameSpec, windows=(10, 20, 50, 100, 200)) -> dict:
