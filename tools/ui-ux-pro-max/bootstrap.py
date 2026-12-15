@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 PACKAGE = "ui-ux-pro-max-cli@2.15.0"  # change only after explicit review
@@ -49,8 +50,8 @@ SKILL_ROOTS = {
 
 def execute(args, *, cwd):
     try:
-        completed = subprocess.run(args, cwd=str(cwd), text=True, capture_output=True,
-                                   check=False, timeout=240)
+        completed = subprocess.run(args, cwd=str(cwd), capture_output=True, check=False, timeout=240,
+                                   encoding="utf-8", errors="replace")
     except (OSError, subprocess.TimeoutExpired) as error:
         return False, str(error)
     combined = "\n".join(x for x in [completed.stdout, completed.stderr] if x)
@@ -79,6 +80,27 @@ def verify_skill(root, platform):
     if not ok or len(output.strip()) < 60 or "Error:" in output[:160]:
         return False, "Design-system smoke test failed: " + output[-800:]
     return True, "Design-system query succeeded; skill, scripts, and data present"
+
+
+def preview_install(base_cmd, platform):
+    """Preview an install by running the pinned installer in an empty scratch folder.
+
+    The pinned CLI has no dry-run option, so the preview writes only into a
+    temporary folder that is deleted afterwards. The project is never touched
+    by this step. Returns (ok, relative_file_list, log).
+    """
+    scratch = Path(tempfile.mkdtemp(prefix="uipro-preview-"))
+    try:
+        ok, log = execute(base_cmd, cwd=scratch)
+        files = sorted(p.relative_to(scratch).as_posix() for p in scratch.rglob("*") if p.is_file())
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+    expected = f"{SKILL_ROOTS[platform]}/ui-ux-pro-max/SKILL.md"
+    if not ok:
+        return False, files, log
+    if expected not in files:
+        return False, files, f"preview did not produce {expected}: " + log[-600:]
+    return True, files, log
 
 
 def main(argv=None):
@@ -140,7 +162,7 @@ def main(argv=None):
             continue
         # npm-exec downloads only the pinned project installer to npm cache.
         base = [npm, "exec", "--yes", f"--package={PACKAGE}", "--", "uipro", "init", "--ai", platform]
-        preview_ok, preview_log = execute(base + ["--dry-run"], cwd=root)
+        preview_ok, preview_files, preview_log = preview_install(base, platform)
         if not preview_ok:
             results.append({"agent": platform, "status": "BLOCKED_PREVIEW_FAILED",
                             "details": preview_log[-900:]})
@@ -154,7 +176,8 @@ def main(argv=None):
         valid, evidence = verify_skill(root, platform)
         results.append({"agent": platform,
                         "status": "INSTALLED_AND_VERIFIED" if valid else "BLOCKED_POSTINSTALL_VERIFICATION",
-                        "path": str(skill_dir.relative_to(root)), "details": evidence})
+                        "path": str(skill_dir.relative_to(root)), "details": evidence,
+                        "preview_file_count": len(preview_files)})
 
     passed = {"VERIFIED_ALREADY_INSTALLED", "INSTALLED_AND_VERIFIED", "SHARED_SKILL_LOCATION"}
     good = all(x["status"] in passed for x in results)
