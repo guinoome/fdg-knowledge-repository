@@ -1,0 +1,23 @@
+{
+  "run_id": "holdout_946da82ef6ef_seed20261216",
+  "frozen_at_utc": "2026-12-15T18:18:32+00:00",
+  "code_sha256": "f7c6fe7364ea20abd0b8c1abbf3d50aa0878eb0f3aac0d302ba30ea71d9fbcca",
+  "dataset_sha256": "946da82ef6ef0a58d2dabbce25fe26030118e0cf78a688f1e3f6bc67e7497eb6",
+  "note": "written after every prediction set was generated and before any was scored",
+  "predictions": {
+    "uniform:default": "2b6214fca3ea0504c3d7e5e26eeeb99a2498b039bd5dbcc96fa92dbfe6eb0897",
+    "hot:w=100,beta=0.1": "fd3353db68e5579ea7abc875b7ad0dfd1f191f5e8f7f1ba903a9dcf7508f86dc",
+    "cold:w=all,beta=0.1": "8f9bdc68b75f65a14bc4014ed156a9883f8f2d93b178fd8c4a77b1f24137d94b",
+    "recency:halflife=100,beta=0.1": "17d86bc2dfb706b4ce9af1626eedfc79b85a0679faf25334477ee23f764c5537",
+    "overdue:beta=0.1": "ae04874e9061c364b5bbf6a5be363eb12dc8191c0c72dc2e0eea22cb2b6b781a",
+    "short_gap:beta=0.1": "3725e6340bee4557879dd54d6d2552f2520fceccdc87ebdf3cbf6642bcd6a27b",
+    "markov:a=50": "f443d6cacafdae46ad8baf7569b521453bffe2f7fc80fa15c0f0552ab79edd6b",
+    "bayes:w=all": "089f884cfda28b8eb488fbf7d16e16cad36fd17b12127bcb16b0d1f88ca980a4",
+    "logistic:refit=100,l2=1.0": "f0a5593b2e133e95e5ffd469b9efb770458e08e8361a7fbfea7555911b3df825",
+    "ensemble:hot+recency+markov+bayes+logistic": "c7cb9a3b6510ece817b34e578f385408c6a4ed4af82dcbd1e356092912874892",
+    "pair:w=200": "611a0b7bcf446fcaa9279d15576a9d479337ae29b837b5c75e4fc225f777925f",
+    "triple:default": "18cfa3ec3d84fc50d45545f7afaace9bae7c14727ed500dc39b32f19262e6b33",
+    "balanced:default": "3d067cd9c9dcca98354a7db646f64651ed2c52ba6eae62811c97a841730b9ab8",
+    "coverage:default": "2f66c698a1f2c8e5f5b16e807735c872a32ef270f4ecfbbc41bf85e203b2ab97"
+  }
+}
