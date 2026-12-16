@@ -1,0 +1,3 @@
+relative spread bound 0.0105 (log-weight scale 0.01085)
+oracle's best ticket vs a fair ticket: x1.124 (5-95%: 1.109-1.141)
+jackpot odds for that ticket: about 1 in 36,019,128 (fair: 1 in 40,475,358)

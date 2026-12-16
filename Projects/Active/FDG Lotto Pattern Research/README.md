@@ -491,6 +491,23 @@ Passing these criteria validates the research process. It does not validate a gu
 
 Once confirmed, the first executable deliverable is the **Game Specification + Official Source Register + Dataset Inventory**, not a speculative list of winning numbers.
 
+### Status update: 2026-12-16 (appended; the text above is kept as the original handover)
+
+**Game confirmed by the founder:** PCSO Ultra Lotto 6/58. Full specification in [`00_Governance/GAME_SPEC_UL658.md`](00_Governance/GAME_SPEC_UL658.md).
+
+**Result: NO_PREDICTIVE_EDGE_DEMONSTRATED.** Status PROPOSED, awaiting countersignature by a human statistician or a second provider.
+
+- **Data.** 1,576 official draws (2016-01-03 to 2026-12-15), dataset `UL658-DS1-946da82ef6ef`, 0 rejected rows. Issues are documented in [`01_Data/DATA_QUALITY_REPORT.md`](01_Data/DATA_QUALITY_REPORT.md).
+- **Randomness audit.** 0 of 19 pre-registered tests reject a fair draw after correction.
+- **Confirmatory holdout.** Fourteen methods (one per family, chosen on 800 earlier draws) were tested once on 576 unseen draws. None beat random selection; every Holm-adjusted p is 1.000.
+- **Ruled out.** A 30% bias on a few numbers would have been detected by the randomness audit about 96% of the time, though the learning methods would have noticed it only about 60% of the time. A diffuse bias is bounded at about 1.1%, which would move the best possible ticket only from 1 in 40.5M to about 1 in 36M.
+- **Economics.** At the current jackpot, a PHP 25 ticket returns PHP 14.53 to 20.60 in expectation.
+- **Prospective test.** Candidates for 2026-12-18 are in the hash-chained ledger [`05_Draw_Records/predictions/ledger.jsonl`](05_Draw_Records/predictions/ledger.jsonl). They are research records with equal odds (1 in 40,475,358), not picks.
+
+Read [`06_Decisions/FINAL_REPORT_UL658_EDGE_VALIDATION.md`](06_Decisions/FINAL_REPORT_UL658_EDGE_VALIDATION.md) (10 sections). The next actions and the §12 acceptance status are in [`07_Handover/CURRENT_HANDOVER.md`](07_Handover/CURRENT_HANDOVER.md). The protocol and its deviations are in [`00_Governance/PREREGISTRATION_v1.md`](00_Governance/PREREGISTRATION_v1.md).
+
+Still no winning combination is claimed, and none can be: the evidence says this game offers no predictive edge to find.
+
 ## 15. Methodological references
 
 Use authoritative, accessible sources and record exact versions consulted:
