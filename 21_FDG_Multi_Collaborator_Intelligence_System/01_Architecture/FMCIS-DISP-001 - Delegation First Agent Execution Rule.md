@@ -78,3 +78,57 @@ If the user explicitly authorizes a direct single-agent task in an environment w
 **Sources:** [[21_FDG_Multi_Collaborator_Intelligence_System/00_FMCIS_Home/FMCIS-0000 - FMCIS Master Index|FMCIS authority]] · [[21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-003_Work_Package_Allocation|FMCIS file ownership]] · [[03_Agentic Framework/FDG_TOP_TIER_ARCHITECTURE_COMPILER_PROTOCOL|Top-Tier Compiler]] · [[06_Organizational_Architecture/DELEGATION_STANDARD|Delegation Standard]].
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[21_FDG_Multi_Collaborator_Intelligence_System/00_FMCIS_Home/FMCIS-0000 - FMCIS Master Index|FMCIS]] → this binding orchestration rule.
+
+## 2026-12-17 — Founder decisions: fewest-token dispatch (D3) and model routing with Opus 5.5 as the top-tier alternate
+
+**Founder instructions of 2026-12-17, quoted as received:**
+
+> "since i don't always have access On Fable/Mythos/Astra-level performance. Have a handover to opus as alternate, then designate opus, sonnet, haiku for simple task"
+
+> On whether this rule should let a lead do very small tasks directly: "what's ever less tokens without sacrificing quality"
+
+These decisions refine this rule; they do not replace it. Routine work still goes to the lowest-cost capable worker, and every boundary above still applies: no recursion, no new authority through delegation, no fabricated dispatch, and DISPATCH BLOCKED when no subagent tool exists.
+
+### D3 — choose the route with the fewest total tokens at the same quality
+
+Count the whole cost of each route: the brief, the worker's cold start and its own reading, the worker's output, your review of it and the likely rework.
+
+- **Do it directly** when the task is small and its context is already loaded: as a guide, about five tool calls or fewer, one small edit, a quick lookup, or a question you can answer from what you have already read. Record it as `direct — below the dispatch threshold (D3)`.
+- **Delegate** when the work is token-heavy and separable — reading or scanning many files, long test or command runs, bulk mechanical edits, independent research — and a cheaper model can meet the quality bar from a precise brief. Send only the context the worker needs.
+- **Do not delegate only to use a cheaper model** when the worker would need rework or a full re-review that costs more than doing the task yourself.
+- **Keep independent review** of material, security-sensitive and architecture-affecting changes. Review protects quality; it is not overhead.
+
+### Model routing
+
+Model names and API IDs are as of 2026-12-17. Other providers use their equivalent tiers. This section does not map this rule's earlier worker labels, Sol and Upos, to particular models; until the founder does, route by the table below and keep logging the actual model ID.
+
+| Work | Model | Starting effort |
+| --- | --- | --- |
+| Top-tier work: the triggers in the Top-Tier Architecture Compiler Protocol §5, such as new or major architecture, conflicting canonical sources, consequential security, legal or engineering decisions, independent audits and final review | Claude Fable 5.2 (`claude-fable-5-2`), Claude Mythos 5.2 (`claude-mythos-5-2`, verified organizations only) or Astra (an FDG reviewer slot associated with OpenAI models), whichever is available | high |
+| The same work when none of those is available | **Claude Opus 5.5 (`claude-opus-5-5`), the designated alternate** | high; xhigh or max for the hardest problems, where correctness matters more than cost |
+| Judgment-heavy standard work: multi-file changes, debugging with an unknown cause, integration, synthesis across many sources, standard independent reviews | Claude Opus 5.5 | medium to high |
+| Bounded work from a complete FPJIS-LITE-001 build card: single-module code with tests, test writing, single-dimension reviews, drafting from a clear outline, short research summaries | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
+| Simple mechanical work with a checkable result: inventories, link and metadata checks, field extraction, formatting, renames from an exact list, running given commands and reporting their output verbatim, summarizing one file | Claude Haiku 5.5 (`claude-haiku-5-5`) | low |
+| A small task whose context is already loaded (D3) | The current session, directly | — |
+
+The effort levels are starting points from Anthropic's model guidance bundled with Claude Code 2.1.347 [documented; verify before use]. Change them when measured results justify it. If a worker's output fails its checks twice, move the task up one tier instead of retrying at the same tier.
+
+### Handover — Opus 5.5 as the top-tier alternate
+
+When top-tier work has to proceed and no Fable, Mythos or Astra model is available, Opus 5.5 does it. It does not stall or decline the work for lack of a top-tier model. It compensates as follows:
+
+1. **Raise effort** for that work — high, or xhigh or max on the hardest problems — where the surface allows.
+2. **Plan before acting:** write down the assumptions, the options considered, the risks and the acceptance checks before any consequential change.
+3. **Narrow each pass:** work in smaller verified slices instead of one large change.
+4. **Verify by execution:** rely on tests, scripts and read-backs, not self-assessment.
+5. **Get an independent review** before consequential work is accepted: Codex or Astra when available; otherwise a fresh-context Opus 5.5 reviewer told to look for defects, labelled as a same-provider review.
+6. **Label the record** `TOP-TIER ALTERNATE: Opus 5.5 — <top-tier models unavailable>`, and list the items the founder may want re-reviewed when top-tier access returns.
+7. **Keep the human gates:** engineering, legal and other professional acceptance, and the founder approvals that already apply, stay with people. Acting as the alternate grants no extra authority.
+
+Sonnet 5.5 and Haiku 5.5 never act as the top-tier alternate. If either meets top-tier work, it says so and recommends escalation to the top tier or to Opus 5.5.
+
+### Dispatch record additions
+
+Add three lines to the dispatch evidence record above: the route chosen under D3 (direct or delegated) and why; the model and effort used for each worker; and the alternate label when it applies.
+
+These decisions are also recorded in [[21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-ENTRY-001 - Collaborator Entrypoint Gate Register and Directive Archive|FMCIS-ENTRY-001]] §6, and summarized for every collaborator in the root AGENTS.md §7.
