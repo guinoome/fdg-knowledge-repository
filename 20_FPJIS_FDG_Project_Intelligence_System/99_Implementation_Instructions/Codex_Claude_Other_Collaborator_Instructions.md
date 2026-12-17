@@ -74,3 +74,7 @@ The collaborator should not spend tokens rediscovering settled architecture or s
 ### Execution Package Entry Point — 2026-10-06
 
 The [[20_FPJIS_FDG_Project_Intelligence_System/26_Implementation_Packages/Top_Tier_Execution_Package_Template|Execution Package Template]] supplies the A–Q form and compact context capsule. Execute the task-specific completed package, not this blank form. Verify its cited sources, relevant changes since its checkpoint, modification ownership and applicable authorization. Return results against its acceptance criteria; report checks not run and unresolved gaps explicitly.
+
+### Surface operating instructions — 2026-12-17
+
+For how a collaborator works on a given surface (Claude chat, Claude Code cloud, Claude Code local), use [[21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-INST-001 - Collaborator Operating Instructions by Surface (Claude Chat, Claude Code Cloud, Claude Code Local)|FMCIS-INST-001]]: one provider-neutral Core instruction plus thin surface profiles. It extends this document and does not replace the defect gate, the package rules or the execution package entry point above. Status: founder-requested draft (DRAFTED); effect not yet measured.
