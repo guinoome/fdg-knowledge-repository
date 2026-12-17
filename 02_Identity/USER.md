@@ -4,7 +4,7 @@ Document ID: NEX-STD-007
 
 Document Type: Identity Standard
 
-Version: 1.0
+Version: 1.1
 
 Status: Approved
 
@@ -14,17 +14,18 @@ Approver: Francis
 
 Effective Date:
 
-Last Reviewed:
+Last Reviewed: 2026-12-17
 
 Next Review:
 
-Supersedes: None
+Supersedes: Version 1.0
 
 Related Documents:
 - NEX-STD-123 Identity Model
 - SOUL.md
 - IDENTITY.md
 - COLLABORATION_FRAMEWORK.md
+- [[02_Identity/PME_QUALIFICATION_RECORD_2026-12|PME Qualification Record — December 2026]]
 
 ---
 
@@ -50,7 +51,15 @@ Founder of the FDG Ecosystem
 
 Engineering Performance Architect
 
-Professional Mechanical Engineer (PME)
+## Professional qualification status
+
+**Professional Mechanical Engineer (PME) qualification examination — Passed, December 2026.**
+
+The PRC announced that registration for issuance of the Professional Identification Card (PIC) and Certificate of Registration (COR) will start on **05 April 2027**. As of 17 December 2026, formal PRC registration and issuance of those credentials are pending.
+
+Until the PRC registration milestone is completed, external profiles must distinguish the examination result from an issued PRC registration. Use: *"Passed the December 2026 Professional Mechanical Engineers Oral Examination/Technical Evaluation; PRC registration pending."*
+
+See [[02_Identity/PME_QUALIFICATION_RECORD_2026-12|PME Qualification Record — December 2026]] for source links, evidence status and follow-up actions.
 
 ---
 
