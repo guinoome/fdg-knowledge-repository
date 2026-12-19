@@ -1,0 +1,21 @@
+row_id,type,department_or_topic,required,available,gap,critical_for_package,training_method,competency_assessment,status,evidence_reference,mrr_item_id
+MP-FO,Manpower,Front Office,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-HK,Manpower,Housekeeping,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-FB,Manpower,Food and Beverage,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-KT,Manpower,Kitchen,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-SC,Manpower,Security,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-EN,Manpower,Engineering,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-FN,Manpower,Finance,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-PR,Manpower,Procurement,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-HR,Manpower,Human Resources,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+MP-SM,Manpower,Sales and Marketing,Not Provided (IG-018),Not Provided,Not calculable,To Be Confirmed,,,Not Provided,,GS-WS10-HRT-001
+TR-ENG-01,Engineering training,Chiller plant,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-02,Engineering training,Cooling towers and pumps,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-03,Engineering training,Generators and electrical distribution,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-04,Engineering training,Boilers and hot-water systems,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-05,Engineering training,Domestic water and water treatment,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-06,Engineering training,Fire protection,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-07,Engineering training,Elevators,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-08,Engineering training,BMS,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-09,Engineering training,STP,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
+TR-ENG-10,Engineering training,Other critical equipment,,,,,Vendor/OEM training (TBC),Practical demonstration required,Not Started,,GS-WS10-HRT-003
