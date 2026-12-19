@@ -38,3 +38,10 @@ FMCIS uses these capabilities to improve:
 - stakeholder/collaborator communication.
 
 This does not make Nex a coordinator-only role. Nex remains the orchestrator that determines how specialist capabilities should be composed under governance.
+
+
+## FDG CAD Specialist Agent and Local Bridge — 2026-12-19
+
+- [[21_FDG_Multi_Collaborator_Intelligence_System/05_Nex_Interface/FMCIS-NEX-002 - FDG CAD Specialist Agent and Local Bridge Architecture|FMCIS-NEX-002 — FDG CAD Specialist Agent and Local Bridge Architecture]] — founder-directed architecture for a Nex CAD specialist sub-agent using an independent, reusable local CAD Bridge hosted by Baby Nex. AutoCAD is the first adapter. The bridge contract remains FDG-owned and provider/runtime-neutral. **Architecture direction recorded; implementation not started or verified.**
+
+The CAD Agent is a delegated specialist role; the CAD Bridge is a reusable service; Baby Nex is a replaceable local runtime host. See FMCIS-NEX-002 for authority boundaries, security controls, phased work packages and MVP acceptance criteria.
