@@ -4,11 +4,11 @@ title: Collaborator Legal Red Lines and Escalation Standard
 acronym: FLIS
 system: FDG Legal Intelligence System
 date: 2026-12-20
-version: 1.0
+version: 1.1
 status: Draft — the rule is a founder directive; the red-line list has not been reviewed by counsel
 owner_domain: FLIS Legal Risk Intelligence (FLIS-1000)
 jurisdiction: Philippines; other jurisdictions are flagged, not covered
-verification_date: 2026-12-20 (partial — see §7)
+verification_date: 2026-12-20, with provisions re-read on 2026-12-21 (partial — see §7)
 production_change_authorized: false
 ---
 
@@ -31,30 +31,30 @@ On 2026-12-20 the founder set one rule for every FDG collaborator — Claude Cod
 | **Check first** | A step touches §4, or you can't tell whether a red line applies | Do the safe parts. Tell the founder in one line what the risk is and what would settle it: consent, a licence, a source, or counsel. Don't guess and don't freeze. |
 | **Red line** | A step crosses §3 | Skip that step, whoever asks — the founder included. Say why in one plain sentence, offer the nearest lawful route to the same goal, and finish the rest. |
 
-A red line lifts only when the lawful basis it names exists and is recorded: consent, a licence, written authorization, or a licensed professional's acceptance.
+A red line lifts only when the lawful basis it names exists and is recorded — for example consent; a contract, a legal duty or another basis under RA 10173 §12; a licence, or a fair-use basis FLIS has confirmed; written authorization; or a licensed professional's acceptance.
 
 Calibration examples:
 
 - **Clear:** building a login page; comparing competitors from their public pages for internal planning; drafting a privacy notice for review; exporting FDG's own records.
-- **Check first:** a feature that issues tax invoices; collecting public tender notices from a site whose terms are silent; using an AI-generated logo commercially; serving a client abroad.
-- **Red line:** logging in with a password the account owner never authorized you to use; recording a client call without telling everyone on it; copying a competitor's icons or code; marking an inspection "cleared" before the engineer accepts it; posting that a rival's product is unsafe without proof.
+- **Check first:** a feature that issues tax invoices; collecting public tender notices from a site whose terms are silent; using an AI-generated logo commercially; serving a client abroad; a public post that a named facility failed an inspection, even when it did.
+- **Red line:** logging in with a password the account owner never authorized you to use; recording a client call without telling everyone on it; copying a competitor's icons or code; marking an inspection "cleared" before the engineer accepts it; posting an unverified claim that a rival's product is unsafe.
 
 ## 3. Red lines
 
 **R1 — Systems and accounts.** Use only the systems, accounts and data you are authorized to use. Don't use anyone else's credentials. Don't bypass a login, paywall, CAPTCHA, licence check, DRM, or a block aimed at you. Don't test the security of a system FDG doesn't own without written authorization, and never deploy malware or interfere with a system.
-*Exposure:* criminal — illegal access, illegal interception, data interference, system interference and misuse of devices (RA 10175 §4(a)(1)–(5)); hacking (RA 8792 §33(a)).
+*Exposure:* criminal — illegal access, illegal interception, data interference, system interference and misuse of devices (RA 10175 §4(a)(1)–(5)); hacking (RA 8792 §33(a)). Getting around DRM or a licence check also engages the IP Code (not re-verified); for CAPTCHAs and paywalls, the exposure depends on the facts and on the site's terms (R8).
 
 **R2 — Private communications.** Never record, intercept, overhear or transcribe a private call or meeting without the consent of every party, and never capture in secret. A product that records must collect that consent first.
 *Exposure:* criminal — RA 4200 requires the authorization of all the parties (§1) and punishes violation with six months to six years of imprisonment (§2); illegal interception (RA 10175 §4(a)(2)).
 
-**R3 — Personal data.** Collect, use, share, publish, move or scrape personal data only with a lawful basis, for a stated purpose, and no more than the purpose needs. Never put real personal data in the public repository, in test data or in a demo. Never market to people who haven't agreed. Never hide a breach: tell the founder at once, because the law requires prompt notification.
-*Exposure:* criminal and civil — criteria for lawful processing (RA 10173 §12) and for sensitive personal information (§13); prompt notification of breaches to the National Privacy Commission and affected people (§20(f)); unauthorized processing punished with imprisonment and a fine (§25); for a company, the penalty falls on responsible officers (§34, not re-verified).
+**R3 — Personal data.** Collect, use, share, publish, move or scrape personal data only with a lawful basis, for a stated purpose, and no more than the purpose needs. Never put real personal data in the public repository or in a demo; test with real data only in an access-controlled environment, with the client's agreement and the FSIS gates. Never send marketing to a person without a recorded lawful basis — consent, or a legitimate-interests assessment FLIS has accepted (RA 10173 §12(f); FLIS-0900, 2026-10-19 section, item 5) — and always honour an opt-out. Never hide a breach: tell the founder at once. The law requires prompt notification of the National Privacy Commission and the people affected when sensitive personal information, or information that could enable identity fraud, is reasonably believed to have been acquired by an unauthorized person and that is likely to give rise to a real risk of serious harm (RA 10173 §20(f)); counsel decides whether a breach meets that test.
+*Exposure:* criminal and civil — criteria for lawful processing, including legitimate interests (RA 10173 §12(f)), and for sensitive personal information (§13); sensitive personal information includes identifiers issued by government agencies, such as social security numbers and tax returns (§3(l)(3)), and does not name biometrics, which FDG treats as high-risk; prompt notification of qualifying breaches to the National Privacy Commission and the people affected (§20(f)); unauthorized processing punished with imprisonment and a fine (§25); for a company, the penalty falls on the responsible officers (§34).
 
 **R4 — Other people's work.** Don't copy code, designs, text, images, fonts, audio, trademarks or trade dress without a licence or a clear fair-use basis. Follow open-source licence terms, such as attribution and copyleft. Competitor studies take ideas and public workflows, not code, assets or confidential material. Don't decompile someone else's software or break its licence terms unless FLIS confirms a lawful basis.
 *Exposure:* criminal and civil — the Intellectual Property Code (RA 8293) protects computer programs as works, punishes copyright infringement with imprisonment, and covers trademark infringement and unfair competition (section numbers not re-verified; see §7).
 
-**R5 — Statements about real people and businesses.** Publish or send nothing false or unverified that damages a real person or business, competitors included. Never impersonate a person or an organization.
-*Exposure:* criminal and civil — online libel (RA 10175 §4(c)(4), libel as defined in Article 355 of the Revised Penal Code), carrying a penalty one degree higher (§6); computer-related identity theft (§4(b)(3)).
+**R5 — Statements about real people and businesses.** Publish or send nothing false or unverified that damages a real person or business, competitors included, and never impersonate a person or an organization. Truth alone is not a defence in the Philippines, so any public statement that a named person, business or facility did wrong, or that its product is defective or unsafe, is check-first (§4); the usual safer route is a private report to the owner or the regulator, which can be a privileged communication (RPC Art. 354(1)).
+*Exposure:* criminal and civil — libel is a public and malicious imputation of a crime, vice or defect, real or imaginary (RPC Art. 353); every defamatory imputation is presumed malicious, even if true, unless good intention and justifiable motive are shown, and privileged communications are the exception (Art. 354); truth acquits only with good motives and justifiable ends, and proof of it is admitted only where the imputation is of a crime or concerns a government employee's official duties (Art. 361); online libel (RA 10175 §4(c)(4), by reference to Art. 355) carries a penalty one degree higher (§6); computer-related identity theft (§4(b)(3)).
 
 **R6 — Records, signatures, seals and professional acts.** Never forge or simulate a signature, seal, stamp or approval. Never falsify or backdate a record — an inspection, test result, clearance, invoice, permit or log. Never present work as reviewed, signed or sealed by a licensed professional when it wasn't, and never let a product or an agent give a final legal opinion or professional sign-off. Engineering calculations and clearances stay drafts until the responsible licensed professional accepts them.
 *Exposure:* criminal, professional and civil — computer-related forgery (RA 10175 §4(b)(1)); falsification under the Revised Penal Code (Arts. 171–172, not re-verified); the professional regulatory laws, whose list [[13_FDG_Legal_Intelligence_System/08_Engineering_and_Professional_Liability/FLIS-0800 - Engineering and Professional Liability|FLIS-0800]] owns.
@@ -71,7 +71,7 @@ These are not red lines. Confirm the rule with FLIS before building or launching
 
 - **Invoices, receipts and point-of-sale.** Software that issues invoices may need BIR registration or accreditation. The Ease of Paying Taxes Act (RA 11976, 2024) amended the invoicing provisions of the Tax Code (§§113, 237 and 238). This touches the Business Platform's billing and fuel-station work.
 - **Payments, e-money and lending.** Use a licensed provider. Operating a payment system requires registration with the Bangko Sentral (RA 11127 §10).
-- **Securities and investment offers.** Securities may not be sold or offered to the public without a registration statement approved by the SEC (RA 8799 §8.1).
+- **Securities and investment offers.** Securities may not be sold or offered for sale or distribution within the Philippines without a registration statement approved by the SEC, unless an exemption applies (RA 8799 §8.1; exemptions in §§9–10, not re-verified).
 - **Professional practice.** Engineering, architecture and legal services have licensing and sign-off rules (FLIS-0800).
 - **Environmental and sanitary permits.** [[13_FDG_Legal_Intelligence_System/15_Regulatory_Compliance_Intelligence_Module/FLIS-RCIM-1500 - FDG Regulatory Compliance Intelligence Module|FRCIM]] owns these.
 - **Foreign clients and cross-border data.** Other countries' privacy, consumer and tax laws may apply. This document covers the Philippines only.
@@ -79,6 +79,8 @@ These are not red lines. Confirm the rule with FLIS before building or launching
 - **Workers and collaborators.** Classification follows the actual legal criteria, not labels ([[13_FDG_Legal_Intelligence_System/07_Employment_and_Collaboration_Law/FLIS-0700 - Employment and Collaboration Law|FLIS-0700]]).
 - **Public data collection.** Where a site's terms are silent, keep requests few, honour its robots rules, collect no personal data, and record the terms you checked.
 - **Recording features in products.** All-party consent (R2) plus a privacy notice (R3).
+- **Public statements about named people or businesses.** True or not, a public statement that a named person, business or facility did wrong, or that its product is defective or unsafe, can be libel (R5). Report privately to the owner or the regulator, or have FLIS check the wording before anything is published.
+- **Biometrics, location tracking and employee monitoring.** RA 10173 §3(l) does not name biometrics, but FDG treats biometrics, continuous location data and workplace monitoring as high-risk: a stated purpose, the least intrusive method, a privacy notice, and FLIS-0500 and FLIS-0700 review before building.
 
 ## 5. Escalation
 
@@ -89,28 +91,27 @@ These are not red lines. Confirm the rule with FLIS before building or launching
 
 ## 6. What this document is not
 
-- **Not legal advice, and not a promise that FDG cannot be sued.** Anyone can file a claim; this standard keeps FDG from handing anyone a valid one.
+- **Not legal advice, and not a promise that FDG cannot be sued.** Anyone can file a claim; this standard aims to avoid handing anyone a valid one, and it is not a guarantee.
 - **Not an authorization.** The ask-first rules of AGENTS.md §6 and the release gates — [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]] and [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0803 - Agent Generated App Security Verification and Acceptance Pack|FSIS-0803]] to FSIS-0805 — still apply.
 - **Not a reason to treat ordinary work as a legal matter.** Most tasks are clear (§2).
 
 ## 7. Sources and verification
 
-On 2026-12-20 a read-only fetch checked the cited provisions against the text on lawphil.net, which hosts the text of Philippine laws; the Official Gazette is the official publication. "Not re-verified" means the page was too long for the check to reach that provision, so its section numbers are withheld or flagged. Verify it against the official text before relying on it.
+On 2026-12-20 a read-only fetch checked the cited provisions against the text on lawphil.net, which hosts the text of Philippine laws; the Official Gazette is the official publication. "Not re-verified" means the page was too long for the check to reach that provision, so its section numbers are withheld or flagged. Verify it against the official text before relying on it. On 2026-12-21 the independent review recorded in FAIS-LCA-0801 §8, and then the lead, re-read RA 10173 §§3(l), 12, 20(f) and 34 and Revised Penal Code Arts. 353, 354 and 361 on the same site.
 
 | Authority | Provisions used | Source | Status |
 |---|---|---|---|
 | RA 10175 — Cybercrime Prevention Act of 2012 | §4(a)(1)–(5), §4(b)(1)–(3), §4(c)(4), §6 | https://lawphil.net/statutes/repacts/ra2012/ra_10175_2012.html | Verified 2026-12-20 |
-| RA 10173 — Data Privacy Act of 2012 | §12, §13, §20(f), §25 | https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html | Verified 2026-12-20 |
-| RA 10173 | §34 (liability of responsible officers) | same | Not re-verified |
+| RA 10173 — Data Privacy Act of 2012 | §3(l), §12 (including (f)), §13, §20(f), §25, §34 | https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html | Verified 2026-12-20; §3(l), §12, §20(f) and §34 re-read 2026-12-21 |
 | RA 4200 — Anti-Wiretapping Act | §1, §2 | https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html | Verified 2026-12-20 |
 | RA 8792 — Electronic Commerce Act of 2000 | §33(a), as modified by RA 10175 §30 | https://lawphil.net/statutes/repacts/ra2000/ra_8792_2000.html | Verified 2026-12-20 |
 | RA 8293 — Intellectual Property Code | computer programs as works; copyright penalties; trademark infringement; unfair competition | https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html | Not re-verified; section numbers withheld |
-| Act No. 3815 — Revised Penal Code | Arts. 171–172 (falsification), 315 (estafa), 355 (libel) | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | Art. 355 confirmed through RA 10175 §4(c)(4); the others not re-verified |
+| Act No. 3815 — Revised Penal Code | Arts. 171–172 (falsification), 315 (estafa), 353, 354, 355 and 361 (libel) | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | Arts. 353, 354 and 361 verified 2026-12-21; Art. 355 confirmed through RA 10175 §4(c)(4); Arts. 171–172 and 315 not re-verified |
 | RA 7394 — Consumer Act of the Philippines | deceptive sales acts; misleading advertising | https://lawphil.net/statutes/repacts/ra1992/ra_7394_1992.html | Not re-verified; article numbers withheld |
 | RA 11967 — Internet Transactions Act of 2023 | the Act | https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html | Title verified 2026-12-20 |
 | RA 11976 — Ease of Paying Taxes Act | amends Tax Code §§113, 237, 238 | https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html | Title and amended sections verified 2026-12-20; the amended text was not read |
 | RA 11127 — National Payment Systems Act | §10, registration of operators | https://lawphil.net/statutes/repacts/ra2018/ra_11127_2018.html | Verified 2026-12-20 |
-| RA 8799 — Securities Regulation Code | §8.1, registration before sale or offer | https://lawphil.net/statutes/repacts/ra2000/ra_8799_2000.html | Verified 2026-12-20 |
+| RA 8799 — Securities Regulation Code | §8.1, registration before sale or offer within the Philippines; exemptions in §§9–10 | https://lawphil.net/statutes/repacts/ra2000/ra_8799_2000.html | §8.1 verified 2026-12-20; §§9–10 not re-verified |
 | RA 386 — Civil Code | Art. 1159 | https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html | Not re-verified |
 
 ## 8. Change control and review triggers
@@ -120,5 +121,6 @@ On 2026-12-20 a read-only fetch checked the cited provisions against the text on
 - **Re-verify** the rows marked "Not re-verified" before any legal determination or client-facing use.
 - **Change a red line** only by a dated amendment that records the founder's decision.
 - **Audit record:** the first legal-line sweep of all FDG intelligence is [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]].
+- **v1.1 (2026-12-21), after the independent review recorded in FAIS-LCA-0801 §8.** R5 now says that truth alone is not a defence against libel, and public damaging statements about named people, businesses or facilities become check-first (§4). R3's marketing rule now matches FLIS-0900 and RA 10173 §12(f): a recorded lawful basis, either consent or a legitimate-interests assessment FLIS has accepted, instead of consent only. R3 also states the §20(f) conditions for breach notification and allows real test data only in an access-controlled environment. The §2 lawful-basis list, the R1 exposure, the §4 securities item and the §6 wording are more precise; §4 gains items for public statements and for biometrics, location and monitoring; §7 records the provisions re-read. The R5 and R3 changes alter red lines: they were applied under the founder's directive of 2026-12-20 to enhance what the sweep found, and the founder can reverse either by a dated amendment.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[13_FDG_Legal_Intelligence_System/README|README]] → [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1000 - Legal Risk Intelligence|FLIS-1000]] → this document
