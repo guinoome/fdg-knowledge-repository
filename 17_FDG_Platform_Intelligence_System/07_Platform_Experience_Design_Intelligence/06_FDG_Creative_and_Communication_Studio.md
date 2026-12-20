@@ -624,3 +624,10 @@ Creative Studio is the **actual production layer** in the FDG operating chain. I
 FFI owns filmmaking understanding and reusable methods; it supplies the brief, script/story structure, visual bible, storyboard, shot plan, evidence references and acceptance criteria. Creative Studio owns production execution and output receipts. FBIS owns audience, campaign, CTA, funnel attribution and commercial measurement. FBIS results return to FFI for controlled learning; they do not make Creative Studio the commercial authority.
 
 Canonical interface and artifact contracts: [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FFI-ARCH-001_FDG_Intelligence_to_Commercial_Creative_Operating_Model|FFI-ARCH-001]]. Production execution remains governed by [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Production_Playbook|FFI Production Playbook]].
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- No call recording, call summaries or outbound calling until FLIS confirms every party's consent (R2), a basis for each contact and a working opt-out (R3).
+- No avatar, voice clone or likeness of a real person without that person's written consent. Label AI content where a platform requires it or a viewer could be misled (R3, R5, R8).

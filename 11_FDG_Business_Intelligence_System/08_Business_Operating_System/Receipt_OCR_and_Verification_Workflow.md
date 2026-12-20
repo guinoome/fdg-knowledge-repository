@@ -71,3 +71,9 @@ The original references above remain as historical text. The following observed 
 - `08_Business_Operating_System/FDG_Receipt_Expense_Intelligence` → [[11_FDG_Business_Intelligence_System/08_Business_Operating_System/FDG_Receipt_Expense_Intelligence|FDG_Receipt_Expense_Intelligence]]
 
 Evidence and remaining candidates: [[docs/audits/2026-09-30-architecture-critical-review/FDG_ARCHITECTURE_CRITICAL_REVIEW|architecture-critical review]].
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Receipts can carry names, TINs and card details. Before any OCR or AI provider sees one, FLIS confirms the lawful basis, the notice to the people concerned, retention and any transfer abroad (R3). How long originals must be kept is a BIR question for FLIS (check-first area, FLIS-1002 §4).

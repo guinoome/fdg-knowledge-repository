@@ -367,3 +367,10 @@ Primary sources:
 - Philippine Data Privacy Act: https://privacy.gov.ph/data-privacy-act/
 
 **Evidence status:** Architecture is a research proposal. No camera has been connected, no stream has been tested, no AI accuracy benchmark has been performed, no security penetration test has been completed, and no production deployment is authorized by this document.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Camera audio is off by default (R2; RA 4200 §1). Turn it on for a site only after FLIS confirms the purpose, the signage and the consent.
+- Connect only cameras and accounts that FDG or the client owns. FLIS checks the vendor's terms before go2rtc's Xiaomi cloud source is used (R1, R8).

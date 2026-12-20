@@ -63,3 +63,9 @@ For future benchmarks of this kind: (1) read only public pages, sitemap, privacy
 - Engineering takeoff and drawing-review benchmarks (FEIS): [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|build and token estimate]]
 
 Research evidence only; not FDG standards and not build authorization.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Rule (1) of the benchmark method above also covers each site's terms of use: read them before any automated fetch, and record the check. Founder approval under rule (7) does not make scraping or traffic interception lawful where those terms or the law forbid it; read by hand or skip instead (R1, R8).

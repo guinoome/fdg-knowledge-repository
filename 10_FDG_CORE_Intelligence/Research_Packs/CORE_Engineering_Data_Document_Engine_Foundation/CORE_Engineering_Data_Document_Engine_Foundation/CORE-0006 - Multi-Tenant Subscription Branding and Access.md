@@ -76,3 +76,10 @@ Use RBAC as a baseline but allow contextual/attribute policy: project membership
 ## Related
 
 [[FDG Business Intelligence System]] · [[FDG Legal Intelligence System]] · [[FDG Engineering Platform]] · [[CORE-0008 - Security Offline Sync and Data Governance]]
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Authorized-signatory, seal and approval blocks show only acts that were actually performed. No template or agent applies or implies a professional seal (R6).
+- Tenants upload only logos and brand assets they have the right to use, and the subscription terms say so (R4).

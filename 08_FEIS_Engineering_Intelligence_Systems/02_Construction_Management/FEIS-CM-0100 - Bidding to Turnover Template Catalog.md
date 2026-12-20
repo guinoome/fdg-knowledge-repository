@@ -442,3 +442,9 @@ Physical Completion
 ~~~
 
 The Turnover Master Checklist and Asset/Equipment Register remain valid; this extension makes their maintenance-readiness consequences explicit rather than creating a duplicate turnover process.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Contract, notice and claim templates are drafts for the responsible professional or counsel ([[13_FDG_Legal_Intelligence_System/09_Procurement_and_Commercial_Law/FLIS-0900 - Procurement and Commercial Law|FLIS-0900]]). No template gives a legal opinion, sends a notice or takes a final contractual position on anyone's behalf (R6).

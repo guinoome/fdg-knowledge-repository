@@ -208,3 +208,9 @@ Client branding may vary. Underlying semantics remain canonical.
 A future collaborator should be able to begin Phase 0 or Phase 1 from these documents without asking what FRCIM is, who owns each record, how applicability works, how evidence is handled, what must not be duplicated, or how success is tested.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[13_FDG_Legal_Intelligence_System/README|FLIS]] → [[13_FDG_Legal_Intelligence_System/15_Regulatory_Compliance_Intelligence_Module/FLIS-RCIM-1500 - FDG Regulatory Compliance Intelligence Module|FRCIM]] → this document
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- A paid compliance service is decision support. It is never a Pollution Control Officer's, engineer's or lawyer's sign-off, and it clears [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]] and a professional-practice review ([[13_FDG_Legal_Intelligence_System/08_Engineering_and_Professional_Liability/FLIS-0800 - Engineering and Professional Liability|FLIS-0800]]) before it is sold (R6; check-first area, FLIS-1002 §4).

@@ -366,3 +366,9 @@ These identifiers make the founder-directed product requirements addressable by 
 - Qualified facility-user acceptance: **PENDING**.
 
 An FPJIS work package must bind each selected requirement to an approved source/decision, exact current-main specification revision, owned implementation files, test identifier and actual execution output. Missing or unresolved items block only the affected E2C implementation slice. Documentation completeness must never be reported as functional acceptance.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Evidence photos avoid or mask guests, staff, IDs and security screens, and are kept only as long as their purpose needs (R3; [[13_FDG_Legal_Intelligence_System/05_Data_Privacy_and_Legal_Data_Governance/FLIS-0500 - Data Privacy and Legal Data Governance|FLIS-0500]]).

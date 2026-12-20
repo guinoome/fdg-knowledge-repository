@@ -73,3 +73,10 @@ Use portable Markdown and open schemas, with locally readable evidence manifests
 ## Investigations — 2026-10-13
 
 [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_Public_Research_2026-10-13|Urcoursez MEP public investigation]] and [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_FDG_Applicability_and_Validation_2026-10-13|FDG applicability/validation]] apply this method to engineering learning and task packs. The earlier statement of no researched external project described this mandate at creation; this linked investigation now supplies a dated research record.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Reverse engineering here means studying public behaviour, public documentation and licensed material. No decompiling unless FLIS confirms a lawful basis; no getting past logins or licence checks; no use of other people's accounts; no breaking a site's or product's terms (R1, R8).
+- Reuse lessons, never expression: copy no code, text, images, screenshots, designs or confidential material (R4). Record the licence or terms checked, with the date (R8).

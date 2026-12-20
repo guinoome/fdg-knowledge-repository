@@ -423,3 +423,9 @@ Raw captured attendance remains evidence, not automatically final payroll input.
 `Capture → Validate → Supervisor/Department Verification where required → Payroll Officer Review → Single HR Head Approval → Payroll Calculation`
 
 Existing append-only correction, audit, time-integrity and conflict rules remain in force.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Locations, clock-ins from personal phones and any future biometrics are the client's employees' personal data, and biometrics are high-risk. Before real use: [[13_FDG_Legal_Intelligence_System/05_Data_Privacy_and_Legal_Data_Governance/FLIS-0500 - Data Privacy and Legal Data Governance|FLIS-0500]] and [[13_FDG_Legal_Intelligence_System/07_Employment_and_Collaboration_Law/FLIS-0700 - Employment and Collaboration Law|FLIS-0700]] review, a written processing agreement with the employer, and a privacy notice to the employees. Prefer the least intrusive method that works (R3).

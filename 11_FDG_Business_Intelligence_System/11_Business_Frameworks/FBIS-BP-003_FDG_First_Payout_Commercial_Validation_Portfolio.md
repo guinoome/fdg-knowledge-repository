@@ -478,3 +478,10 @@ High-memory local AI hardware remains a future parallel capability track. Recons
 Operational handover: [[20_FPJIS_FDG_Project_Intelligence_System/33_First_Payout_Commercial_Validation_Blueprints/23_Agent_Operated_Customer_Acquisition_Execution_Plan|FPJIS-FPCV-2300 — Agent-Operated Customer Acquisition Execution Plan]].
 
 **Evidence status:** this direction is recorded; it does not establish that campaigns ran, prospects were contacted, agents were commissioned, customers paid or revenue was earned.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- **Prospecting** uses a business's own published contact routes and inbound inquiries only. Do not scrape, buy or compile personal data. Each message states its purpose and offers a way to opt out, and questions of terms or privacy go to FLIS first (R3, R8; the lead-privacy check in [[13_FDG_Legal_Intelligence_System/09_Procurement_and_Commercial_Law/FLIS-0900 - Procurement and Commercial Law|FLIS-0900]], 2026-10-19 section, item 5).
+- **P2 Regulatory Compliance / Permit Intelligence Service.** Offer no compliance opinion or permit processing until FLIS confirms who must hold the licence for it (R6; check-first area, FLIS-1002 §4).

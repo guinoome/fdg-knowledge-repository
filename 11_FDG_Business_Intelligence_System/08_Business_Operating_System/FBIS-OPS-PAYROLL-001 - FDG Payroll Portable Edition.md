@@ -567,3 +567,10 @@ See:
 
 - [[11_FDG_Business_Intelligence_System/08_Business_Operating_System/FBIS-OPS-ATTENDANCE-001 - FDG Android Attendance Terminal|FDG Android Attendance]]
 - [[11_FDG_Business_Intelligence_System/08_Business_Operating_System/FBIS-OPS-EMPLOYEE-001 - FDG Employee Mobile Self-Service|FDG Employee Mobile Self-Service]]
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- SSS, PhilHealth, Pag-IBIG and TIN numbers are treated as sensitive personal information (RA 10173 §3(l)(3), on identifiers issued by government agencies). Before real payroll data: [[13_FDG_Legal_Intelligence_System/05_Data_Privacy_and_Legal_Data_Governance/FLIS-0500 - Data Privacy and Legal Data Governance|FLIS-0500]] and [[13_FDG_Legal_Intelligence_System/07_Employment_and_Collaboration_Law/FLIS-0700 - Employment and Collaboration Law|FLIS-0700]] review and a processing agreement with the employer (R3).
+- Contribution and tax rates come from each agency's current publication, recorded with its date. The output is calculation support for the employer, not tax or legal advice.

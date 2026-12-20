@@ -25,3 +25,10 @@ The original references above remain as historical text. The following observed 
 - `07_Business_Core_Intelligence/07_Business_Core_Intelligence_Master_Index` → [[11_FDG_Business_Intelligence_System/07_Business_Core_Intelligence/07_Business_Core_Intelligence_Master_Index|07_Business_Core_Intelligence_Master_Index]]
 
 Evidence and remaining candidates: [[docs/audits/2026-09-30-architecture-critical-review/FDG_ARCHITECTURE_CRITICAL_REVIEW|architecture-critical review]].
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Money moves only through PayMongo's own flow. If the platform ever collects money for clients or other sellers, FDG does not hold, pool or pay out their funds itself: that can make FDG an operator of a payment system that must register with the BSP (RA 11127 §10). Use the provider's own product for that, after an FLIS and BSP check (R7).
+- Before live payments, the invoice or receipt each payment needs under BIR rules, and the refund terms, clear [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]] (check-first areas, FLIS-1002 §4).

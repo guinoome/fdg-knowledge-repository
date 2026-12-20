@@ -27,3 +27,9 @@ Emergency receipt: INC-xxxx, status and observed evidence, affected clients unkn
 Links: [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0804 - Client Data Breach Prevention and Recovery Release Gate|FSIS-0804]]; [[12_FDG_Security_Intelligence_System/11_Incident_Response/FSIS-1101 - Security Incident Record|FSIS-1101 Incident Record]].
 
 No incident has been declared by creating this playbook.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- **Step 7 starts at detection, not after recovery.** Tell the founder and FLIS as soon as a breach is suspected. RA 10173 §20(f) requires prompt notification of the National Privacy Commission and the people affected when sensitive personal information, or information that could enable identity fraud, is reasonably believed to have been acquired by an unauthorized person and that is likely to give rise to a real risk of serious harm. NPC Circular 16-03 sets 72 hours from knowledge or reasonable belief of such a breach (not re-verified in this sweep). Counsel decides whether a breach meets that test and confirms the rule in force. Decide on notification within that window even while the investigation is still open (R3).

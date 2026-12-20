@@ -76,3 +76,9 @@ Founder directed that everything be installed for both local and cloud Claude Co
 **Verification:** the committed files are byte-exact from the pinned upstream commits and were scanned for hooks, network, exec and secret patterns. `unlazy` and the OmniRoute skills were observed in a local session's available-skills list from the user-level install. **Not yet verified:** discovery of the committed project skills in a fresh clone, activation in a cloud session, and any skill's behaviour. Status: `INSTALLED_UNVERIFIED` until a fresh session runs `/skills` and a cloud session confirms.
 
 **Known tension:** `ponytail` ("laziest solution on any coding task") and `unlazy` (completion discipline for substantial work) pull in opposite directions and both now load. FDG `CLAUDE.md` governs on conflict; the Founder should choose which to keep or scope.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- **Agent Reach.** Before `agent-reach setup` adds a channel, check that platform's terms of use (R8). Read public content only, and connect no browser cookies or logged-in accounts — the founder's, a client's or anyone else's — unless FLIS has cleared that platform's terms (R1 for anyone else's account; R8 for the founder's own). Collect no personal data beyond the stated purpose (R3).

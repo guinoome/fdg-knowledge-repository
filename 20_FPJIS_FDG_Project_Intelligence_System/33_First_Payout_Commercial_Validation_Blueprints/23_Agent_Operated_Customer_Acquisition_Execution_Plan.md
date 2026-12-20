@@ -309,3 +309,9 @@ This plan is considered implemented only when the following evidence exists:
 - [[20_FPJIS_FDG_Project_Intelligence_System/33_First_Payout_Commercial_Validation_Blueprints/22_Demand_Validation_Operator_Card|Demand Validation Operator Card]]
 - [[11_FDG_Business_Intelligence_System/12_Business_Playbooks/FBIS-PLB-002_Build_Demonstrate_Sell_and_Decision_Transfer_Playbook|Build-Demonstrate-Sell-Transfer]]
 - [[11_FDG_Business_Intelligence_System/12_Business_Playbooks/FBIS-PLB-003_Search_to_Qualified_Inquiry_and_Quotation_Playbook|Search-to-Qualified-Inquiry]]
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Keep business contact data to the minimum, honour opt-outs and delete stale records. Send no unsolicited message without the founder's approval and an FLIS check, and run ads only within each platform's terms (R3, R8).

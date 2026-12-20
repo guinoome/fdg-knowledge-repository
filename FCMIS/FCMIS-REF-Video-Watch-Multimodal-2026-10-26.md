@@ -92,3 +92,10 @@ Use FDG-owned **synthetic** 20–40 second test clips, reviewed in original form
 **Disposition:** `VIDEO_VISUALLY_REVIEWED / PRIMARY_REPO_LICENSE_VERIFIED / ADAPT_EXISTING_OWNER / INSTALLATION_NOT_APPROVED / PILOT_NOT_RUN / NOT_LIVE`. This does not close historical source-to-build Issue #11 or the P0 collaborator runtime Issue #20. If a real downstream product requirement is raised, trace source → accepted requirement → implementation → executed tests → qualified acceptance under existing FPJIS gates.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[FCMIS/FCMIS-Social-Publishing-Routine-Growth-Operations|FCMIS content operation]] → this source review.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Use yt-dlp, or any other downloader, on third-party video only with the owner's permission or where the platform's terms allow it; otherwise watch in the platform's own player and record the link and timestamps (R4, R8).
+- `rights_and_consent: documented` means everyone recorded agreed, for this purpose. A private call or meeting is recorded only with the consent of every party (R2; RA 4200 §1), and a recording made without it is not kept, used or passed on. Employee and client media need a stated purpose and lawful basis (R3).

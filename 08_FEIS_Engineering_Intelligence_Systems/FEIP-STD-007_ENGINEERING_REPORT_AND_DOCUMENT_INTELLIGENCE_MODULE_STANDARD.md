@@ -77,3 +77,9 @@ A configurable Solar HandoverPackage may include the accepted design reference, 
 Required documents shall be checked through a readiness gate. A package with missing, stale or wrong-model datasheets shall not be represented as Ready for Installation.
 
 Where a selected HardwareItem has an approved datasheet, the correct document revision should be attached/referenced automatically.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- Generated SLDs, 3LDs and schedules are drafts marked "NOT FOR PERMIT OR CONSTRUCTION" until a licensed professional reviews, signs and seals them. No product or agent applies or implies a seal (R6; [[13_FDG_Legal_Intelligence_System/08_Engineering_and_Professional_Liability/FLIS-0800 - Engineering and Professional Liability|FLIS-0800]]).

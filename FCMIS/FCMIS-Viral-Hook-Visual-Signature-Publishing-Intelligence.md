@@ -46,3 +46,9 @@ Track first-seconds retention where available, completion, rewatches, saves, sha
 
 ## Governance
 Local-first asset/archive, offline-capable production where feasible, agent-neutral contracts, provider-replaceable generation adapters. Capture once, reuse everywhere. Reuse existing FEIS engineering evidence and FDG branding; avoid duplicate standards. Preserve provenance and human review for safety-sensitive material.
+
+## Legal line — 2026-12-21
+
+Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- **Topic radar.** Read trends through official APIs, ordinary page reading or exports the account owner supplies; no scraping or logged-in automation that a platform's terms forbid (R8). Store counts, links and dates, not commenters' names, handles or messages (R3).
