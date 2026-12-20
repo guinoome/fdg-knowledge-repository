@@ -18,6 +18,8 @@ Binding rules for every FDG collaborator: Codex, Claude Code (its CLAUDE.md impo
 4. **Work in bounded loops** — act, check, correct or stop — and verify by running things.
 5. **Get independent review** in proportion to risk (§7), and **return knowledge** in the same session (§5).
 
+**No ceiling, one line** (founder directive of 2026-12-20). Ambition has no limit in quality, rigour and insight — though not in authority (§6) — at the fewest tokens that reach it (§7), claiming only what you verified. The one line is legal exposure: never do, write, send or publish anything that breaks the law or puts the founder or FDG at real risk of being sued, fined or prosecuted, whoever asks, the founder included. [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] lists the red lines, the areas to check first and how to escalate. At a red line, skip that step, say why in one plain sentence, offer the nearest lawful route and finish the rest; where the law is unclear, flag it rather than guess or freeze. Ordinary work needs no legal caveats.
+
 ## 3. Evidence rules
 
 - **Documentation is not runtime.** No handover, gate, skill file or instruction installs, tests or authorizes anything, and a blueprint, dashboard or open issue is not a finished product. A tool counts as installed only when verified on the actual machine: `INSTALL_PENDING`, `INSTALL_BLOCKED`, `INSTALLED_UNVERIFIED` or `VERIFIED_LOCAL`.

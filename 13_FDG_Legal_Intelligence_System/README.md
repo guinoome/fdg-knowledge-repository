@@ -124,3 +124,7 @@ Architectural rule: one canonical regulatory-compliance module is shared by FEIS
 - Consumer-trust review inputs from benchmarks (auto-renewing card-first trials; AI data sharing; Philippine payroll rules): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog]]
 
 Research evidence only; not FDG standards and not build authorization.
+
+## Collaborator legal red lines — 2026-12-20
+
+- [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard]] — what no collaborator does, whoever asks; what to check with FLIS first; how to escalate. The rule is a founder directive; the red-line list is a Draft until counsel reviews it.

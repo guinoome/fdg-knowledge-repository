@@ -81,6 +81,7 @@ Each entry gives the directive's heading as it appeared, the file or files that 
 30. **GitHub is the single source of truth — pull before work, push after updates — 2026-11-30.** CLAUDE.md only. Now: §1, for every collaborator; CLAUDE.md "Tooling".
 31. **FMCIS-INST-001 — collaborator operating instructions by surface (2026-12-17).** Both, with different content. Now: the opening of AGENTS.md; CLAUDE.md "Operating instruction". Owner: [[21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-INST-001 - Collaborator Operating Instructions by Surface (Claude Chat, Claude Code Cloud, Claude Code Local)|FMCIS-INST-001]]. Labels: ON_BRANCH, BLOCKED WITH EVIDENCE.
 32. **Consolidation, fewest-token dispatch and model routing — 2026-12-17** (new; in neither file before). Now: §7, §8; this register. Owners: the dated section of 2026-12-17 in FMCIS-DISP-001; §6 of this register. Labels: TOP-TIER ALTERNATE; "direct — below the dispatch threshold (D3)".
+33. **No ceiling on ambition; the legal line — 2026-12-20** (new; in neither file before). Now: AGENTS.md §2, for every collaborator; also the founder's personal `~/.claude/CLAUDE.md`, which is local and not in this repository. Owner: [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Audit record: [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]].
 
 ## 4. Drift found during consolidation
 
@@ -117,6 +118,28 @@ Where they are implemented:
 
 - D4 — this register, the consolidated AGENTS.md, and CLAUDE.md, which now imports AGENTS.md.
 - D3 and model routing, including the handover to Opus 5.5 as the top-tier alternate — the dated section of 2026-12-17 in [[21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-DISP-001 - Delegation First Agent Execution Rule|FMCIS-DISP-001]], summarized in AGENTS.md §7 and in the Core instruction of FMCIS-INST-001 v1.2.
+
+### 2026-12-20 — no ceiling on ambition; the legal line; a legal-line sweep of all intelligence
+
+The founder's words, as received:
+
+> "~/.claude/CLAUDE.md. same with project instructions, claude code has no limit to impress me, but make sure nothing go beyond that can make me sue or jail. you must avoid that. you can collaborate to our legal intelligence."
+
+> "you run into all intelligence, audit it, if you found something need to enhance, go ahead, just leave a note that no need to run into all overwritten files."
+
+How they were read (the founder may correct any of these):
+
+- "Project instructions" means the repository's instruction files, which Claude Code loads in local and cloud sessions. The rule went into AGENTS.md rather than CLAUDE.md, because a legal line that bound only one collaborator would not protect the founder; CLAUDE.md imports AGENTS.md.
+- "No limit to impress" means no ceiling on quality, rigour and insight. It does not widen authority (AGENTS.md §6), and it does not justify tokens that add no quality (D3).
+- "Sue or jail" means anything that breaks the law or creates a real risk of the founder or FDG being sued, fined or prosecuted. "You must avoid that" holds even against a later request made in the moment; the founder changes the rule by a dated amendment.
+- The second message means: sweep every intelligence system against the line; where something needs it, add a short dated note instead of rewriting files; leave superseded material alone; and leave one note that lists every change, so the founder need not go through each changed file.
+
+Where they are implemented:
+
+- AGENTS.md §2, "No ceiling, one line".
+- [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] — the red lines, the areas to check first and the escalation route — with pointers in FLIS-1000 and the FLIS README.
+- The founder's personal `~/.claude/CLAUDE.md` (local; not in this repository).
+- The sweep and its change register: [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]].
 
 ## Appendix A — CLAUDE.md before consolidation (commit 0a7e0bc)
 
