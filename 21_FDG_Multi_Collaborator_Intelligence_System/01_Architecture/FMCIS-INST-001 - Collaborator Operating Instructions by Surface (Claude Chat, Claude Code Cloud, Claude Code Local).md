@@ -239,7 +239,7 @@ You are in a cloud session when the environment says so (for example, the enviro
 
 | Surface | What to do | Notes |
 |---|---|---|
-| Claude chat | Where the founder keeps the FDG chat instruction (for example, an FDG project's instructions), replace v0 with the Core (§5) followed by the chat profile (§6). | About 2,200 words (about 14,000 characters) together. Optionally add this document to the project's knowledge, so the chat can read the evaluation and the probes. |
+| Claude chat | Where the founder keeps the FDG chat instruction (for example, an FDG project's instructions), replace v0 with the Core (§5) followed by the chat profile (§6). | About 2,200 words (about 14,000 characters) together. Optionally add this document to the project's knowledge, so the chat can read the evaluation and the probes. Prefer an FDG project's instructions: the personal instructions in Claude's settings apply to every chat, so they suit short personal preferences, not FDG rules. Without an FDG project, the Core and chat profile can go there instead and then load in every chat. |
 | Claude Code local and cloud | Nothing to paste. CLAUDE.md imports AGENTS.md (the shared rules) and, in its Claude Code specifics, points each session to §5 and §7. | A cloud session receives it with the clone once it is on main. A local session loads the version in the folder it opens, so fast-forward that folder first. Claude Code has no custom-instructions box like Claude chat: its custom instructions are these files. The personal `~/.claude/CLAUDE.md` applies to every project on one machine and only in local sessions — cloud sessions do not read it — so it holds personal preferences, never FDG rules (Anthropic's Claude Code documentation, checked 2026-12-20). |
 | Codex and other providers | Nothing to paste. AGENTS.md points to the Core (§5), which is provider-neutral. | §6 and §7 are Claude-specific. A Codex profile is a backlog item. |
 
@@ -301,7 +301,7 @@ Run each probe twice — once with v0, once with v1.2 — on the same model and 
 - Record changes as a new version or a dated section. Re-run the affected probes after any change to §5–§7.
 - A conflict with an approved standard is resolved in favour of the standard and reported to the founder.
 - **v1.2 (2026-12-17):** applied founder decisions D3, D4 and D7. The Core's routing section now carries the fewest-token rule and the top-tier alternate; §4.3, §8 and §11 are updated; probes P15 and P16 are added; D8 is added as a proposal. The v1.1 text is in commit `0a7e0bc`.
-- **2026-12-20:** §8 now says where Claude Code's custom instructions live, after the founder asked about them for local and cloud sessions. No rule changed.
+- **2026-12-20:** §8 now says where Claude Code's custom instructions and Claude chat's personal instructions belong, after the founder asked about them. No rule changed.
 
 ## 13. Related
 
