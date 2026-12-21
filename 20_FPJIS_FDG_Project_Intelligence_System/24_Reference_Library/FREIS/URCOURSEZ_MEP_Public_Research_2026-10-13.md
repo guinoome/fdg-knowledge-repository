@@ -6,6 +6,7 @@
 **Repository tree reviewed:** 7b9feb0e960c66261210568fc724306582a93129
 **Method:** [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/FREIS_Mandate_and_Method|FREIS]].
 **Outcome:** Reuse existing FEIS task packs; proposed extensions in [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/URCOURSEZ_MEP_FDG_Applicability_and_Validation_2026-10-13|FDG applicability and validation]].
+**Extended by:** [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-RSCH-0001 - Urcoursez Free MEP Course Benchmark and Evidence Register 2026-12-08|FEIS-MDE-RSCH-0001]] — a dated 2026-12-08 capture of the free-course landing (S5) that this 2026-10-13 register did not inspect in detail.
 
 ## Source register and access
 
