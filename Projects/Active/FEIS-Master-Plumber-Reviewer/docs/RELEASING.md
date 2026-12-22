@@ -41,6 +41,10 @@ GitHub keeps secrets encrypted, hides them in logs, and does not give them to pu
    If everything passes, it publishes `feis-mpr-<versionName>-vc<versionCode>.apk` with its SHA-256 and install notes. The release is not marked as the repository's "latest", because this repository holds other work too.
 5. Within a day, or at once with **Check for updates now**, installed apps show "App version … is available". The learner opens the release page from Settings and installs the new APK over the old one.
 
+## How 0.1.0 was released
+
+The secrets were not set yet, so 0.1.0 did not come from the workflow above. A temporary branch built the APK unsigned from the tag, it was signed on the owner's PC with `apksigner` (v2 and v3 schemes, no v1), and CI checked the signer and contents, ran `scripts/emulator_smoke.py` on Android 8, 14 and 15, and published it. The branch was then deleted.
+
 ## If something goes wrong
 
 - **A bad release:** publish a fixed version with a higher build number. Android does not install an older build over a newer one, so "rolling back" means releasing a newer build of the old code.

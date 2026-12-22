@@ -1,6 +1,6 @@
 # Test report — first slice
 
-**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. The release pipeline is ready, but no release has been published.
+**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.1.0 is published for that test.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -73,10 +73,28 @@ A fresh-context reviewer, from the same provider, read the import and update sur
 
 The reviewer judged the HTTPS-only fetch, size caps, path handling, transactional import, exactly-once finish, answer locking, backup rules and manifest permissions sound.
 
+## Release 0.1.0 on emulators
+
+Run 50965748802 installed the published file on clean emulators and used it with `scripts/emulator_smoke.py`: `feis-mpr-0.1.0-vc1.apk`, 7,784,572 bytes, SHA-256 `307b748abfa28d1892ef3b33c6baf5eeb8372f39db59c7c16fad9cfa373de962`. The public download has the same hash.
+
+| Android | Result |
+|---|---|
+| 8.0 (API 26) | 9 of 9 steps pass |
+| 14 (API 34) | 9 of 9 steps pass |
+| 15 (API 35) | 9 of 9 steps pass |
+
+The steps: install; first start loads 41 questions; the disclaimer is shown; a study answer is checked with its explanation; a study session survives a force-stop; a timed exam starts; the exam and its answer survive a force-stop; submitting shows results by topic; installing the same build over the app keeps the history. No app crash was logged.
+
+- GitHub built the APK unsigned from the tagged commit, and it was signed on the owner's PC because the signing secrets were not set. Before the emulator runs, CI checked the signer and that all 128 files in the APK matched its own build.
+- An earlier trial run failed on Android 15 because the script ignored buttons in the bottom 10% of the screen. The app was correct, and the script now allows the bottom 7%.
+- The Android 8 run tried to switch the network off, but its screenshot still shows a Wi-Fi icon, so **offline use is not proven** by it.
+
+Known defect in 0.1.0: the bookmark star looks filled whether or not the question is bookmarked (`PracticeScreen.kt` uses `Icons.Outlined.Star`, which is drawn filled). Bookmarking itself is a separate function and was not exercised here.
+
 ## Not covered yet
 
-- **A real phone or emulator.** None was run. The Compose UI test runs under Robolectric, which does not prove rendering, touch targets, TalkBack, the system back gesture or performance on a mid-range phone. Running on a dedicated test device needs the ARTEMIS set-up (FPJIS-MOBILE-3520) and the owner's permission to install it.
-- **A signed release.** The release workflow (`feis-mpr-release.yml`, tag `mpr-v*`) has not run yet. It needs the two signing secrets, which only the owner can add. Its publish script was dry-run on this PC with a stand-in APK and `gh` replaced by `echo`, and the release notes came out as intended. Decoding the key, signing, the `apksigner` certificate check, the build-number query and `gh release create` have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
-- **Updating in place on a phone.** Installing a newer signed build over an older one, keeping history, is checklist step 10. It can only be done once a second release exists.
+- **A real phone.** Not run. The emulators do not prove TalkBack, touch comfort or performance on a mid-range phone.
+- **The tag-triggered release workflow.** `feis-mpr-release.yml` ran once (50963048256) and stopped, as designed, because the signing secrets were missing. Its signing and publishing steps have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
+- **Updating to a newer version.** Installing the same build over itself keeps the history on emulators. Installing a higher build over 0.1.0 needs a second release (checklist step 10).
 - **The content update channel end to end.** The manifests are served from `raw.githubusercontent.com/.../main/...`, so phones can fetch them only after the branch is merged to `main`. The update logic is tested against a fake network only.
 - **Migration tests.** There is only schema v1 so far. The first schema change must add a `room-testing` migration test against the committed v1 schema.
