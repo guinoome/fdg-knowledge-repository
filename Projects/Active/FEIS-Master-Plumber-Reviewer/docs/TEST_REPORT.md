@@ -1,6 +1,6 @@
 # Test report — first slice
 
-**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet, no release authorized, and not yet run on a physical phone.
+**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. The release pipeline is ready, but no release has been published.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -24,10 +24,11 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 50949126929 | 6b5f8f3 | pass | pass | **43 pass, 0 fail** | 0 errors | First fully green run. |
 | 50950144656 | 86ff812 | pass | pass | **46 pass, 0 fail** | 0 errors, 44 warnings | Fixes from the independent review, plus three new tests. |
 | 50950966539 | 671a052 | pass | pass | **46 pass, 0 fail** | 0 errors, 43 warnings | Room schema v1 committed. The new step "Database schema matches the committed baseline" passes. |
+| 50958453295 | 04eabaf | pass | pass, debug and release | **51 pass, 0 fail** | 0 errors, 43 warnings | Install from GitHub Releases: env-only release signing, the in-app check for a newer app version (5 new tests), and the release variant now built on every run. |
 
-Run 50950966539, the latest, produced `app-debug.apk`: 11,280,089 bytes, SHA-256 `90d27fbfcafdd3dabd310a344a748451cbf63243ad0483d10098975ffa15d0b9`. It was built and not uploaded or distributed.
+Run 50958453295, the latest, produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
 
-## What the 46 Android tests cover
+## What the 51 Android tests cover
 
 | Class | Tests | Kind | Covers |
 |---|---|---|---|
@@ -35,6 +36,7 @@ Run 50950966539, the latest, produced `app-debug.apk`: 11,280,089 bytes, SHA-256
 | `PackValidatorTest` | 12 | JVM | The bundled pack is valid. Rejected cases: wrong checksum, wrong channel, an unreviewed question on the release channel, a too-new pack, garbage bytes, a law question without its quote, forbidden "board exam" or PRC phrases, markup, a correct option that is not an option, non-HTTPS links. Manifest rejections: path traversal, bad hash, zero size, unknown channel. |
 | `RepositoryTest` | 14 | Robolectric with in-memory Room | The bundled import is complete and idempotent. An invalid pack changes nothing. A release pack with unreviewed questions is refused. A content upgrade keeps history, bookmarks and frozen keys, and an open attempt keeps showing the question as it was asked. A channel round trip never reinstalls an older pack. Eight concurrent submits finish exactly once. A time-out submits automatically and locks answers. Changing the phone clock neither ends nor extends an exam. An expired exam is closed at the next start, even after a reboot. A reboot with the clock set back gives no time back. Resume keeps position, order, answers and flags. Practice records the first check, a retry and progress. Unanswered exam questions land in Needs Review. Discard removes only open practice. |
 | `UpdateServiceTest` | 5 | Robolectric with a fake network | A newer pack is downloaded, verified and imported. The same version is up to date without being downloaded. A tampered pack is refused and nothing changes. An unpublished channel, being offline and a bad manifest are each reported. A manifest that claims another channel is refused. |
+| `AppUpdateCheckerTest` | 5 | JVM with a fake network | A newer release is offered with its page, and the same or an older build counts as current. The highest of several builds wins. Ignored: drafts, other projects' tags, a file name that disagrees with its tag, an APK with no build number, a release with no APK, pages or files outside this repository, and non-version tags. Offline, an HTML error page and a missing list are reported, never thrown. |
 | `AppFlowTest` | 1 | Robolectric with Compose UI on the real `MainActivity` and an offline network fake | First start installs the bundled pack. The disclaimer is shown. Study by topic: start, see "Question 1 of", pick option A, Check answer, see the explanation and source. Back out to "Continue where you left off". Mock and random exams: start a random exam, answer, open the navigator, submit and confirm. The results show the topic breakdown and the labelled practice pass mark. |
 
 ## Question bank checks (job "Question bank", and locally)
@@ -46,7 +48,7 @@ Run 50950966539, the latest, produced `app-debug.apk`: 11,280,089 bytes, SHA-256
 
 ## Lint
 
-Run 50950966539 found 0 errors and 43 warnings.
+Runs 50950966539 and 50958453295 each found 0 errors and 43 warnings.
 
 | Warning | Count | Notes |
 |---|---|---|
@@ -74,6 +76,7 @@ The reviewer judged the HTTPS-only fetch, size caps, path handling, transactiona
 ## Not covered yet
 
 - **A real phone or emulator.** None was run. The Compose UI test runs under Robolectric, which does not prove rendering, touch targets, TalkBack, the system back gesture or performance on a mid-range phone. Running on a dedicated test device needs the ARTEMIS set-up (FPJIS-MOBILE-3520) and the owner's permission to install it.
-- **Release build, R8 shrinking and signing.** Not configured. There is no signing key, by design.
+- **A signed release.** The release workflow (`feis-mpr-release.yml`, tag `mpr-v*`) has not run yet. It needs the two signing secrets, which only the owner can add. Its publish script was dry-run on this PC with a stand-in APK and `gh` replaced by `echo`, and the release notes came out as intended. Decoding the key, signing, the `apksigner` certificate check, the build-number query and `gh release create` have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
+- **Updating in place on a phone.** Installing a newer signed build over an older one, keeping history, is checklist step 10. It can only be done once a second release exists.
 - **The content update channel end to end.** The manifests are served from `raw.githubusercontent.com/.../main/...`, so phones can fetch them only after the branch is merged to `main`. The update logic is tested against a fake network only.
 - **Migration tests.** There is only schema v1 so far. The first schema change must add a `room-testing` migration test against the committed v1 schema.

@@ -41,7 +41,7 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 3. Answer about five questions. Tap **Flag for review** on one of them. Open the question list (the **All questions** button). ✅ Answered questions show ●, and the flagged one shows F.
 4. Note the time left. Press **Home**, wait 2 minutes, then reopen the app. ✅ The time left is about 2 minutes less: the clock kept running.
 5. Swipe the app away, then open it again and **Resume** the exam. ✅ You return to the same place with the same answers, and the time is still correct.
-6. Change the phone's clock: **Settings → System → Date & time**. Switch off automatic time and set the time one hour **later**. Go back to the app. ✅ The exam is **not** over, and the time left is unchanged. Switch automatic time back on.
+6. Change the phone's clock: **Settings → System → Date & time**. Switch off automatic time and set the time one hour **later**. Go back to the app. ✅ The exam is **not** over. The time left has dropped only by the minute or so you spent in Settings, not by an hour. Switch automatic time back on.
 7. Tap **Review and submit**, then **Submit exam**, and confirm with **Submit**. ✅ The results page shows:
    - your score
    - a pass or fail against the **practice pass mark** (labelled as a practice setting, not the official rule)
