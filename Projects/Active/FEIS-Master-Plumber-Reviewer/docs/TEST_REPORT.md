@@ -23,8 +23,9 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 50948201341 | 66503f3 | pass | pass | 42 pass, 1 fail | skipped | `AppFlowTest` failed: "setCurrentState must be called on the main thread". Screen coroutines waited on Room and then navigated from a Room worker thread. Fixed by pinning those launches to `Dispatchers.Main.immediate`. |
 | 50949126929 | 6b5f8f3 | pass | pass | **43 pass, 0 fail** | 0 errors | First fully green run. |
 | 50950144656 | 86ff812 | pass | pass | **46 pass, 0 fail** | 0 errors, 44 warnings | Fixes from the independent review, plus three new tests. |
+| 50950966539 | 671a052 | pass | pass | **46 pass, 0 fail** | 0 errors, 43 warnings | Room schema v1 committed. The new step "Database schema matches the committed baseline" passes. |
 
-Run 50950144656 produced `app-debug.apk`: 11,280,089 bytes, SHA-256 `a574700de08327be159e276fcca017f92af460d5e85ca0eff22301985bc5e6a9`. It was built and not uploaded or distributed.
+Run 50950966539, the latest, produced `app-debug.apk`: 11,280,089 bytes, SHA-256 `90d27fbfcafdd3dabd310a344a748451cbf63243ad0483d10098975ffa15d0b9`. It was built and not uploaded or distributed.
 
 ## What the 46 Android tests cover
 
@@ -45,14 +46,15 @@ Run 50950144656 produced `app-debug.apk`: 11,280,089 bytes, SHA-256 `a574700de08
 
 ## Lint
 
-Run 50950144656 found 0 errors and 44 warnings.
+Run 50950966539 found 0 errors and 43 warnings.
 
 | Warning | Count | Notes |
 |---|---|---|
 | `GradleDependency` | 39 | Newer library versions exist; for example, Compose BOM 2026.12.00 is available against the 2024.12.01 used. |
 | `AndroidGradlePluginVersion` | 3 | AGP 9.5.3 exists against the 8.7.3 used. |
 | `OldTargetApi` | 1 | `targetSdk` is 35. |
-| `ObsoleteSdkInt` | 1 | The `mipmap-anydpi-v26` folder name is redundant with minSdk 26. Renamed to `mipmap-anydpi` in the next commit. |
+
+Run 50950144656 also had one `ObsoleteSdkInt`: the `mipmap-anydpi-v26` folder name was redundant with minSdk 26. It was renamed to `mipmap-anydpi` and is gone in 50950966539.
 
 The versions are pinned on purpose for this slice. Upgrading AGP, Compose and `targetSdk` together is one bounded task before any Play release, because Play sets the target API level it accepts.
 

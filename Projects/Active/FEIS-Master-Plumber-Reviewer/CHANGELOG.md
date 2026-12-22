@@ -19,7 +19,7 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 - Room schema v1 committed as the migration baseline; CI fails if it drifts.
 
 ### Verified
-- GitHub Actions run 50950144656: 46 Android tests pass (JVM, Robolectric database, Compose UI), lint 0 errors; question bank 41/41 valid, 15/15 calculations recompute, 25 tool tests pass. See docs/TEST_REPORT.md.
+- GitHub Actions runs 50950144656 and 50950966539: 46 Android tests pass (JVM, Robolectric database, Compose UI), lint 0 errors; question bank 41/41 valid, 15/15 calculations recompute, 25 tool tests pass. See docs/TEST_REPORT.md.
 
 ### Known limits
 - No question is approved by a licensed Master Plumber yet; the release channel is empty.
