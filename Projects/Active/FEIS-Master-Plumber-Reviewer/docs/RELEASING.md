@@ -41,9 +41,11 @@ GitHub keeps secrets encrypted, hides them in logs, and does not give them to pu
    If everything passes, it publishes `feis-mpr-<versionName>-vc<versionCode>.apk` with its SHA-256 and install notes. The release is not marked as the repository's "latest", because this repository holds other work too.
 5. Within a day, or at once with **Check for updates now**, installed apps show "App version … is available". The learner opens the release page from Settings and installs the new APK over the old one.
 
-## How 0.1.0 was released
+## How 0.1.0 and 0.1.1 were released
 
 The secrets were not set yet, so 0.1.0 did not come from the workflow above. A temporary branch built the APK unsigned from the tag, it was signed on the owner's PC with `apksigner` (v2 and v3 schemes, no v1), and CI checked the signer and contents, ran `scripts/emulator_smoke.py` on Android 8, 14 and 15, and published it. The branch was then deleted.
+
+0.1.1 was released the same way, for the same reason, with one more check: the emulators first install the published 0.1.0, finish an exam in it, install 0.1.1 over it, and then do everything else with the network switched off. The tag was created together with the release.
 
 ## If something goes wrong
 

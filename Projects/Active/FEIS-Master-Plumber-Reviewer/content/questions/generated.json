@@ -1,0 +1,4476 @@
+{
+ "defaults": {
+  "content_version": 1,
+  "classification": "calculation",
+  "provenance_note": "original",
+  "provenance_label": "Original practice question (generated numbers)",
+  "review_status": "ai_checked",
+  "last_verified_at": "2026-12-22",
+  "review_trail": [
+   {
+    "date": "2026-12-22",
+    "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+    "action": "source_matched",
+    "note": "The problem type, its formula and its wrong-answer notes were written for this app and matched to the cited source."
+   },
+   {
+    "date": "2026-12-22",
+    "actor": "scripts/generate_questions.py (automatic)",
+    "action": "drafted",
+    "note": "Numbers drawn automatically. The answer is computed by the template and again by a separate function; both must agree."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "MP-SDI-1001",
+   "template": "static_pressure",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "elevated tank",
+    "static pressure",
+    "fixture"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "The water level in an elevated tank is 28 m above the ground. A faucet is 4.5 m above the ground. With no water flowing, what is the gauge pressure at the faucet?",
+   "options": [
+    {
+     "key": "A",
+     "text": "44.1 kPa"
+    },
+    {
+     "key": "B",
+     "text": "275 kPa"
+    },
+    {
+     "key": "C",
+     "text": "319 kPa"
+    },
+    {
+     "key": "D",
+     "text": "231 kPa"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Water level = 28 m above ground",
+    "Faucet = 4.5 m above ground",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "No flow, so no friction loss"
+   ],
+   "formula": "p = density x g x (water level - faucet height)",
+   "solution_steps": [
+    "Head above the faucet = 28 - 4.5 = 23.5 m",
+    "p = 1,000 x 9.81 x 23.5 = 230,535 Pa",
+    "p = 231 kPa"
+   ],
+   "explanation": "Only the 23.5 m of water above the faucet makes pressure there, about 231 kPa. When water flows, friction makes it lower.",
+   "distractor_notes": {
+    "A": "This uses the height of the faucet above the ground, not the water above the faucet.",
+    "B": "This uses the full height of the tank and ignores the height of the faucet.",
+    "C": "This adds the two heights. Only the water above the faucet counts."
+   },
+   "check": {
+    "fn": "static_pressure_kPa",
+    "inputs": {
+     "level_m": 28,
+     "outlet_m": 4.5,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 230.535,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, C. Water supply and distribution system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1001",
+   "template": "pump_power",
+   "topic_id": "practical",
+   "subtopic": "pumps",
+   "tags": [
+    "pump",
+    "power",
+    "head",
+    "efficiency"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A pump lifts 8 L/s of water against a total head of 30 m. Its efficiency is 70%. What power must the motor deliver to the pump?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.65 kW"
+    },
+    {
+     "key": "B",
+     "text": "0.343 kW"
+    },
+    {
+     "key": "C",
+     "text": "2.35 kW"
+    },
+    {
+     "key": "D",
+     "text": "3.36 kW"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Flow Q = 8 L/s = 0.008 m^3/s",
+    "Total head H = 30 m",
+    "Efficiency = 0.7",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The head already includes friction losses"
+   ],
+   "formula": "P = density x g x Q x H / efficiency",
+   "solution_steps": [
+    "Water power = 1,000 x 9.81 x 0.008 x 30 = 2,354.4 W",
+    "P = 2.3544 / 0.7",
+    "P = 3.36 kW"
+   ],
+   "explanation": "The water receives 2.35 kW. Dividing by the efficiency gives about 3.36 kW at the pump shaft; choose the next larger standard motor.",
+   "distractor_notes": {
+    "A": "This multiplies by the efficiency. The input must be larger than the output.",
+    "B": "This leaves out g = 9.81 m/s^2.",
+    "C": "This is the power given to the water. The pump needs more because of its losses."
+   },
+   "check": {
+    "fn": "pump_power_kW",
+    "inputs": {
+     "Q_Ls": 8,
+     "H_m": 30,
+     "eff": 0.7,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 3.363429,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 12.3, Eq. 12.39 and 12.40 (power in fluid flow); Section 7.6, Eq. 7.68 (efficiency)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1001",
+   "template": "simple_interest",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "simple interest",
+    "finance"
+   ],
+   "difficulty": "basic",
+   "question_text": "A plumbing contractor borrows PHP 50,000.00 at 12% simple interest per year. How much interest is owed after 18 months?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 59,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 9,000.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 6,000.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 108,000.00"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Principal P = PHP 50,000.00",
+    "Rate r = 12% per year = 0.12",
+    "Time t = 18 months"
+   ],
+   "assumptions": [
+    "Simple interest: the principal does not change"
+   ],
+   "formula": "I = P x r x t, with t in years",
+   "solution_steps": [
+    "t = 18 / 12 = 1.5 years",
+    "I = 50,000 x 0.12 x 1.5",
+    "I = PHP 9,000.00"
+   ],
+   "explanation": "The rate is per year, so change the time to 1.5 years first. The interest is PHP 9,000.00, and the total to repay is PHP 59,000.00.",
+   "distractor_notes": {
+    "A": "This is the total to repay, principal plus interest. The question asks for the interest only.",
+    "C": "This is the interest for exactly one year. The loan runs for a different time.",
+    "D": "This uses the months as if they were years."
+   },
+   "check": {
+    "fn": "simple_interest",
+    "inputs": {
+     "P": 50000,
+     "rate_pct": 12,
+     "months": 18
+    },
+    "expected": 9000.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CONTMATH",
+   "source_locator": "Section 6.3 (Simple Interest), formula I = P x r x t",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1002",
+   "template": "base_pressure",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "pressure",
+    "riser",
+    "friction loss"
+   ],
+   "difficulty": "advanced",
+   "question_text": "The highest fixture is 12 m above the pressure gauge at the base of a building riser. The fixture needs 55 kPa while flowing, and friction takes 45 kPa. What is the least pressure needed at the base?",
+   "options": [
+    {
+     "key": "A",
+     "text": "100 kPa"
+    },
+    {
+     "key": "B",
+     "text": "218 kPa"
+    },
+    {
+     "key": "C",
+     "text": "173 kPa"
+    },
+    {
+     "key": "D",
+     "text": "163 kPa"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Height = 12 m",
+    "Pressure needed at the fixture = 55 kPa",
+    "Friction loss = 45 kPa",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The fixture pressure and friction loss are as given; they are not code values"
+   ],
+   "formula": "p(base) = p(fixture) + density x g x h + friction loss",
+   "solution_steps": [
+    "Lift = 1,000 x 9.81 x 12 = 117,720 Pa = 117.72 kPa",
+    "p = 55 + 117.72 + 45",
+    "p = 217.7 kPa, or about 218 kPa"
+   ],
+   "explanation": "The base must cover three things: the lift, the friction and the pressure left at the fixture. Together they need about 218 kPa. If the street main gives less, a booster pump or elevated tank is needed.",
+   "distractor_notes": {
+    "A": "This leaves out the pressure needed to lift the water.",
+    "C": "This leaves out the friction loss.",
+    "D": "This leaves out the pressure the fixture itself needs."
+   },
+   "check": {
+    "fn": "base_pressure_kPa",
+    "inputs": {
+     "need_kPa": 55,
+     "loss_kPa": 45,
+     "h_m": 12,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 217.72,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, C. Water supply and distribution system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1002",
+   "template": "pipe_lengths",
+   "topic_id": "practical",
+   "subtopic": "estimates",
+   "tags": [
+    "bill of materials",
+    "waste allowance",
+    "pipe lengths"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A job needs 190 m of pipe, plus 5% for waste. Pipe is sold in 6 m lengths. How many lengths must be ordered?",
+   "options": [
+    {
+     "key": "A",
+     "text": "32 lengths"
+    },
+    {
+     "key": "B",
+     "text": "28 lengths"
+    },
+    {
+     "key": "C",
+     "text": "34 lengths"
+    },
+    {
+     "key": "D",
+     "text": "39 lengths"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Pipe needed = 190 m",
+    "Waste = 5%",
+    "Stock length = 6 m"
+   ],
+   "assumptions": [
+    "Only whole lengths can be bought",
+    "The waste allowance is as given"
+   ],
+   "formula": "Lengths = needed length x (1 + waste) / stock length, rounded up",
+   "solution_steps": [
+    "With waste: 190 x 1.05 = 199.5 m",
+    "199.5 / 6 = 33.25",
+    "Round up to 34 lengths"
+   ],
+   "explanation": "Add the waste first, then divide and always round up, because part of a length cannot be bought: 34 lengths.",
+   "distractor_notes": {
+    "A": "This leaves out the waste allowance.",
+    "B": "This is not enough pipe even without waste.",
+    "D": "This orders more than the job and its waste allowance need."
+   },
+   "check": {
+    "fn": "pipe_lengths",
+    "inputs": {
+     "total_m": 190,
+     "waste_pct": 5,
+     "stock_m": 6
+    },
+    "expected": 34.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.2 (applications of percent; percent increase)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, F. Bill of materials and estimates"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1002",
+   "template": "offset_travel",
+   "topic_id": "arithmetic",
+   "subtopic": "trigonometry",
+   "tags": [
+    "pipe offset",
+    "travel",
+    "sine"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A pipe is offset by 450 mm with two 22.5-degree fittings. What is the travel, the center-to-center length of the slanted piece?",
+   "options": [
+    {
+     "key": "A",
+     "text": "172 mm"
+    },
+    {
+     "key": "B",
+     "text": "1,180 mm"
+    },
+    {
+     "key": "C",
+     "text": "1,090 mm"
+    },
+    {
+     "key": "D",
+     "text": "1,540 mm"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Offset (set) = 450 mm",
+    "Fitting angle = 22.5 degrees"
+   ],
+   "assumptions": [
+    "Center-to-center length, before fitting allowances"
+   ],
+   "formula": "sin(angle) = offset / travel, so travel = offset / sin(angle)",
+   "solution_steps": [
+    "sin 22.5 degrees = 0.3827",
+    "Travel = 450 / 0.3827",
+    "Travel = 1,176 mm, or about 1,180 mm"
+   ],
+   "explanation": "In the offset triangle the travel is the hypotenuse and the offset is opposite the fitting angle. Dividing by the sine gives about 1,180 mm. Subtract the fitting allowances to get the cut length.",
+   "distractor_notes": {
+    "A": "This multiplies by the sine instead of dividing. The travel must be longer than the offset.",
+    "C": "This is the run (offset divided by the tangent), not the travel.",
+    "D": "This adds the offset and the run. The slanted side is shorter than the two legs together."
+   },
+   "check": {
+    "fn": "offset_travel_mm",
+    "inputs": {
+     "set_mm": 450,
+     "angle_deg": 22.5
+    },
+    "expected": 1175.907,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-AT2E",
+   "source_locator": "Section 7.2 (sine = opposite / hypotenuse)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, B. Trigonometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1003",
+   "template": "storage_demand",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "storage tank",
+    "water demand"
+   ],
+   "difficulty": "basic",
+   "question_text": "A building has 60 occupants who each use 135 L of water a day. What storage volume holds a reserve for 2 days?",
+   "options": [
+    {
+     "key": "A",
+     "text": "16.2 m^3"
+    },
+    {
+     "key": "B",
+     "text": "162 m^3"
+    },
+    {
+     "key": "C",
+     "text": "4.05 m^3"
+    },
+    {
+     "key": "D",
+     "text": "8.10 m^3"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Occupants = 60",
+    "Use = 135 L per person per day",
+    "Reserve = 2 days"
+   ],
+   "assumptions": [
+    "The daily use is as given; it is not a code value",
+    "No fire reserve or freeboard"
+   ],
+   "formula": "V = occupants x daily use x days",
+   "solution_steps": [
+    "Daily use = 60 x 135 = 8,100 L",
+    "For 2 days: 8,100 x 2 = 16,200 L",
+    "V = 16,200 / 1,000 = 16.2 m^3"
+   ],
+   "explanation": "Find the use for one day, multiply by the days, then change liters to cubic meters: about 16.2 m^3.",
+   "distractor_notes": {
+    "B": "This is a decimal error: 1 m^3 is 1,000 L.",
+    "C": "This divides by the number of days instead of multiplying.",
+    "D": "This is the use for one day only."
+   },
+   "check": {
+    "fn": "tank_demand_m3",
+    "inputs": {
+     "persons": 60,
+     "lpcd": 135,
+     "days": 2
+    },
+    "expected": 16.2,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1003",
+   "template": "two_pipes",
+   "topic_id": "practical",
+   "subtopic": "storage_and_supply",
+   "tags": [
+    "filling time",
+    "flow rate",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Two lines fill an empty 7,200 L tank together. One gives 0.3 L/s and the other 1 L/s. How long do they take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.00 h"
+    },
+    {
+     "key": "B",
+     "text": "3.08 h"
+    },
+    {
+     "key": "C",
+     "text": "6.67 h"
+    },
+    {
+     "key": "D",
+     "text": "1.54 h"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Volume = 7,200 L",
+    "Flows = 0.3 L/s and 1 L/s"
+   ],
+   "assumptions": [
+    "Both flows stay steady",
+    "Nothing is drawn from the tank"
+   ],
+   "formula": "time = volume / (Q1 + Q2)",
+   "solution_steps": [
+    "Total flow = 0.3 + 1 = 1.3 L/s",
+    "Time = 7,200 / 1.3 = 5,538 s",
+    "Time = 1.54 h"
+   ],
+   "explanation": "Add the flows, not the times. Together the lines fill the tank in about 1.54 h.",
+   "distractor_notes": {
+    "A": "This is the time with the second line alone.",
+    "B": "This uses the average of the two flows. Together the flows add.",
+    "C": "This is the time with the first line alone."
+   },
+   "check": {
+    "fn": "fill_time_two_h",
+    "inputs": {
+     "V_L": 7200,
+     "Q1_Ls": 0.3,
+     "Q2_Ls": 1.0
+    },
+    "expected": 1.538462,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, E. Maintenance and repair; Design, H. Tanks"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1003",
+   "template": "sphere_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "volume",
+    "sphere",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A spherical water tank has an inside diameter of 2.5 m. What volume of water does it hold when full?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8.18 m^3"
+    },
+    {
+     "key": "B",
+     "text": "6.14 m^3"
+    },
+    {
+     "key": "C",
+     "text": "65.4 m^3"
+    },
+    {
+     "key": "D",
+     "text": "19.6 m^3"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Inside diameter = 2.5 m",
+    "Radius r = 1.25 m"
+   ],
+   "assumptions": [
+    "The tank is a full sphere"
+   ],
+   "formula": "V = (4/3) x pi x r^3",
+   "solution_steps": [
+    "r = 2.5 / 2 = 1.25 m",
+    "V = (4/3) x pi x (1.25)^3",
+    "V = 8.181 m^3, or about 8.18 m^3"
+   ],
+   "explanation": "Halve the diameter first, then use the sphere formula. The full tank holds about 8.18 m^3, which is 8,180 L.",
+   "distractor_notes": {
+    "B": "This leaves out the factor 4/3.",
+    "C": "This puts the diameter in place of the radius, which makes the volume eight times too large.",
+    "D": "This is the surface area, 4 x pi x r^2, not the volume."
+   },
+   "check": {
+    "fn": "sphere_volume_m3",
+    "inputs": {
+     "d_m": 2.5
+    },
+    "expected": 8.181231,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), box 'Volume and Surface Area of a Sphere'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1004",
+   "template": "septic_length",
+   "topic_id": "design_installation",
+   "subtopic": "sewage_disposal",
+   "tags": [
+    "septic tank",
+    "volume",
+    "sizing"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A septic tank must hold 7.5 m^3 of liquid. Its inside width is 1 m and its liquid depth is 1.5 m. What inside length is needed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.50 m"
+    },
+    {
+     "key": "B",
+     "text": "3.00 m"
+    },
+    {
+     "key": "C",
+     "text": "5.00 m"
+    },
+    {
+     "key": "D",
+     "text": "7.50 m"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Liquid volume = 7.5 m^3",
+    "Inside width = 1 m",
+    "Liquid depth = 1.5 m"
+   ],
+   "assumptions": [
+    "The required volume is given; the code minimum is a separate check",
+    "The space above the liquid is not counted"
+   ],
+   "formula": "V = L x W x D, so L = V / (W x D)",
+   "solution_steps": [
+    "Cross-section = 1 x 1.5 = 1.5 m^2",
+    "L = 7.5 / 1.5 = 5.00 m"
+   ],
+   "explanation": "Divide the liquid volume by the area across the tank. The inside length is about 5.00 m. Wall thickness and the air space on top are extra.",
+   "distractor_notes": {
+    "A": "This is half the length needed.",
+    "B": "This divides by the width plus the depth. The cross-section is width times depth.",
+    "D": "This forgets the liquid depth."
+   },
+   "check": {
+    "fn": "box_length_m",
+    "inputs": {
+     "V_m3": 7.5,
+     "W_m": 1.0,
+     "D_m": 1.5
+    },
+    "expected": 5.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = LWH",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, B. Waste water treatment and disposal"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1004",
+   "template": "job_estimate",
+   "topic_id": "practical",
+   "subtopic": "estimates",
+   "tags": [
+    "cost estimate",
+    "labor",
+    "contingency"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Materials for a plumbing job cost PHP 160,000.00. Labor is estimated at 40% of materials, and a contingency of 5% is added to materials plus labor. What is the total estimate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 168,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 72,000.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 224,000.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 235,200.00"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Materials = PHP 160,000.00",
+    "Labor = 40% of materials",
+    "Contingency = 5% of materials plus labor"
+   ],
+   "assumptions": [
+    "The percentages are as given for this job",
+    "Taxes and profit are not included"
+   ],
+   "formula": "Total = materials x (1 + labor share) x (1 + contingency)",
+   "solution_steps": [
+    "Labor = 0.4 x 160,000 = PHP 64,000.00",
+    "Materials + labor = PHP 224,000.00",
+    "Contingency = 0.05 x 224,000 = PHP 11,200.00",
+    "Total = PHP 235,200.00"
+   ],
+   "explanation": "Work in order: labor on the materials, then contingency on both together. The estimate is PHP 235,200.00.",
+   "distractor_notes": {
+    "A": "This leaves out the labor.",
+    "B": "This is only the added amounts. The materials themselves are missing.",
+    "C": "This leaves out the contingency."
+   },
+   "check": {
+    "fn": "job_estimate",
+    "inputs": {
+     "materials": 160000,
+     "labor_pct": 40,
+     "contingency_pct": 5
+    },
+    "expected": 235200.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.2 (applications of percent; percent increase)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, F. Bill of materials and estimates"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1004",
+   "template": "thermal_expansion",
+   "topic_id": "arithmetic",
+   "subtopic": "physics",
+   "tags": [
+    "thermal expansion",
+    "hot water",
+    "copper"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A straight copper hot water line 24 m long is installed at 28 degrees C and later carries water at 55 degrees C. By how much does it lengthen? Use a coefficient of 0.000017 per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "11.0 mm"
+    },
+    {
+     "key": "B",
+     "text": "33.9 mm"
+    },
+    {
+     "key": "C",
+     "text": "22.4 mm"
+    },
+    {
+     "key": "D",
+     "text": "1.10 mm"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Length L = 24 m",
+    "Temperature change = 55 - 28 = 27 degrees C",
+    "Coefficient = 0.000017 per degree C"
+   ],
+   "assumptions": [
+    "The pipe is free to move",
+    "The whole pipe reaches the water temperature"
+   ],
+   "formula": "Change in length = coefficient x L x change in temperature",
+   "solution_steps": [
+    "Change in temperature = 55 - 28 = 27 degrees C",
+    "Change in length = 0.000017 x 24 x 27 = 0.01102 m",
+    "Change in length = 11.0 mm"
+   ],
+   "explanation": "The line grows about 11.0 mm. That movement needs an expansion loop, an offset or an expansion joint, or the pipe will strain its supports and joints.",
+   "distractor_notes": {
+    "B": "This adds the two temperatures instead of subtracting them.",
+    "C": "This uses the final temperature. Expansion depends on the change in temperature.",
+    "D": "This is a decimal error when changing meters to millimeters."
+   },
+   "check": {
+    "fn": "thermal_expansion_mm",
+    "inputs": {
+     "alpha": 1.7e-05,
+     "L_m": 24,
+     "dT": 27
+    },
+    "expected": 11.016,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 13.2, Eq. 13.7 and Table 13.2 (linear thermal expansion)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1005",
+   "template": "invert_elevation",
+   "topic_id": "design_installation",
+   "subtopic": "drainage_and_sewers",
+   "tags": [
+    "invert elevation",
+    "slope",
+    "house sewer"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A house sewer starts at an invert elevation of 2.40 m. It runs 18 m at a uniform slope of 2%. What is the invert elevation at the lower end?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.364 m"
+    },
+    {
+     "key": "B",
+     "text": "0.360 m"
+    },
+    {
+     "key": "C",
+     "text": "2.760 m"
+    },
+    {
+     "key": "D",
+     "text": "2.040 m"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Upper invert = 2.40 m",
+    "Length = 18 m",
+    "Slope = 2%"
+   ],
+   "assumptions": [
+    "Uniform slope",
+    "Length measured horizontally"
+   ],
+   "formula": "Lower invert = upper invert - (slope x length)",
+   "solution_steps": [
+    "Fall = 2/100 x 18 = 0.36 m",
+    "Lower invert = 2.40 - 0.36 = 2.040 m"
+   ],
+   "explanation": "The sewer falls 0.36 m along its length, so the lower invert is at 2.040 m. Compare it with the connection point before digging.",
+   "distractor_notes": {
+    "A": "This is a decimal error in the percent slope.",
+    "B": "This is the fall only, not the elevation.",
+    "C": "This adds the fall. A drain goes down in the direction of flow."
+   },
+   "check": {
+    "fn": "invert_down_m",
+    "inputs": {
+     "up_m": 2.4,
+     "run_m": 18,
+     "slope_pct": 2
+    },
+    "expected": 2.04,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.1 (percent as a ratio with denominator 100)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, D. Sanitary drainage and ventilating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1005",
+   "template": "leak_loss",
+   "topic_id": "practical",
+   "subtopic": "troubleshooting",
+   "tags": [
+    "leak",
+    "water loss",
+    "maintenance"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A leaking faucet loses 0.25 L of water every minute. How much water is lost in 30 days?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5.40 m^3"
+    },
+    {
+     "key": "B",
+     "text": "0.180 m^3"
+    },
+    {
+     "key": "C",
+     "text": "0.360 m^3"
+    },
+    {
+     "key": "D",
+     "text": "10.8 m^3"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Leak = 0.25 L per minute",
+    "Time = 30 days"
+   ],
+   "assumptions": [
+    "The leak runs day and night at a steady rate"
+   ],
+   "formula": "V = leak rate x time",
+   "solution_steps": [
+    "Minutes = 30 x 24 x 60 = 43,200",
+    "V = 0.25 x 43,200 = 10,800 L",
+    "V = 10.8 m^3"
+   ],
+   "explanation": "A small leak never stops, so it adds up: about 10.8 m^3 in 30 days. The water meter shows it even when every fixture is shut.",
+   "distractor_notes": {
+    "A": "This counts only 12 hours a day.",
+    "B": "This treats the loss as liters per hour. There are 60 minutes in an hour.",
+    "C": "This is the loss for one day only."
+   },
+   "check": {
+    "fn": "leak_volume_m3",
+    "inputs": {
+     "rate_L_min": 0.25,
+     "days": 30
+    },
+    "expected": 10.8,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, E. Maintenance and repair"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1005",
+   "template": "velocity_from_flow",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "velocity",
+    "flow rate",
+    "pipe area"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A pipe with an inside diameter of 65 mm carries 5 L/s of water and runs full. What is the average velocity?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.18 m/s"
+    },
+    {
+     "key": "B",
+     "text": "3.01 m/s"
+    },
+    {
+     "key": "C",
+     "text": "1.51 m/s"
+    },
+    {
+     "key": "D",
+     "text": "0.377 m/s"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Inside diameter = 65 mm = 0.065 m",
+    "Flow Q = 5 L/s = 0.005 m^3/s"
+   ],
+   "assumptions": [
+    "The pipe runs full"
+   ],
+   "formula": "v = Q / A, with A = pi x d^2 / 4",
+   "solution_steps": [
+    "A = pi x (0.065)^2 / 4 = 0.003318 m^2",
+    "v = 0.005 / 0.003318 = 1.51 m/s"
+   ],
+   "explanation": "Change liters per second to cubic meters per second, then divide by the pipe area. The water moves at about 1.51 m/s.",
+   "distractor_notes": {
+    "A": "This leaves out pi/4 and treats the pipe as square.",
+    "B": "This is twice the velocity: the area is pi x d^2 / 4.",
+    "D": "This uses the diameter as the radius, which makes the area four times too large."
+   },
+   "check": {
+    "fn": "pipe_velocity_ms",
+    "inputs": {
+     "Q_Ls": 5.0,
+     "d_m": 0.065
+    },
+    "expected": 1.506792,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5 (flow rate Q = A v)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1006",
+   "template": "roof_runoff",
+   "topic_id": "design_installation",
+   "subtopic": "storm_drainage",
+   "tags": [
+    "storm drainage",
+    "roof drain",
+    "rainfall"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A roof with a horizontal area of 150 m^2 receives rain at 60 mm per hour. If all of it runs off, what flow must the downspouts carry?",
+   "options": [
+    {
+     "key": "A",
+     "text": "15.0 L/s"
+    },
+    {
+     "key": "B",
+     "text": "2.50 L/s"
+    },
+    {
+     "key": "C",
+     "text": "1.25 L/s"
+    },
+    {
+     "key": "D",
+     "text": "9.00 L/s"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Roof area = 150 m^2 (horizontal)",
+    "Rainfall = 60 mm per hour"
+   ],
+   "assumptions": [
+    "All the rain runs off",
+    "The rainfall rate is as given; it is not a code value",
+    "1 mm of rain on 1 m^2 is 1 L"
+   ],
+   "formula": "Q = area x rainfall depth / time",
+   "solution_steps": [
+    "In one hour: 150 x 60 = 9,000 L",
+    "Q = 9,000 / 3,600 s",
+    "Q = 2.50 L/s"
+   ],
+   "explanation": "One millimeter of rain on one square meter is one liter. The roof sheds 9,000 L in an hour, which is about 2.50 L/s to share among the downspouts.",
+   "distractor_notes": {
+    "A": "This changes the hour to seconds wrongly. One hour is 3,600 s.",
+    "C": "This is half of the runoff. The question says all of the rain runs off.",
+    "D": "This is the runoff in cubic meters per hour, not liters per second."
+   },
+   "check": {
+    "fn": "roof_runoff_Ls",
+    "inputs": {
+     "area_m2": 150,
+     "rain_mm_h": 60
+    },
+    "expected": 2.5,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, E. Storm and sub-surface drainage system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1006",
+   "template": "head_from_gauge",
+   "topic_id": "practical",
+   "subtopic": "pressure_and_head",
+   "tags": [
+    "pressure",
+    "head",
+    "gauge"
+   ],
+   "difficulty": "basic",
+   "question_text": "With all fixtures shut, a gauge at the ground floor reads 120 kPa. How high above the gauge can this pressure hold water?",
+   "options": [
+    {
+     "key": "A",
+     "text": "12.2 m"
+    },
+    {
+     "key": "B",
+     "text": "3.73 m"
+    },
+    {
+     "key": "C",
+     "text": "40.1 m"
+    },
+    {
+     "key": "D",
+     "text": "17.4 m"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Gauge pressure p = 120 kPa",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "No flow, so no friction loss"
+   ],
+   "formula": "h = p / (density x g)",
+   "solution_steps": [
+    "h = 120,000 / (1,000 x 9.81)",
+    "h = 12.23 m, or about 12.2 m"
+   ],
+   "explanation": "Each 9.81 kPa holds up 1 m of water, so 120 kPa reaches about 12.2 m. Fixtures near that height would have almost no pressure left.",
+   "distractor_notes": {
+    "B": "This applies the foot-to-meter factor to a value already in meters.",
+    "C": "This is the height in feet.",
+    "D": "This gives the pressure in psi, not the height in meters."
+   },
+   "check": {
+    "fn": "pressure_head_m",
+    "inputs": {
+     "p_kPa": 120,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 12.23242,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1006",
+   "template": "depreciation",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "depreciation",
+    "straight line",
+    "finance"
+   ],
+   "difficulty": "basic",
+   "question_text": "A pipe fusion machine costs PHP 240,000.00 and will be worth PHP 24,000.00 after 10 years. By the straight-line method, what is the depreciation each year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 24,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 26,400.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 216,000.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 21,600.00"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Cost = PHP 240,000.00",
+    "Salvage value = PHP 24,000.00",
+    "Useful life = 10 years"
+   ],
+   "assumptions": [
+    "Equal depreciation every year"
+   ],
+   "formula": "Yearly depreciation = (cost - salvage value) / useful life",
+   "solution_steps": [
+    "Cost - salvage = 240,000 - 24,000 = 216,000",
+    "Depreciation = 216,000 / 10 = PHP 21,600.00 per year"
+   ],
+   "explanation": "Only the value that is lost, PHP 216,000.00, is spread over the 10 years: PHP 21,600.00 each year.",
+   "distractor_notes": {
+    "A": "This ignores the salvage value.",
+    "B": "This adds the salvage value instead of subtracting it.",
+    "C": "This is the total depreciation over the whole life, not for one year."
+   },
+   "check": {
+    "fn": "straight_line",
+    "inputs": {
+     "cost": 240000,
+     "salvage": 24000,
+     "life": 10
+    },
+    "expected": 21600.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-FINACC",
+   "source_locator": "Section 11.3, Table 11.2 (straight-line depreciation)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1007",
+   "template": "water_heat",
+   "topic_id": "design_installation",
+   "subtopic": "water_heating",
+   "tags": [
+    "water heater",
+    "heat",
+    "specific heat"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "How much heat raises 120 L of water from 25 to 60 degrees C? Take 1 L as 1 kg and the specific heat of water as 4,186 J per kg per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "17.6 MJ"
+    },
+    {
+     "key": "B",
+     "text": "30.1 MJ"
+    },
+    {
+     "key": "C",
+     "text": "42.7 MJ"
+    },
+    {
+     "key": "D",
+     "text": "4.20 MJ"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Mass = 120 kg",
+    "Temperature rise = 60 - 25 = 35 degrees C",
+    "c = 4,186 J per kg per degree C"
+   ],
+   "assumptions": [
+    "No heat is lost from the tank"
+   ],
+   "formula": "Q = m x c x change in temperature",
+   "solution_steps": [
+    "Change in temperature = 60 - 25 = 35 degrees C",
+    "Q = 120 x 4,186 x 35 = 17,581,200 J",
+    "Q = 17.6 MJ"
+   ],
+   "explanation": "Heat is mass times specific heat times temperature rise, about 17.6 MJ. A real heater needs more, because some heat is lost.",
+   "distractor_notes": {
+    "B": "This uses the final temperature. Heat depends on the change in temperature.",
+    "C": "This adds the temperatures instead of subtracting them.",
+    "D": "This leaves out the specific heat; it is the heat in thousands of kilocalories."
+   },
+   "check": {
+    "fn": "heat_MJ",
+    "inputs": {
+     "m_kg": 120,
+     "c": 4186,
+     "dT": 35
+    },
+    "expected": 17.5812,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 14.2, Eq. 14.2 and Table 14.1 (Q = m c x change in temperature)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, F. Water heating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1007",
+   "template": "slope_check",
+   "topic_id": "practical",
+   "subtopic": "drainage_layout",
+   "tags": [
+    "slope",
+    "drain",
+    "inspection"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A level shows that a drain falls 180 mm over a length of 8 m. What is its slope?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.225%"
+    },
+    {
+     "key": "B",
+     "text": "2.25%"
+    },
+    {
+     "key": "C",
+     "text": "22.5%"
+    },
+    {
+     "key": "D",
+     "text": "4.44%"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Fall = 180 mm = 0.18 m",
+    "Length = 8 m"
+   ],
+   "assumptions": [
+    "Uniform slope",
+    "Length measured horizontally"
+   ],
+   "formula": "Slope (%) = fall / length x 100",
+   "solution_steps": [
+    "Fall = 180 / 1,000 = 0.18 m",
+    "Slope = 0.18 / 8 x 100",
+    "Slope = 2.25%"
+   ],
+   "explanation": "Put both in meters, divide the fall by the length, and multiply by 100. The drain slopes 2.25%, or 22.5 mm per meter. Compare it with the plan and the plumbing code.",
+   "distractor_notes": {
+    "A": "This leaves out part of the factor 100 that makes a percent.",
+    "C": "This is a decimal error when changing millimeters to meters.",
+    "D": "This divides the length by the fall. Slope is fall over length."
+   },
+   "check": {
+    "fn": "slope_pct",
+    "inputs": {
+     "fall_mm": 180,
+     "run_m": 8
+    },
+    "expected": 2.25,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.1 (percent as a ratio with denominator 100)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, A. Plan reading; Design, D. Sanitary drainage"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1007",
+   "template": "unit_conversion",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "conversion",
+    "length",
+    "in"
+   ],
+   "difficulty": "basic",
+   "question_text": "What is a length of 2.5 in expressed in millimeters?",
+   "options": [
+    {
+     "key": "A",
+     "text": "63.5 mm"
+    },
+    {
+     "key": "B",
+     "text": "50.0 mm"
+    },
+    {
+     "key": "C",
+     "text": "76.2 mm"
+    },
+    {
+     "key": "D",
+     "text": "6.35 mm"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "2.5 in",
+    "1 in = 25.4 mm"
+   ],
+   "assumptions": [],
+   "formula": "mm = in x 25.4",
+   "solution_steps": [
+    "2.5 x 25.4 = 63.50 mm",
+    "Rounded: 63.5 mm"
+   ],
+   "explanation": "Multiply by 25.4, the number of mm in 1 in: 2.5 in is about 63.5 mm.",
+   "distractor_notes": {
+    "B": "This uses a rough 20 mm per inch.",
+    "C": "This mixes in the foot-to-centimeter factor.",
+    "D": "This is the answer in centimeters."
+   },
+   "check": {
+    "fn": "convert",
+    "inputs": {
+     "value": 2.5,
+     "factor": 25.4
+    },
+    "expected": 63.5,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'inch (in)' to meter (m)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1008",
+   "template": "heating_time",
+   "topic_id": "design_installation",
+   "subtopic": "water_heating",
+   "tags": [
+    "water heater",
+    "heating time",
+    "power"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A 3 kW electric heater warms 50 L of water from 27 to 55 degrees C. Ignoring heat loss, how long does it take? Use 4,186 J per kg per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.543 h"
+    },
+    {
+     "key": "B",
+     "text": "1.63 h"
+    },
+    {
+     "key": "C",
+     "text": "0.130 h"
+    },
+    {
+     "key": "D",
+     "text": "1.07 h"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Mass = 50 kg",
+    "Temperature rise = 28 degrees C",
+    "Power = 3 kW = 3,000 J/s"
+   ],
+   "assumptions": [
+    "1 L of water is 1 kg",
+    "All the electric power goes into the water"
+   ],
+   "formula": "time = m x c x change in temperature / power",
+   "solution_steps": [
+    "Heat = 50 x 4,186 x 28 = 5,860,400 J",
+    "Time = 5,860,400 / 3,000 = 1,953 s",
+    "Time = 0.543 h"
+   ],
+   "explanation": "Find the heat needed, then divide by the heat supplied each second. It takes about 0.543 h; losses make the real time a little longer.",
+   "distractor_notes": {
+    "B": "This forgets to divide by the heater power.",
+    "C": "This leaves out the specific heat of water.",
+    "D": "This uses the final temperature instead of the temperature rise."
+   },
+   "check": {
+    "fn": "heat_time_h",
+    "inputs": {
+     "m_kg": 50,
+     "c": 4186,
+     "dT": 28,
+     "P_kW": 3
+    },
+    "expected": 0.5426296,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 14.2, Eq. 14.2 (Q = m c x change in temperature)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, F. Water heating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1008",
+   "template": "fill_time",
+   "topic_id": "practical",
+   "subtopic": "storage_and_supply",
+   "tags": [
+    "filling time",
+    "flow rate",
+    "tank"
+   ],
+   "difficulty": "basic",
+   "question_text": "A supply line delivers a steady 1.2 L/s into an empty 7,200 L tank. How long does the tank take to fill?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.00 h"
+    },
+    {
+     "key": "B",
+     "text": "3.33 h"
+    },
+    {
+     "key": "C",
+     "text": "2.40 h"
+    },
+    {
+     "key": "D",
+     "text": "1.67 h"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Volume = 7,200 L",
+    "Flow = 1.2 L/s"
+   ],
+   "assumptions": [
+    "The flow stays steady",
+    "Nothing is drawn from the tank"
+   ],
+   "formula": "time = volume / flow",
+   "solution_steps": [
+    "Time = 7,200 / 1.2 = 6,000 s",
+    "Time = 6,000 / 3,600 = 1.67 h"
+   ],
+   "explanation": "Divide the volume by the flow to get seconds, then by 3,600 to get hours: about 1.67 h.",
+   "distractor_notes": {
+    "A": "This changes seconds to hours wrongly. One hour is 3,600 s.",
+    "B": "This is twice the filling time.",
+    "C": "This multiplies by the flow instead of dividing."
+   },
+   "check": {
+    "fn": "fill_time_h",
+    "inputs": {
+     "V_L": 7200,
+     "Q_Ls": 1.2
+    },
+    "expected": 1.666667,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1008",
+   "template": "compound_amount",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "compound interest",
+    "finance"
+   ],
+   "difficulty": "advanced",
+   "question_text": "PHP 150,000.00 is set aside for new equipment at 10% interest per year, compounded quarterly. How much will it amount to after 4 years?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 222,675.84"
+    },
+    {
+     "key": "B",
+     "text": "PHP 72,675.84"
+    },
+    {
+     "key": "C",
+     "text": "PHP 165,571.93"
+    },
+    {
+     "key": "D",
+     "text": "PHP 210,000.00"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "P = PHP 150,000.00",
+    "r = 10% per year = 0.1",
+    "n = 4 periods per year",
+    "t = 4 years"
+   ],
+   "assumptions": [
+    "No deposits or withdrawals in between"
+   ],
+   "formula": "A = P x (1 + r/n)^(n x t)",
+   "solution_steps": [
+    "Rate per period = 0.1 / 4 = 0.025",
+    "Number of periods = 4 x 4 = 16",
+    "A = 150,000 x (1 + 0.025)^(16)",
+    "A = PHP 222,675.84"
+   ],
+   "explanation": "Use the rate and the count for each compounding period. The amount is PHP 222,675.84, of which PHP 72,675.84 is interest.",
+   "distractor_notes": {
+    "B": "This is the interest earned only. The question asks for the total amount.",
+    "C": "This compounds only 4 times. There are 4 periods in each year.",
+    "D": "This is simple interest. Compounding also earns interest on earlier interest."
+   },
+   "check": {
+    "fn": "compound_amount",
+    "inputs": {
+     "P": 150000,
+     "rate_pct": 10,
+     "n": 4,
+     "years": 4
+    },
+    "expected": 222675.8,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CONTMATH",
+   "source_locator": "Section 6.4 (Compound Interest), formula A = P(1 + r/n)^(nt)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1009",
+   "template": "column_pressure",
+   "topic_id": "arithmetic",
+   "subtopic": "pressure",
+   "tags": [
+    "hydrostatic pressure",
+    "head"
+   ],
+   "difficulty": "basic",
+   "question_text": "A vertical pipe is filled with water to a height of 4 m. What is the gauge pressure at the bottom?",
+   "options": [
+    {
+     "key": "A",
+     "text": "27.6 kPa"
+    },
+    {
+     "key": "B",
+     "text": "4.00 kPa"
+    },
+    {
+     "key": "C",
+     "text": "39.2 kPa"
+    },
+    {
+     "key": "D",
+     "text": "141 kPa"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Height h = 4 m",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The water is at rest",
+    "The top is open to the air"
+   ],
+   "formula": "p = density x g x h",
+   "solution_steps": [
+    "p = 1,000 x 9.81 x 4 = 39,240 Pa",
+    "p = 39.2 kPa"
+   ],
+   "explanation": "Every meter of water adds 9.81 kPa, so 4 m gives about 39.2 kPa whatever the pipe diameter.",
+   "distractor_notes": {
+    "A": "This uses the psi-to-kPa factor on a height.",
+    "B": "This is the height in meters. Multiply it by 9.81 to get kilopascals.",
+    "D": "This adds atmospheric pressure. A gauge pressure does not include it."
+   },
+   "check": {
+    "fn": "hydrostatic_kPa",
+    "inputs": {
+     "h_m": 4,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 39.24,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1010",
+   "template": "diagonal_run",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "pythagorean theorem",
+    "pipe length"
+   ],
+   "difficulty": "basic",
+   "question_text": "A drain line crosses a rectangular floor from corner to corner. The floor measures 4 m by 6 m. How long is the line?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.47 m"
+    },
+    {
+     "key": "B",
+     "text": "5.00 m"
+    },
+    {
+     "key": "C",
+     "text": "10.0 m"
+    },
+    {
+     "key": "D",
+     "text": "7.21 m"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Sides = 4 m and 6 m"
+   ],
+   "assumptions": [
+    "The corners are square",
+    "Slope is ignored"
+   ],
+   "formula": "c^2 = a^2 + b^2",
+   "solution_steps": [
+    "c^2 = (4)^2 + (6)^2 = 52",
+    "c = square root of 52 = 7.21 m"
+   ],
+   "explanation": "The line is the hypotenuse of a right triangle whose legs are the two sides, so it is about 7.21 m long.",
+   "distractor_notes": {
+    "A": "This subtracts the squares. The diagonal is the hypotenuse, so the squares are added.",
+    "B": "This is the average of the two sides. The diagonal must be longer than either side.",
+    "C": "This follows the two walls. The diagonal is shorter."
+   },
+   "check": {
+    "fn": "hypotenuse",
+    "inputs": {
+     "a": 4,
+     "b": 6
+    },
+    "expected": 7.211103,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.3, box 'The Pythagorean Theorem'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1011",
+   "template": "reducer_velocity",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "continuity",
+    "reducer",
+    "velocity"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Water moves at 0.6 m/s in a 65 mm pipe and then passes a reducer into a 40 mm pipe. What is the velocity in the smaller pipe?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.58 m/s"
+    },
+    {
+     "key": "B",
+     "text": "0.600 m/s"
+    },
+    {
+     "key": "C",
+     "text": "0.975 m/s"
+    },
+    {
+     "key": "D",
+     "text": "0.227 m/s"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "d1 = 65 mm, v1 = 0.6 m/s",
+    "d2 = 40 mm"
+   ],
+   "assumptions": [
+    "Both pipes run full",
+    "Inside diameters"
+   ],
+   "formula": "A1 x v1 = A2 x v2, so v2 = v1 x (d1 / d2)^2",
+   "solution_steps": [
+    "d1 / d2 = 65 / 40 = 1.625",
+    "v2 = 0.6 x (1.625)^2",
+    "v2 = 1.58 m/s"
+   ],
+   "explanation": "The same flow must pass both pipes, so the velocity rises as the area falls, to about 1.58 m/s.",
+   "distractor_notes": {
+    "B": "The flow stays the same, not the velocity.",
+    "C": "This uses the ratio of the diameters. The areas depend on the diameters squared.",
+    "D": "This turns the ratio upside down. Water speeds up in the smaller pipe."
+   },
+   "check": {
+    "fn": "continuity_v2",
+    "inputs": {
+     "v1_ms": 0.6,
+     "d1": 65,
+     "d2": 40
+    },
+    "expected": 1.584375,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.14 (continuity)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1012",
+   "template": "cone_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "volume",
+    "cone",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "The bottom of a settling tank is an inverted cone with a top diameter of 2 m and a depth of 0.9 m. What is the volume of the conical part?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.942 m^3"
+    },
+    {
+     "key": "B",
+     "text": "2.83 m^3"
+    },
+    {
+     "key": "C",
+     "text": "3.77 m^3"
+    },
+    {
+     "key": "D",
+     "text": "1.41 m^3"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Top diameter = 2 m",
+    "Depth h = 0.9 m"
+   ],
+   "assumptions": [
+    "Inside dimensions"
+   ],
+   "formula": "V = (1/3) x pi x r^2 x h",
+   "solution_steps": [
+    "r = 2 / 2 = 1 m",
+    "V = (1/3) x pi x (1)^2 x 0.9",
+    "V = 0.9425 m^3, or about 0.942 m^3"
+   ],
+   "explanation": "A cone holds one third of the cylinder with the same diameter and depth, so the conical part holds about 0.942 m^3.",
+   "distractor_notes": {
+    "B": "This is the volume of a cylinder of the same size. A cone holds one third of it.",
+    "C": "This uses the diameter as the radius.",
+    "D": "This uses one half instead of one third."
+   },
+   "check": {
+    "fn": "cone_volume_m3",
+    "inputs": {
+     "d_m": 2.0,
+     "h_m": 0.9
+    },
+    "expected": 0.9424778,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), box 'Volume of a Cone'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1013",
+   "template": "book_value",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "book value",
+    "depreciation",
+    "finance"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A pipe threading machine was bought for PHP 120,000.00. Its salvage value is PHP 24,000.00 after a useful life of 8 years. What is its book value after 3 years by the straight-line method?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 60,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 84,000.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 36,000.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 75,000.00"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Cost = PHP 120,000.00",
+    "Salvage value = PHP 24,000.00",
+    "Useful life = 8 years",
+    "Age = 3 years"
+   ],
+   "assumptions": [
+    "Equal depreciation every year"
+   ],
+   "formula": "Book value = cost - (years used) x (cost - salvage value) / useful life",
+   "solution_steps": [
+    "Yearly depreciation = (120,000 - 24,000) / 8 = PHP 12,000.00",
+    "After 3 years: 3 x 12,000 = PHP 36,000.00",
+    "Book value = 120,000 - 36,000 = PHP 84,000.00"
+   ],
+   "explanation": "The machine loses PHP 12,000.00 each year, so after 3 years it is still worth PHP 84,000.00 on the books.",
+   "distractor_notes": {
+    "A": "This subtracts the salvage value a second time.",
+    "C": "This is the depreciation so far, not the value that remains.",
+    "D": "This ignores the salvage value when finding the yearly depreciation."
+   },
+   "check": {
+    "fn": "book_value",
+    "inputs": {
+     "cost": 120000,
+     "salvage": 24000,
+     "life": 8,
+     "years": 3
+    },
+    "expected": 84000.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-FINACC",
+   "source_locator": "Section 11.3, Table 11.2 (straight-line depreciation)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1014",
+   "template": "flow_from_velocity",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "flow rate",
+    "velocity",
+    "pipe area"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Water runs full in a pipe with an inside diameter of 32 mm at 0.8 m/s. What is the flow rate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.643 L/s"
+    },
+    {
+     "key": "B",
+     "text": "0.0643 L/s"
+    },
+    {
+     "key": "C",
+     "text": "0.819 L/s"
+    },
+    {
+     "key": "D",
+     "text": "2.57 L/s"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Inside diameter = 32 mm = 0.032 m",
+    "Velocity v = 0.8 m/s"
+   ],
+   "assumptions": [
+    "The pipe runs full",
+    "Average velocity"
+   ],
+   "formula": "Q = A x v = (pi x d^2 / 4) x v",
+   "solution_steps": [
+    "A = pi x (0.032)^2 / 4 = 0.000804 m^2",
+    "Q = 0.000804 x 0.8 = 0.000643 m^3/s",
+    "Q = 0.643 L/s"
+   ],
+   "explanation": "Flow is area times velocity. The pipe carries about 0.643 L/s, or 38.6 L/min.",
+   "distractor_notes": {
+    "B": "This is a decimal error when changing cubic meters to liters.",
+    "C": "This leaves out pi/4 and treats the pipe as square.",
+    "D": "This uses the diameter as the radius."
+   },
+   "check": {
+    "fn": "pipe_flow_Ls",
+    "inputs": {
+     "d_m": 0.032,
+     "v_ms": 0.8
+    },
+    "expected": 0.6433982,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5 (flow rate Q = A v)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1015",
+   "template": "cylinder_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "volume",
+    "cylinder",
+    "tank"
+   ],
+   "difficulty": "basic",
+   "question_text": "A vertical cylindrical storage tank has an inside diameter of 1.5 m and is filled to a depth of 3 m. How much water is in it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "21.2 m^3"
+    },
+    {
+     "key": "B",
+     "text": "14.1 m^3"
+    },
+    {
+     "key": "C",
+     "text": "1.77 m^3"
+    },
+    {
+     "key": "D",
+     "text": "5.30 m^3"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Inside diameter = 1.5 m",
+    "Water depth h = 3 m"
+   ],
+   "assumptions": [
+    "The tank is a true cylinder"
+   ],
+   "formula": "V = pi x r^2 x h",
+   "solution_steps": [
+    "r = 1.5 / 2 = 0.75 m",
+    "V = pi x (0.75)^2 x 3",
+    "V = 5.301 m^3, or about 5.30 m^3"
+   ],
+   "explanation": "Multiply the circular base area by the water depth. The tank holds about 5.30 m^3, or 5,300 L.",
+   "distractor_notes": {
+    "A": "This uses the diameter as the radius, which makes the volume four times too large.",
+    "B": "This is the area of the wetted side wall, pi x d x h, not the volume.",
+    "C": "This is the volume of a cone. The factor 1/3 does not belong to a cylinder."
+   },
+   "check": {
+    "fn": "cylinder_volume_m3",
+    "inputs": {
+     "d_m": 1.5,
+     "h_m": 3.0
+    },
+    "expected": 5.301438,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = pi r^2 h",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1016",
+   "template": "water_depth",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "volume",
+    "depth",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A rectangular tank is 1.5 m long and 1.6 m wide inside. How deep is the water when the tank holds 3,600 L?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.40 m"
+    },
+    {
+     "key": "B",
+     "text": "1.16 m"
+    },
+    {
+     "key": "C",
+     "text": "1.50 m"
+    },
+    {
+     "key": "D",
+     "text": "0.581 m"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Base = 1.5 m x 1.6 m",
+    "Volume = 3,600 L = 3.6 m^3"
+   ],
+   "assumptions": [
+    "1 m^3 = 1,000 L",
+    "Inside dimensions"
+   ],
+   "formula": "V = L x W x h, so h = V / (L x W)",
+   "solution_steps": [
+    "V = 3,600 / 1,000 = 3.6 m^3",
+    "Base area = 1.5 x 1.6 = 2.4 m^2",
+    "h = 3.6 / 2.4 = 1.50 m"
+   ],
+   "explanation": "Change liters to cubic meters, then divide by the base area. The water is about 1.50 m deep.",
+   "distractor_notes": {
+    "A": "This divides by the length only and forgets the width.",
+    "B": "This divides by the length plus the width. The base area is length times width.",
+    "D": "This divides by the perimeter of the base instead of its area."
+   },
+   "check": {
+    "fn": "box_depth_m",
+    "inputs": {
+     "V_L": 3600,
+     "L_m": 1.5,
+     "W_m": 1.6
+    },
+    "expected": 1.5,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = LWH",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1009",
+   "template": "static_pressure",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "elevated tank",
+    "static pressure",
+    "fixture"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "The water level in an elevated tank is 30 m above the ground. A faucet is 3 m above the ground. With no water flowing, what is the gauge pressure at the faucet?",
+   "options": [
+    {
+     "key": "A",
+     "text": "265 kPa"
+    },
+    {
+     "key": "B",
+     "text": "324 kPa"
+    },
+    {
+     "key": "C",
+     "text": "294 kPa"
+    },
+    {
+     "key": "D",
+     "text": "29.4 kPa"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Water level = 30 m above ground",
+    "Faucet = 3 m above ground",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "No flow, so no friction loss"
+   ],
+   "formula": "p = density x g x (water level - faucet height)",
+   "solution_steps": [
+    "Head above the faucet = 30 - 3 = 27 m",
+    "p = 1,000 x 9.81 x 27 = 264,870 Pa",
+    "p = 265 kPa"
+   ],
+   "explanation": "Only the 27 m of water above the faucet makes pressure there, about 265 kPa. When water flows, friction makes it lower.",
+   "distractor_notes": {
+    "B": "This adds the two heights. Only the water above the faucet counts.",
+    "C": "This uses the full height of the tank and ignores the height of the faucet.",
+    "D": "This uses the height of the faucet above the ground, not the water above the faucet."
+   },
+   "check": {
+    "fn": "static_pressure_kPa",
+    "inputs": {
+     "level_m": 30,
+     "outlet_m": 3,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 264.87,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, C. Water supply and distribution system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1009",
+   "template": "pump_power",
+   "topic_id": "practical",
+   "subtopic": "pumps",
+   "tags": [
+    "pump",
+    "power",
+    "head",
+    "efficiency"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A pump lifts 3 L/s of water against a total head of 24 m. Its efficiency is 70%. What power must the motor deliver to the pump?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.706 kW"
+    },
+    {
+     "key": "B",
+     "text": "0.494 kW"
+    },
+    {
+     "key": "C",
+     "text": "0.103 kW"
+    },
+    {
+     "key": "D",
+     "text": "1.01 kW"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Flow Q = 3 L/s = 0.003 m^3/s",
+    "Total head H = 24 m",
+    "Efficiency = 0.7",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The head already includes friction losses"
+   ],
+   "formula": "P = density x g x Q x H / efficiency",
+   "solution_steps": [
+    "Water power = 1,000 x 9.81 x 0.003 x 24 = 706.3 W",
+    "P = 0.70632 / 0.7",
+    "P = 1.01 kW"
+   ],
+   "explanation": "The water receives 0.706 kW. Dividing by the efficiency gives about 1.01 kW at the pump shaft; choose the next larger standard motor.",
+   "distractor_notes": {
+    "A": "This is the power given to the water. The pump needs more because of its losses.",
+    "B": "This multiplies by the efficiency. The input must be larger than the output.",
+    "C": "This leaves out g = 9.81 m/s^2."
+   },
+   "check": {
+    "fn": "pump_power_kW",
+    "inputs": {
+     "Q_Ls": 3,
+     "H_m": 24,
+     "eff": 0.7,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 1.009029,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 12.3, Eq. 12.39 and 12.40 (power in fluid flow); Section 7.6, Eq. 7.68 (efficiency)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1017",
+   "template": "simple_interest",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "simple interest",
+    "finance"
+   ],
+   "difficulty": "basic",
+   "question_text": "A plumbing contractor borrows PHP 50,000.00 at 9% simple interest per year. How much interest is owed after 30 months?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 61,250.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 4,500.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 11,250.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 135,000.00"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Principal P = PHP 50,000.00",
+    "Rate r = 9% per year = 0.09",
+    "Time t = 30 months"
+   ],
+   "assumptions": [
+    "Simple interest: the principal does not change"
+   ],
+   "formula": "I = P x r x t, with t in years",
+   "solution_steps": [
+    "t = 30 / 12 = 2.5 years",
+    "I = 50,000 x 0.09 x 2.5",
+    "I = PHP 11,250.00"
+   ],
+   "explanation": "The rate is per year, so change the time to 2.5 years first. The interest is PHP 11,250.00, and the total to repay is PHP 61,250.00.",
+   "distractor_notes": {
+    "A": "This is the total to repay, principal plus interest. The question asks for the interest only.",
+    "B": "This is the interest for exactly one year. The loan runs for a different time.",
+    "D": "This uses the months as if they were years."
+   },
+   "check": {
+    "fn": "simple_interest",
+    "inputs": {
+     "P": 50000,
+     "rate_pct": 9,
+     "months": 30
+    },
+    "expected": 11250.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CONTMATH",
+   "source_locator": "Section 6.3 (Simple Interest), formula I = P x r x t",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1010",
+   "template": "base_pressure",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "pressure",
+    "riser",
+    "friction loss"
+   ],
+   "difficulty": "advanced",
+   "question_text": "The highest fixture is 6 m above the pressure gauge at the base of a building riser. The fixture needs 80 kPa while flowing, and friction takes 40 kPa. What is the least pressure needed at the base?",
+   "options": [
+    {
+     "key": "A",
+     "text": "98.9 kPa"
+    },
+    {
+     "key": "B",
+     "text": "179 kPa"
+    },
+    {
+     "key": "C",
+     "text": "139 kPa"
+    },
+    {
+     "key": "D",
+     "text": "120 kPa"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Height = 6 m",
+    "Pressure needed at the fixture = 80 kPa",
+    "Friction loss = 40 kPa",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The fixture pressure and friction loss are as given; they are not code values"
+   ],
+   "formula": "p(base) = p(fixture) + density x g x h + friction loss",
+   "solution_steps": [
+    "Lift = 1,000 x 9.81 x 6 = 58,860 Pa = 58.86 kPa",
+    "p = 80 + 58.86 + 40",
+    "p = 178.9 kPa, or about 179 kPa"
+   ],
+   "explanation": "The base must cover three things: the lift, the friction and the pressure left at the fixture. Together they need about 179 kPa. If the street main gives less, a booster pump or elevated tank is needed.",
+   "distractor_notes": {
+    "A": "This leaves out the pressure the fixture itself needs.",
+    "C": "This leaves out the friction loss.",
+    "D": "This leaves out the pressure needed to lift the water."
+   },
+   "check": {
+    "fn": "base_pressure_kPa",
+    "inputs": {
+     "need_kPa": 80,
+     "loss_kPa": 40,
+     "h_m": 6,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 178.86,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, C. Water supply and distribution system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1010",
+   "template": "pipe_lengths",
+   "topic_id": "practical",
+   "subtopic": "estimates",
+   "tags": [
+    "bill of materials",
+    "waste allowance",
+    "pipe lengths"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A job needs 130 m of pipe, plus 5% for waste. Pipe is sold in 6 m lengths. How many lengths must be ordered?",
+   "options": [
+    {
+     "key": "A",
+     "text": "22 lengths"
+    },
+    {
+     "key": "B",
+     "text": "24 lengths"
+    },
+    {
+     "key": "C",
+     "text": "28 lengths"
+    },
+    {
+     "key": "D",
+     "text": "23 lengths"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Pipe needed = 130 m",
+    "Waste = 5%",
+    "Stock length = 6 m"
+   ],
+   "assumptions": [
+    "Only whole lengths can be bought",
+    "The waste allowance is as given"
+   ],
+   "formula": "Lengths = needed length x (1 + waste) / stock length, rounded up",
+   "solution_steps": [
+    "With waste: 130 x 1.05 = 136.5 m",
+    "136.5 / 6 = 22.75",
+    "Round up to 23 lengths"
+   ],
+   "explanation": "Add the waste first, then divide and always round up, because part of a length cannot be bought: 23 lengths.",
+   "distractor_notes": {
+    "A": "This leaves out the waste allowance.",
+    "B": "This adds the waste allowance twice.",
+    "C": "This orders more than the job and its waste allowance need."
+   },
+   "check": {
+    "fn": "pipe_lengths",
+    "inputs": {
+     "total_m": 130,
+     "waste_pct": 5,
+     "stock_m": 6
+    },
+    "expected": 23.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.2 (applications of percent; percent increase)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, F. Bill of materials and estimates"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1018",
+   "template": "offset_travel",
+   "topic_id": "arithmetic",
+   "subtopic": "trigonometry",
+   "tags": [
+    "pipe offset",
+    "travel",
+    "sine"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A pipe is offset by 300 mm with two 30-degree fittings. What is the travel, the center-to-center length of the slanted piece?",
+   "options": [
+    {
+     "key": "A",
+     "text": "150 mm"
+    },
+    {
+     "key": "B",
+     "text": "520 mm"
+    },
+    {
+     "key": "C",
+     "text": "600 mm"
+    },
+    {
+     "key": "D",
+     "text": "820 mm"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Offset (set) = 300 mm",
+    "Fitting angle = 30 degrees"
+   ],
+   "assumptions": [
+    "Center-to-center length, before fitting allowances"
+   ],
+   "formula": "sin(angle) = offset / travel, so travel = offset / sin(angle)",
+   "solution_steps": [
+    "sin 30 degrees = 0.5000",
+    "Travel = 300 / 0.5000",
+    "Travel = 600.0 mm, or about 600 mm"
+   ],
+   "explanation": "In the offset triangle the travel is the hypotenuse and the offset is opposite the fitting angle. Dividing by the sine gives about 600 mm. Subtract the fitting allowances to get the cut length.",
+   "distractor_notes": {
+    "A": "This multiplies by the sine instead of dividing. The travel must be longer than the offset.",
+    "B": "This is the run (offset divided by the tangent), not the travel.",
+    "D": "This adds the offset and the run. The slanted side is shorter than the two legs together."
+   },
+   "check": {
+    "fn": "offset_travel_mm",
+    "inputs": {
+     "set_mm": 300,
+     "angle_deg": 30
+    },
+    "expected": 600.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-AT2E",
+   "source_locator": "Section 7.2 (sine = opposite / hypotenuse)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, B. Trigonometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1011",
+   "template": "storage_demand",
+   "topic_id": "design_installation",
+   "subtopic": "water_distribution",
+   "tags": [
+    "storage tank",
+    "water demand"
+   ],
+   "difficulty": "basic",
+   "question_text": "A building has 20 occupants who each use 120 L of water a day. What storage volume holds a reserve for 3 days?",
+   "options": [
+    {
+     "key": "A",
+     "text": "72.0 m^3"
+    },
+    {
+     "key": "B",
+     "text": "2.40 m^3"
+    },
+    {
+     "key": "C",
+     "text": "7.20 m^3"
+    },
+    {
+     "key": "D",
+     "text": "0.800 m^3"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Occupants = 20",
+    "Use = 120 L per person per day",
+    "Reserve = 3 days"
+   ],
+   "assumptions": [
+    "The daily use is as given; it is not a code value",
+    "No fire reserve or freeboard"
+   ],
+   "formula": "V = occupants x daily use x days",
+   "solution_steps": [
+    "Daily use = 20 x 120 = 2,400 L",
+    "For 3 days: 2,400 x 3 = 7,200 L",
+    "V = 7,200 / 1,000 = 7.20 m^3"
+   ],
+   "explanation": "Find the use for one day, multiply by the days, then change liters to cubic meters: about 7.20 m^3.",
+   "distractor_notes": {
+    "A": "This is a decimal error: 1 m^3 is 1,000 L.",
+    "B": "This is the use for one day only.",
+    "D": "This divides by the number of days instead of multiplying."
+   },
+   "check": {
+    "fn": "tank_demand_m3",
+    "inputs": {
+     "persons": 20,
+     "lpcd": 120,
+     "days": 3
+    },
+    "expected": 7.2,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1011",
+   "template": "two_pipes",
+   "topic_id": "practical",
+   "subtopic": "storage_and_supply",
+   "tags": [
+    "filling time",
+    "flow rate",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Two lines fill an empty 4,500 L tank together. One gives 0.6 L/s and the other 0.8 L/s. How long do they take?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.08 h"
+    },
+    {
+     "key": "B",
+     "text": "1.79 h"
+    },
+    {
+     "key": "C",
+     "text": "1.56 h"
+    },
+    {
+     "key": "D",
+     "text": "0.893 h"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Volume = 4,500 L",
+    "Flows = 0.6 L/s and 0.8 L/s"
+   ],
+   "assumptions": [
+    "Both flows stay steady",
+    "Nothing is drawn from the tank"
+   ],
+   "formula": "time = volume / (Q1 + Q2)",
+   "solution_steps": [
+    "Total flow = 0.6 + 0.8 = 1.4 L/s",
+    "Time = 4,500 / 1.4 = 3,214 s",
+    "Time = 0.893 h"
+   ],
+   "explanation": "Add the flows, not the times. Together the lines fill the tank in about 0.893 h.",
+   "distractor_notes": {
+    "A": "This is the time with the first line alone.",
+    "B": "This uses the average of the two flows. Together the flows add.",
+    "C": "This is the time with the second line alone."
+   },
+   "check": {
+    "fn": "fill_time_two_h",
+    "inputs": {
+     "V_L": 4500,
+     "Q1_Ls": 0.6,
+     "Q2_Ls": 0.8
+    },
+    "expected": 0.8928571,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, E. Maintenance and repair; Design, H. Tanks"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1019",
+   "template": "sphere_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "volume",
+    "sphere",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A spherical water tank has an inside diameter of 1.5 m. What volume of water does it hold when full?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.07 m^3"
+    },
+    {
+     "key": "B",
+     "text": "1.33 m^3"
+    },
+    {
+     "key": "C",
+     "text": "14.1 m^3"
+    },
+    {
+     "key": "D",
+     "text": "1.77 m^3"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Inside diameter = 1.5 m",
+    "Radius r = 0.75 m"
+   ],
+   "assumptions": [
+    "The tank is a full sphere"
+   ],
+   "formula": "V = (4/3) x pi x r^3",
+   "solution_steps": [
+    "r = 1.5 / 2 = 0.75 m",
+    "V = (4/3) x pi x (0.75)^3",
+    "V = 1.767 m^3, or about 1.77 m^3"
+   ],
+   "explanation": "Halve the diameter first, then use the sphere formula. The full tank holds about 1.77 m^3, which is 1,770 L.",
+   "distractor_notes": {
+    "A": "This is the surface area, 4 x pi x r^2, not the volume.",
+    "B": "This leaves out the factor 4/3.",
+    "C": "This puts the diameter in place of the radius, which makes the volume eight times too large."
+   },
+   "check": {
+    "fn": "sphere_volume_m3",
+    "inputs": {
+     "d_m": 1.5
+    },
+    "expected": 1.767146,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), box 'Volume and Surface Area of a Sphere'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1012",
+   "template": "septic_length",
+   "topic_id": "design_installation",
+   "subtopic": "sewage_disposal",
+   "tags": [
+    "septic tank",
+    "volume",
+    "sizing"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A septic tank must hold 5 m^3 of liquid. Its inside width is 1 m and its liquid depth is 1.8 m. What inside length is needed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.78 m"
+    },
+    {
+     "key": "B",
+     "text": "5.00 m"
+    },
+    {
+     "key": "C",
+     "text": "1.79 m"
+    },
+    {
+     "key": "D",
+     "text": "1.39 m"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Liquid volume = 5 m^3",
+    "Inside width = 1 m",
+    "Liquid depth = 1.8 m"
+   ],
+   "assumptions": [
+    "The required volume is given; the code minimum is a separate check",
+    "The space above the liquid is not counted"
+   ],
+   "formula": "V = L x W x D, so L = V / (W x D)",
+   "solution_steps": [
+    "Cross-section = 1 x 1.8 = 1.8 m^2",
+    "L = 5 / 1.8 = 2.78 m"
+   ],
+   "explanation": "Divide the liquid volume by the area across the tank. The inside length is about 2.78 m. Wall thickness and the air space on top are extra.",
+   "distractor_notes": {
+    "B": "This forgets the liquid depth.",
+    "C": "This divides by the width plus the depth. The cross-section is width times depth.",
+    "D": "This is half the length needed."
+   },
+   "check": {
+    "fn": "box_length_m",
+    "inputs": {
+     "V_m3": 5,
+     "W_m": 1.0,
+     "D_m": 1.8
+    },
+    "expected": 2.777778,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = LWH",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, B. Waste water treatment and disposal"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1012",
+   "template": "job_estimate",
+   "topic_id": "practical",
+   "subtopic": "estimates",
+   "tags": [
+    "cost estimate",
+    "labor",
+    "contingency"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Materials for a plumbing job cost PHP 160,000.00. Labor is estimated at 45% of materials, and a contingency of 5% is added to materials plus labor. What is the total estimate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 80,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 232,000.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 243,600.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 168,000.00"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Materials = PHP 160,000.00",
+    "Labor = 45% of materials",
+    "Contingency = 5% of materials plus labor"
+   ],
+   "assumptions": [
+    "The percentages are as given for this job",
+    "Taxes and profit are not included"
+   ],
+   "formula": "Total = materials x (1 + labor share) x (1 + contingency)",
+   "solution_steps": [
+    "Labor = 0.45 x 160,000 = PHP 72,000.00",
+    "Materials + labor = PHP 232,000.00",
+    "Contingency = 0.05 x 232,000 = PHP 11,600.00",
+    "Total = PHP 243,600.00"
+   ],
+   "explanation": "Work in order: labor on the materials, then contingency on both together. The estimate is PHP 243,600.00.",
+   "distractor_notes": {
+    "A": "This is only the added amounts. The materials themselves are missing.",
+    "B": "This leaves out the contingency.",
+    "D": "This leaves out the labor."
+   },
+   "check": {
+    "fn": "job_estimate",
+    "inputs": {
+     "materials": 160000,
+     "labor_pct": 45,
+     "contingency_pct": 5
+    },
+    "expected": 243600.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.2 (applications of percent; percent increase)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, F. Bill of materials and estimates"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1020",
+   "template": "thermal_expansion",
+   "topic_id": "arithmetic",
+   "subtopic": "physics",
+   "tags": [
+    "thermal expansion",
+    "hot water",
+    "steel"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A straight steel hot water line 18 m long is installed at 28 degrees C and later carries water at 70 degrees C. By how much does it lengthen? Use a coefficient of 0.000012 per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.907 mm"
+    },
+    {
+     "key": "B",
+     "text": "15.1 mm"
+    },
+    {
+     "key": "C",
+     "text": "21.2 mm"
+    },
+    {
+     "key": "D",
+     "text": "9.07 mm"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Length L = 18 m",
+    "Temperature change = 70 - 28 = 42 degrees C",
+    "Coefficient = 0.000012 per degree C"
+   ],
+   "assumptions": [
+    "The pipe is free to move",
+    "The whole pipe reaches the water temperature"
+   ],
+   "formula": "Change in length = coefficient x L x change in temperature",
+   "solution_steps": [
+    "Change in temperature = 70 - 28 = 42 degrees C",
+    "Change in length = 0.000012 x 18 x 42 = 0.00907 m",
+    "Change in length = 9.07 mm"
+   ],
+   "explanation": "The line grows about 9.07 mm. That movement needs an expansion loop, an offset or an expansion joint, or the pipe will strain its supports and joints.",
+   "distractor_notes": {
+    "A": "This is a decimal error when changing meters to millimeters.",
+    "B": "This uses the final temperature. Expansion depends on the change in temperature.",
+    "C": "This adds the two temperatures instead of subtracting them."
+   },
+   "check": {
+    "fn": "thermal_expansion_mm",
+    "inputs": {
+     "alpha": 1.2e-05,
+     "L_m": 18,
+     "dT": 42
+    },
+    "expected": 9.072,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 13.2, Eq. 13.7 and Table 13.2 (linear thermal expansion)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1013",
+   "template": "invert_elevation",
+   "topic_id": "design_installation",
+   "subtopic": "drainage_and_sewers",
+   "tags": [
+    "invert elevation",
+    "slope",
+    "house sewer"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A house sewer starts at an invert elevation of 3.20 m. It runs 18 m at a uniform slope of 1.5%. What is the invert elevation at the lower end?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.173 m"
+    },
+    {
+     "key": "B",
+     "text": "3.470 m"
+    },
+    {
+     "key": "C",
+     "text": "0.270 m"
+    },
+    {
+     "key": "D",
+     "text": "2.930 m"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Upper invert = 3.20 m",
+    "Length = 18 m",
+    "Slope = 1.5%"
+   ],
+   "assumptions": [
+    "Uniform slope",
+    "Length measured horizontally"
+   ],
+   "formula": "Lower invert = upper invert - (slope x length)",
+   "solution_steps": [
+    "Fall = 1.5/100 x 18 = 0.27 m",
+    "Lower invert = 3.20 - 0.27 = 2.930 m"
+   ],
+   "explanation": "The sewer falls 0.27 m along its length, so the lower invert is at 2.930 m. Compare it with the connection point before digging.",
+   "distractor_notes": {
+    "A": "This is a decimal error in the percent slope.",
+    "B": "This adds the fall. A drain goes down in the direction of flow.",
+    "C": "This is the fall only, not the elevation."
+   },
+   "check": {
+    "fn": "invert_down_m",
+    "inputs": {
+     "up_m": 3.2,
+     "run_m": 18,
+     "slope_pct": 1.5
+    },
+    "expected": 2.93,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.1 (percent as a ratio with denominator 100)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, D. Sanitary drainage and ventilating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1013",
+   "template": "leak_loss",
+   "topic_id": "practical",
+   "subtopic": "troubleshooting",
+   "tags": [
+    "leak",
+    "water loss",
+    "maintenance"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A leaking faucet loses 0.4 L of water every minute. How much water is lost in 30 days?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8.64 m^3"
+    },
+    {
+     "key": "B",
+     "text": "0.288 m^3"
+    },
+    {
+     "key": "C",
+     "text": "17.3 m^3"
+    },
+    {
+     "key": "D",
+     "text": "0.576 m^3"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Leak = 0.4 L per minute",
+    "Time = 30 days"
+   ],
+   "assumptions": [
+    "The leak runs day and night at a steady rate"
+   ],
+   "formula": "V = leak rate x time",
+   "solution_steps": [
+    "Minutes = 30 x 24 x 60 = 43,200",
+    "V = 0.4 x 43,200 = 17,280 L",
+    "V = 17.3 m^3"
+   ],
+   "explanation": "A small leak never stops, so it adds up: about 17.3 m^3 in 30 days. The water meter shows it even when every fixture is shut.",
+   "distractor_notes": {
+    "A": "This counts only 12 hours a day.",
+    "B": "This treats the loss as liters per hour. There are 60 minutes in an hour.",
+    "D": "This is the loss for one day only."
+   },
+   "check": {
+    "fn": "leak_volume_m3",
+    "inputs": {
+     "rate_L_min": 0.4,
+     "days": 30
+    },
+    "expected": 17.28,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, E. Maintenance and repair"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1021",
+   "template": "velocity_from_flow",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "velocity",
+    "flow rate",
+    "pipe area"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A pipe with an inside diameter of 75 mm carries 4 L/s of water and runs full. What is the average velocity?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.905 m/s"
+    },
+    {
+     "key": "B",
+     "text": "0.226 m/s"
+    },
+    {
+     "key": "C",
+     "text": "0.711 m/s"
+    },
+    {
+     "key": "D",
+     "text": "1.81 m/s"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Inside diameter = 75 mm = 0.075 m",
+    "Flow Q = 4 L/s = 0.004 m^3/s"
+   ],
+   "assumptions": [
+    "The pipe runs full"
+   ],
+   "formula": "v = Q / A, with A = pi x d^2 / 4",
+   "solution_steps": [
+    "A = pi x (0.075)^2 / 4 = 0.004418 m^2",
+    "v = 0.004 / 0.004418 = 0.905 m/s"
+   ],
+   "explanation": "Change liters per second to cubic meters per second, then divide by the pipe area. The water moves at about 0.905 m/s.",
+   "distractor_notes": {
+    "B": "This uses the diameter as the radius, which makes the area four times too large.",
+    "C": "This leaves out pi/4 and treats the pipe as square.",
+    "D": "This is twice the velocity: the area is pi x d^2 / 4."
+   },
+   "check": {
+    "fn": "pipe_velocity_ms",
+    "inputs": {
+     "Q_Ls": 4.0,
+     "d_m": 0.075
+    },
+    "expected": 0.9054148,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5 (flow rate Q = A v)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1014",
+   "template": "roof_runoff",
+   "topic_id": "design_installation",
+   "subtopic": "storm_drainage",
+   "tags": [
+    "storm drainage",
+    "roof drain",
+    "rainfall"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A roof with a horizontal area of 400 m^2 receives rain at 90 mm per hour. If all of it runs off, what flow must the downspouts carry?",
+   "options": [
+    {
+     "key": "A",
+     "text": "36.0 L/s"
+    },
+    {
+     "key": "B",
+     "text": "10.0 L/s"
+    },
+    {
+     "key": "C",
+     "text": "60.0 L/s"
+    },
+    {
+     "key": "D",
+     "text": "5.00 L/s"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Roof area = 400 m^2 (horizontal)",
+    "Rainfall = 90 mm per hour"
+   ],
+   "assumptions": [
+    "All the rain runs off",
+    "The rainfall rate is as given; it is not a code value",
+    "1 mm of rain on 1 m^2 is 1 L"
+   ],
+   "formula": "Q = area x rainfall depth / time",
+   "solution_steps": [
+    "In one hour: 400 x 90 = 36,000 L",
+    "Q = 36,000 / 3,600 s",
+    "Q = 10.0 L/s"
+   ],
+   "explanation": "One millimeter of rain on one square meter is one liter. The roof sheds 36,000 L in an hour, which is about 10.0 L/s to share among the downspouts.",
+   "distractor_notes": {
+    "A": "This is the runoff in cubic meters per hour, not liters per second.",
+    "C": "This changes the hour to seconds wrongly. One hour is 3,600 s.",
+    "D": "This is half of the runoff. The question says all of the rain runs off."
+   },
+   "check": {
+    "fn": "roof_runoff_Ls",
+    "inputs": {
+     "area_m2": 400,
+     "rain_mm_h": 90
+    },
+    "expected": 10.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, E. Storm and sub-surface drainage system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1014",
+   "template": "head_from_gauge",
+   "topic_id": "practical",
+   "subtopic": "pressure_and_head",
+   "tags": [
+    "pressure",
+    "head",
+    "gauge"
+   ],
+   "difficulty": "basic",
+   "question_text": "With all fixtures shut, a gauge at the ground floor reads 400 kPa. How high above the gauge can this pressure hold water?",
+   "options": [
+    {
+     "key": "A",
+     "text": "134 m"
+    },
+    {
+     "key": "B",
+     "text": "40.8 m"
+    },
+    {
+     "key": "C",
+     "text": "12.4 m"
+    },
+    {
+     "key": "D",
+     "text": "58.0 m"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Gauge pressure p = 400 kPa",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "No flow, so no friction loss"
+   ],
+   "formula": "h = p / (density x g)",
+   "solution_steps": [
+    "h = 400,000 / (1,000 x 9.81)",
+    "h = 40.77 m, or about 40.8 m"
+   ],
+   "explanation": "Each 9.81 kPa holds up 1 m of water, so 400 kPa reaches about 40.8 m. Fixtures near that height would have almost no pressure left.",
+   "distractor_notes": {
+    "A": "This is the height in feet.",
+    "C": "This applies the foot-to-meter factor to a value already in meters.",
+    "D": "This gives the pressure in psi, not the height in meters."
+   },
+   "check": {
+    "fn": "pressure_head_m",
+    "inputs": {
+     "p_kPa": 400,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 40.77472,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1022",
+   "template": "depreciation",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "depreciation",
+    "straight line",
+    "finance"
+   ],
+   "difficulty": "basic",
+   "question_text": "A hydro-jetting unit costs PHP 120,000.00 and will be worth PHP 18,000.00 after 8 years. By the straight-line method, what is the depreciation each year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 15,000.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 102,000.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 17,250.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 12,750.00"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Cost = PHP 120,000.00",
+    "Salvage value = PHP 18,000.00",
+    "Useful life = 8 years"
+   ],
+   "assumptions": [
+    "Equal depreciation every year"
+   ],
+   "formula": "Yearly depreciation = (cost - salvage value) / useful life",
+   "solution_steps": [
+    "Cost - salvage = 120,000 - 18,000 = 102,000",
+    "Depreciation = 102,000 / 8 = PHP 12,750.00 per year"
+   ],
+   "explanation": "Only the value that is lost, PHP 102,000.00, is spread over the 8 years: PHP 12,750.00 each year.",
+   "distractor_notes": {
+    "A": "This ignores the salvage value.",
+    "B": "This is the total depreciation over the whole life, not for one year.",
+    "C": "This adds the salvage value instead of subtracting it."
+   },
+   "check": {
+    "fn": "straight_line",
+    "inputs": {
+     "cost": 120000,
+     "salvage": 18000,
+     "life": 8
+    },
+    "expected": 12750.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-FINACC",
+   "source_locator": "Section 11.3, Table 11.2 (straight-line depreciation)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1015",
+   "template": "water_heat",
+   "topic_id": "design_installation",
+   "subtopic": "water_heating",
+   "tags": [
+    "water heater",
+    "heat",
+    "specific heat"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "How much heat raises 300 L of water from 27 to 65 degrees C? Take 1 L as 1 kg and the specific heat of water as 4,186 J per kg per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "116 MJ"
+    },
+    {
+     "key": "B",
+     "text": "11.4 MJ"
+    },
+    {
+     "key": "C",
+     "text": "47.7 MJ"
+    },
+    {
+     "key": "D",
+     "text": "81.6 MJ"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Mass = 300 kg",
+    "Temperature rise = 65 - 27 = 38 degrees C",
+    "c = 4,186 J per kg per degree C"
+   ],
+   "assumptions": [
+    "No heat is lost from the tank"
+   ],
+   "formula": "Q = m x c x change in temperature",
+   "solution_steps": [
+    "Change in temperature = 65 - 27 = 38 degrees C",
+    "Q = 300 x 4,186 x 38 = 47,720,400 J",
+    "Q = 47.7 MJ"
+   ],
+   "explanation": "Heat is mass times specific heat times temperature rise, about 47.7 MJ. A real heater needs more, because some heat is lost.",
+   "distractor_notes": {
+    "A": "This adds the temperatures instead of subtracting them.",
+    "B": "This leaves out the specific heat; it is the heat in thousands of kilocalories.",
+    "D": "This uses the final temperature. Heat depends on the change in temperature."
+   },
+   "check": {
+    "fn": "heat_MJ",
+    "inputs": {
+     "m_kg": 300,
+     "c": 4186,
+     "dT": 38
+    },
+    "expected": 47.7204,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 14.2, Eq. 14.2 and Table 14.1 (Q = m c x change in temperature)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, F. Water heating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1015",
+   "template": "slope_check",
+   "topic_id": "practical",
+   "subtopic": "drainage_layout",
+   "tags": [
+    "slope",
+    "drain",
+    "inspection"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A level shows that a drain falls 90 mm over a length of 8 m. What is its slope?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8.89%"
+    },
+    {
+     "key": "B",
+     "text": "1.125%"
+    },
+    {
+     "key": "C",
+     "text": "11.25%"
+    },
+    {
+     "key": "D",
+     "text": "0.113%"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Fall = 90 mm = 0.09 m",
+    "Length = 8 m"
+   ],
+   "assumptions": [
+    "Uniform slope",
+    "Length measured horizontally"
+   ],
+   "formula": "Slope (%) = fall / length x 100",
+   "solution_steps": [
+    "Fall = 90 / 1,000 = 0.09 m",
+    "Slope = 0.09 / 8 x 100",
+    "Slope = 1.125%"
+   ],
+   "explanation": "Put both in meters, divide the fall by the length, and multiply by 100. The drain slopes 1.125%, or 11.25 mm per meter. Compare it with the plan and the plumbing code.",
+   "distractor_notes": {
+    "A": "This divides the length by the fall. Slope is fall over length.",
+    "C": "This is a decimal error when changing millimeters to meters.",
+    "D": "This leaves out part of the factor 100 that makes a percent."
+   },
+   "check": {
+    "fn": "slope_pct",
+    "inputs": {
+     "fall_mm": 90,
+     "run_m": 8
+    },
+    "expected": 1.125,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.1 (percent as a ratio with denominator 100)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Practical Problems, A. Plan reading; Design, D. Sanitary drainage"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1023",
+   "template": "unit_conversion",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "conversion",
+    "length",
+    "in"
+   ],
+   "difficulty": "basic",
+   "question_text": "What is a length of 4 in expressed in millimeters?",
+   "options": [
+    {
+     "key": "A",
+     "text": "102 mm"
+    },
+    {
+     "key": "B",
+     "text": "10.2 mm"
+    },
+    {
+     "key": "C",
+     "text": "80.0 mm"
+    },
+    {
+     "key": "D",
+     "text": "122 mm"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "4 in",
+    "1 in = 25.4 mm"
+   ],
+   "assumptions": [],
+   "formula": "mm = in x 25.4",
+   "solution_steps": [
+    "4 x 25.4 = 101.6 mm",
+    "Rounded: 102 mm"
+   ],
+   "explanation": "Multiply by 25.4, the number of mm in 1 in: 4 in is about 102 mm.",
+   "distractor_notes": {
+    "B": "This is the answer in centimeters.",
+    "C": "This uses a rough 20 mm per inch.",
+    "D": "This mixes in the foot-to-centimeter factor."
+   },
+   "check": {
+    "fn": "convert",
+    "inputs": {
+     "value": 4,
+     "factor": 25.4
+    },
+    "expected": 101.6,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'inch (in)' to meter (m)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-SDI-1016",
+   "template": "heating_time",
+   "topic_id": "design_installation",
+   "subtopic": "water_heating",
+   "tags": [
+    "water heater",
+    "heating time",
+    "power"
+   ],
+   "difficulty": "advanced",
+   "question_text": "A 4.5 kW electric heater warms 150 L of water from 25 to 60 degrees C. Ignoring heat loss, how long does it take? Use 4,186 J per kg per degree C.",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.36 h"
+    },
+    {
+     "key": "B",
+     "text": "2.33 h"
+    },
+    {
+     "key": "C",
+     "text": "0.324 h"
+    },
+    {
+     "key": "D",
+     "text": "6.10 h"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "Mass = 150 kg",
+    "Temperature rise = 35 degrees C",
+    "Power = 4.5 kW = 4,500 J/s"
+   ],
+   "assumptions": [
+    "1 L of water is 1 kg",
+    "All the electric power goes into the water"
+   ],
+   "formula": "time = m x c x change in temperature / power",
+   "solution_steps": [
+    "Heat = 150 x 4,186 x 35 = 21,976,500 J",
+    "Time = 21,976,500 / 4,500 = 4,884 s",
+    "Time = 1.36 h"
+   ],
+   "explanation": "Find the heat needed, then divide by the heat supplied each second. It takes about 1.36 h; losses make the real time a little longer.",
+   "distractor_notes": {
+    "B": "This uses the final temperature instead of the temperature rise.",
+    "C": "This leaves out the specific heat of water.",
+    "D": "This forgets to divide by the heater power."
+   },
+   "check": {
+    "fn": "heat_time_h",
+    "inputs": {
+     "m_kg": 150,
+     "c": 4186,
+     "dT": 35,
+     "P_kW": 4.5
+    },
+    "expected": 1.356574,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 14.2, Eq. 14.2 (Q = m c x change in temperature)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, F. Water heating system"
+    }
+   ]
+  },
+  {
+   "id": "MP-PRP-1016",
+   "template": "fill_time",
+   "topic_id": "practical",
+   "subtopic": "storage_and_supply",
+   "tags": [
+    "filling time",
+    "flow rate",
+    "tank"
+   ],
+   "difficulty": "basic",
+   "question_text": "A supply line delivers a steady 0.4 L/s into an empty 7,200 L tank. How long does the tank take to fill?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.00 h"
+    },
+    {
+     "key": "B",
+     "text": "5.00 h"
+    },
+    {
+     "key": "C",
+     "text": "10.0 h"
+    },
+    {
+     "key": "D",
+     "text": "0.800 h"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Volume = 7,200 L",
+    "Flow = 0.4 L/s"
+   ],
+   "assumptions": [
+    "The flow stays steady",
+    "Nothing is drawn from the tank"
+   ],
+   "formula": "time = volume / flow",
+   "solution_steps": [
+    "Time = 7,200 / 0.4 = 18,000 s",
+    "Time = 18,000 / 3,600 = 5.00 h"
+   ],
+   "explanation": "Divide the volume by the flow to get seconds, then by 3,600 to get hours: about 5.00 h.",
+   "distractor_notes": {
+    "A": "This changes seconds to hours wrongly. One hour is 3,600 s.",
+    "C": "This is twice the filling time.",
+    "D": "This multiplies by the flow instead of dividing."
+   },
+   "check": {
+    "fn": "fill_time_h",
+    "inputs": {
+     "V_L": 7200,
+     "Q_Ls": 0.4
+    },
+    "expected": 5.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (flow rate = volume / time)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Design and Installation, H. Water pump, tank, cistern"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1024",
+   "template": "compound_amount",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "compound interest",
+    "finance"
+   ],
+   "difficulty": "advanced",
+   "question_text": "PHP 50,000.00 is set aside for new equipment at 9% interest per year, compounded semiannually. How much will it amount to after 4 years?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 71,105.03"
+    },
+    {
+     "key": "B",
+     "text": "PHP 59,625.93"
+    },
+    {
+     "key": "C",
+     "text": "PHP 21,105.03"
+    },
+    {
+     "key": "D",
+     "text": "PHP 68,000.00"
+    }
+   ],
+   "correct_option": "A",
+   "given_data": [
+    "P = PHP 50,000.00",
+    "r = 9% per year = 0.09",
+    "n = 2 periods per year",
+    "t = 4 years"
+   ],
+   "assumptions": [
+    "No deposits or withdrawals in between"
+   ],
+   "formula": "A = P x (1 + r/n)^(n x t)",
+   "solution_steps": [
+    "Rate per period = 0.09 / 2 = 0.045",
+    "Number of periods = 2 x 4 = 8",
+    "A = 50,000 x (1 + 0.045)^(8)",
+    "A = PHP 71,105.03"
+   ],
+   "explanation": "Use the rate and the count for each compounding period. The amount is PHP 71,105.03, of which PHP 21,105.03 is interest.",
+   "distractor_notes": {
+    "B": "This compounds only 4 times. There are 2 periods in each year.",
+    "C": "This is the interest earned only. The question asks for the total amount.",
+    "D": "This is simple interest. Compounding also earns interest on earlier interest."
+   },
+   "check": {
+    "fn": "compound_amount",
+    "inputs": {
+     "P": 50000,
+     "rate_pct": 9,
+     "n": 2,
+     "years": 4
+    },
+    "expected": 71105.03,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-CONTMATH",
+   "source_locator": "Section 6.4 (Compound Interest), formula A = P(1 + r/n)^(nt)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1025",
+   "template": "column_pressure",
+   "topic_id": "arithmetic",
+   "subtopic": "pressure",
+   "tags": [
+    "hydrostatic pressure",
+    "head"
+   ],
+   "difficulty": "basic",
+   "question_text": "A vertical pipe is filled with water to a height of 6 m. What is the gauge pressure at the bottom?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6.00 kPa"
+    },
+    {
+     "key": "B",
+     "text": "160 kPa"
+    },
+    {
+     "key": "C",
+     "text": "58.9 kPa"
+    },
+    {
+     "key": "D",
+     "text": "41.4 kPa"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Height h = 6 m",
+    "Density of water = 1,000 kg/m^3; g = 9.81 m/s^2"
+   ],
+   "assumptions": [
+    "The water is at rest",
+    "The top is open to the air"
+   ],
+   "formula": "p = density x g x h",
+   "solution_steps": [
+    "p = 1,000 x 9.81 x 6 = 58,860 Pa",
+    "p = 58.9 kPa"
+   ],
+   "explanation": "Every meter of water adds 9.81 kPa, so 6 m gives about 58.9 kPa whatever the pipe diameter.",
+   "distractor_notes": {
+    "A": "This is the height in meters. Multiply it by 9.81 to get kilopascals.",
+    "B": "This adds atmospheric pressure. A gauge pressure does not include it.",
+    "D": "This uses the psi-to-kPa factor on a height."
+   },
+   "check": {
+    "fn": "hydrostatic_kPa",
+    "inputs": {
+     "h_m": 6,
+     "rho": 1000,
+     "g": 9.81
+    },
+    "expected": 58.86,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at a depth)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1026",
+   "template": "diagonal_run",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "pythagorean theorem",
+    "pipe length"
+   ],
+   "difficulty": "basic",
+   "question_text": "A drain line crosses a rectangular floor from corner to corner. The floor measures 8 m by 6 m. How long is the line?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.00 m"
+    },
+    {
+     "key": "B",
+     "text": "10.0 m"
+    },
+    {
+     "key": "C",
+     "text": "5.29 m"
+    },
+    {
+     "key": "D",
+     "text": "14.0 m"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Sides = 8 m and 6 m"
+   ],
+   "assumptions": [
+    "The corners are square",
+    "Slope is ignored"
+   ],
+   "formula": "c^2 = a^2 + b^2",
+   "solution_steps": [
+    "c^2 = (8)^2 + (6)^2 = 100",
+    "c = square root of 100 = 10.0 m"
+   ],
+   "explanation": "The line is the hypotenuse of a right triangle whose legs are the two sides, so it is about 10.0 m long.",
+   "distractor_notes": {
+    "A": "This is the average of the two sides. The diagonal must be longer than either side.",
+    "C": "This subtracts the squares. The diagonal is the hypotenuse, so the squares are added.",
+    "D": "This follows the two walls. The diagonal is shorter."
+   },
+   "check": {
+    "fn": "hypotenuse",
+    "inputs": {
+     "a": 8,
+     "b": 6
+    },
+    "expected": 10.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.3, box 'The Pythagorean Theorem'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1027",
+   "template": "reducer_velocity",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "continuity",
+    "reducer",
+    "velocity"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Water moves at 0.6 m/s in a 150 mm pipe and then passes a reducer into a 100 mm pipe. What is the velocity in the smaller pipe?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.267 m/s"
+    },
+    {
+     "key": "B",
+     "text": "0.600 m/s"
+    },
+    {
+     "key": "C",
+     "text": "1.35 m/s"
+    },
+    {
+     "key": "D",
+     "text": "0.900 m/s"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "d1 = 150 mm, v1 = 0.6 m/s",
+    "d2 = 100 mm"
+   ],
+   "assumptions": [
+    "Both pipes run full",
+    "Inside diameters"
+   ],
+   "formula": "A1 x v1 = A2 x v2, so v2 = v1 x (d1 / d2)^2",
+   "solution_steps": [
+    "d1 / d2 = 150 / 100 = 1.5",
+    "v2 = 0.6 x (1.5)^2",
+    "v2 = 1.35 m/s"
+   ],
+   "explanation": "The same flow must pass both pipes, so the velocity rises as the area falls, to about 1.35 m/s.",
+   "distractor_notes": {
+    "A": "This turns the ratio upside down. Water speeds up in the smaller pipe.",
+    "B": "The flow stays the same, not the velocity.",
+    "D": "This uses the ratio of the diameters. The areas depend on the diameters squared."
+   },
+   "check": {
+    "fn": "continuity_v2",
+    "inputs": {
+     "v1_ms": 0.6,
+     "d1": 150,
+     "d2": 100
+    },
+    "expected": 1.35,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.14 (continuity)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1028",
+   "template": "cone_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "geometry",
+   "tags": [
+    "volume",
+    "cone",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "The bottom of a settling tank is an inverted cone with a top diameter of 1.5 m and a depth of 1.5 m. What is the volume of the conical part?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.53 m^3"
+    },
+    {
+     "key": "B",
+     "text": "0.884 m^3"
+    },
+    {
+     "key": "C",
+     "text": "2.65 m^3"
+    },
+    {
+     "key": "D",
+     "text": "1.33 m^3"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Top diameter = 1.5 m",
+    "Depth h = 1.5 m"
+   ],
+   "assumptions": [
+    "Inside dimensions"
+   ],
+   "formula": "V = (1/3) x pi x r^2 x h",
+   "solution_steps": [
+    "r = 1.5 / 2 = 0.75 m",
+    "V = (1/3) x pi x (0.75)^2 x 1.5",
+    "V = 0.8836 m^3, or about 0.884 m^3"
+   ],
+   "explanation": "A cone holds one third of the cylinder with the same diameter and depth, so the conical part holds about 0.884 m^3.",
+   "distractor_notes": {
+    "A": "This uses the diameter as the radius.",
+    "C": "This is the volume of a cylinder of the same size. A cone holds one third of it.",
+    "D": "This uses one half instead of one third."
+   },
+   "check": {
+    "fn": "cone_volume_m3",
+    "inputs": {
+     "d_m": 1.5,
+     "h_m": 1.5
+    },
+    "expected": 0.8835729,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), box 'Volume of a Cone'",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1029",
+   "template": "book_value",
+   "topic_id": "arithmetic",
+   "subtopic": "engineering_economy",
+   "tags": [
+    "book value",
+    "depreciation",
+    "finance"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A booster pump was bought for PHP 120,000.00. Its salvage value is PHP 24,000.00 after a useful life of 5 years. What is its book value after 3 years by the straight-line method?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 57,600.00"
+    },
+    {
+     "key": "B",
+     "text": "PHP 38,400.00"
+    },
+    {
+     "key": "C",
+     "text": "PHP 62,400.00"
+    },
+    {
+     "key": "D",
+     "text": "PHP 48,000.00"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Cost = PHP 120,000.00",
+    "Salvage value = PHP 24,000.00",
+    "Useful life = 5 years",
+    "Age = 3 years"
+   ],
+   "assumptions": [
+    "Equal depreciation every year"
+   ],
+   "formula": "Book value = cost - (years used) x (cost - salvage value) / useful life",
+   "solution_steps": [
+    "Yearly depreciation = (120,000 - 24,000) / 5 = PHP 19,200.00",
+    "After 3 years: 3 x 19,200 = PHP 57,600.00",
+    "Book value = 120,000 - 57,600 = PHP 62,400.00"
+   ],
+   "explanation": "The machine loses PHP 19,200.00 each year, so after 3 years it is still worth PHP 62,400.00 on the books.",
+   "distractor_notes": {
+    "A": "This is the depreciation so far, not the value that remains.",
+    "B": "This subtracts the salvage value a second time.",
+    "D": "This ignores the salvage value when finding the yearly depreciation."
+   },
+   "check": {
+    "fn": "book_value",
+    "inputs": {
+     "cost": 120000,
+     "salvage": 24000,
+     "life": 5,
+     "years": 3
+    },
+    "expected": 62400.0,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-FINACC",
+   "source_locator": "Section 11.3, Table 11.2 (straight-line depreciation)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, E. Financial Arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1030",
+   "template": "flow_from_velocity",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "flow rate",
+    "velocity",
+    "pipe area"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "Water runs full in a pipe with an inside diameter of 65 mm at 2 m/s. What is the flow rate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8.45 L/s"
+    },
+    {
+     "key": "B",
+     "text": "6.64 L/s"
+    },
+    {
+     "key": "C",
+     "text": "26.5 L/s"
+    },
+    {
+     "key": "D",
+     "text": "0.664 L/s"
+    }
+   ],
+   "correct_option": "B",
+   "given_data": [
+    "Inside diameter = 65 mm = 0.065 m",
+    "Velocity v = 2 m/s"
+   ],
+   "assumptions": [
+    "The pipe runs full",
+    "Average velocity"
+   ],
+   "formula": "Q = A x v = (pi x d^2 / 4) x v",
+   "solution_steps": [
+    "A = pi x (0.065)^2 / 4 = 0.003318 m^2",
+    "Q = 0.003318 x 2 = 0.006637 m^3/s",
+    "Q = 6.64 L/s"
+   ],
+   "explanation": "Flow is area times velocity. The pipe carries about 6.64 L/s, or 398 L/min.",
+   "distractor_notes": {
+    "A": "This leaves out pi/4 and treats the pipe as square.",
+    "C": "This uses the diameter as the radius.",
+    "D": "This is a decimal error when changing cubic meters to liters."
+   },
+   "check": {
+    "fn": "pipe_flow_Ls",
+    "inputs": {
+     "d_m": 0.065,
+     "v_ms": 2.0
+    },
+    "expected": 6.636614,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5 (flow rate Q = A v)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, D. Physics"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1031",
+   "template": "cylinder_volume",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "volume",
+    "cylinder",
+    "tank"
+   ],
+   "difficulty": "basic",
+   "question_text": "A vertical cylindrical storage tank has an inside diameter of 1.6 m and is filled to a depth of 3.5 m. How much water is in it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "17.6 m^3"
+    },
+    {
+     "key": "B",
+     "text": "28.1 m^3"
+    },
+    {
+     "key": "C",
+     "text": "2.35 m^3"
+    },
+    {
+     "key": "D",
+     "text": "7.04 m^3"
+    }
+   ],
+   "correct_option": "D",
+   "given_data": [
+    "Inside diameter = 1.6 m",
+    "Water depth h = 3.5 m"
+   ],
+   "assumptions": [
+    "The tank is a true cylinder"
+   ],
+   "formula": "V = pi x r^2 x h",
+   "solution_steps": [
+    "r = 1.6 / 2 = 0.8 m",
+    "V = pi x (0.8)^2 x 3.5",
+    "V = 7.037 m^3, or about 7.04 m^3"
+   ],
+   "explanation": "Multiply the circular base area by the water depth. The tank holds about 7.04 m^3, or 7,040 L.",
+   "distractor_notes": {
+    "A": "This is the area of the wetted side wall, pi x d x h, not the volume.",
+    "B": "This uses the diameter as the radius, which makes the volume four times too large.",
+    "C": "This is the volume of a cone. The factor 1/3 does not belong to a cylinder."
+   },
+   "check": {
+    "fn": "cylinder_volume_m3",
+    "inputs": {
+     "d_m": 1.6,
+     "h_m": 3.5
+    },
+    "expected": 7.037168,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = pi r^2 h",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  },
+  {
+   "id": "MP-ARI-1032",
+   "template": "water_depth",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "volume",
+    "depth",
+    "tank"
+   ],
+   "difficulty": "intermediate",
+   "question_text": "A rectangular tank is 1.8 m long and 1.2 m wide inside. How deep is the water when the tank holds 1,500 L?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.250 m"
+    },
+    {
+     "key": "B",
+     "text": "0.500 m"
+    },
+    {
+     "key": "C",
+     "text": "0.694 m"
+    },
+    {
+     "key": "D",
+     "text": "0.833 m"
+    }
+   ],
+   "correct_option": "C",
+   "given_data": [
+    "Base = 1.8 m x 1.2 m",
+    "Volume = 1,500 L = 1.5 m^3"
+   ],
+   "assumptions": [
+    "1 m^3 = 1,000 L",
+    "Inside dimensions"
+   ],
+   "formula": "V = L x W x h, so h = V / (L x W)",
+   "solution_steps": [
+    "V = 1,500 / 1,000 = 1.5 m^3",
+    "Base area = 1.8 x 1.2 = 2.16 m^2",
+    "h = 1.5 / 2.16 = 0.694 m"
+   ],
+   "explanation": "Change liters to cubic meters, then divide by the base area. The water is about 0.694 m deep.",
+   "distractor_notes": {
+    "A": "This divides by the perimeter of the base instead of its area.",
+    "B": "This divides by the length plus the width. The base area is length times width.",
+    "D": "This divides by the length only and forgets the width."
+   },
+   "check": {
+    "fn": "box_depth_m",
+    "inputs": {
+     "V_L": 1500,
+     "L_m": 1.8,
+     "W_m": 1.2
+    },
+    "expected": 0.6944444,
+    "rel_tol": 1e-05
+   },
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6 (volume of solids), V = LWH",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-PRB-SYLLABI-1995",
+     "locator": "Plumbing Arithmetic, C. Geometry"
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,14 @@
-"""Installs the APK on the running emulator and uses the app as a learner would."""
-import json, os, re, subprocess, sys, time
+"""Uses the app on the running emulator as a learner would.
+
+usage: emulator_smoke.py NEW.apk OUTDIR API OLD.apk
+Makes history in the old version, installs the new one over it, then cuts the network and
+studies, takes an exam with instant checking, and looks at the history.
+"""
+import json, os, re, subprocess, sys, time, zipfile
 import xml.etree.ElementTree as ET
 
-APK, OUT, API, OFFLINE = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4] == "1"
+APK, OUT, API, OLD = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+PACK = json.loads(zipfile.ZipFile(APK).read("assets/content/manifest.json"))
 PKG = "ph.fdg.feis.mpreviewer"
 os.makedirs(OUT, exist_ok=True)
 steps, shots = [], 0
@@ -80,7 +86,7 @@ def finish(error=None):
     crash = adb("logcat", "-d", "-b", "crash")
     if PKG in crash:
         error = (error or "") + " app crash: " + crash[-1500:]
-    json.dump(dict(api=API, android=ANDROID, offline=OFFLINE, passed=steps, error=error), open(f"{OUT}/result.json", "w"), indent=1)
+    json.dump(dict(api=API, android=ANDROID, network=net, passed=steps, error=error), open(f"{OUT}/result.json", "w"), indent=1)
     if error:
         shot("failure")
         open(f"{OUT}/logcat.txt", "w").write(adb("logcat", "-d", "-t", "400"))
@@ -89,20 +95,71 @@ def finish(error=None):
     print(f"::notice title=Android {ANDROID} (API {API})::{len(steps)} steps passed: {'; '.join(steps)}")
 
 
+def network():
+    """The phone's own view of its default network, and whether the emulator's gateway answers."""
+    m = re.search(r"Active default network: (\S+)", adb("shell", "dumpsys", "connectivity"))
+    return m.group(1) if m else "unknown", " 0% packet loss" in adb("shell", "ping", "-c", "1", "-W", "3", "10.0.2.2")
+
+
+def go_offline():
+    net["before"] = network()
+    assert net["before"][0] not in ("none", "unknown"), f"no network to switch off: {net}"
+    adb("shell", "cmd connectivity airplane-mode enable; svc wifi disable; svc data disable")
+    end = time.time() + 45
+    while time.time() < end and network() != ("none", False):
+        time.sleep(3)
+    still_offline()
+
+
+def still_offline():
+    net["after"] = network()
+    assert net["after"] == ("none", False), f"the network is still on: {net}"
+
+
+def start_exam():
+    tap(see(r"^Mock and random exams$", scroll=True))
+    tap(see(r"^Start random exam$", scroll=True))
+    see(r"^All questions$", timeout=90)
+
+
+def submit_exam():
+    tap(see(r"^All questions$", timeout=90))
+    tap(see(r"^Submit exam$", timeout=90))
+    see(r"^Submit your exam\?$", timeout=90)
+    tap(see(r"^Submit$", timeout=90))
+    see(r"practice pass mark", scroll=True)
+
+
+net = {}
 W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 ANDROID = adb("shell", "getprop", "ro.build.version.release").strip()
 try:
-    if OFFLINE:
-        adb("shell", "svc wifi disable; svc data disable")
-    out = adb("install", APK)
+    out = adb("install", OLD)
     assert "Success" in out, out
-    step("installs")
     launch()
-    see(r"^41 practice questions .* pack v1 \(preview\)")
+    see(r"^\d+ practice questions .* pack v\d+ \(preview\)")
+    start_exam()
+    tap(see(r"^Option A\.", scroll=True, timeout=90))
+    submit_exam()
+    step("an exam is finished in the published version")
+
+    adb("shell", "am", "force-stop", PKG)
+    out = adb("install", "-r", APK)
+    assert "Success" in out, out
+    launch()
+    see(rf"^{PACK['question_count']} practice questions .* pack v{PACK['pack_version']} \(preview\)", timeout=90)
     shot("home")
-    step("first start loads 41 questions" + (" with no network" if OFFLINE else ""))
+    step(f"the new version installs over it and loads {PACK['question_count']} questions")
+    tap(see(r"^History and progress$", scroll=True))
+    see(r"^Your first exam\.", scroll=True)
+    step("the earlier exam is still in the history")
+
+    adb("shell", "am", "force-stop", PKG)
+    go_offline()
+    launch()
+    see(rf"^{PACK['question_count']} practice questions")
+    step("the network is off and the app opens")
     see(r"[Nn]ot affiliated", scroll=True)
-    step("shows the independence disclaimer")
 
     tap(see(r"^Study by topic$", scroll=True))
     tap(see(r"^Start \d+ question", scroll=True))
@@ -110,45 +167,60 @@ try:
     tap(see(r"^Option A\.", scroll=True))
     tap(see(r"^Check answer$", scroll=True))
     see(r"^Explanation$", scroll=True)
-    shot("study-explanation")
     step("study: answer checked with explanation")
-
     adb("shell", "am", "force-stop", PKG)
     launch()
-    see(r"^Continue where you left off$")
     tap(see(r"^Resume$", scroll=True, after=r"^Practice \W question"))
     see(r"^Question 1 of")
     step("study session survives a force-stop")
     tap(see(r"^Back$"))
 
-    tap(see(r"^Mock and random exams$", scroll=True))
-    tap(see(r"^Start random exam$", scroll=True))
-    see(r"^All questions$", timeout=90)
-    tap(see(r"^Option A\.", scroll=True, timeout=90))
-    shot("exam")
-    step("timed exam starts")
+    start_exam()
+    see(r"^Time left")
+    right = wrong = 0
+    shown = set()
+    while wrong == 0 or (right + wrong < 8 and not {"right", "wrong", "worked"} <= shown):
+        assert right + wrong < 12, "option A was never wrong"
+        tap(see(r"^Option A\.", scroll=True, timeout=90))
+        tap(see(r"^Check answer$"))
+        verdict = see(r"^(Correct|Incorrect)\. ", scroll=True, timeout=90)["text"]
+        ok = verdict.startswith("Correct")
+        right, wrong = right + ok, wrong + (not ok)
+        kind = "right" if ok else "wrong"
+        if kind not in shown:
+            shot(f"exam-{kind}")
+        shown.add(kind)
+        see(r"^Explanation$", scroll=True)
+        if not ok and "worked" not in shown and any(match(n, r"^Given$|^Formula$|^Solution$") for n in nodes()):
+            shot("exam-wrong-worked-solution")
+            shown.add("worked")
+        tap(see(r"^Next$"))
+    step(f"exam: {right + wrong} answers marked at once with the explanation ({right} right, {wrong} wrong)")
+    done = rf"^{right + wrong} of \d+ answered"
+    see(done, scroll=True, timeout=90)
     adb("shell", "am", "force-stop", PKG)
     launch()
     tap(see(r"^Resume$", scroll=True, timeout=90, after=r"^Exam \W question"))
-    see(r"^1 of \d+ answered", timeout=90)
-    step("exam and its answer survive a force-stop")
+    line = see(done, scroll=True, timeout=90)["text"]
+    assert (not right or f"{right} correct" in line) and f"{wrong} wrong" in line, line
+    step("the running score survives a force-stop")
     tap(see(r"^All questions$", timeout=90))
-    tap(see(r"^Submit exam$", timeout=90))
-    see(r"^Submit your exam\?$", timeout=90)
-    tap(see(r"^Submit$", timeout=90))
-    see(r"practice pass mark", scroll=True)
+    see(r"^Question 1, (correct|wrong)", timeout=90)
+    shot("exam-question-list")
+    tap(see(r"^Close$", timeout=90))
+    submit_exam()
     shot("results")
     see(r"^By topic$", scroll=True)
     step("submitting shows results by topic")
 
-    out = adb("install", "-r", APK)
-    assert "Success" in out, out
+    adb("shell", "am", "force-stop", PKG)
     launch()
     tap(see(r"^History and progress$", scroll=True))
     see(r"pass mark", scroll=True)
-    assert not any("No exams finished yet" in n["text"] for n in nodes()), "history was lost"
+    assert not any(match(n, r"^Your first exam\.|No exams finished yet") for n in nodes()), "history was lost"
     shot("history")
-    step("installing over the app keeps the history")
+    still_offline()
+    step("both exams are in the history, and the network was off throughout")
     finish()
 except Exception as e:
     finish(f"{type(e).__name__}: {e}")

@@ -269,6 +269,288 @@
       "source_id": "SRC-RA1378",
       "source_locator": "Section 5(l)",
       "source_quote": "Each terminal shall extend to the outer air and be so installed as to minimize the possibilities of clogging and the return of foul air to the building."
+    },
+    {
+      "id": "MP-PRP-0011",
+      "subtopic": "workmanship",
+      "tags": [
+        "notching",
+        "structural members",
+        "installation"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "To fit a drain, a helper plans to cut deeply through a beam that carries the floor. Which basic principle of RA 1378 Section 5 speaks directly against this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Section 5(c): use the minimum quantity of water"
+        },
+        {
+          "key": "B",
+          "text": "Section 5(j): provide a water-seal trap"
+        },
+        {
+          "key": "C",
+          "text": "Section 5(u): preserve the strength of structural members"
+        },
+        {
+          "key": "D",
+          "text": "Section 5(g): use smooth, non-absorbent fixtures"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Section 5(u) requires plumbing to be installed \"with due regard to preservation of the strength of structural members\". Stop the cut, reroute the pipe, and ask the structural engineer before touching the beam.",
+      "distractor_notes": {
+        "A": "This principle is about water use.",
+        "B": "This principle is about sewer gas.",
+        "D": "This principle is about fixture material."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(u)",
+      "source_quote": "Plumbing shall be installed with due regard to preservation of the strength of structural members and prevention of damage to walls and other surfaces through fixture usage.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "classification": "practical_scenario"
+    },
+    {
+      "id": "MP-PRP-0012",
+      "subtopic": "drainage_protection",
+      "tags": [
+        "prohibited substances",
+        "explosive mixture",
+        "floor drain"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "A repair shop asks to pour waste gasoline into its floor drain. Under the basic principles of RA 1378 Section 5, what is the correct response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Allow it if the drain has a trap"
+        },
+        {
+          "key": "B",
+          "text": "Refuse: substances that produce explosive mixtures may not enter the building drainage system"
+        },
+        {
+          "key": "C",
+          "text": "Allow it if plenty of water is poured after it"
+        },
+        {
+          "key": "D",
+          "text": "Allow it at night, when few fixtures are in use"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Section 5(n) keeps out of the building drainage system any substance that will clog the pipes, \"produce explosive mixtures\", destroy the pipes or their joints, or interfere unduly with sewage disposal. Gasoline vapor can form an explosive mixture with air, so it must be collected and disposed of separately.",
+      "distractor_notes": {
+        "A": "A trap holds back gas from the sewer; it does not make the substance safe.",
+        "C": "Flushing with water still sends the substance into the system.",
+        "D": "The time of day changes nothing."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(n)",
+      "source_quote": "No substance will clog the pipes, produce explosive mixtures, destroy the pipes or their joints, or interfere unduly with the sewage-disposal process shall be allowed to enter the building drainage system.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 14"
+        }
+      ],
+      "classification": "practical_scenario"
+    },
+    {
+      "id": "MP-PRP-0013",
+      "subtopic": "sewage_disposal",
+      "tags": [
+        "treatment",
+        "waterway",
+        "pollution"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "An owner wants to pipe untreated, harmful waste water from a building straight into a nearby creek. What does RA 1378 Section 5(v) require first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "That the pipe be buried"
+        },
+        {
+          "key": "B",
+          "text": "That the creek be flowing at the time"
+        },
+        {
+          "key": "C",
+          "text": "That the neighbors be notified"
+        },
+        {
+          "key": "D",
+          "text": "That the waste be made harmless by an acceptable form of treatment"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "Section 5(v) forbids discharging harmful waste into the ground or any waterway \"unless it has first been rendered innocuous through subjection to some acceptable form of treatment\". Other environmental laws and permits also apply.",
+      "distractor_notes": {
+        "A": "Burying the pipe does not treat the waste.",
+        "B": "Dilution in the creek is not treatment.",
+        "C": "Notice does not replace treatment."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(v)",
+      "source_quote": "shall not be discharged into the ground or into any waterway unless it has first been rendered innocuous through subjection to some acceptable form of treatment.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "classification": "practical_scenario"
+    },
+    {
+      "id": "MP-PRP-0014",
+      "subtopic": "workmanship",
+      "tags": [
+        "fixture spacing",
+        "accessibility",
+        "layout"
+      ],
+      "difficulty": "basic",
+      "question_text": "A plan places a water closet so close to a wall that a person can hardly sit on it. Which basic principle of RA 1378 Section 5 does the layout fail?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Section 5(t): spacing that keeps fixtures reasonably accessible for their intended use"
+        },
+        {
+          "key": "B",
+          "text": "Section 5(d): prevention of explosion through overheating"
+        },
+        {
+          "key": "C",
+          "text": "Section 5(m): tests that disclose leaks"
+        },
+        {
+          "key": "D",
+          "text": "Section 5(q): sewage disposal where there is no sewer"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(t) requires fixtures to be installed \"with regard to spacing as to be reasonably accessible for their intended use\". The plumbing code gives the exact clearances.",
+      "distractor_notes": {
+        "B": "This principle is about water heaters.",
+        "C": "This principle is about testing.",
+        "D": "This principle is about sites without a sewer."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(t)",
+      "source_quote": "All plumbing fixtures shall be so installed with regard to spacing as to be reasonably accessible for their intended use.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "classification": "practical_scenario"
+    },
+    {
+      "id": "MP-PRP-0015",
+      "subtopic": "sewage_disposal",
+      "tags": [
+        "public sewer",
+        "connection",
+        "basic principles"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "A new apartment building with plumbing fixtures stands on a street that has a public sewer. The owner prefers a septic tank only. What does RA 1378 Section 5(e) require?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A septic tank is enough if it is large"
+        },
+        {
+          "key": "B",
+          "text": "The choice belongs to the tenants"
+        },
+        {
+          "key": "C",
+          "text": "The building shall have a connection with the sewer"
+        },
+        {
+          "key": "D",
+          "text": "No connection is needed for residential buildings"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Section 5(e) covers every building with plumbing fixtures for human habitation, occupancy or use on premises abutting a street, alley or easement \"in which there is a public sewer\": it \"shall have a connection with the sewer\".",
+      "distractor_notes": {
+        "A": "The size of the tank does not remove the duty to connect.",
+        "B": "The principle gives no such choice.",
+        "D": "The principle covers buildings for human habitation."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(e)",
+      "source_quote": "on premises abutting on a street, alley, or easement in which there is a public sewer shall have a connection with the sewer.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 5"
+        }
+      ],
+      "classification": "practical_scenario"
     }
   ]
 }

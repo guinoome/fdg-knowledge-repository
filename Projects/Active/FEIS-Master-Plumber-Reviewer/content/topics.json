@@ -15,7 +15,10 @@
         {"id": "pressure", "title": "Pressure"},
         {"id": "flow", "title": "Flow and continuity"},
         {"id": "percent_and_ratio", "title": "Percent and ratio"},
-        {"id": "engineering_economy", "title": "Engineering economy"}
+        {"id": "engineering_economy", "title": "Engineering economy"},
+        {"id": "geometry", "title": "Geometry"},
+        {"id": "trigonometry", "title": "Trigonometry"},
+        {"id": "physics", "title": "Physics"}
       ]
     },
     {
@@ -44,7 +47,11 @@
         {"id": "drainage_and_sewers", "title": "Drainage and sewers"},
         {"id": "water_supply_protection", "title": "Water supply protection"},
         {"id": "sewage_disposal", "title": "Sewage disposal"},
-        {"id": "inspection_and_testing", "title": "Inspection and testing"}
+        {"id": "inspection_and_testing", "title": "Inspection and testing"},
+        {"id": "water_distribution", "title": "Water supply and distribution"},
+        {"id": "water_heating", "title": "Water heating"},
+        {"id": "storm_drainage", "title": "Storm drainage"},
+        {"id": "installation", "title": "Installation and workmanship"}
       ]
     },
     {
@@ -61,7 +68,9 @@
         {"id": "drainage_protection", "title": "Drainage protection"},
         {"id": "sewage_disposal", "title": "Sewage disposal"},
         {"id": "water_supply_protection", "title": "Water supply protection"},
-        {"id": "troubleshooting", "title": "Troubleshooting"}
+        {"id": "troubleshooting", "title": "Troubleshooting"},
+        {"id": "estimates", "title": "Materials and estimates"},
+        {"id": "workmanship", "title": "Workmanship"}
       ]
     }
   ]

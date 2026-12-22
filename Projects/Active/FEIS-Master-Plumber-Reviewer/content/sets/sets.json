@@ -72,6 +72,36 @@
       "shuffle_options": true
     },
     {
+      "id": "SET-MOCK-C",
+      "title": "Mock exam C (20 items, 40 minutes)",
+      "description": "Weighted like IRR Rule V Sec. 16, with newer questions and more calculations. The time limit is a practice setting.",
+      "kind": "mock",
+      "selection": {"mode": "explicit", "question_ids": [
+        "MP-ARI-1002", "MP-ARI-1003",
+        "MP-CODE-0012", "MP-CODE-0016",
+        "MP-SDI-0011", "MP-SDI-0013", "MP-SDI-0015", "MP-SDI-0016", "MP-SDI-1001", "MP-SDI-1002", "MP-SDI-1004", "MP-SDI-1006",
+        "MP-PRP-0011", "MP-PRP-0012", "MP-PRP-0013", "MP-PRP-0015", "MP-PRP-1001", "MP-PRP-1002", "MP-PRP-1003", "MP-PRP-1004"
+      ]},
+      "time_limit_minutes": 40,
+      "shuffle_questions": true,
+      "shuffle_options": true
+    },
+    {
+      "id": "SET-MOCK-D",
+      "title": "Mock exam D (20 items, 40 minutes)",
+      "description": "Weighted like IRR Rule V Sec. 16, with newer questions and more calculations. The time limit is a practice setting.",
+      "kind": "mock",
+      "selection": {"mode": "explicit", "question_ids": [
+        "MP-ARI-1001", "MP-ARI-1004",
+        "MP-CODE-0013", "MP-CODE-0015",
+        "MP-SDI-0012", "MP-SDI-0014", "MP-SDI-0017", "MP-SDI-1003", "MP-SDI-1005", "MP-SDI-1007", "MP-SDI-1008", "MP-SDI-1009",
+        "MP-PRP-0014", "MP-PRP-1005", "MP-PRP-1006", "MP-PRP-1007", "MP-PRP-1008", "MP-PRP-1010", "MP-PRP-1011", "MP-PRP-1012"
+      ]},
+      "time_limit_minutes": 40,
+      "shuffle_questions": true,
+      "shuffle_options": true
+    },
+    {
       "id": "SET-MIXED-ALL",
       "title": "Mixed review: all released questions",
       "description": "Every released question, untimed, in mixed order.",

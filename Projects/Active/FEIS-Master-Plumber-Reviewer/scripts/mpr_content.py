@@ -115,6 +115,15 @@ def _num(inputs: dict, key: str) -> float:
     return float(value)
 
 
+def _compound(principal: float, rate_pct: float, n: float, years: float) -> float:
+    """Compound growth, one period at a time."""
+    if not 0 < n * years <= 1200:
+        raise ValueError("too many compounding periods")
+    for _ in range(round(n * years)):
+        principal += principal * rate_pct / 100.0 / n
+    return principal
+
+
 CHECK_FUNCTIONS = {
     "convert": lambda i: _num(i, "value") * _num(i, "factor"),
     "box_volume_L": lambda i: _num(i, "L_m") * _num(i, "W_m") * _num(i, "H_m") * 1000.0,
@@ -127,6 +136,33 @@ CHECK_FUNCTIONS = {
     "input_power_kW": lambda i: _num(i, "P_out_kW") / _num(i, "efficiency"),
     "fill_time_h": lambda i: _num(i, "V_L") / _num(i, "Q_Ls") / 3600.0,
     "slope_drop_mm": lambda i: _num(i, "run_m") * _num(i, "slope_pct") / 100.0 * 1000.0,
+    # Used by the generated questions (scripts/question_templates.py). Written separately from
+    # the templates on purpose, so that a slip in either one shows up as a mismatch.
+    "sphere_volume_m3": lambda i: math.pi * _num(i, "d_m") ** 3 / 6.0,
+    "cone_volume_m3": lambda i: math.pi * _num(i, "d_m") ** 2 * _num(i, "h_m") / 12.0,
+    "box_depth_m": lambda i: _num(i, "V_L") / (1000.0 * _num(i, "L_m") * _num(i, "W_m")),
+    "box_length_m": lambda i: _num(i, "V_m3") / _num(i, "W_m") / _num(i, "D_m"),
+    "simple_interest": lambda i: _num(i, "P") * _num(i, "rate_pct") * _num(i, "months") / 1200.0,
+    "compound_amount": lambda i: _compound(_num(i, "P"), _num(i, "rate_pct"), _num(i, "n"), _num(i, "years")),
+    "straight_line": lambda i: (_num(i, "cost") - _num(i, "salvage")) / _num(i, "life"),
+    "book_value": lambda i: _num(i, "salvage") + (_num(i, "cost") - _num(i, "salvage")) * (1.0 - _num(i, "years") / _num(i, "life")),
+    "offset_travel_mm": lambda i: _num(i, "set_mm") / math.cos(math.radians(90.0 - _num(i, "angle_deg"))),
+    "hypotenuse": lambda i: math.sqrt(_num(i, "a") ** 2 + _num(i, "b") ** 2),
+    "thermal_expansion_mm": lambda i: 1000.0 * _num(i, "L_m") * _num(i, "dT") * _num(i, "alpha"),
+    "pipe_velocity_ms": lambda i: _num(i, "Q_Ls") / 1000.0 / (math.pi * (_num(i, "d_m") / 2.0) ** 2),
+    "static_pressure_kPa": lambda i: (_num(i, "level_m") - _num(i, "outlet_m")) * _num(i, "rho") * _num(i, "g") / 1000.0,
+    "base_pressure_kPa": lambda i: _num(i, "need_kPa") + _num(i, "loss_kPa") + _num(i, "h_m") * _num(i, "rho") * _num(i, "g") / 1000.0,
+    "tank_demand_m3": lambda i: _num(i, "persons") * _num(i, "days") * _num(i, "lpcd") / 1000.0,
+    "invert_down_m": lambda i: _num(i, "up_m") - _num(i, "run_m") * _num(i, "slope_pct") / 100.0,
+    "roof_runoff_Ls": lambda i: _num(i, "area_m2") * (_num(i, "rain_mm_h") / 1000.0) / 3600.0 * 1000.0,
+    "heat_MJ": lambda i: _num(i, "m_kg") * _num(i, "c") * _num(i, "dT") / 1.0e6,
+    "heat_time_h": lambda i: _num(i, "m_kg") * _num(i, "c") * _num(i, "dT") / (3.6e6 * _num(i, "P_kW")),
+    "pump_power_kW": lambda i: _num(i, "Q_Ls") / 1000.0 * _num(i, "H_m") * _num(i, "rho") * _num(i, "g") / 1000.0 / _num(i, "eff"),
+    "fill_time_two_h": lambda i: 1.0 / (3600.0 * _num(i, "Q1_Ls") / _num(i, "V_L") + 3600.0 * _num(i, "Q2_Ls") / _num(i, "V_L")),
+    "leak_volume_m3": lambda i: _num(i, "rate_L_min") * 1.44 * _num(i, "days"),
+    "pipe_lengths": lambda i: -((-round(_num(i, "total_m") * (100.0 + _num(i, "waste_pct")), 6)) // (100.0 * _num(i, "stock_m"))),
+    "job_estimate": lambda i: _num(i, "materials") * (100.0 + _num(i, "labor_pct")) * (100.0 + _num(i, "contingency_pct")) / 1.0e4,
+    "slope_pct": lambda i: _num(i, "fall_mm") / (10.0 * _num(i, "run_m")),
 }
 
 NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")

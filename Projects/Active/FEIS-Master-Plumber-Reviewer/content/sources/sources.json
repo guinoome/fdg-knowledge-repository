@@ -46,7 +46,7 @@
       "accessed_at": "2026-12-22",
       "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
       "verification_status": "verified_secondary",
-      "verification_note": "Sec. 14.1 Eq. 14.4 (pressure at depth), Sec. 14.2 Table 14.3 (1 psi = 6.895 x 10^3 Pa), Sec. 14.5 Eq. 14.13 and 14.14 (flow rate, continuity) read on 2026-12-22."
+      "verification_note": "Sec. 14.1 Eq. 14.4 (pressure at depth) and Table 14.2 (density of water), Sec. 14.2 Table 14.3 (1 psi = 6.895 x 10^3 Pa), Sec. 14.5 Eq. 14.13 and 14.14 (flow rate, continuity) read on 2026-12-22."
     },
     {
       "id": "SRC-OSX-CP2E",
@@ -58,7 +58,7 @@
       "accessed_at": "2026-12-22",
       "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
       "verification_status": "verified_secondary",
-      "verification_note": "Sec. 12.3 'Power in Fluid Flow' Eq. 12.39 and 12.40 (power = PQ) and Sec. 7.6 Eq. 7.68 (efficiency) read on 2026-12-22."
+      "verification_note": "Sec. 12.3 'Power in Fluid Flow' Eq. 12.39 and 12.40 (power = PQ), Sec. 7.6 Eq. 7.68 (efficiency), Sec. 13.2 Eq. 13.7 and Table 13.2 (thermal expansion), Sec. 14.2 Eq. 14.2 and Table 14.1 (heat, specific heat of water) read on 2026-12-22."
     },
     {
       "id": "SRC-OSX-PREALG2E",
@@ -70,7 +70,55 @@
       "accessed_at": "2026-12-22",
       "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
       "verification_status": "verified_secondary",
-      "verification_note": "Sec. 6.1 (percent as a ratio with denominator 100) and Sec. 9.6 (V = LWH, V = pi r^2 h) read on 2026-12-22."
+      "verification_note": "Sec. 6.1 (percent as a ratio with denominator 100), Sec. 6.2 (percent increase), Sec. 9.3 (Pythagorean theorem) and Sec. 9.6 (V = LWH, V = pi r^2 h, sphere, cone) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-PRB-SYLLABI-1995",
+      "source_type": "regulation",
+      "title": "Board of Master Plumbers Resolution No. 1, Series of 1995: Promulgation of Syllabi of Subjects in the Master Plumbing Licensure Examination",
+      "issuer": "Board of Master Plumbers / Professional Regulation Commission",
+      "edition": "Dated January 30, 1995 (copy hosted by the Professional Regulation Commission)",
+      "url": "https://www.prc.gov.ph/sites/default/files/Board%20of%20Master%20Plumber%20-%20Syllabi_0.pdf",
+      "accessed_at": "2026-12-22",
+      "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval needed to exploit it for profit.",
+      "verification_status": "verified_primary",
+      "verification_note": "All seven pages read as text on 2026-12-22. Used to choose topics. Whether a later resolution has replaced this syllabus is not confirmed."
+    },
+    {
+      "id": "SRC-OSX-CONTMATH",
+      "source_type": "textbook",
+      "title": "Contemporary Mathematics (OpenStax)",
+      "issuer": "OpenStax, Rice University",
+      "edition": "Web edition, published March 22, 2023",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/6-3-simple-interest",
+      "accessed_at": "2026-12-22",
+      "copyright": "OpenStax open licence. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 6.3 (I = P x r x t) and Sec. 6.4 (A = P(1 + r/n)^(nt)) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-OSX-FINACC",
+      "source_type": "textbook",
+      "title": "Principles of Accounting, Volume 1: Financial Accounting (OpenStax)",
+      "issuer": "OpenStax, Rice University",
+      "edition": "Web edition, published April 11, 2019",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/11-3-explain-and-apply-depreciation-methods-to-allocate-capitalized-costs",
+      "accessed_at": "2026-12-22",
+      "copyright": "OpenStax open licence. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 11.3 Table 11.2 (straight-line depreciation) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-OSX-AT2E",
+      "source_type": "textbook",
+      "title": "Algebra and Trigonometry 2e (OpenStax)",
+      "issuer": "OpenStax, Rice University",
+      "edition": "2e web edition, published December 21, 2021",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry",
+      "accessed_at": "2026-12-22",
+      "copyright": "OpenStax open licence. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 7.2 (sine as opposite / hypotenuse) read on 2026-12-22."
     },
     {
       "id": "SRC-RNPCP",

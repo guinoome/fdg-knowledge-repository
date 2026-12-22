@@ -251,6 +251,324 @@
       "source_locator": "Section 5 (introductory paragraph)",
       "source_quote": "structures or constructions valued at five thousand pesos or less",
       "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14 (introductory paragraph)"}]
+    },
+    {
+      "id": "MP-CODE-0012",
+      "subtopic": "law_and_regulation",
+      "tags": [
+        "RA 1378",
+        "scope of practice"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "Which of these activities is expressly part of the practice of plumbing under Section 2(a) of RA 1378?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Design of the reinforced concrete frame of a building"
+        },
+        {
+          "key": "B",
+          "text": "Wiring of the lighting circuits in a pump room"
+        },
+        {
+          "key": "C",
+          "text": "Inspection and acceptance of materials used in plumbing work"
+        },
+        {
+          "key": "D",
+          "text": "Survey of the boundaries of a building lot"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Section 2(a) covers consultations, design, plans, specifications, estimates, erection, installation and supervision of plumbing work, \"including the inspection and acceptance of materials used therein\".",
+      "distractor_notes": {
+        "A": "Structural design is not listed in Section 2(a).",
+        "B": "Electrical wiring is not listed in Section 2(a).",
+        "D": "Land surveying is not listed in Section 2(a)."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 2(a)",
+      "source_quote": "erection, installation and supervision of plumbing work including the inspection and acceptance of materials used therein",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
+    },
+    {
+      "id": "MP-CODE-0013",
+      "subtopic": "board_and_registration",
+      "tags": [
+        "RA 1378",
+        "Board powers",
+        "certificate of registration"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under Section 4 of RA 1378, which body issues, suspends or revokes certificates of registration of master plumbers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Board of Examiners for Master Plumbers"
+        },
+        {
+          "key": "B",
+          "text": "The mayor of the city where the plumber works"
+        },
+        {
+          "key": "C",
+          "text": "The national association of master plumbers"
+        },
+        {
+          "key": "D",
+          "text": "The Court of First Instance"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Section 4 gives this power to the Board: it shall \"issue, suspend or revoke certificates of registration of master plumbers\".",
+      "distractor_notes": {
+        "B": "City mayors receive copies of the roster (Section 11); they do not issue certificates.",
+        "C": "The association is consulted on appointments and rules (Sections 3 and 5).",
+        "D": "The court only helps the Board enforce a subpoena (Section 4)."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 4",
+      "source_quote": "The Board shall administer the provisions of this Act; issue, suspend or revoke certificates of registration of master plumbers; and administer oaths in connection with such certificates of registration.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
+    },
+    {
+      "id": "MP-CODE-0014",
+      "subtopic": "board_and_registration",
+      "tags": [
+        "RA 1378",
+        "Board members",
+        "qualifications"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under Section 6 of RA 1378, what is the minimum age of a member of the Board at the time of appointment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Twenty-one years"
+        },
+        {
+          "key": "B",
+          "text": "Twenty-five years"
+        },
+        {
+          "key": "C",
+          "text": "Thirty-five years"
+        },
+        {
+          "key": "D",
+          "text": "Thirty years"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "Section 6(b) requires a Board member to be \"at least thirty years of age and of good moral character\". The member must also be a citizen and resident of the Philippines and have at least five years of active work in the trade.",
+      "distractor_notes": {
+        "A": "Twenty-one is the minimum age of an examinee (Section 12(a)).",
+        "B": "This age does not appear in Section 6.",
+        "C": "This age does not appear in Section 6."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 6(b)",
+      "source_quote": "Be at least thirty years of age and of good moral character",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
+    },
+    {
+      "id": "MP-CODE-0015",
+      "subtopic": "examination_rules",
+      "tags": [
+        "RA 1378",
+        "experience",
+        "applicant"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under Section 12(e) of RA 1378, how much actual plumbing experience must an applicant for the examination have, and under whose supervision?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two years, under any licensed engineer"
+        },
+        {
+          "key": "B",
+          "text": "Five years, under a registered master plumber"
+        },
+        {
+          "key": "C",
+          "text": "Three years, under a building official"
+        },
+        {
+          "key": "D",
+          "text": "Ten years, under a contractor"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Section 12(e) asks for \"at least five years of experience in actual plumbing work under the supervision of a registered master plumber\". The 2024 IRR (Section 15) allows graduates of certain courses to apply without this experience.",
+      "distractor_notes": {
+        "A": "Both the time and the supervisor are wrong.",
+        "C": "Both the time and the supervisor are wrong.",
+        "D": "Both the time and the supervisor are wrong."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 12(e)",
+      "source_quote": "Has at least five years of experience in actual plumbing work under the supervision of a registered master plumber.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
+    },
+    {
+      "id": "MP-CODE-0016",
+      "subtopic": "penalties",
+      "tags": [
+        "RA 1378",
+        "suspension",
+        "revocation",
+        "due process"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "Under Section 19 of RA 1378, what must happen before the Board suspends or revokes a certificate of registration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Payment of a fine by the plumber"
+        },
+        {
+          "key": "B",
+          "text": "A criminal conviction in every case"
+        },
+        {
+          "key": "C",
+          "text": "Due notice and hearing"
+        },
+        {
+          "key": "D",
+          "text": "A request from the client"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Section 19 lets the Board suspend or revoke a certificate only \"after due notice and hearing\". The Board may later reinstate the plumber upon application and satisfactory showing.",
+      "distractor_notes": {
+        "A": "A fine is a penalty set by a court under Section 20.",
+        "B": "The causes in Section 18 also include immoral or dishonorable conduct and unsound mind, so a conviction is not always needed.",
+        "D": "Section 19 does not depend on a client's request."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 19",
+      "source_quote": "the board shall have the power, after due notice and hearing, to suspend or revoke the certificate of registration for any of the causes mentioned in the preceding section.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
+    },
+    {
+      "id": "MP-CODE-0017",
+      "subtopic": "examination_rules",
+      "tags": [
+        "RA 1378",
+        "foreign applicants",
+        "reciprocity"
+      ],
+      "difficulty": "advanced",
+      "question_text": "Under Section 21 of RA 1378, when may a person who is not a Filipino citizen be allowed to take the examination?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the person proves that their country gives Filipino citizens the same right"
+        },
+        {
+          "key": "B",
+          "text": "When the person has lived in the Philippines for one year"
+        },
+        {
+          "key": "C",
+          "text": "When a Philippine company employs the person"
+        },
+        {
+          "key": "D",
+          "text": "Never, under any condition"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Section 21 applies reciprocity. The applicant must prove that their country \"either admits citizens of the Philippines to engage in the same trade without restriction\" or lets them practice after an examination on terms of strict and absolute equality.",
+      "distractor_notes": {
+        "B": "Section 21 does not mention length of residence.",
+        "C": "Section 21 does not mention employment.",
+        "D": "Section 21 allows it where reciprocity is proved."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 21",
+      "source_quote": "either admits citizens of the Philippines to engage in the same trade without restriction or allows them to practice it after an examination on terms of strict and absolute equality with citizens, subjects, or nationals of the country concerned",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
     }
   ]
 }

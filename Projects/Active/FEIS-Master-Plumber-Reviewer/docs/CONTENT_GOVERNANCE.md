@@ -33,6 +33,8 @@ An AI can never set `approved`. **[enforced]** A reviewer is recorded by name an
 
 Every calculation question carries a `check` block. `recalc_checks.py` recomputes it: the keyed answer must be within 0.6% of the computed value, and every distractor must differ from it by more than 2%. **[enforced in CI]**
 
+**Generated calculations** (ids from 1001 in each subject, `content/questions/generated.json`) come from the templates in `scripts/question_templates.py`. A template carries the original wording, the formula with its source, the worked steps and the usual mistakes. `generate_questions.py` draws the numbers. The answer is computed by the template and again by a separately written function; a mismatch stops everything. They are `ai_checked`, never more: the template was matched to its source, and no person has reviewed the numbers. A change to a template needs the same care as a change to a question, because it affects every later question of that type.
+
 ## 5. Channels and publishing
 
 - **Preview** holds `ai_checked` questions and better. The app shows a preview notice wherever such content appears.
@@ -40,6 +42,7 @@ Every calculation question carries a `check` block. `recalc_checks.py` recompute
 - A pack is built by `build_pack.py`, which writes `content/dist/<channel>/pack-vN.json` and a manifest with size and SHA-256. The app refuses a pack whose bytes do not match the manifest, whose channel differs from the one requested, or which fails validation. Content already on the phone is left untouched in that case.
 - Changing a pack requires bumping `pack_version`. A phone never installs an older or equal version.
 - Packs reach phones only from `main`. Merging to `main` is the founder's decision.
+- **Weekly job.** Once on `main`, `.github/workflows/feis-mpr-weekly.yml` adds ten generated questions every Monday, runs every check and the app's tests, and publishes the next preview pack on `main` without a person in between. To stop it, disable the workflow under **Actions** on GitHub. It cannot touch the release channel, because generated questions are never `approved`.
 
 ## 6. Corrections
 
@@ -50,4 +53,4 @@ Every calculation question carries a `check` block. `recalc_checks.py` recompute
 
 ## 7. Legal line
 
-No fabricated code provisions or board questions. No reproduction of copyrighted review-centre material without a licence. No claim of PRC or Board endorsement. Any paid or public release first goes through FLIS-0602 (consumer, privacy and IP) with real evidence.
+No fabricated code provisions or board questions. No past board examination questions, for the reasons in [ADR-004](../decisions/ADR-004-instant-checking-and-a-growing-bank.md). No reproduction of copyrighted review-centre material without a licence. No claim of PRC or Board endorsement. Any paid or public release first goes through FLIS-0602 (consumer, privacy and IP) with real evidence.

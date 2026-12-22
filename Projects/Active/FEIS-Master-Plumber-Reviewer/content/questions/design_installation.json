@@ -226,6 +226,411 @@
       "source_locator": "Section 5(m)",
       "source_quote": "m. The plumbing system shall be subject to such tests as will effectively disclose all leaks and defects in the work.",
       "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 13"}]
+    },
+    {
+      "id": "MP-SDI-0011",
+      "subtopic": "water_distribution",
+      "tags": [
+        "water supply",
+        "pressure",
+        "basic principles"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under RA 1378 Section 5(b), plumbing fixtures must be supplied with water in sufficient volume and at pressures adequate to let them:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fill within one minute at any hour"
+        },
+        {
+          "key": "B",
+          "text": "Function satisfactorily and without undue noise under normal use"
+        },
+        {
+          "key": "C",
+          "text": "Operate without any pressure loss in the pipes"
+        },
+        {
+          "key": "D",
+          "text": "Work even when the supply is shut off"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Section 5(b) sets two tests: enough volume, and enough pressure \"to enable them to function satisfactorily and without undue noise under all normal conditions of use\". It gives no fixed number; design values come from the plumbing code.",
+      "distractor_notes": {
+        "A": "The principle sets no filling time.",
+        "C": "Some pressure loss always occurs when water flows.",
+        "D": "The principle covers normal conditions of use."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(b)",
+      "source_quote": "at pressures adequate to enable them to function satisfactorily and without undue noise under all normal conditions of use.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 2"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0012",
+      "subtopic": "water_distribution",
+      "tags": [
+        "water conservation",
+        "basic principles"
+      ],
+      "difficulty": "basic",
+      "question_text": "Section 14 item 3 of the 2024 IRR (RA 1378 Section 5(c)) says plumbing shall be designed and adjusted to use:",
+      "options": [
+        {
+          "key": "A",
+          "text": "The largest pipe size that fits the wall"
+        },
+        {
+          "key": "B",
+          "text": "Only water from a public main"
+        },
+        {
+          "key": "C",
+          "text": "The same quantity of water at every fixture"
+        },
+        {
+          "key": "D",
+          "text": "The minimum quantity of water consistent with proper performance and cleaning"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "The principle asks for water saving, but not at the cost of sanitation: \"the minimum quantity of water consistent with proper performance and cleaning\".",
+      "distractor_notes": {
+        "A": "Pipe size is not the subject of this principle.",
+        "B": "The source of water is not the subject of this principle.",
+        "C": "Fixtures need different amounts of water."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule IV, Section 14, item 3",
+      "source_quote": "Plumbing shall be designed and adjusted to use the minimum quantity of water consistent with proper performance and cleaning.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-RA1378",
+          "locator": "Section 5(c)"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0013",
+      "subtopic": "drainage_and_sewers",
+      "tags": [
+        "cleanouts",
+        "clogging",
+        "basic principles"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under RA 1378 Section 5(h), what must a drainage system have so that the pipes may be readily cleaned?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adequate cleanouts"
+        },
+        {
+          "key": "B",
+          "text": "A water meter"
+        },
+        {
+          "key": "C",
+          "text": "A pressure tank"
+        },
+        {
+          "key": "D",
+          "text": "A check valve on every fixture"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(h) requires the system to guard against fouling, deposit of solids and clogging, \"with adequate cleanouts so arranged that the pipes may be readily cleaned\".",
+      "distractor_notes": {
+        "B": "A meter measures supply water; it does not give access to a drain.",
+        "C": "A pressure tank belongs to the water supply.",
+        "D": "Section 5(h) does not ask for check valves, and they do not give access for cleaning."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(h)",
+      "source_quote": "with adequate cleanouts so arranged that the pipes may be readily cleaned.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 8"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0014",
+      "subtopic": "installation",
+      "tags": [
+        "materials",
+        "workmanship",
+        "basic principles"
+      ],
+      "difficulty": "basic",
+      "question_text": "Which statement matches RA 1378 Section 5(i) on the piping of the plumbing system?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Piping shall always be of cast iron"
+        },
+        {
+          "key": "B",
+          "text": "Piping shall be replaced every ten years"
+        },
+        {
+          "key": "C",
+          "text": "Piping shall be of durable materials and free from defective workmanship"
+        },
+        {
+          "key": "D",
+          "text": "Piping shall be hidden from view"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Section 5(i) requires piping \"of durable materials, free from defective workmanship\" that gives satisfactory service for its reasonable expected life. It names no single material.",
+      "distractor_notes": {
+        "A": "Section 5(i) names no material.",
+        "B": "Section 5(i) sets no replacement period.",
+        "D": "Section 5(i) does not deal with appearance."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(i)",
+      "source_quote": "The piping of the plumbing system shall be of durable materials, free from defective workmanship",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 9"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0015",
+      "subtopic": "traps_and_vents",
+      "tags": [
+        "venting",
+        "trap seal",
+        "siphonage"
+      ],
+      "difficulty": "intermediate",
+      "question_text": "Under RA 1378 Section 5(k), why must the drainage system provide an adequate circulation of air in the pipes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To cool the waste water before it reaches the sewer"
+        },
+        {
+          "key": "B",
+          "text": "To avoid siphonage, aspiration or forcing of trap seals in ordinary use"
+        },
+        {
+          "key": "C",
+          "text": "To dry the pipes between uses"
+        },
+        {
+          "key": "D",
+          "text": "To raise the pressure at the fixtures"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Air movement keeps the pressure in the drains close to that of the room, so trap seals stay in place. Section 5(k) asks for circulation of air \"with no danger of siphonage, aspiration, or forcing of trap seals\".",
+      "distractor_notes": {
+        "A": "Cooling is not the purpose given in Section 5(k).",
+        "C": "Drying is not the purpose given in Section 5(k).",
+        "D": "Fixture pressure depends on the water supply, not on the drains."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(k)",
+      "source_quote": "The drainage system shall be designed to provide an adequate circulation of air in pipes with no danger of siphonage, aspiration, or forcing of trap seals under condition of ordinary use.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-IRR-2024",
+          "locator": "Rule IV, Section 14, item 11"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0016",
+      "subtopic": "fixtures",
+      "tags": [
+        "water closet",
+        "ventilation",
+        "lighting"
+      ],
+      "difficulty": "basic",
+      "question_text": "Under Section 14 item 16 of the 2024 IRR (RA 1378 Section 5(p)), a water closet or urinal may not be located in a room that is not:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tiled up to the ceiling"
+        },
+        {
+          "key": "B",
+          "text": "Next to a bedroom"
+        },
+        {
+          "key": "C",
+          "text": "On the ground floor"
+        },
+        {
+          "key": "D",
+          "text": "Properly lighted and ventilated"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "The principle states: \"No water closet nor urinal shall be located in a room or compartment which is not properly lighted and ventilated.\"",
+      "distractor_notes": {
+        "A": "Wall finish is not the subject of this principle.",
+        "B": "The principle does not deal with the position of bedrooms.",
+        "C": "The principle does not limit the floor level."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule IV, Section 14, item 16",
+      "source_quote": "No water closet nor urinal shall be located in a room or compartment which is not properly lighted and ventilated.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ],
+      "secondary_refs": [
+        {
+          "source_id": "SRC-RA1378",
+          "locator": "Section 5(p)"
+        }
+      ]
+    },
+    {
+      "id": "MP-SDI-0017",
+      "subtopic": "installation",
+      "tags": [
+        "maintenance",
+        "basic principles"
+      ],
+      "difficulty": "basic",
+      "question_text": "RA 1378 Section 5(s) requires that a plumbing system, once in use, be:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maintained in a sanitary and serviceable condition"
+        },
+        {
+          "key": "B",
+          "text": "Repainted every year"
+        },
+        {
+          "key": "C",
+          "text": "Inspected daily by the Board"
+        },
+        {
+          "key": "D",
+          "text": "Shut down at night"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(s) makes upkeep a duty of its own: the \"system shall be maintained in a sanitary and serviceable condition\".",
+      "distractor_notes": {
+        "B": "Section 5(s) does not mention painting.",
+        "C": "Section 5(s) sets no inspection by the Board.",
+        "D": "Section 5(s) does not ask for a shutdown."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(s)",
+      "source_quote": "Plumbing system shall be maintained in a sanitary and serviceable condition.",
+      "review_trail": [
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "drafted",
+          "note": "Written from the primary text; no third-party question reproduced."
+        },
+        {
+          "date": "2026-12-22",
+          "actor": "Claude Opus 5.6 (AI assistant, not a licensed professional)",
+          "action": "source_matched",
+          "note": "Answer and quote matched against the cited section of the PRC-hosted copy."
+        }
+      ]
     }
   ]
 }

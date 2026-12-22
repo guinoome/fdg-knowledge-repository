@@ -9,14 +9,14 @@ An offline Android study and exam-practice app for the Philippine Master Plumber
 | Area | State |
 |---|---|
 | App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
-| Question bank | 41 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet. |
+| Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
 | Release channel | Empty until a qualified reviewer approves questions. |
 | Distribution | Personal project, no app store. Signed APKs are published on this repository's Releases page under tags `mpr-v*` ([how](docs/RELEASING.md), [why](decisions/ADR-003-sideloaded-releases-from-github.md)). |
 
 ## What a learner can do
 
 - **Study by topic.** Pick a topic and a filter (all, unanswered, missed, bookmarked, needs review, random). Answer, then *Check answer* shows right or wrong at once, followed by the explanation, given data, assumptions, formula, worked steps, why each wrong option is wrong, and the source with its exact locator. Bookmark, report a problem, retry, skip.
-- **Take a timed exam.** A random exam weighted by the official topic shares, a fixed mock set, or a topic exam. The countdown survives closing the app and restarting the phone. Answers stay hidden until submission, and the exam submits itself when time runs out. Questions can be flagged and reached from a navigator.
+- **Take a timed exam.** A random exam weighted by the official topic shares, a fixed mock set, or a topic exam. The countdown survives closing the app and restarting the phone. *Check answer* marks each answer right or wrong at once, with the explanation and calculations, and a running count shows progress. The exam submits itself when time runs out. Questions can be flagged and reached from a navigator.
 - **Review.** Results show the score against the practice pass mark, a per-topic breakdown, and a full review filtered by wrong, unanswered or flagged. One tap practises the missed questions.
 - **Track progress.** History of exams, a score trend, accuracy by topic, weak topics, and a needs-review count.
 - **Stay current.** Once a day, when online, the app checks this repository for a newer question pack, verifies its checksum, validates it and installs it in one step. History, bookmarks and notes are kept. A pack file can also be imported by hand. The same check looks for a newer app version and, if there is one, offers its download page.
@@ -36,7 +36,7 @@ content/
   release.json            Pack version, disclaimer and notices
   dist/<channel>/         Published packs the app downloads (manifest.json + pack-vN.json)
 schemas/                  JSON Schemas for questions and sets
-scripts/                  validate_content, recalc_checks, build_pack, import_content, ci_summary
+scripts/                  validate_content, recalc_checks, build_pack, import_content, generate_questions, ci_summary
 decisions/                Architecture decision records
 docs/                     Requirements, architecture, governance, design, discovery and test reports
 ```
@@ -49,6 +49,7 @@ python scripts/recalc_checks.py                        # recomputes every numeri
 python -m unittest discover -s scripts/tests           # content tool tests
 python scripts/import_content.py staging.json          # dry run: what an import would change
 python scripts/import_content.py staging.json --apply  # add new questions
+python scripts/generate_questions.py --count 10        # dry run: new numbers for the calculation templates
 python scripts/build_pack.py --channel preview --bundle  # publish the preview pack and bundle it
 ```
 

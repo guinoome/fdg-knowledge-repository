@@ -16,7 +16,7 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | F4 | Topic practice filters: all, unanswered, missed, bookmarked, needs review, random | The filter changes the question pool; the count is shown before start | Built: `StudyRepository.applyFilter`, `practiceRecordsFirstCheckRetryAndProgress` |
 | F5 | Exam simulation: random, mock set or topic exam, with configurable count and time | Random exams follow the official topic weights | Built: `ExamEngineTest.randomPickIsDeterministicDistinctAndWeighted`, `allocation*` |
 | F6 | Countdown that survives closing the app, clock changes and reboots | Remaining time comes from stored anchors | Built: `timerIgnoresWallClockChangesWithinTheSameBoot`, `timerFallsBackToWallClockAfterReboot`, `changingThePhoneClockDoesNotEndOrExtendTheExam`, `recordedTimeUsedSurvivesARebootWithTheClockSetBack`, `rebootWithTheClockSetBackDoesNotGiveTimeBack` |
-| F7 | Answers locked until the end; flags; navigator | No feedback during an exam; flagged state persists | Built: `resumeKeepsPositionOrderAndAnswers`; `AppFlowTest` navigator and submit |
+| F7 | Every exam answer can be checked at once; flags; navigator (changed 2026-12-22, [ADR-004](../decisions/ADR-004-instant-checking-and-a-growing-bank.md)) | *Check answer* marks it right or wrong, shows the explanation and calculations, and locks it; the header counts correct, wrong and unchecked; flagged state persists | Built: `RepositoryTest` (marked at once, locked and counted once; checking after time runs out; checking while submitting), `resumeKeepsPositionOrderAndAnswers`; `AppFlowTest` |
 | F8 | Manual submit and auto-submit at zero, exactly once | Concurrent finishes produce one result | Built: `finishHappensExactlyOnce`, `timeoutSubmitsAutomaticallyAndLocksAnswers`, `expiredExamIsClosedOnNextStartEvenAfterReboot` |
 | F9 | Results: score, pass/fail against a labelled practice pass mark, topic breakdown, full review | Review uses the key and the question text frozen at the start | Built: `contentUpgradeKeepsHistoryAndFrozenKeys` (key and snapshot); `AppFlowTest` results |
 | F10 | History, trend, weak topics, needs review | Exams listed; weak topics shown when at least 3 answers fall below the pass mark | Built (manual check pending); `unansweredExamQuestionsLandInNeedsReview` |
@@ -37,8 +37,8 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | C1 | Every question has full metadata and source fields | Built: enforced by both validators |
 | C2 | No fabricated code provisions or past board questions | Built: the RNPCP is not obtained, so no code-provision questions are packed; forbidden phrases are rejected |
 | C3 | No copyrighted review-centre material | Built: owner materials are `locator_only` and never committed |
-| C4 | Topic sets, mixed set, at least 2 mock sets, random sets from eligible questions | Built: 4 topic sets, 1 mixed set, 2 mocks of 20, random exams |
-| C5 | Questions approved by a qualified reviewer | **Open.** All 41 are `ai_checked`. Needs a licensed Master Plumber |
+| C4 | Topic sets, mixed set, at least 2 mock sets, random sets from eligible questions | Built: 4 topic sets, 1 mixed set, 4 mocks of 20, random exams |
+| C5 | Questions approved by a qualified reviewer | **Open.** All 123 are `ai_checked`. Needs a licensed Master Plumber |
 | C6 | Plumbing Code (RNPCP) coverage | **Open.** Blocked on identifying and obtaining the authoritative edition |
 
 ## Non-functional requirements

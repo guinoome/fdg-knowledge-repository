@@ -6,16 +6,16 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 
 ## 1. Install
 
-1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.1.0**.
-2. Under **Assets**, tap `feis-mpr-0.1.0-vc1.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
+1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.1.1**.
+2. Under **Assets**, tap `feis-mpr-0.1.1-vc2.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
 3. Open the download. Android asks whether to let Chrome install apps: tap **Settings**, switch on **Allow from this source**, then go back.
 4. Tap **Install**. Google Play Protect may say it doesn't recognise the developer. Choose **More details → Install anyway** (or **Scan app**, then install).
-5. ✅ You should see an app called **Master Plumber Reviewer**. It shows the version on its About screen: 0.1.0.
+5. ✅ You should see an app called **Master Plumber Reviewer**. It shows the version on its About screen: 0.1.1. If you already had 0.1.0, it installs over it and your history is still there.
 
 ## 2. First start
 
 1. Open the app with the phone **online**.
-2. ✅ The home screen shows "41 practice questions · pack v1 (preview)". Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
+2. ✅ The home screen shows "123 practice questions · pack v2 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
 3. Scroll down. ✅ It says the app is not affiliated with the Professional Regulation Commission.
 4. ✅ The home screen lists Study by topic, Mock and random exams, and History and progress. You can reach Settings and About from there.
 
@@ -37,8 +37,8 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 ## 5. Timed exam
 
 1. Go back to the home screen and tap **Mock and random exams**. Set **Questions** to 20 and **Minutes** to 30, then tap **Start random exam**.
-2. ✅ A countdown shows near the top. Answers are **not** marked right or wrong.
-3. Answer about five questions. Tap **Flag for review** on one of them. Open the question list (the **All questions** button). ✅ Answered questions show ●, and the flagged one shows F.
+2. ✅ A countdown shows near the top. Pick an option and tap **Check answer**. ✅ Your answer turns green or red at once, the right answer is shown, and the explanation follows, with the given data, formula and steps for calculations. A checked answer can no longer be changed. The timer keeps running while you read.
+3. Answer about five questions, and leave one of them chosen but not checked. Tap **Flag for review** on another. ✅ The line at the top counts correct, wrong and not checked. Open the question list (the **All questions** button). ✅ Checked questions show a check mark or a cross, the unchecked one shows ●, and the flagged one shows F.
 4. Note the time left. Press **Home**, wait 2 minutes, then reopen the app. ✅ The time left is about 2 minutes less: the clock kept running.
 5. Swipe the app away, then open it again and **Resume** the exam. ✅ You return to the same place with the same answers, and the time is still correct.
 6. Change the phone's clock: **Settings → System → Date & time**. Switch off automatic time and set the time one hour **later**. Go back to the app. ✅ The exam is **not** over. The time left has dropped only by the minute or so you spent in Settings, not by an hour. Switch automatic time back on.
@@ -75,9 +75,10 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 
 ## 10. Updates
 
-1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.1.0 (build 1)".
+1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.1.1 (build 2)".
 2. Tap **Check for updates now**. ✅ The app says it is the newest version. Before the branch is merged into `main`, it also says no question pack has been published yet. After the merge, it reports that the questions are up to date.
-3. When I publish 0.1.1, the home screen shows "App version 0.1.1 is available". Tap **Update in Settings → Open the download page**, download and install it. ✅ It installs **over** 0.1.0, without uninstalling, and your history and bookmarks are still there.
+3. New **questions** need nothing from you. After the merge, open the app once a day or so while online. ✅ The pack number on the home screen goes up by itself, usually on Mondays.
+4. A new **app version** needs one tap from you, because Android does not let an app outside a store replace itself. When there is one, the home screen says so. Tap **Update in Settings → Open the download page**, then download and install it. ✅ It installs **over** the old one, and your history and bookmarks are still there.
 
 ## Result
 

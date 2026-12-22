@@ -4,6 +4,23 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 
 ## [Unreleased]
 
+## App 0.1.1, pack 2 (preview) — 2026-12-22
+
+### Added
+- Every exam now works like Study: *Check answer* marks the answer right or wrong at once and shows the explanation, given data, formula and worked solution. A checked answer is final. The timer keeps running.
+- A running count of correct, wrong and unchecked answers, a progress bar, and check marks and crosses in the question list. Bookmark and report a problem from inside an exam.
+- Pack 2: 123 questions (Plumbing Arithmetic 42, Plumbing Code 17, Sanitation, Design and Installation 33, Practical Problems 31). 18 new law and practice questions from RA 1378 and its 2024 rules, and 64 calculations from 32 new problem types matched to the 1995 syllabus. Two new mock exams, C and D.
+- A weekly job that adds ten freshly numbered calculations, checks everything and publishes the new pack with no manual step. It starts once this is on `main`.
+
+### Changed
+- Squares and cubes read as m² and m³. Each question opens at its top.
+- The emulator check installs the published 0.1.0 first, updates it, and then runs with the network off.
+
+### Known limits
+- No question is approved by a licensed Master Plumber yet.
+- The weekly job makes new numbers for known problem types. New problem types and law questions still have to be written.
+- Real past board questions are not included, and will not be without written permission (ADR-004).
+
 ## App 0.1.0, pack 1 (preview) — 2026-12-22
 
 ### Added

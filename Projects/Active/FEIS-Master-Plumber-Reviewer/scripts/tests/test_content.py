@@ -6,8 +6,11 @@ Run: python -m unittest discover -s scripts/tests -v
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
+import random
 import sys
 import tempfile
 import unittest
@@ -18,6 +21,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import mpr_content as mc  # noqa: E402
 import build_pack  # noqa: E402
 import import_content  # noqa: E402
+import generate_questions as gen  # noqa: E402
+from question_templates import TEMPLATES  # noqa: E402
 
 
 def load():
@@ -30,6 +35,19 @@ def find(content, qid):
 
 def errors_for(content):
     return mc.validate(content).errors
+
+
+def copy_tree():
+    tmp = tempfile.TemporaryDirectory()
+    dest = Path(tmp.name)
+    for sub in ("content",):
+        for path in (ROOT / sub).rglob("*.json"):
+            if "dist" in path.relative_to(ROOT).parts:
+                continue
+            target = dest / path.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(path.read_bytes())
+    return tmp, dest
 
 
 class RealContentTests(unittest.TestCase):
@@ -192,21 +210,83 @@ class NegativeTests(unittest.TestCase):
         self.assertRejected(c, "sum to 110")
 
 
-class BuildAndImportTests(unittest.TestCase):
-    def _copy_tree(self):
-        tmp = tempfile.TemporaryDirectory()
-        dest = Path(tmp.name)
-        for sub in ("content",):
-            for path in (ROOT / sub).rglob("*.json"):
-                if "dist" in path.relative_to(ROOT).parts:
-                    continue
-                target = dest / path.relative_to(ROOT)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(path.read_bytes())
-        return tmp, dest
+class GeneratedQuestionTests(unittest.TestCase):
+    """The weekly generator must never put a wrong, repeated or unclear question in the bank."""
 
+    def test_every_template_makes_valid_questions(self):
+        content = load()
+        made = []
+        for i, name in enumerate(TEMPLATES):
+            taken: set[str] = set()
+            rng = random.Random(i)
+            for _ in range(25):
+                q = gen.make(name, rng, taken)
+                if q is None:
+                    break
+                taken.add(q["question_text"])
+                made.append((name, q))
+            self.assertGreaterEqual(len(taken), 5, f"{name} has too few number sets")
+        numbers = dict.fromkeys(mc.TOPIC_PREFIX.values(), 5000)
+        content.questions = []
+        content.sets_doc["sets"] = [s for s in content.sets_doc["sets"] if s["selection"]["mode"] != "explicit"]
+        for name, q in made:
+            prefix = mc.TOPIC_PREFIX[q["topic_id"]]
+            numbers[prefix] += 1
+            content.questions.append({**gen.DEFAULTS, **q, "id": f"MP-{prefix}-{numbers[prefix]}", "_file": name})
+        self.assertEqual(mc.validate(content).errors, [])
+        for name, q in made:
+            self.assertEqual(len(q["options"]), 4, name)
+            self.assertEqual(len(q["distractor_notes"]), 3, name)
+            self.assertTrue(q["solution_steps"], name)
+
+    def test_a_wrong_template_answer_is_caught(self):
+        content = load()
+        q = next(q for q in content.questions if q.get("template") == "static_pressure")
+        q["check"] = {**q["check"], "inputs": {**q["check"]["inputs"], "level_m": q["check"]["inputs"]["level_m"] + 1}}
+        self.assertTrue(any(q["id"] in e for e in errors_for(content)))
+
+    def test_same_bank_gives_same_questions(self):
+        a = gen.generate([], [], 40, "seed")
+        self.assertEqual(a, gen.generate([], [], 40, "seed"))
+        self.assertEqual(len({q["question_text"] for q in a}), 40)
+
+    def test_a_year_of_weekly_runs(self):
+        tmp, dest = copy_tree()
+        with tmp:
+            path = dest / gen.FILE
+            seen = {q["id"]: q["question_text"] for q in mc.read_json(path)["questions"]}
+            fixed = {i for s in mc.load_content(dest).sets_doc["sets"] for i in s["selection"].get("question_ids", [])}
+            start = mc.read_json(dest / "content" / "release.json")["pack_version"]
+            for week in range(26):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    code = gen.main(["--root", str(dest), "--count", "20", "--cap", "160", "--date", "2027-01-04", "--apply"])
+                self.assertEqual(code, 0, f"week {week}")
+                for q in mc.read_json(path)["questions"]:
+                    self.assertEqual(seen.setdefault(q["id"], q["question_text"]), q["question_text"], "an id was reused")
+            final = mc.load_content(dest)
+            self.assertEqual(mc.validate(final).errors, [])
+            self.assertEqual(final.release["pack_version"], start + 26)
+            self.assertLessEqual(len(mc.read_json(path)["questions"]), 160)
+            self.assertLessEqual(fixed, {q["id"] for q in final.questions})
+
+    def test_dry_run_writes_nothing_and_a_broken_bank_is_refused(self):
+        tmp, dest = copy_tree()
+        with tmp, contextlib.redirect_stdout(io.StringIO()):
+            path = dest / gen.FILE
+            before = path.read_bytes()
+            self.assertEqual(gen.main(["--root", str(dest), "--count", "5"]), 0)
+            self.assertEqual(path.read_bytes(), before)
+            doc = json.loads(before)
+            doc["questions"][0]["correct_option"] = "Z"
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            broken = path.read_bytes()
+            self.assertEqual(gen.main(["--root", str(dest), "--count", "5", "--apply"]), 1)
+            self.assertEqual(path.read_bytes(), broken)
+
+
+class BuildAndImportTests(unittest.TestCase):
     def test_build_writes_matching_manifest_and_refuses_silent_overwrite(self):
-        tmp, dest = self._copy_tree()
+        tmp, dest = copy_tree()
         with tmp:
             self.assertEqual(build_pack.main(["--root", str(dest), "--channel", "preview"]), 0)
             out = dest / "content" / "dist" / "preview"
@@ -226,26 +306,28 @@ class BuildAndImportTests(unittest.TestCase):
             rel.write_text(json.dumps(release), encoding="utf-8")
             self.assertEqual(build_pack.main(["--root", str(dest), "--channel", "preview"]), 0)
             self.assertTrue((out / f"pack-v{release['pack_version']}.json").exists())
+            self.assertEqual(build_pack.main(["--root", str(dest), "--channel", "preview", "--keep", "1"]), 0)
+            self.assertEqual([p.name for p in out.glob("pack-v*.json")], [f"pack-v{release['pack_version']}.json"])
 
     def test_import_dry_run_apply_and_refusals(self):
-        tmp, dest = self._copy_tree()
+        tmp, dest = copy_tree()
         with tmp:
             staged = copy.deepcopy(mc.read_json(dest / "content" / "questions" / "code.json"))
             new_q = copy.deepcopy(staged["questions"][0])
-            new_q["id"] = "MP-CODE-0012"
+            new_q["id"] = "MP-CODE-0912"
             new_q["question_text"] = "Test import: by what short title is RA 1378 known?"
             staged["questions"] = [new_q]
             staging = dest / "staging.json"
             staging.write_text(json.dumps(staged), encoding="utf-8")
             self.assertEqual(import_content.main([str(staging), "--root", str(dest)]), 0)
-            self.assertNotIn("MP-CODE-0012", {q["id"] for q in mc.load_content(dest).questions})
+            self.assertNotIn("MP-CODE-0912", {q["id"] for q in mc.load_content(dest).questions})
             self.assertEqual(import_content.main([str(staging), "--root", str(dest), "--apply"]), 0)
-            self.assertIn("MP-CODE-0012", {q["id"] for q in mc.load_content(dest).questions})
+            self.assertIn("MP-CODE-0912", {q["id"] for q in mc.load_content(dest).questions})
             self.assertEqual(mc.validate(mc.load_content(dest)).errors, [])
             # Re-import of the same id without --replace is refused.
             self.assertEqual(import_content.main([str(staging), "--root", str(dest), "--apply"]), 1)
             # A human-review status cannot be imported.
-            staged["questions"][0]["id"] = "MP-CODE-0013"
+            staged["questions"][0]["id"] = "MP-CODE-0913"
             staged["questions"][0]["review_status"] = "approved"
             staging.write_text(json.dumps(staged), encoding="utf-8")
             self.assertEqual(import_content.main([str(staging), "--root", str(dest), "--apply"]), 1)
@@ -254,7 +336,7 @@ class BuildAndImportTests(unittest.TestCase):
             staged["questions"][0]["correct_option"] = "Z"
             staging.write_text(json.dumps(staged), encoding="utf-8")
             self.assertEqual(import_content.main([str(staging), "--root", str(dest), "--apply"]), 1)
-            self.assertNotIn("MP-CODE-0013", {q["id"] for q in mc.load_content(dest).questions})
+            self.assertNotIn("MP-CODE-0913", {q["id"] for q in mc.load_content(dest).questions})
 
 
 if __name__ == "__main__":

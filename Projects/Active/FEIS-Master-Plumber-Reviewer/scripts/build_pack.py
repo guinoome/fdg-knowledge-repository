@@ -9,7 +9,10 @@ and, with --bundle, copies both into the app's assets so the APK ships them.
 Refuses to overwrite a published pack version with different content: change
 content/release.json pack_version first.
 
-Usage: python scripts/build_pack.py --channel preview [--bundle] [--root PATH]
+With --keep N, only the newest N pack files stay in the channel folder (the app downloads
+the one named in the manifest; one or two older files cover a phone that is mid-update).
+
+Usage: python scripts/build_pack.py --channel preview [--bundle] [--keep N] [--root PATH]
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ def main(argv=None) -> int:
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--channel", choices=sorted(mc.CHANNEL_STATUSES), required=True)
     parser.add_argument("--bundle", action="store_true", help="also copy into app/src/main/assets/content")
+    parser.add_argument("--keep", type=int, default=0, help="keep only the newest N pack files (0 keeps all)")
     args = parser.parse_args(argv)
     root = Path(args.root)
     content = mc.load_content(root)
@@ -70,6 +74,11 @@ def main(argv=None) -> int:
     (out_dir / "manifest.json").write_bytes(mc.canonical_bytes(manifest))
     print(json.dumps(manifest, indent=1))
     print(f"stats: {json.dumps(pack['stats'])}")
+    if args.keep > 0:
+        packs = sorted(out_dir.glob("pack-v*.json"), key=lambda p: int(p.stem.removeprefix("pack-v")))
+        for old in packs[:-args.keep]:
+            old.unlink()
+            print(f"removed old pack {old.name}")
     if args.bundle:
         assets = root / "app" / "src" / "main" / "assets" / "content"
         assets.mkdir(parents=True, exist_ok=True)
