@@ -222,10 +222,10 @@ class BuildAndImportTests(unittest.TestCase):
             self.assertEqual(build_pack.main(["--root", str(dest), "--channel", "preview"]), 1)
             rel = dest / "content" / "release.json"
             release = json.loads(rel.read_text(encoding="utf-8"))
-            release["pack_version"] = 2
+            release["pack_version"] += 1
             rel.write_text(json.dumps(release), encoding="utf-8")
             self.assertEqual(build_pack.main(["--root", str(dest), "--channel", "preview"]), 0)
-            self.assertTrue((out / "pack-v2.json").exists())
+            self.assertTrue((out / f"pack-v{release['pack_version']}.json").exists())
 
     def test_import_dry_run_apply_and_refusals(self):
         tmp, dest = self._copy_tree()

@@ -1,7 +1,9 @@
 package ph.fdg.feis.mpreviewer.ui
 
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -34,7 +36,7 @@ class OfflineTestApp : MprApplication() {
 
 /**
  * End-to-end through the real screens, database and bundled question pack:
- * study one question with instant feedback, then take and submit a random exam.
+ * study one question with instant feedback, then take a random exam that marks answers as it goes.
  * One test method on purpose: the app's DataStore is a process-wide singleton.
  */
 @RunWith(AndroidJUnit4::class)
@@ -68,14 +70,32 @@ class AppFlowTest {
         rule.onNodeWithContentDescription("Back").performClick()
         awaitText("Continue where you left off")
 
-        // Exam mode: answers stay hidden until submit, then results with a topic breakdown.
+        // Exam mode works like study mode: choose, check, see right or wrong with the explanation.
         rule.onNodeWithText("Mock and random exams").performScrollTo().performClick()
         val startRandom = hasText("Start random exam") and isEnabled()
         await(startRandom)
         rule.onNode(startRandom).performScrollTo().performClick()
         await(hasContentDescription("All questions"))
+        rule.onAllNodes(hasText("Explanation")).assertCountEquals(0)
         rule.onNodeWithContentDescription("Option A.", substring = true).performClick()
+        await(hasText("Check answer") and isEnabled())
+        awaitText("1 not checked", substring = true)
+        rule.onNodeWithText("Check answer").performClick()
+        awaitText("Explanation")
+        rule.onNodeWithText("Explanation").performScrollTo().assertIsDisplayed()
+        val verdict = hasText("Correct. Answer:", substring = true) or hasText("Incorrect. Answer:", substring = true)
+        rule.onNode(verdict).assertExists()
+        rule.onNodeWithContentDescription("Option A.", substring = true).assertIsNotEnabled()
+        rule.onNodeWithText("Bookmark this question").performScrollTo().performClick()
+        awaitText("Remove bookmark")
+
+        // The next question starts unanswered; the question list shows the first one's result.
+        rule.onNodeWithText("Next").performClick()
+        awaitText("Skip")
+        rule.onAllNodes(hasText("Explanation")).assertCountEquals(0)
         rule.onNodeWithContentDescription("All questions").performClick()
+        await(hasContentDescription("Question 1, correct") or hasContentDescription("Question 1, wrong"))
+        rule.onNodeWithContentDescription("Question 2, not answered, current").assertExists()
         rule.onNodeWithText("Submit exam").performClick()
         awaitText("Submit your exam?")
         rule.onNodeWithText("Submit").performClick()

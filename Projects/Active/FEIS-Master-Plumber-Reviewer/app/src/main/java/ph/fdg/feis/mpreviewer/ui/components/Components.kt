@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -49,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ph.fdg.feis.mpreviewer.R
 import ph.fdg.feis.mpreviewer.domain.ExamEngine
 import ph.fdg.feis.mpreviewer.domain.Question
 import ph.fdg.feis.mpreviewer.ui.theme.LocalStatusColors
@@ -125,6 +128,23 @@ fun PreviewBanner(notice: String?, modifier: Modifier = Modifier) {
 
 enum class OptionMark { NONE, SELECTED, CORRECT, INCORRECT, CORRECT_NOT_CHOSEN }
 
+/** Until the answer is [checked] only the choice is shown; afterwards right and wrong are. */
+fun optionMark(optionKey: String, chosenKey: String?, correctKey: String, checked: Boolean): OptionMark = when {
+    !checked -> if (optionKey == chosenKey) OptionMark.SELECTED else OptionMark.NONE
+    optionKey == correctKey -> if (optionKey == chosenKey) OptionMark.CORRECT else OptionMark.CORRECT_NOT_CHOSEN
+    optionKey == chosenKey -> OptionMark.INCORRECT
+    else -> OptionMark.NONE
+}
+
+/** Shows powers the way they are written by hand: m^2 as m\u00b2, m^3 as m\u00b3. */
+fun pretty(text: String): String = text.replace(Regex("\\^([23])(?![0-9])")) { if (it.groupValues[1] == "2") "\u00b2" else "\u00b3" }
+
+/** Filled when bookmarked, an outline when not. */
+@Composable
+fun BookmarkIcon(bookmarked: Boolean, contentDescription: String?) {
+    if (bookmarked) Icon(Icons.Filled.Star, contentDescription) else Icon(painterResource(R.drawable.ic_star_outline), contentDescription)
+}
+
 /**
  * One answer choice. The whole row is the touch target (at least 56dp high). Correctness is
  * shown with an icon and a word as well as color, so it never depends on color vision.
@@ -178,7 +198,7 @@ fun OptionRow(
             }
             Spacer(Modifier.size(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(text, style = MaterialTheme.typography.bodyLarge)
+                Text(pretty(text), style = MaterialTheme.typography.bodyLarge)
                 if (verdict != null && mark != OptionMark.SELECTED) {
                     Text(verdict, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
@@ -217,7 +237,7 @@ fun InfoCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 
 @Composable
 private fun BulletList(items: List<String>) {
-    items.forEach { Text("\u2022 $it", style = MaterialTheme.typography.bodyMedium) }
+    items.forEach { Text("\u2022 ${pretty(it)}", style = MaterialTheme.typography.bodyMedium) }
 }
 
 /**
@@ -249,7 +269,7 @@ fun ExplanationPanel(
                 val answer = question.option(correctKey)
                 Text(
                     (if (selectedKey == null) "Not answered. " else if (correct) "Correct. " else "Incorrect. ") +
-                        "Answer: ${labels[correctKey] ?: correctKey}. ${answer?.text ?: ""}",
+                        "Answer: ${labels[correctKey] ?: correctKey}. ${pretty(answer?.text ?: "")}",
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -263,7 +283,7 @@ fun ExplanationPanel(
         }
         InfoCard {
             SectionTitle("Explanation")
-            Text(question.explanation, style = MaterialTheme.typography.bodyLarge)
+            Text(pretty(question.explanation), style = MaterialTheme.typography.bodyLarge)
         }
         if (question.givenData.isNotEmpty() || question.formula != null || question.solutionSteps.isNotEmpty()) {
             InfoCard {
@@ -277,11 +297,11 @@ fun ExplanationPanel(
                 }
                 if (question.formula != null) {
                     SectionTitle("Formula")
-                    Text(question.formula, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    Text(pretty(question.formula), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                 }
                 if (question.solutionSteps.isNotEmpty()) {
                     SectionTitle("Solution")
-                    question.solutionSteps.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodyMedium) }
+                    question.solutionSteps.forEachIndexed { i, s -> Text("${i + 1}. ${pretty(s)}", style = MaterialTheme.typography.bodyMedium) }
                 }
             }
         }
@@ -290,8 +310,8 @@ fun ExplanationPanel(
                 SectionTitle("Why the other choices are wrong")
                 question.options.filter { it.key != correctKey }.forEach { o ->
                     val note = question.distractorNotes[o.key] ?: return@forEach
-                    Text("${labels[o.key] ?: o.key}. ${o.text}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(note, style = MaterialTheme.typography.bodyMedium)
+                    Text("${labels[o.key] ?: o.key}. ${pretty(o.text)}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(pretty(note), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

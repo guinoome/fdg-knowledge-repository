@@ -36,7 +36,9 @@ object TestPacks {
 
     fun JsonObject.questions(): List<JsonObject> = getValue("questions").jsonArray.map { it.jsonObject }
 
-    /** A newer pack: one question re-keyed (new content_version), one removed. */
+    val nextVersion: Int get() = bundledManifest.packVersion + 1
+
+    /** The pack after the bundled one: one question re-keyed (new content_version), one removed. */
     fun version2(rekeyId: String, newKey: String, removeId: String): ByteArray {
         val p = parse()
         val qs = p.questions().filter { it["id"]!!.jsonPrimitive.content != removeId }.map { q ->
@@ -49,7 +51,7 @@ object TestPacks {
             val ids = sel["question_ids"]?.jsonArray?.filter { it.jsonPrimitive.content != removeId }
             if (ids == null) s else s.jsonObject.with("selection", sel.with("question_ids", JsonArray(ids)))
         }
-        return encode(p.with("pack_version", JsonPrimitive(2)).with("questions", JsonArray(qs)).with("sets", JsonArray(sets)))
+        return encode(p.with("pack_version", JsonPrimitive(nextVersion)).with("questions", JsonArray(qs)).with("sets", JsonArray(sets)))
     }
 
     /** The bundled questions relabelled for another channel and version (test fixture only). */

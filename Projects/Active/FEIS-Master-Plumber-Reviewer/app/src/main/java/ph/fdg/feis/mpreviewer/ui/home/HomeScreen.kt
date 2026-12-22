@@ -154,7 +154,7 @@ fun HomeScreen(
                     onReviewMissed,
                 )
                 SectionTitle("Exam practice")
-                ActionCard(Icons.Filled.Build, "Mock and random exams", "Timed simulation; answers are revealed only after you submit.", onExams)
+                ActionCard(Icons.Filled.Build, "Mock and random exams", "Timed; each answer is marked right or wrong as you go, with the explanation.", onExams)
                 SectionTitle("Progress")
                 ActionCard(Icons.Filled.DateRange, "History and progress", "Past scores, trends and weak topics.", onHistory)
                 ActionCard(Icons.Filled.Settings, "Settings and updates", "Text size, theme, practice pass mark, question updates.", onSettings)

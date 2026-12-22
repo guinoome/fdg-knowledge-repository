@@ -24,8 +24,9 @@ sealed interface FinishOutcome {
 
 sealed interface AnswerOutcome {
     data object Saved : AnswerOutcome
-    /** The time ran out; the attempt has been finalized and the answer was not recorded. */
+    /** The time ran out; the attempt has been finalized and nothing more was recorded. */
     data object TimeUp : AnswerOutcome
+    /** The attempt is over, or this answer is already checked. */
     data object Closed : AnswerOutcome
 }
 
@@ -92,7 +93,7 @@ class AttemptRepository(
     fun elapsedMillis(a: AttemptEntity): Long =
         ExamEngine.elapsedMillis(a.startedAtWall, a.startedAtElapsed, a.bootCount, time.now(), a.elapsedFloorMs)
 
-    /** Exam answers stay changeable until submission, but never after the time runs out. */
+    /** An exam answer stays changeable until it is checked or the exam ends, but never after the time runs out. */
     suspend fun selectExamAnswer(attemptId: Long, position: Int, key: String?): AnswerOutcome {
         val a = dao.attempt(attemptId) ?: return AnswerOutcome.Closed
         if (a.status != AttemptStatus.IN_PROGRESS) return AnswerOutcome.Closed
@@ -104,6 +105,29 @@ class AttemptRepository(
         if (changed != 1) return AnswerOutcome.Closed
         dao.raiseElapsedFloor(attemptId, elapsedMillis(a))
         return AnswerOutcome.Saved
+    }
+
+    /**
+     * Marks the selected exam answer right or wrong straight away, as study mode does. The
+     * answer is then final for this exam and goes into the learner's progress now, so [finish]
+     * leaves it alone. A non-null isCorrect in an open exam means "checked".
+     */
+    suspend fun checkExamAnswer(attemptId: Long, position: Int): AnswerOutcome {
+        val a = dao.attempt(attemptId) ?: return AnswerOutcome.Closed
+        if (a.status != AttemptStatus.IN_PROGRESS) return AnswerOutcome.Closed
+        if (remainingMillis(a) == 0L) {
+            finish(attemptId, FinishReason.TIMED_OUT)
+            return AnswerOutcome.TimeUp
+        }
+        return db.withTransaction {
+            val item = dao.items(attemptId).firstOrNull { it.position == position }
+            val key = item?.selectedKey ?: return@withTransaction AnswerOutcome.Closed
+            val correct = key == item.correctKey
+            if (dao.checkExamAnswer(attemptId, position, key, correct) != 1) return@withTransaction AnswerOutcome.Closed
+            recordProgress(item.questionId, item.topicId, correct, time.now().wallMillis)
+            dao.raiseElapsedFloor(attemptId, elapsedMillis(a))
+            AnswerOutcome.Saved
+        }
     }
 
     /**
@@ -157,6 +181,7 @@ class AttemptRepository(
         if (rows != 1) return@withTransaction FinishOutcome.AlreadyFinished
         if (a.mode == AttemptMode.EXAM) {
             for (item in items) {
+                if (item.isCorrect != null) continue // checked during the exam, so already recorded
                 val correct = item.selectedKey != null && item.selectedKey == item.correctKey
                 dao.setCorrectness(attemptId, item.position, correct)
                 recordProgress(item.questionId, item.topicId, correct, now)

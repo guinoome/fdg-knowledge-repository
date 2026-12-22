@@ -57,7 +57,7 @@ class RepositoryTest {
         val m = TestPacks.bundledManifest
         assertEquals(m.questionCount, content.activeQuestions().size)
         val release = content.currentRelease()!!
-        assertEquals(1, release.packVersion)
+        assertEquals(m.packVersion, release.packVersion)
         assertEquals("preview", release.channel)
         assertEquals(m.sha256, release.sha256)
         assertTrue(content.ensureBundled(TestPacks.source) is ImportOutcome.AlreadyCurrent)
@@ -71,7 +71,7 @@ class RepositoryTest {
         val tampered = TestPacks.version2("MP-ARI-0001", "A", "MP-ARI-0002")
         assertTrue(content.importPack(tampered, "f".repeat(64), "preview", "test") is ImportOutcome.Rejected)
         assertEquals(before, content.activeQuestions().size)
-        assertEquals(1, content.currentRelease()!!.packVersion)
+        assertEquals(TestPacks.bundledManifest.packVersion, content.currentRelease()!!.packVersion)
     }
 
     @Test fun releasePackWithUnreviewedQuestionsIsRejected() = runBlocking {
@@ -95,7 +95,7 @@ class RepositoryTest {
         val v2 = TestPacks.version2(rekeyId = "MP-ARI-0001", newKey = "A", removeId = "MP-ARI-0002")
         val outcome = content.importPack(v2, PackValidator.sha256Hex(v2), "preview", "update")
         assertTrue(outcome is ImportOutcome.Imported)
-        assertEquals(2, content.currentRelease()!!.packVersion)
+        assertEquals(TestPacks.nextVersion, content.currentRelease()!!.packVersion)
 
         // Removed question is retired, not deleted; history and bookmarks survive.
         val retired = content.question("MP-ARI-0002")
@@ -129,7 +129,7 @@ class RepositoryTest {
         val release = TestPacks.relabel(channel = "release", version = 1, status = "approved")
         assertTrue(content.importPack(release, null, null, "file", allowChannelSwitch = true) is ImportOutcome.Imported)
         assertEquals("release", content.currentRelease()!!.channel)
-        // Back to preview with v1, older than the v2 this phone already had: refused, nothing changes.
+        // Back to preview with v1, older than the pack this phone already had: refused, nothing changes.
         val old = TestPacks.relabel(channel = "preview", version = 1, status = "ai_checked")
         assertTrue(content.importPack(old, null, null, "file", allowChannelSwitch = true) is ImportOutcome.Rejected)
         assertEquals("release", content.currentRelease()!!.channel)
@@ -233,6 +233,55 @@ class RepositoryTest {
         attempts.finish(id, FinishReason.SUBMITTED)
         assertFalse(db.studyDao().progress("MP-SDI-0001")!!.needsReview)
         assertTrue(db.studyDao().progress("MP-SDI-0002")!!.needsReview)
+    }
+
+    @Test fun examAnswersAreMarkedAtOnceLockedAndCountedOnce() = runBlocking {
+        val id = exam(listOf("MP-SDI-0001", "MP-SDI-0002", "MP-SDI-0003"))
+        assertEquals("nothing chosen yet", AnswerOutcome.Closed, attempts.checkExamAnswer(id, 0))
+        attempts.selectExamAnswer(id, 0, "A")
+        assertNull("choosing alone reveals nothing", attempts.items(id)[0].isCorrect)
+        attempts.selectExamAnswer(id, 0, "C") // still free to change
+        assertEquals(AnswerOutcome.Saved, attempts.checkExamAnswer(id, 0))
+        assertEquals(false, attempts.items(id)[0].isCorrect)
+        assertEquals(1, db.studyDao().progress("MP-SDI-0001")!!.attempts)
+
+        // Checked means final: no second try, no clearing, no second check.
+        assertEquals(AnswerOutcome.Closed, attempts.selectExamAnswer(id, 0, "B"))
+        assertEquals(AnswerOutcome.Closed, attempts.selectExamAnswer(id, 0, null))
+        assertEquals(AnswerOutcome.Closed, attempts.checkExamAnswer(id, 0))
+        assertEquals("C", attempts.items(id)[0].selectedKey)
+
+        // Chosen but never checked still counts, exactly as an exam begun in version 0.1.0 does.
+        attempts.selectExamAnswer(id, 1, attempts.items(id)[1].correctKey)
+        val done = attempts.finish(id, FinishReason.SUBMITTED) as FinishOutcome.Finished
+        assertEquals(1, done.score.correct)
+        assertEquals(listOf(false, true, false), attempts.items(id).map { it.isCorrect })
+        for (q in listOf("MP-SDI-0001", "MP-SDI-0002", "MP-SDI-0003")) assertEquals(q, 1, db.studyDao().progress(q)!!.attempts)
+        assertEquals(AnswerOutcome.Closed, attempts.checkExamAnswer(id, 1))
+    }
+
+    @Test fun checkingAfterTimeRunsOutSubmitsTheExamInstead() = runBlocking {
+        val id = exam(listOf("MP-SDI-0001", "MP-SDI-0002"), limitSeconds = 60)
+        attempts.selectExamAnswer(id, 0, "B")
+        time.advance(61_000)
+        assertEquals(AnswerOutcome.TimeUp, attempts.checkExamAnswer(id, 0))
+        val a = attempts.attempt(id)!!
+        assertEquals(FinishReason.TIMED_OUT, a.finishReason)
+        assertEquals(1, a.correctCount)
+        assertEquals(1, db.studyDao().progress("MP-SDI-0001")!!.attempts)
+    }
+
+    @Test fun checkingWhileTheExamIsBeingSubmittedCountsTheAnswerOnce() = runBlocking {
+        repeat(5) { round ->
+            val id = exam(listOf("MP-SDI-0001"))
+            attempts.selectExamAnswer(id, 0, "B")
+            val jobs = (1..6).map { n ->
+                async(Dispatchers.Default) { if (n % 2 == 0) attempts.checkExamAnswer(id, 0) else attempts.finish(id, FinishReason.SUBMITTED) }
+            }
+            jobs.awaitAll()
+            assertEquals(round + 1, db.studyDao().progress("MP-SDI-0001")!!.attempts)
+            assertEquals(true, attempts.items(id).single().isCorrect)
+        }
     }
 
     @Test fun discardOnlyRemovesOpenPractice() = runBlocking {

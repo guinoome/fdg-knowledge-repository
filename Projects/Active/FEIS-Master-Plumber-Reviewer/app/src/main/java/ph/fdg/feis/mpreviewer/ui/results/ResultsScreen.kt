@@ -67,6 +67,7 @@ import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
 import ph.fdg.feis.mpreviewer.ui.components.formatDuration
 import ph.fdg.feis.mpreviewer.ui.components.formatPercent
 import ph.fdg.feis.mpreviewer.ui.components.orderedOptions
+import ph.fdg.feis.mpreviewer.ui.components.pretty
 import ph.fdg.feis.mpreviewer.ui.theme.LocalStatusColors
 import java.text.DateFormat
 import java.util.Date
@@ -234,14 +235,14 @@ private fun ReviewItem(view: AttemptView, item: AttemptItemEntity, expanded: Boo
                         "${item.position + 1}. " + (if (correct) "Correct" else if (item.selectedKey == null) "Not answered" else "Wrong") + (if (item.flagged) " \u00b7 flagged" else ""),
                         style = MaterialTheme.typography.labelLarge,
                     )
-                    Text(q?.text ?: "This question is no longer available (${item.questionId}).", style = MaterialTheme.typography.bodyLarge, maxLines = if (expanded) Int.MAX_VALUE else 3)
+                    Text(q?.let { pretty(it.text) } ?: "This question is no longer available (${item.questionId}).", style = MaterialTheme.typography.bodyLarge, maxLines = if (expanded) Int.MAX_VALUE else 3)
                 }
                 Icon(if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = if (expanded) "Hide explanation" else "Show explanation")
             }
             if (expanded && q != null) {
                 val labels = orderedOptions(q, item.optionOrder)
                 val yours = labels.firstOrNull { it.second.key == item.selectedKey }
-                Text("Your answer: " + (yours?.let { "${it.first}. ${it.second.text}" } ?: "none"), style = MaterialTheme.typography.bodyMedium)
+                Text("Your answer: " + (yours?.let { "${it.first}. ${pretty(it.second.text)}" } ?: "none"), style = MaterialTheme.typography.bodyMedium)
                 ExplanationPanel(q, item.selectedKey, item.optionOrder, correctKey = item.correctKey, currentVersion = view.currentVersions[item.questionId])
             }
         }

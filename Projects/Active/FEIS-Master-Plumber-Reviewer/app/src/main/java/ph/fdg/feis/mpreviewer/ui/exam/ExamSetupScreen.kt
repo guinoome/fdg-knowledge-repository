@@ -132,8 +132,9 @@ fun ExamSetupScreen(onBack: () -> Unit, onStarted: (Long) -> Unit) {
                 InfoCard {
                     Text("How exam mode works", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Answers are not revealed until you submit. You can change answers, flag questions and jump between them. " +
-                            "A timed exam submits itself when the time runs out, even if you leave the app.",
+                        "Check each answer as you go: you see at once if it is right or wrong, with the explanation and calculations, " +
+                            "and your score so far. A checked answer is final. You can flag questions and jump between them. " +
+                            "The timer keeps running while you read. A timed exam submits itself when the time runs out, even if you leave the app.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(

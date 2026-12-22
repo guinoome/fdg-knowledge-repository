@@ -39,6 +39,10 @@ sealed interface AttemptState {
  * disk before the screen shows it.
  */
 open class AttemptViewModel(protected val c: AppContainer, protected val attemptId: Long) : ViewModel() {
+    val bookmarks = c.study.bookmarkIds
+    fun bookmark(questionId: String, on: Boolean) = viewModelScope.launch { c.study.setBookmark(questionId, on) }
+    fun report(questionId: String, version: Int, reason: String, note: String) = viewModelScope.launch { c.study.report(questionId, version, reason, note) }
+
     private val questions = MutableStateFlow<Pair<Map<String, Question>, Map<String, Int>>?>(null)
 
     val state: StateFlow<AttemptState> = combine(

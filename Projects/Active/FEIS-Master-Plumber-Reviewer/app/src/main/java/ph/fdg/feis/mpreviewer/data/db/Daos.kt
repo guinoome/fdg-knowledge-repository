@@ -54,13 +54,21 @@ interface AttemptDao {
     @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' ORDER BY started_at_wall DESC") fun inProgressFlow(): Flow<List<AttemptEntity>>
     @Query("SELECT * FROM attempts WHERE status = 'FINISHED' ORDER BY finished_at_wall DESC") fun finishedFlow(): Flow<List<AttemptEntity>>
 
-    /** Records an answer only while the attempt is still in progress. Returns rows changed. */
+    /** Records an answer only while the attempt is in progress and the answer is not checked yet. Returns rows changed. */
     @Query(
         """UPDATE attempt_items SET selected_key = :key, answered_at = :at
-           WHERE attempt_id = :attemptId AND position = :position
+           WHERE attempt_id = :attemptId AND position = :position AND is_correct IS NULL
            AND EXISTS (SELECT 1 FROM attempts WHERE id = :attemptId AND status = 'IN_PROGRESS')""",
     )
     suspend fun setSelection(attemptId: Long, position: Int, key: String?, at: Long?): Int
+
+    /** Marks the saved exam answer right or wrong, once. From then on [setSelection] leaves it alone. Returns rows changed. */
+    @Query(
+        """UPDATE attempt_items SET is_correct = :isCorrect
+           WHERE attempt_id = :attemptId AND position = :position AND selected_key = :key AND is_correct IS NULL
+           AND EXISTS (SELECT 1 FROM attempts WHERE id = :attemptId AND status = 'IN_PROGRESS' AND mode = 'EXAM')""",
+    )
+    suspend fun checkExamAnswer(attemptId: Long, position: Int, key: String, isCorrect: Boolean): Int
 
     @Query(
         """UPDATE attempt_items SET selected_key = :key, answered_at = :at, is_correct = :isCorrect

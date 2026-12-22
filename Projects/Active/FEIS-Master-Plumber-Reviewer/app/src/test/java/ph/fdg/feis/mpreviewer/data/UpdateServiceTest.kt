@@ -51,26 +51,26 @@ class UpdateServiceTest {
 
     @Test fun newerPackIsDownloadedVerifiedAndImported() = runBlocking {
         val v2 = TestPacks.version2("MP-ARI-0001", "A", "MP-ARI-0002")
-        publish(v2, TestPacks.manifestFor(v2, 2))
+        publish(v2, TestPacks.manifestFor(v2, TestPacks.nextVersion))
         val r = updates.check("preview")
-        assertEquals(UpdateResult.Updated(2, TestPacks.bundledManifest.questionCount - 1), r)
-        assertEquals(2, content.currentRelease()!!.packVersion)
+        assertEquals(UpdateResult.Updated(TestPacks.nextVersion, TestPacks.bundledManifest.questionCount - 1), r)
+        assertEquals(TestPacks.nextVersion, content.currentRelease()!!.packVersion)
         assertEquals("update", content.currentRelease()!!.origin)
     }
 
     @Test fun samePackIsUpToDateWithoutDownloadingIt() = runBlocking {
         publish(TestPacks.bundledBytes, TestPacks.bundledManifest)
-        assertEquals(UpdateResult.UpToDate(1), updates.check("preview"))
+        assertEquals(UpdateResult.UpToDate(TestPacks.bundledManifest.packVersion), updates.check("preview"))
         assertEquals(listOf("$base/preview/manifest.json"), fetcher.requested)
     }
 
     @Test fun tamperedPackIsRefusedAndNothingChanges() = runBlocking {
         val v2 = TestPacks.version2("MP-ARI-0001", "A", "MP-ARI-0002")
-        val manifest = TestPacks.manifestFor(v2, 2)
+        val manifest = TestPacks.manifestFor(v2, TestPacks.nextVersion)
         val tampered = v2.copyOf().also { it[it.size / 2] = (it[it.size / 2] + 1).toByte() }
         publish(tampered, manifest)
         assertTrue(updates.check("preview") is UpdateResult.Failed)
-        assertEquals(1, content.currentRelease()!!.packVersion)
+        assertEquals(TestPacks.bundledManifest.packVersion, content.currentRelease()!!.packVersion)
         assertEquals(TestPacks.bundledManifest.questionCount, content.activeQuestions().size)
     }
 
@@ -82,15 +82,15 @@ class UpdateServiceTest {
         fetcher.files["$base/preview/manifest.json"] = "not json".toByteArray()
         assertTrue(updates.check("preview") is UpdateResult.Failed)
         val v2 = TestPacks.version2("MP-ARI-0001", "A", "MP-ARI-0002")
-        publish(v2, TestPacks.manifestFor(v2, 2).copy(packFile = "../secret.json"))
+        publish(v2, TestPacks.manifestFor(v2, TestPacks.nextVersion).copy(packFile = "../secret.json"))
         assertTrue(updates.check("preview") is UpdateResult.Failed)
         assertTrue(updates.check("beta") is UpdateResult.Failed)
-        assertEquals(1, content.currentRelease()!!.packVersion)
+        assertEquals(TestPacks.bundledManifest.packVersion, content.currentRelease()!!.packVersion)
     }
 
     @Test fun manifestClaimingAnotherChannelIsRefused() = runBlocking {
         val v2 = TestPacks.version2("MP-ARI-0001", "A", "MP-ARI-0002")
-        publish(v2, TestPacks.manifestFor(v2, 2, channel = "release"), channel = "preview")
+        publish(v2, TestPacks.manifestFor(v2, TestPacks.nextVersion, channel = "release"), channel = "preview")
         assertTrue(updates.check("preview") is UpdateResult.Failed)
     }
 }

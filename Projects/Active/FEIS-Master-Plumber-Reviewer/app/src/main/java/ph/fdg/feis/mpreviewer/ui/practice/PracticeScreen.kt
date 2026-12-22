@@ -11,9 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.outlined.Star as StarOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -28,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,16 +50,17 @@ import ph.fdg.feis.mpreviewer.ui.AttemptState
 import ph.fdg.feis.mpreviewer.ui.AttemptViewModel
 import ph.fdg.feis.mpreviewer.ui.appViewModel
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
+import ph.fdg.feis.mpreviewer.ui.components.BookmarkIcon
 import ph.fdg.feis.mpreviewer.ui.components.EmptyState
 import ph.fdg.feis.mpreviewer.ui.components.ExplanationPanel
-import ph.fdg.feis.mpreviewer.ui.components.OptionMark
 import ph.fdg.feis.mpreviewer.ui.components.OptionRow
 import ph.fdg.feis.mpreviewer.ui.components.ReadableColumn
 import ph.fdg.feis.mpreviewer.ui.components.ReportDialog
+import ph.fdg.feis.mpreviewer.ui.components.optionMark
 import ph.fdg.feis.mpreviewer.ui.components.orderedOptions
+import ph.fdg.feis.mpreviewer.ui.components.pretty
 
 class PracticeViewModel(c: AppContainer, attemptId: Long) : AttemptViewModel(c, attemptId) {
-    val bookmarks = c.study.bookmarkIds
     private val _index = MutableStateFlow<Int?>(null)
     val index: StateFlow<Int?> = _index
 
@@ -75,8 +75,6 @@ class PracticeViewModel(c: AppContainer, attemptId: Long) : AttemptViewModel(c, 
 
     fun check(position: Int, key: String) = viewModelScope.launch { c.attempts.checkPracticeAnswer(attemptId, position, key) }
     fun retry(position: Int) = viewModelScope.launch { c.attempts.retryPractice(attemptId, position) }
-    fun bookmark(questionId: String, on: Boolean) = viewModelScope.launch { c.study.setBookmark(questionId, on) }
-    fun report(questionId: String, version: Int, reason: String, note: String) = viewModelScope.launch { c.study.report(questionId, version, reason, note) }
     suspend fun finish(): Boolean = c.attempts.finish(attemptId, FinishReason.COMPLETED) !is FinishOutcome.NotFound
 }
 
@@ -110,7 +108,7 @@ fun PracticeScreen(attemptId: Long, onBack: () -> Unit, onFinished: () -> Unit) 
         actions = {
             if (question != null) {
                 IconButton(onClick = { vm.bookmark(question.id, !bookmarked) }) {
-                    Icon(if (bookmarked) Icons.Filled.Star else Icons.Outlined.StarOutline, contentDescription = if (bookmarked) "Remove bookmark" else "Bookmark this question")
+                    BookmarkIcon(bookmarked, contentDescription = if (bookmarked) "Remove bookmark" else "Bookmark this question")
                 }
                 IconButton(onClick = { showReport = true }) { Icon(Icons.Filled.Warning, contentDescription = "Report a problem with this question") }
             }
@@ -146,22 +144,17 @@ fun PracticeScreen(attemptId: Long, onBack: () -> Unit, onFinished: () -> Unit) 
                     progress = { answered.toFloat() / view.items.size },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 )
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val scroll = key(index) { rememberScrollState() } // every question starts at its top
+                Column(Modifier.verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         "$answered of ${view.items.size} answered \u00b7 ${question.subtopic.replace('_', ' ')} \u00b7 ${question.difficulty}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(question.text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                    Text(pretty(question.text), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                     val checked = item.selectedKey
                     orderedOptions(question, item.optionOrder).forEach { (label, option) ->
-                        val mark = when {
-                            checked == null -> if (pending == option.key) OptionMark.SELECTED else OptionMark.NONE
-                            option.key == item.correctKey && option.key == checked -> OptionMark.CORRECT
-                            option.key == checked -> OptionMark.INCORRECT
-                            option.key == item.correctKey -> OptionMark.CORRECT_NOT_CHOSEN
-                            else -> OptionMark.NONE
-                        }
+                        val mark = optionMark(option.key, checked ?: pending, item.correctKey, checked = checked != null)
                         OptionRow(label, option.text, mark, enabled = checked == null, onClick = { pending = option.key })
                     }
                     if (checked != null) {
