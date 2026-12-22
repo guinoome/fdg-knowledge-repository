@@ -1,0 +1,70 @@
+{
+  "defaults": {
+    "topic_id": "design_installation",
+    "content_version": 1,
+    "classification": "code_requirement",
+    "provenance_note": "candidate_from_secondary_notes",
+    "provenance_label": "Candidate - provision located through secondary notes, not yet verified",
+    "review_status": "draft",
+    "last_verified_at": null,
+    "review_trail": [
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "drafted", "note": "Section number and value taken from owner-supplied secondary notes to locate the provision. Not verified against the code text. Must not ship."}
+    ]
+  },
+  "questions": [
+    {
+      "id": "MP-SDI-9001",
+      "subtopic": "traps_and_vents",
+      "tags": ["trap seal", "depth", "RNPCP"],
+      "difficulty": "intermediate",
+      "question_text": "What range of trap seal depth does the plumbing code require for a fixture trap?",
+      "options": [
+        {"key": "A", "text": "Not less than 25 mm and not more than 51 mm"},
+        {"key": "B", "text": "Not less than 51 mm and not more than 102 mm"},
+        {"key": "C", "text": "Not less than 102 mm and not more than 152 mm"},
+        {"key": "D", "text": "Any depth, provided the trap is vented"}
+      ],
+      "correct_option": "B",
+      "explanation": "CANDIDATE: secondary notes place this requirement in RNPCP Sec. 1005, at 51 mm (2 in) to 102 mm (4 in). It must be verified against the authoritative code text before release.",
+      "source_id": "SRC-RNPCP",
+      "source_locator": "Sec. 1005 (per secondary notes; unverified)",
+      "unresolved": "Authoritative RNPCP edition not obtained; see the source register."
+    },
+    {
+      "id": "MP-SDI-9002",
+      "subtopic": "traps_and_vents",
+      "tags": ["S-trap", "prohibited traps", "RNPCP"],
+      "difficulty": "basic",
+      "question_text": "Which type of trap is listed as prohibited in the plumbing code's section on prohibited traps?",
+      "options": [
+        {"key": "A", "text": "P-trap"},
+        {"key": "B", "text": "Full S-trap"},
+        {"key": "C", "text": "Integral trap of a water closet"},
+        {"key": "D", "text": "Running trap with an accessible cleanout"}
+      ],
+      "correct_option": "B",
+      "explanation": "CANDIDATE: secondary notes place this prohibition in RNPCP Sec. 1004. The exact list and any exceptions must be verified against the authoritative code text before release.",
+      "source_id": "SRC-RNPCP",
+      "source_locator": "Sec. 1004 (per secondary notes; unverified)",
+      "unresolved": "Authoritative RNPCP edition not obtained; the exceptions (e.g. running traps) are not yet confirmed."
+    },
+    {
+      "id": "MP-SDI-9003",
+      "subtopic": "traps_and_vents",
+      "tags": ["trap arm", "distance to vent", "RNPCP"],
+      "difficulty": "intermediate",
+      "question_text": "For a 51 mm (2 in) trap arm, what is the maximum distance from the trap weir to the vent?",
+      "options": [
+        {"key": "A", "text": "0.76 m"},
+        {"key": "B", "text": "1.07 m"},
+        {"key": "C", "text": "1.52 m"},
+        {"key": "D", "text": "3.05 m"}
+      ],
+      "correct_option": "C",
+      "explanation": "CANDIDATE: secondary notes give a table in RNPCP Sec. 1002: 32 mm 0.76 m, 38 mm 1.07 m, 51 mm 1.52 m, 76 mm 1.83 m, and 102 mm or larger 3.05 m, at about 2% slope. It must be verified against the authoritative code table before release.",
+      "source_id": "SRC-RNPCP",
+      "source_locator": "Sec. 1002, trap arm table (per secondary notes; unverified)",
+      "unresolved": "Authoritative RNPCP edition not obtained; table values and the slope condition unconfirmed."
+    }
+  ]
+}

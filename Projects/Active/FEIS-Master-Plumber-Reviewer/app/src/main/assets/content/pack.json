@@ -1,0 +1,2950 @@
+{
+ "format": "feis-mpr-pack",
+ "format_version": 1,
+ "channel": "preview",
+ "pack_version": 1,
+ "released_at": "2026-12-22",
+ "min_app_version_code": 1,
+ "disclaimer": "Independent study aid. Not affiliated with, endorsed by, or approved by the Professional Regulation Commission (PRC) or the Professional Regulatory Board for Master Plumbers. All questions are original practice items, not past or actual board examination questions. Always confirm requirements against the current official law, rules and plumbing code.",
+ "preview_notice": "Preview content: answers were checked by an AI assistant against the cited source. No licensed Master Plumber has reviewed them yet. Report anything that looks wrong.",
+ "topics_weights_source": {
+  "source_id": "SRC-IRR-2024",
+  "locator": "Rule V, Section 16 (Subjects for the MPLE)",
+  "note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). Mock-exam lengths and time limits in this app are practice settings, not official PRC settings."
+ },
+ "practice_settings_note": "Time limits, item counts and pass marks in these sets are practice settings chosen by this app. They are not official PRC examination rules. The official passing rating for the MPLE has not been verified from a primary source.",
+ "topics": [
+  {
+   "id": "arithmetic",
+   "code": "MP-ARI",
+   "title": "Plumbing Arithmetic",
+   "official_weight_percent": 10,
+   "description": "Unit conversions, geometry of tanks and pipes, percent and slope, hydrostatics, flow and continuity, and other applied computation.",
+   "subtopics": [
+    {
+     "id": "unit_conversion",
+     "title": "Unit conversion"
+    },
+    {
+     "id": "volume_and_capacity",
+     "title": "Volume and capacity"
+    },
+    {
+     "id": "pressure",
+     "title": "Pressure"
+    },
+    {
+     "id": "flow",
+     "title": "Flow and continuity"
+    },
+    {
+     "id": "percent_and_ratio",
+     "title": "Percent and ratio"
+    },
+    {
+     "id": "engineering_economy",
+     "title": "Engineering economy"
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "code": "MP-CODE",
+   "title": "Plumbing Code",
+   "official_weight_percent": 10,
+   "description": "Republic Act No. 1378 (the Plumbing Law), its 2024 Implementing Rules and Regulations, and the plumbing code of practice.",
+   "subtopics": [
+    {
+     "id": "law_and_regulation",
+     "title": "Law and regulation"
+    },
+    {
+     "id": "board_and_registration",
+     "title": "Board and registration"
+    },
+    {
+     "id": "examination_rules",
+     "title": "Examination rules"
+    },
+    {
+     "id": "penalties",
+     "title": "Penalties"
+    },
+    {
+     "id": "code_of_practice",
+     "title": "Plumbing code of practice"
+    }
+   ]
+  },
+  {
+   "id": "design_installation",
+   "code": "MP-SDI",
+   "title": "Sanitation, Plumbing Design and Installation",
+   "official_weight_percent": 40,
+   "description": "Basic plumbing principles, definitions, fixtures, traps and vents, drainage and sewers, water supply protection, sewage disposal, installation and testing.",
+   "subtopics": [
+    {
+     "id": "fixtures",
+     "title": "Fixtures"
+    },
+    {
+     "id": "traps_and_vents",
+     "title": "Traps and vents"
+    },
+    {
+     "id": "drainage_and_sewers",
+     "title": "Drainage and sewers"
+    },
+    {
+     "id": "water_supply_protection",
+     "title": "Water supply protection"
+    },
+    {
+     "id": "sewage_disposal",
+     "title": "Sewage disposal"
+    },
+    {
+     "id": "inspection_and_testing",
+     "title": "Inspection and testing"
+    }
+   ]
+  },
+  {
+   "id": "practical",
+   "code": "MP-PRP",
+   "title": "Practical Problems",
+   "official_weight_percent": 40,
+   "description": "Field situations and applied calculations: pressure and head, pumps, tank filling, drain slopes, trap-seal problems, backflow and cross-connection.",
+   "subtopics": [
+    {
+     "id": "pressure_and_head",
+     "title": "Pressure and head"
+    },
+    {
+     "id": "pumps",
+     "title": "Pumps"
+    },
+    {
+     "id": "storage_and_supply",
+     "title": "Storage and supply"
+    },
+    {
+     "id": "drainage_layout",
+     "title": "Drainage layout"
+    },
+    {
+     "id": "drainage_protection",
+     "title": "Drainage protection"
+    },
+    {
+     "id": "sewage_disposal",
+     "title": "Sewage disposal"
+    },
+    {
+     "id": "water_supply_protection",
+     "title": "Water supply protection"
+    },
+    {
+     "id": "troubleshooting",
+     "title": "Troubleshooting"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-IRR-2024",
+   "source_type": "regulation",
+   "title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "issuer": "Professional Regulatory Board for Master Plumbers / Professional Regulation Commission",
+   "edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "accessed_at": "2026-12-22",
+   "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval needed to exploit it for profit.",
+   "verification_status": "verified_primary",
+   "verification_note": "Scanned PDF; pages 1, 2, 5, 7, 8, 9, 10 and 12 read directly on 2026-12-22."
+  },
+  {
+   "id": "SRC-NIST-SP811",
+   "source_type": "official_standard",
+   "title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+   "issuer": "National Institute of Standards and Technology (U.S.)",
+   "edition": "2008 Edition (version 3.2), web version",
+   "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "accessed_at": "2026-12-22",
+   "copyright": "U.S. Government work; conversion factors are facts. Cited, not reproduced.",
+   "verification_status": "verified_primary",
+   "verification_note": "Entries for foot, inch, gallon (U.S.), foot of water (conventional) and standard acceleration of free fall read on 2026-12-22."
+  },
+  {
+   "id": "SRC-OSX-CP2E",
+   "source_type": "textbook",
+   "title": "College Physics 2e (OpenStax)",
+   "issuer": "OpenStax, Rice University",
+   "edition": "2e web edition (Sec. 12.3 page dated Jul 13, 2022)",
+   "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+   "accessed_at": "2026-12-22",
+   "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+   "verification_status": "verified_secondary",
+   "verification_note": "Sec. 12.3 'Power in Fluid Flow' Eq. 12.39 and 12.40 (power = PQ) and Sec. 7.6 Eq. 7.68 (efficiency) read on 2026-12-22."
+  },
+  {
+   "id": "SRC-OSX-PREALG2E",
+   "source_type": "textbook",
+   "title": "Prealgebra 2e (OpenStax)",
+   "issuer": "OpenStax, Rice University",
+   "edition": "2e web edition",
+   "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+   "accessed_at": "2026-12-22",
+   "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+   "verification_status": "verified_secondary",
+   "verification_note": "Sec. 6.1 (percent as a ratio with denominator 100) and Sec. 9.6 (V = LWH, V = pi r^2 h) read on 2026-12-22."
+  },
+  {
+   "id": "SRC-OSX-UP1",
+   "source_type": "textbook",
+   "title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "issuer": "OpenStax, Rice University",
+   "edition": "Web edition, read 2026-12-22",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "accessed_at": "2026-12-22",
+   "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+   "verification_status": "verified_secondary",
+   "verification_note": "Sec. 14.1 Eq. 14.4 (pressure at depth), Sec. 14.2 Table 14.3 (1 psi = 6.895 x 10^3 Pa), Sec. 14.5 Eq. 14.13 and 14.14 (flow rate, continuity) read on 2026-12-22."
+  },
+  {
+   "id": "SRC-RA1378",
+   "source_type": "law",
+   "title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "issuer": "Congress of the Philippines",
+   "edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "accessed_at": "2026-12-22",
+   "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval of the issuing office is needed to exploit it for profit.",
+   "verification_status": "verified_primary",
+   "verification_note": "Sections 1 to 24 read directly from the PRC-hosted copy on 2026-12-22."
+  }
+ ],
+ "questions": [
+  {
+   "id": "MP-ARI-0001",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "length",
+    "feet",
+    "meters"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A pipe run measures 25 ft. What is its length in meters?",
+   "options": [
+    {
+     "key": "A",
+     "text": "76.2 m"
+    },
+    {
+     "key": "B",
+     "text": "8.20 m"
+    },
+    {
+     "key": "C",
+     "text": "7.62 m"
+    },
+    {
+     "key": "D",
+     "text": "0.762 m"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "Multiply feet by 0.3048 to get meters. The factor is exact by definition. 25 x 0.3048 = 7.62 m.",
+   "distractor_notes": {
+    "A": "This is the answer in decimeters, written as meters: the decimal point is one place off.",
+    "B": "This divides by 3.048 instead of multiplying by 0.3048.",
+    "D": "This is ten times too small: the decimal point is one place off."
+   },
+   "given_data": [
+    "Length = 25 ft"
+   ],
+   "assumptions": [
+    "1 ft = 0.3048 m exactly"
+   ],
+   "formula": "L(m) = L(ft) x 0.3048",
+   "solution_steps": [
+    "L = 25 ft x 0.3048 m/ft",
+    "L = 7.62 m"
+   ],
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'foot (ft)' to meter (m): 3.048 E-01 (exact)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "official_standard",
+   "source_title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+   "source_edition": "2008 Edition (version 3.2), web version",
+   "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-ARI-0002",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "length",
+    "inches",
+    "millimeters",
+    "pipe size"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "Express 3/4 inch in millimeters.",
+   "options": [
+    {
+     "key": "A",
+     "text": "19.05 mm"
+    },
+    {
+     "key": "B",
+     "text": "29.53 mm"
+    },
+    {
+     "key": "C",
+     "text": "1.905 mm"
+    },
+    {
+     "key": "D",
+     "text": "25.40 mm"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "One inch is exactly 25.4 mm, so 0.75 x 25.4 = 19.05 mm. A nominal pipe size is a trade designation and need not equal any measured diameter. This item converts only the length itself.",
+   "distractor_notes": {
+    "B": "This divides 0.75 by 0.0254, which converts in the wrong direction, instead of multiplying by 25.4.",
+    "C": "The decimal point is one place off.",
+    "D": "This is one full inch, not three quarters of an inch."
+   },
+   "given_data": [
+    "Length = 3/4 in = 0.75 in"
+   ],
+   "assumptions": [
+    "1 in = 25.4 mm exactly"
+   ],
+   "formula": "L(mm) = L(in) x 25.4",
+   "solution_steps": [
+    "L = 0.75 in x 25.4 mm/in",
+    "L = 19.05 mm"
+   ],
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'inch (in)' to meter (m): 2.54 E-02 (exact)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "official_standard",
+   "source_title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+   "source_edition": "2008 Edition (version 3.2), web version",
+   "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-ARI-0003",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "volume",
+    "gallons",
+    "liters"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A water heater is rated at 40 U.S. gallons. What is its capacity in liters?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.57 L"
+    },
+    {
+     "key": "B",
+     "text": "15.14 L"
+    },
+    {
+     "key": "C",
+     "text": "181.8 L"
+    },
+    {
+     "key": "D",
+     "text": "151.4 L"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "Multiply U.S. gallons by 3.785412 to get liters: 40 x 3.785412 = 151.4 L.",
+   "distractor_notes": {
+    "A": "This divides by 3.785 instead of multiplying.",
+    "B": "The decimal point is one place off.",
+    "C": "This uses the larger imperial (U.K.) gallon, not the U.S. gallon."
+   },
+   "given_data": [
+    "Capacity = 40 U.S. gal"
+   ],
+   "assumptions": [
+    "1 U.S. gal = 3.785412 L (rounded)",
+    "1 L = 0.001 m^3"
+   ],
+   "formula": "V(L) = V(gal) x 3.785412",
+   "solution_steps": [
+    "V = 40 gal x 3.785412 L/gal",
+    "V = 151.42 L, or about 151.4 L"
+   ],
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'gallon [U.S.] (gal)' to cubic meter (m^3): 3.785 412 E-03",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "official_standard",
+   "source_title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+   "source_edition": "2008 Edition (version 3.2), web version",
+   "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-ARI-0004",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "tank",
+    "rectangular",
+    "volume",
+    "liters"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A rectangular water tank has inside dimensions of 2.0 m long, 1.5 m wide and 1.2 m deep. What is its capacity when full?",
+   "options": [
+    {
+     "key": "A",
+     "text": "360 L"
+    },
+    {
+     "key": "B",
+     "text": "3,600 L"
+    },
+    {
+     "key": "C",
+     "text": "36,000 L"
+    },
+    {
+     "key": "D",
+     "text": "4,700 L"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "The volume of a rectangular solid is length x width x height: 3.6 m^3. One cubic meter is 1,000 liters, so the capacity is 3,600 L.",
+   "distractor_notes": {
+    "A": "This multiplies by 100 instead of 1,000 when converting m^3 to L.",
+    "C": "This multiplies by 10,000 instead of 1,000.",
+    "D": "This adds the dimensions (2.0 + 1.5 + 1.2 = 4.7) instead of multiplying them."
+   },
+   "given_data": [
+    "L = 2.0 m",
+    "W = 1.5 m",
+    "H = 1.2 m"
+   ],
+   "assumptions": [
+    "Inside dimensions; the tank is filled to the full depth",
+    "1 m^3 = 1,000 L"
+   ],
+   "formula": "V = L x W x H",
+   "solution_steps": [
+    "V = 2.0 x 1.5 x 1.2 = 3.6 m^3",
+    "V = 3.6 m^3 x 1,000 L/m^3 = 3,600 L"
+   ],
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6, volume of a rectangular solid (V = LWH)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "Prealgebra 2e (OpenStax)",
+   "source_edition": "2e web edition",
+   "source_url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-ARI-0005",
+   "topic_id": "arithmetic",
+   "subtopic": "volume_and_capacity",
+   "tags": [
+    "tank",
+    "cylinder",
+    "volume"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "A vertical cylindrical tank has an inside diameter of 1.2 m and a water depth of 2.0 m. What volume of water does it hold?",
+   "options": [
+    {
+     "key": "A",
+     "text": "9.05 m^3"
+    },
+    {
+     "key": "B",
+     "text": "0.72 m^3"
+    },
+    {
+     "key": "C",
+     "text": "2.26 m^3"
+    },
+    {
+     "key": "D",
+     "text": "7.54 m^3"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "Use the radius, which is half the diameter: V = pi(0.6)^2(2.0) = 2.26 m^3, or about 2,262 L.",
+   "distractor_notes": {
+    "A": "This uses the diameter (1.2 m) as if it were the radius.",
+    "B": "This leaves out pi.",
+    "D": "This computes pi x d x h, which is the side surface area in m^2, not a volume."
+   },
+   "given_data": [
+    "d = 1.2 m, so r = 0.6 m",
+    "h = 2.0 m"
+   ],
+   "assumptions": [
+    "Inside dimensions; flat bottom"
+   ],
+   "formula": "V = pi x r^2 x h",
+   "solution_steps": [
+    "r = 1.2 / 2 = 0.6 m",
+    "V = pi x 0.6^2 x 2.0 = pi x 0.36 x 2.0",
+    "V = 2.26 m^3"
+   ],
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 9.6, volume of a cylinder (V = pi r^2 h)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "Prealgebra 2e (OpenStax)",
+   "source_edition": "2e web edition",
+   "source_url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-ARI-0006",
+   "topic_id": "arithmetic",
+   "subtopic": "pressure",
+   "tags": [
+    "hydrostatic pressure",
+    "head",
+    "kPa"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "What gauge pressure is produced at the bottom of a 15 m vertical column of water at rest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "147 kPa"
+    },
+    {
+     "key": "B",
+     "text": "14.7 kPa"
+    },
+    {
+     "key": "C",
+     "text": "1.53 kPa"
+    },
+    {
+     "key": "D",
+     "text": "1,472 kPa"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "The pressure at depth h in a fluid at rest exceeds the surface pressure by rho g h. That gives 147,150 Pa, or about 147 kPa gauge. Using standard gravity, 9.80665 m/s^2, gives 147.1 kPa, which rounds to the same answer.",
+   "distractor_notes": {
+    "B": "The decimal point is one place off.",
+    "C": "This divides the height by g instead of multiplying by rho g.",
+    "D": "This is ten times too large: the decimal point is one place off."
+   },
+   "given_data": [
+    "h = 15 m"
+   ],
+   "assumptions": [
+    "Water density rho = 1,000 kg/m^3",
+    "g = 9.81 m/s^2",
+    "Gauge pressure, so atmospheric pressure is excluded"
+   ],
+   "formula": "p - p0 = rho x g x h",
+   "solution_steps": [
+    "p = 1,000 x 9.81 x 15 = 147,150 Pa",
+    "p = 147 kPa (gauge)"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (pressure at depth: p = p0 + rho h g)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-ARI-0007",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "flow rate",
+    "velocity",
+    "pipe area"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "Water flows full in a pipe with a 50 mm inside diameter at an average velocity of 1.5 m/s. What is the flow rate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "11.8 L/s"
+    },
+    {
+     "key": "B",
+     "text": "3.75 L/s"
+    },
+    {
+     "key": "C",
+     "text": "0.295 L/s"
+    },
+    {
+     "key": "D",
+     "text": "2.95 L/s"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "The flow rate is the cross-sectional area times the average velocity: Q = 0.00196 m^2 x 1.5 m/s = 0.00295 m^3/s = 2.95 L/s.",
+   "distractor_notes": {
+    "A": "This uses the diameter as the radius, which makes the area four times too large.",
+    "B": "This uses d^2 for the area without the factor pi/4.",
+    "C": "The decimal point is one place off."
+   },
+   "given_data": [
+    "d = 50 mm = 0.050 m",
+    "v = 1.5 m/s"
+   ],
+   "assumptions": [
+    "Pipe flowing full",
+    "Uniform average velocity"
+   ],
+   "formula": "Q = A x v, where A = (pi/4) x d^2",
+   "solution_steps": [
+    "A = (pi/4) x 0.050^2 = 0.0019635 m^2",
+    "Q = 0.0019635 x 1.5 = 0.0029452 m^3/s",
+    "Q = 2.95 L/s"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, flow rate Q = Av (with Eq. 14.13, Q = dV/dt)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-ARI-0008",
+   "topic_id": "arithmetic",
+   "subtopic": "flow",
+   "tags": [
+    "continuity",
+    "velocity",
+    "reducer"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "Water flowing at 1.2 m/s in a 50 mm pipe passes through a reducer into a 25 mm pipe. What is the velocity in the 25 mm pipe?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.4 m/s"
+    },
+    {
+     "key": "B",
+     "text": "4.8 m/s"
+    },
+    {
+     "key": "C",
+     "text": "0.30 m/s"
+    },
+    {
+     "key": "D",
+     "text": "9.6 m/s"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "By continuity, the same flow passes both sections. Area scales with the square of the diameter, so halving the diameter makes the velocity four times larger.",
+   "distractor_notes": {
+    "A": "This scales by the diameter ratio instead of its square.",
+    "C": "This inverts the ratio: the velocity rises, not falls, in a smaller pipe.",
+    "D": "This scales by the cube of the diameter ratio."
+   },
+   "given_data": [
+    "d1 = 50 mm, v1 = 1.2 m/s",
+    "d2 = 25 mm"
+   ],
+   "assumptions": [
+    "Incompressible flow; both pipes flowing full",
+    "The given sizes are inside diameters"
+   ],
+   "formula": "A1 v1 = A2 v2, so v2 = v1 x (d1/d2)^2",
+   "solution_steps": [
+    "d1/d2 = 50/25 = 2",
+    "v2 = 1.2 x 2^2 = 1.2 x 4",
+    "v2 = 4.8 m/s"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.14 (continuity: A1 v1 = A2 v2)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-ARI-0009",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "pressure",
+    "feet of water",
+    "kPa"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "Convert a pressure of 10 ft of water (conventional) to kilopascals.",
+   "options": [
+    {
+     "key": "A",
+     "text": "98.1 kPa"
+    },
+    {
+     "key": "B",
+     "text": "3.05 kPa"
+    },
+    {
+     "key": "C",
+     "text": "29.9 kPa"
+    },
+    {
+     "key": "D",
+     "text": "4.33 kPa"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "One conventional foot of water is 2,989.067 Pa, so 10 ftH2O is about 29.9 kPa. As a check, 10 ft is 3.048 m of water, and 1,000 x 9.80665 x 3.048 = 29,891 Pa.",
+   "distractor_notes": {
+    "A": "This is the pressure of 10 meters of water, not 10 feet.",
+    "B": "This converts the height to meters (3.048 m) but stops before multiplying by rho g.",
+    "D": "4.33 is the same pressure in psi, mislabeled as kPa."
+   },
+   "given_data": [
+    "p = 10 ftH2O (conventional)"
+   ],
+   "assumptions": [
+    "1 ftH2O (conventional) = 2,989.067 Pa"
+   ],
+   "formula": "p(kPa) = p(ftH2O) x 2.989067",
+   "solution_steps": [
+    "p = 10 x 2,989.067 Pa = 29,890.67 Pa",
+    "p = 29.9 kPa"
+   ],
+   "source_id": "SRC-NIST-SP811",
+   "source_locator": "Appendix B.8, entry 'foot of water, conventional (ftH2O)' to pascal (Pa): 2.989 067 E+03",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "official_standard",
+   "source_title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+   "source_edition": "2008 Edition (version 3.2), web version",
+   "source_url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-ARI-0010",
+   "topic_id": "arithmetic",
+   "subtopic": "unit_conversion",
+   "tags": [
+    "pressure",
+    "psi",
+    "kPa"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A test gauge reads 100 psi. What is this in kilopascals?",
+   "options": [
+    {
+     "key": "A",
+     "text": "689.5 kPa"
+    },
+    {
+     "key": "B",
+     "text": "14.5 kPa"
+    },
+    {
+     "key": "C",
+     "text": "68.95 kPa"
+    },
+    {
+     "key": "D",
+     "text": "6,895 kPa"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "One pound per square inch is about 6.895 x 10^3 Pa, or 6.895 kPa. So 100 psi is about 689.5 kPa.",
+   "distractor_notes": {
+    "B": "This divides by 6.895 instead of multiplying.",
+    "C": "The decimal point is one place off.",
+    "D": "This is ten times too large."
+   },
+   "given_data": [
+    "p = 100 psi"
+   ],
+   "assumptions": [
+    "1 psi = 6.895 kPa (rounded)"
+   ],
+   "formula": "p(kPa) = p(psi) x 6.895",
+   "solution_steps": [
+    "p = 100 x 6.895 kPa",
+    "p = 689.5 kPa"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.2, Table 14.3 (1 psi = 6.895 x 10^3 Pa)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-CODE-0001",
+   "topic_id": "code",
+   "subtopic": "law_and_regulation",
+   "tags": [
+    "RA 1378",
+    "short title"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under Section 1 of Republic Act No. 1378, by what short title is the Act known?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The National Plumbing Code"
+    },
+    {
+     "key": "B",
+     "text": "The Plumbing Law"
+    },
+    {
+     "key": "C",
+     "text": "The Sanitation Code"
+    },
+    {
+     "key": "D",
+     "text": "The Master Plumbers Licensure Act"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Section 1 states that the Act \"shall be known as the 'Plumbing Law'\". The 2024 IRR also refers to \"Republic Act (RA) No. 1378 or the 'Plumbing Law'\". The full title of the Act is \"An Act To Regulate the Trade Of Master Plumber\".",
+   "distractor_notes": {
+    "A": "The (Revised) National Plumbing Code is the code of plumbing practice. It is not the short title of RA 1378.",
+    "C": "This is not the title used in RA 1378.",
+    "D": "This is not the title used in RA 1378."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 1",
+   "source_quote": "This Act shall be known as the \"Plumbing Law\".",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule I, Section 1 (Short Title)",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0002",
+   "topic_id": "code",
+   "subtopic": "board_and_registration",
+   "tags": [
+    "RA 1378",
+    "Board",
+    "composition"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under Section 3 of RA 1378, the Board of Examiners for Master Plumbers is composed of:",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Chairman and two members"
+    },
+    {
+     "key": "B",
+     "text": "A Chairman, a Vice-Chairman and three members"
+    },
+    {
+     "key": "C",
+     "text": "A Chairman and four members"
+    },
+    {
+     "key": "D",
+     "text": "Five members elected by the national association of master plumbers"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 3 creates the Board \"to be composed of a Chairman and two members\", appointed by the President of the Philippines on the recommendation of the Commissioner of Civil Service, in consultation with a duly registered national association of master plumbers.",
+   "distractor_notes": {
+    "D": "Board members are appointed by the President. The national association is only consulted; it does not elect the members."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 3",
+   "source_quote": "to be composed of a Chairman and two members who shall be appointed by the President of the Philippines",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0003",
+   "topic_id": "code",
+   "subtopic": "board_and_registration",
+   "tags": [
+    "RA 1378",
+    "Board",
+    "term of office"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under Section 3 of RA 1378, what is the regular term of office of a member of the Board?",
+   "options": [
+    {
+     "key": "A",
+     "text": "One year"
+    },
+    {
+     "key": "B",
+     "text": "Two years"
+    },
+    {
+     "key": "C",
+     "text": "Three years"
+    },
+    {
+     "key": "D",
+     "text": "Five years"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "Section 3 provides that \"the members of the Board shall hold office for a term of three years\". Only the first members appointed under the Act served staggered terms of one, two and three years.",
+   "distractor_notes": {
+    "A": "One year applied only to one of the first members appointed (staggered terms).",
+    "B": "Two years applied only to one of the first members appointed (staggered terms).",
+    "D": "Five years is the trade experience required of a Board member under Section 6(c), not the term of office."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 3",
+   "source_quote": "The members of the Board shall hold office for a term of three years.",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0004",
+   "topic_id": "code",
+   "subtopic": "examination_rules",
+   "tags": [
+    "MPLE",
+    "qualifications",
+    "age"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "What minimum age must an applicant establish to be admitted to the Master Plumber Licensure Examination under RA 1378 Section 12 and IRR Section 15?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At least 18 years of age"
+    },
+    {
+     "key": "B",
+     "text": "At least 21 years of age"
+    },
+    {
+     "key": "C",
+     "text": "At least 25 years of age"
+    },
+    {
+     "key": "D",
+     "text": "At least 30 years of age"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "RA 1378 Section 12(a) requires that the applicant \"is at least twenty-one years of age\". IRR Section 15(a) restates this as \"at least twenty-one (21) years of age\". The other requirements are Philippine citizenship, good moral character, at least a high school diploma, and at least five years of actual plumbing work under a registered master plumber (with the IRR's proviso for certain graduates).",
+   "distractor_notes": {
+    "D": "Thirty years is a qualification for a Board member (RA 1378 Section 6(b)), not for an examinee."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule V, Section 15(a)",
+   "source_quote": "at least twenty-one (21) years of age;",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-RA1378",
+     "locator": "Section 12(a)",
+     "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0005",
+   "topic_id": "code",
+   "subtopic": "examination_rules",
+   "tags": [
+    "MPLE",
+    "qualifications",
+    "experience",
+    "graduates"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "IRR Section 15 (PRB-MP Resolution No. 03, s. 2024) allows graduates of certain courses to take the MPLE without five years of actual plumbing work experience. Which of the following graduates is NOT among those listed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A graduate in sanitary engineering"
+    },
+    {
+     "key": "B",
+     "text": "A graduate in mechanical engineering"
+    },
+    {
+     "key": "C",
+     "text": "A graduate in electrical engineering"
+    },
+    {
+     "key": "D",
+     "text": "A graduate in architecture"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "The proviso in IRR Section 15 lists graduates in sanitary engineering, civil engineering, mechanical engineering, chemical engineering, mining engineering, or architecture, from a school, college or university of good standing and duly recognized by the government. Electrical engineering is not listed. The IRR cites the Board's 1956 Rules (Rule 5-A, paragraph 3) as the basis of this proviso.",
+   "distractor_notes": {
+    "A": "Sanitary engineering is listed.",
+    "B": "Mechanical engineering is listed.",
+    "D": "Architecture is listed."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule V, Section 15, proviso after item (e), and footnote 5",
+   "source_quote": "graduates in sanitary engineering, civil engineering, mechanical engineering, chemical engineering, mining engineering, or architecture",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0006",
+   "topic_id": "code",
+   "subtopic": "examination_rules",
+   "tags": [
+    "MPLE",
+    "subjects",
+    "weights"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under Section 16 of the 2024 IRR, what weight does the subject 'Practical Problems' carry in the MPLE?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10%"
+    },
+    {
+     "key": "B",
+     "text": "20%"
+    },
+    {
+     "key": "C",
+     "text": "30%"
+    },
+    {
+     "key": "D",
+     "text": "40%"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "IRR Section 16 lists four subjects: Plumbing Arithmetic 10%; Plumbing Code 10%; Sanitation, Plumbing Design and Installation 40%; and Practical Problems 40%. The Board may modify, adjust, re-cluster or re-classify the subjects.",
+   "distractor_notes": {
+    "A": "10% is the weight of Plumbing Arithmetic and of Plumbing Code.",
+    "B": "20% was the weight of 'Practical problems' in RA 1378 Section 13(d), which also had a separate 20% oral subject. The 2024 IRR lists Practical Problems at 40%."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule V, Section 16",
+   "source_quote": "4.Practical Problems, forty percent (40%)",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-RA1378",
+     "locator": "Section 13",
+     "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0007",
+   "topic_id": "code",
+   "subtopic": "examination_rules",
+   "tags": [
+    "MPLE",
+    "subjects",
+    "RA 1378 vs IRR"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "Which examination subject listed in Section 13 of RA 1378 is NOT listed as a separate subject in Section 16 of the 2024 IRR?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Plumbing arithmetic"
+    },
+    {
+     "key": "B",
+     "text": "Plumbing Code"
+    },
+    {
+     "key": "C",
+     "text": "Sanitation, plumbing design and installation"
+    },
+    {
+     "key": "D",
+     "text": "Oral practice problems and experience"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "RA 1378 Section 13 lists five subjects, including \"(e) Oral practice problems and experience, twenty percent\". IRR Section 16 lists four: Plumbing Arithmetic (10%), Plumbing Code (10%), Sanitation, Plumbing Design and Installation (40%), and Practical Problems (40%). It states that the Board may re-cluster or re-classify subjects.",
+   "distractor_notes": {
+    "A": "Listed in both: RA 1378 Sec. 13(a) and IRR Sec. 16 item 1.",
+    "B": "Listed in both: RA 1378 Sec. 13(b) and IRR Sec. 16 item 2.",
+    "C": "Listed in both: RA 1378 Sec. 13(c) and IRR Sec. 16 item 3."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 13(e)",
+   "source_quote": "e. Oral practice problems and experience, twenty percent.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule V, Section 16",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0008",
+   "topic_id": "code",
+   "subtopic": "penalties",
+   "tags": [
+    "RA 1378",
+    "penalty",
+    "unregistered practice"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "Under Section 20 of RA 1378, a person convicted of engaging in plumbing in the Philippines without being registered may be sentenced to a fine of:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Not less than PHP 100 nor more than PHP 500"
+    },
+    {
+     "key": "B",
+     "text": "Not less than PHP 500 nor more than PHP 2,000"
+    },
+    {
+     "key": "C",
+     "text": "Not less than PHP 2,000 nor more than PHP 5,000"
+    },
+    {
+     "key": "D",
+     "text": "Not less than PHP 5,000 nor more than PHP 10,000"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Section 20 makes such a violation a misdemeanor. On conviction, the offender may be fined not less than five hundred pesos nor more than two thousand pesos, or imprisoned for not less than six months nor more than one year, or both, at the discretion of the court.",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 20",
+   "source_quote": "a fine of not less than five hundred pesos nor more than two thousand pesos",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0009",
+   "topic_id": "code",
+   "subtopic": "board_and_registration",
+   "tags": [
+    "COR",
+    "non-issuance",
+    "moral turpitude"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under RA 1378 Section 18 and IRR Section 20, the Board shall NOT issue a Certificate of Registration to a person who:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Is below thirty years of age"
+    },
+    {
+     "key": "B",
+     "text": "Has been convicted by a court of competent jurisdiction of a criminal offense involving moral turpitude"
+    },
+    {
+     "key": "C",
+     "text": "Graduated from a private school"
+    },
+    {
+     "key": "D",
+     "text": "Has passed the examination but is not yet a member of a national association"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "The Board shall not issue a certificate to any person convicted by a court of competent jurisdiction of a criminal offense involving moral turpitude, to any person found guilty of immoral or dishonorable conduct, or to any person of unsound mind. If the Board refuses, it must give the applicant a written statement of its reasons.",
+   "distractor_notes": {
+    "A": "Thirty years of age is a qualification for Board members, not a bar to registration.",
+    "C": "Not a ground in the Act or the IRR.",
+    "D": "Not a ground in the Act or the IRR."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule VI, Section 20 (Non-Issuance of Certificate of Registration)",
+   "source_quote": "The Board shall not issue a COR to any person convicted by a court of competent jurisdiction for any criminal offense involving moral turpitude",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-RA1378",
+     "locator": "Section 18",
+     "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0010",
+   "topic_id": "code",
+   "subtopic": "board_and_registration",
+   "tags": [
+    "IRR",
+    "definitions",
+    "COR",
+    "PIC"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "In Section 3 of the 2024 IRR, the abbreviations 'COR' and 'PIC' mean:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Certificate of Registration and Professional Identification Card"
+    },
+    {
+     "key": "B",
+     "text": "Certificate of Roughing-in and Plumbing Inspection Certificate"
+    },
+    {
+     "key": "C",
+     "text": "Code of Regulations and Permit to Install Connections"
+    },
+    {
+     "key": "D",
+     "text": "Certificate of Occupancy Release and Plumbing Installation Clearance"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "IRR Section 3(e) defines COR as Certificate of Registration, and Section 3(g) defines PIC as Professional Identification Card. Under Section 18, a registered Master Plumber is issued both on payment of the prescribed fees.",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(e) and 3(g)",
+   "source_quote": "COR – Certificate of Registration; ... PIC – Professional Identification Card;",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-CODE-0011",
+   "topic_id": "code",
+   "subtopic": "law_and_regulation",
+   "tags": [
+    "RA 1378",
+    "basic principles",
+    "exemption"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "The basic plumbing principles in RA 1378 Section 5 apply except where they may prove oppressive or excessively burdensome to those without sufficient means, and to buildings, structures or constructions valued at:",
+   "options": [
+    {
+     "key": "A",
+     "text": "PHP 5,000 or less"
+    },
+    {
+     "key": "B",
+     "text": "PHP 50,000 or less"
+    },
+    {
+     "key": "C",
+     "text": "PHP 500,000 or less"
+    },
+    {
+     "key": "D",
+     "text": "PHP 1,000,000 or less"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5 lets the President issue rules in accordance with the listed basic principles, \"except in cases where it may prove oppressive or excessively burdensome to those without sufficient means and to such buildings, structures or constructions valued at five thousand pesos or less\". IRR Section 14 repeats the same exception, writing the amount as \"Five Thousand Pesos\".",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5 (introductory paragraph)",
+   "source_quote": "structures or constructions valued at five thousand pesos or less",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14 (introductory paragraph)",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-PRP-0001",
+   "topic_id": "practical",
+   "subtopic": "pressure_and_head",
+   "tags": [
+    "pressure head",
+    "riser",
+    "kPa to meters"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "A gauge at the base of a water riser reads 300 kPa (gauge) with no water flowing. Ignoring friction, to what height of water column above the gauge does this pressure correspond?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.06 m"
+    },
+    {
+     "key": "B",
+     "text": "30.6 m"
+    },
+    {
+     "key": "C",
+     "text": "306 m"
+    },
+    {
+     "key": "D",
+     "text": "2,943 m"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Rearranging p = rho g h gives h = p / (rho g). So 300 kPa supports a water column of about 30.6 m. Each 9.81 kPa is roughly one meter of head.",
+   "distractor_notes": {
+    "A": "The decimal point is one place off.",
+    "C": "This is ten times too large.",
+    "D": "This multiplies by g instead of dividing by rho g."
+   },
+   "given_data": [
+    "p = 300 kPa gauge = 300,000 Pa"
+   ],
+   "assumptions": [
+    "Static condition (no flow)",
+    "rho = 1,000 kg/m^3",
+    "g = 9.81 m/s^2"
+   ],
+   "formula": "h = p / (rho x g)",
+   "solution_steps": [
+    "h = 300,000 / (1,000 x 9.81)",
+    "h = 30.58 m, or about 30.6 m"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.1, Eq. 14.4 (p = p0 + rho h g), rearranged for h",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-PRP-0002",
+   "topic_id": "practical",
+   "subtopic": "pumps",
+   "tags": [
+    "pump",
+    "hydraulic power",
+    "flow",
+    "pressure"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "A booster pump delivers 5 L/s of water against a pressure rise of 400 kPa. What hydraulic (water) power does it deliver?",
+   "options": [
+    {
+     "key": "A",
+     "text": "80 kW"
+    },
+    {
+     "key": "B",
+     "text": "2,000 kW"
+    },
+    {
+     "key": "C",
+     "text": "0.20 kW"
+    },
+    {
+     "key": "D",
+     "text": "2.0 kW"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "Power in fluid flow is pressure times volume flow rate. 400,000 Pa x 0.005 m^3/s = 2,000 W = 2.0 kW. This is the power delivered to the water, not the electrical input.",
+   "distractor_notes": {
+    "A": "This divides the pressure by the flow (400 / 5) instead of multiplying.",
+    "B": "This leaves the result in watts but labels it kW, a factor of 1,000.",
+    "C": "The decimal point is one place off."
+   },
+   "given_data": [
+    "Q = 5 L/s = 0.005 m^3/s",
+    "Delta p = 400 kPa = 400,000 Pa"
+   ],
+   "assumptions": [
+    "The pressure rise accounts for all the energy added to the water",
+    "Velocity-head and elevation changes are neglected"
+   ],
+   "formula": "P = Delta p x Q",
+   "solution_steps": [
+    "P = 400,000 Pa x 0.005 m^3/s = 2,000 W",
+    "P = 2.0 kW"
+   ],
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 12.3, 'Power in Fluid Flow', Eq. 12.39 and Eq. 12.40 (power = PQ)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "College Physics 2e (OpenStax)",
+   "source_edition": "2e web edition (Sec. 12.3 page dated Jul 13, 2022)",
+   "source_url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-PRP-0003",
+   "topic_id": "practical",
+   "subtopic": "pumps",
+   "tags": [
+    "pump",
+    "efficiency",
+    "input power"
+   ],
+   "difficulty": "intermediate",
+   "classification": "calculation",
+   "question_text": "A pump delivers 2.0 kW of hydraulic power to the water at an overall efficiency of 70%. What power must be supplied to the pump?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.86 kW"
+    },
+    {
+     "key": "B",
+     "text": "1.40 kW"
+    },
+    {
+     "key": "C",
+     "text": "2.70 kW"
+    },
+    {
+     "key": "D",
+     "text": "2.00 kW"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Efficiency is useful output divided by total input. Dividing the output by 0.70 gives the input: 2.86 kW. The input must always be larger than the output.",
+   "distractor_notes": {
+    "B": "This multiplies by the efficiency, which gives a value smaller than the output. That is impossible for an input.",
+    "C": "This adds 0.70 to the output instead of dividing by it.",
+    "D": "This ignores the efficiency."
+   },
+   "given_data": [
+    "Output (hydraulic) power = 2.0 kW",
+    "Efficiency = 70% = 0.70"
+   ],
+   "assumptions": [
+    "The efficiency is constant at the operating point"
+   ],
+   "formula": "Efficiency = output / input, so input = output / efficiency",
+   "solution_steps": [
+    "Input = 2.0 / 0.70",
+    "Input = 2.857 kW, or about 2.86 kW"
+   ],
+   "source_id": "SRC-OSX-CP2E",
+   "source_locator": "Section 7.6, Eq. 7.68 (efficiency = useful work output / total energy input)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "College Physics 2e (OpenStax)",
+   "source_edition": "2e web edition (Sec. 12.3 page dated Jul 13, 2022)",
+   "source_url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-PRP-0004",
+   "topic_id": "practical",
+   "subtopic": "storage_and_supply",
+   "tags": [
+    "tank filling",
+    "flow rate",
+    "time"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A 3,600 L storage tank is filled from empty by a supply line delivering a steady 0.5 L/s. How long does it take to fill?",
+   "options": [
+    {
+     "key": "A",
+     "text": "30 minutes"
+    },
+    {
+     "key": "B",
+     "text": "120 hours"
+    },
+    {
+     "key": "C",
+     "text": "2.0 hours"
+    },
+    {
+     "key": "D",
+     "text": "7.2 hours"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "Volume flow rate is volume per unit time, so the time equals volume divided by flow rate. That is 7,200 s, which is 2.0 hours.",
+   "distractor_notes": {
+    "A": "This multiplies the volume by the flow (1,800) and reads the result as seconds converted to minutes.",
+    "B": "This converts 7,200 s to 'hours' by dividing by 60 instead of 3,600.",
+    "D": "This writes 7,200 s as 7.2 hours, mixing up the units."
+   },
+   "given_data": [
+    "V = 3,600 L",
+    "Q = 0.5 L/s"
+   ],
+   "assumptions": [
+    "Constant flow; nothing drawn off while filling"
+   ],
+   "formula": "t = V / Q",
+   "solution_steps": [
+    "t = 3,600 L / 0.5 L/s = 7,200 s",
+    "t = 7,200 / 3,600 s/h = 2.0 h"
+   ],
+   "source_id": "SRC-OSX-UP1",
+   "source_locator": "Section 14.5, Eq. 14.13 (volume flow rate Q = dV/dt)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+   "source_edition": "Web edition, read 2026-12-22",
+   "source_url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-PRP-0005",
+   "topic_id": "practical",
+   "subtopic": "drainage_layout",
+   "tags": [
+    "slope",
+    "fall",
+    "percent"
+   ],
+   "difficulty": "basic",
+   "classification": "calculation",
+   "question_text": "A horizontal drain 12 m long is laid at a uniform slope of 2%. What is the total fall from end to end?",
+   "options": [
+    {
+     "key": "A",
+     "text": "24 mm"
+    },
+    {
+     "key": "B",
+     "text": "600 mm"
+    },
+    {
+     "key": "C",
+     "text": "2,400 mm"
+    },
+    {
+     "key": "D",
+     "text": "240 mm"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "A percent is a ratio out of 100, so 2% is 0.02. The fall is 12 m x 0.02 = 0.24 m = 240 mm.",
+   "distractor_notes": {
+    "A": "This is ten times too small.",
+    "B": "This divides the length by 2 x 10 instead of multiplying by 0.02.",
+    "C": "This is ten times too large."
+   },
+   "given_data": [
+    "Length = 12 m",
+    "Slope = 2% (2 m of fall per 100 m of run)"
+   ],
+   "assumptions": [
+    "Slope is fall over horizontal run",
+    "The 2% is given data for this arithmetic, not a citation of a code minimum"
+   ],
+   "formula": "Fall = run x (slope% / 100)",
+   "solution_steps": [
+    "Fall = 12 m x 0.02 = 0.24 m",
+    "Fall = 240 mm"
+   ],
+   "source_id": "SRC-OSX-PREALG2E",
+   "source_locator": "Section 6.1 (a percent is a ratio whose denominator is 100)",
+   "source_quote": null,
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "textbook",
+   "source_title": "Prealgebra 2e (OpenStax)",
+   "source_edition": "2e web edition",
+   "source_url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_secondary"
+  },
+  {
+   "id": "MP-PRP-0006",
+   "topic_id": "practical",
+   "subtopic": "troubleshooting",
+   "tags": [
+    "trap seal loss",
+    "siphonage",
+    "venting",
+    "sewer gas"
+   ],
+   "difficulty": "intermediate",
+   "classification": "practical_scenario",
+   "question_text": "A lavatory trap repeatedly loses its water seal whenever a nearby water closet is flushed, and sewer odor enters the room. Which part of the plumbing system exists to protect trap seals from this kind of loss?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The building sewer"
+    },
+    {
+     "key": "B",
+     "text": "The storm water drainage"
+    },
+    {
+     "key": "C",
+     "text": "The vent system"
+    },
+    {
+     "key": "D",
+     "text": "The water distribution piping"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "The IRR defines the vent system as the pipes that provide air flow to or from the drainage system, or air circulation within it, \"to protect traps seals from siphonage and back pressure\". RA 1378 Section 5(k) states the same principle: the drainage system must circulate air with \"no danger of siphonage, aspiration, or forcing of trap seals\". A seal lost when a nearby fixture discharges points first to the venting. The detailed vent sizing and arrangement rules are in the plumbing code, which this bank has not yet verified.",
+   "distractor_notes": {
+    "A": "The building sewer carries the discharge away from the building drain. It does not protect fixture trap seals.",
+    "B": "Storm drainage carries rainwater and is a separate system.",
+    "D": "The water distribution piping supplies water to fixtures. It plays no part in trap-seal protection."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(s) (Vent System)",
+   "source_quote": "to protect traps seals from siphonage and back pressure.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-RA1378",
+     "locator": "Section 5(k)",
+     "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-PRP-0007",
+   "topic_id": "practical",
+   "subtopic": "sewage_disposal",
+   "tags": [
+    "no public sewer",
+    "sewage treatment",
+    "basic principles"
+   ],
+   "difficulty": "basic",
+   "classification": "practical_scenario",
+   "question_text": "A house with a water closet is being built where there is no sewer within a reasonable distance. Under RA 1378 Section 5(q), what must be done with the building sewage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Make suitable provision for disposing of it by some accepted method of sewage treatment and disposal"
+    },
+    {
+     "key": "B",
+     "text": "Connect it to the nearest storm drain"
+    },
+    {
+     "key": "C",
+     "text": "Discharge it untreated into a nearby creek"
+    },
+    {
+     "key": "D",
+     "text": "Omit the water closet until a public sewer is built"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5(q) provides that, where there is no sewer within a reasonable distance, \"suitable provision shall be made for disposing of the building sewage by some accepted method of sewage treatment and disposal\". A private sewage disposal system, such as a septic tank with a subsurface disposal field or seepage pit (IRR Section 3(p)), is the usual example.",
+   "distractor_notes": {
+    "B": "This is not the method Section 5(q) prescribes. Storm drainage is a separate system.",
+    "C": "Section 5(v) forbids discharging deleterious sewage into any waterway unless it has first been rendered innocuous by acceptable treatment.",
+    "D": "The law requires suitable disposal; it does not require leaving out the fixture."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(q)",
+   "source_quote": "If water closet or other plumbing fixtures are installed in buildings where there is no sewer within a reasonable distance, suitable provision shall be made for disposing of the building sewage by some accepted method of sewage treatment and disposal.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-RA1378",
+     "locator": "Section 5(v)",
+     "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")"
+    },
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule I, Section 3(p)",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-PRP-0008",
+   "topic_id": "practical",
+   "subtopic": "drainage_protection",
+   "tags": [
+    "backflow of sewage",
+    "basement",
+    "basic principles"
+   ],
+   "difficulty": "intermediate",
+   "classification": "practical_scenario",
+   "question_text": "A basement toilet room drains to a street sewer that backs up during heavy rain. Which requirement of RA 1378 Section 5 applies most directly?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Each fixture shall have a water-seal trap"
+    },
+    {
+     "key": "B",
+     "text": "Plumbing fixtures shall be made of smooth, non-absorbent material"
+    },
+    {
+     "key": "C",
+     "text": "The water closet room shall be properly lighted and ventilated"
+    },
+    {
+     "key": "D",
+     "text": "Where the drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building"
+    }
+   ],
+   "correct_option": "D",
+   "explanation": "Section 5(r) addresses this case directly: \"Where a plumbing drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building.\" The specific devices and arrangements that satisfy it are set out in the plumbing code, which is not yet verified in this bank.",
+   "distractor_notes": {
+    "A": "A trap seal (Section 5(j)) blocks sewer gas, not a surcharge of sewage.",
+    "B": "Fixture material (Section 5(g)) does not address backflow.",
+    "C": "Lighting and ventilation (Section 5(p)) is a real requirement but does not address backflow."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(r)",
+   "source_quote": "Where a plumbing drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building.",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-PRP-0009",
+   "topic_id": "practical",
+   "subtopic": "water_supply_protection",
+   "tags": [
+    "cross-connection",
+    "unsafe supply",
+    "potable water"
+   ],
+   "difficulty": "intermediate",
+   "classification": "practical_scenario",
+   "question_text": "An owner asks you to connect a private well, which has failed a drinking-water test, directly to the house's potable water piping as a back-up supply. Which basic principle of RA 1378 Section 5 does this arrangement violate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Section 5(t): fixtures shall be reasonably accessible for their intended use"
+    },
+    {
+     "key": "B",
+     "text": "Section 5(a): premises shall have pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage"
+    },
+    {
+     "key": "C",
+     "text": "Section 5(p): water closets shall be in properly lighted and ventilated rooms"
+    },
+    {
+     "key": "D",
+     "text": "Section 5(g): fixtures shall be free from concealed fouling surfaces"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Section 5(a) requires a supply of \"pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage\". Connecting a supply known to be unsafe to the potable piping is exactly what this principle forbids.",
+   "distractor_notes": {
+    "A": "Fixture spacing and accessibility (Section 5(t)) are unrelated to supply contamination.",
+    "C": "This principle is about toilet room conditions.",
+    "D": "This principle is about fixture surfaces."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(a)",
+   "source_quote": "All premises intended for human habitation, occupancy, or use shall be provided with a supply of pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage.",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-PRP-0010",
+   "topic_id": "practical",
+   "subtopic": "troubleshooting",
+   "tags": [
+    "vent terminal",
+    "outer air",
+    "foul air"
+   ],
+   "difficulty": "intermediate",
+   "classification": "practical_scenario",
+   "question_text": "During an inspection you find a vent pipe that ends inside the ceiling space instead of continuing through the roof. Which basic principle of RA 1378 Section 5 does this violate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Section 5(l): each terminal shall extend to the outer air and be installed so as to minimize clogging and the return of foul air to the building"
+    },
+    {
+     "key": "B",
+     "text": "Section 5(c): plumbing shall use the minimum quantity of water consistent with proper performance and cleaning"
+    },
+    {
+     "key": "C",
+     "text": "Section 5(e): a building on premises abutting a public sewer shall be connected to it"
+    },
+    {
+     "key": "D",
+     "text": "Section 5(u): plumbing shall preserve the strength of structural members"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5(l) requires each terminal to extend to the outer air. A vent that stops in the ceiling space does not reach the outer air and can return foul air into the building. Note: the law says only \"terminal\", which in plumbing practice refers to the open end of the vent piping. Detailed vent-terminal rules (height, distance from openings) are in the plumbing code, which this bank has not yet verified.",
+   "distractor_notes": {
+    "B": "This principle is about water conservation.",
+    "C": "This principle is about the sewer connection.",
+    "D": "This principle is about protecting structural members."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(l)",
+   "source_quote": "Each terminal shall extend to the outer air and be so installed as to minimize the possibilities of clogging and the return of foul air to the building.",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0001",
+   "topic_id": "design_installation",
+   "subtopic": "traps_and_vents",
+   "tags": [
+    "trap",
+    "water seal",
+    "basic principles"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under RA 1378 Section 5(j), restated in IRR Section 14 item 10, each fixture directly connected to the drainage system shall be equipped with a:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cleanout plug"
+    },
+    {
+     "key": "B",
+     "text": "Water-seal trap"
+    },
+    {
+     "key": "C",
+     "text": "Check valve"
+    },
+    {
+     "key": "D",
+     "text": "Vacuum breaker"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Section 5(j) states: \"Each fixture directly connected to the drainage system shall be equipped with a water-seal trap.\" The next principle, Section 5(k), requires the drainage system to circulate enough air that trap seals are not lost by siphonage, aspiration or forcing.",
+   "distractor_notes": {
+    "A": "Cleanouts are required so that pipes can be cleaned (Section 5(h)). They are not the fixture seal this principle requires.",
+    "C": "Not the device named in Section 5(j).",
+    "D": "Not the device named in Section 5(j)."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(j)",
+   "source_quote": "j. Each fixture directly connected to the drainage system shall be equipped with a water-seal trap.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 10",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0002",
+   "topic_id": "design_installation",
+   "subtopic": "traps_and_vents",
+   "tags": [
+    "vent system",
+    "definitions",
+    "siphonage"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "As defined in IRR Section 3(s), a vent system consists of pipes installed to:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Carry storm water from roofs to the storm drain"
+    },
+    {
+     "key": "B",
+     "text": "Provide flow of air to or from a drainage system, or circulation of air within it, to protect trap seals from siphonage and back pressure"
+    },
+    {
+     "key": "C",
+     "text": "Raise the water supply pressure at the upper floors"
+    },
+    {
+     "key": "D",
+     "text": "Convey septic tank effluent to a seepage pit"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "IRR Section 3(s) defines the vent system as pipes installed to provide a flow of air to or from a drainage system, or a circulation of air within it, to protect trap seals from siphonage and back pressure.",
+   "distractor_notes": {
+    "A": "Storm water is carried by roof drains, leaders and storm drainage, which are listed separately under 'plumbing system' in Section 3(n).",
+    "D": "Effluent disposal belongs to the private sewage disposal system (Section 3(p))."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(s) (Vent System)",
+   "source_quote": "pipes installed to provide flow of air to or from a drainage system or to provide a circulation of air within such system to protect traps seals from siphonage and back pressure.",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0003",
+   "topic_id": "design_installation",
+   "subtopic": "drainage_and_sewers",
+   "tags": [
+    "building sewer",
+    "building drain",
+    "definitions"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Per IRR Section 3(c), the building sewer is the part of the horizontal piping of a drainage system that starts from:",
+   "options": [
+    {
+     "key": "A",
+     "text": "The outlet of the fixture trap"
+    },
+    {
+     "key": "B",
+     "text": "The end of the building drain"
+    },
+    {
+     "key": "C",
+     "text": "The base of the vent stack"
+    },
+    {
+     "key": "D",
+     "text": "The water meter"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "The building sewer starts from the end of the building drain. It receives the building drain's discharge and conveys it to a public sewer, private sewer, individual sewage disposal system or other point of disposal.",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(c) (Building Sewer)",
+   "source_quote": "that part of the horizontal piping of a drainage system which starts from the end of the building drain and which receives the discharge of the building drain",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0004",
+   "topic_id": "design_installation",
+   "subtopic": "fixtures",
+   "tags": [
+    "plumbing unit",
+    "definitions",
+    "floor drain"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "Under IRR Section 3(o), how many floor drains are included in one 'plumbing unit'?",
+   "options": [
+    {
+     "key": "A",
+     "text": "One"
+    },
+    {
+     "key": "B",
+     "text": "Two"
+    },
+    {
+     "key": "C",
+     "text": "Three"
+    },
+    {
+     "key": "D",
+     "text": "Four"
+    }
+   ],
+   "correct_option": "C",
+   "explanation": "A plumbing unit is a minimum standard quantity of plumbing fixtures: one water meter, one water closet, one lavatory, one shower head and drain for a bathtub or shower stall, one kitchen sink, one laundry tray, three floor drains, and four faucets or hose bibbs.",
+   "distractor_notes": {
+    "D": "Four is the number of faucets or hose bibbs in a plumbing unit, not floor drains."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(o) (Plumbing Unit)",
+   "source_quote": "one (1) laundry tray and three (3) floor drains and four (4) faucets/hose bibb;",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0005",
+   "topic_id": "design_installation",
+   "subtopic": "sewage_disposal",
+   "tags": [
+    "private sewage disposal system",
+    "septic tank",
+    "seepage pit"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "Under IRR Section 3(p), a private sewage disposal system is:",
+   "options": [
+    {
+     "key": "A",
+     "text": "A septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits, or into a combination of these"
+    },
+    {
+     "key": "B",
+     "text": "A direct connection of the building drain to the nearest storm drain"
+    },
+    {
+     "key": "C",
+     "text": "A grease interceptor that discharges to a roof leader"
+    },
+    {
+     "key": "D",
+     "text": "An elevated tank for potable water storage"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "IRR Section 3(p) defines a private sewage disposal system as a septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits, or into a combination of the two, or into other facilities permitted under procedures \"set forth elsewhere in RNCP-2009 edition\". Note: the edition of the plumbing code that the IRR refers to is recorded as an open item in the source register.",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-IRR-2024",
+   "source_locator": "Rule I, Section 3(p) (Private Sewage Disposal System)",
+   "source_quote": "a septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits or into a combination of subsurface disposal field and seepage pit",
+   "secondary_refs": [],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "regulation",
+   "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+   "source_edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0006",
+   "topic_id": "design_installation",
+   "subtopic": "fixtures",
+   "tags": [
+    "minimum fixtures",
+    "dwelling unit",
+    "mandatory vs recommended"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "Under RA 1378 Section 5(f), what is the minimum that each family dwelling unit on premises abutting on a sewer, or with a private sewerage-disposal system, SHALL have?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At least one water closet and one kitchen-type sink"
+    },
+    {
+     "key": "B",
+     "text": "At least one water closet, one lavatory and one bathtub or shower"
+    },
+    {
+     "key": "C",
+     "text": "At least two water closets and one shower"
+    },
+    {
+     "key": "D",
+     "text": "At least one lavatory and one laundry tray"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "The mandatory minimum is \"at least, one water closet and one kitchen-type sink\". The lavatory and the bathtub or shower are only recommended: \"It is further recommended that a lavatory and bathtub or shower shall be installed\". This item tests the difference between what the law requires and what it only recommends. IRR Section 14 item 6 restates the principle.",
+   "distractor_notes": {
+    "B": "Treats the recommended lavatory and bathtub or shower as mandatory."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(f)",
+   "source_quote": "shall have, at least, one water closet and one kitchen-type sink. It is further recommended that a lavatory and bathtub or shower shall be installed",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 6",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0007",
+   "topic_id": "design_installation",
+   "subtopic": "fixtures",
+   "tags": [
+    "fixture material",
+    "basic principles"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Under RA 1378 Section 5(g), plumbing fixtures shall be made of:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Smooth, non-absorbent material, free from concealed fouling surfaces"
+    },
+    {
+     "key": "B",
+     "text": "Porous material that absorbs splashing"
+    },
+    {
+     "key": "C",
+     "text": "Any material the building owner prefers"
+    },
+    {
+     "key": "D",
+     "text": "Galvanized iron only"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5(g) states that plumbing fixtures \"shall be made of smooth non-absorbent material, and shall be free from concealed fouling surface\". IRR Section 14 item 7 repeats this.",
+   "distractor_notes": {},
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(g)",
+   "source_quote": "g. Plumbing fixtures shall be made of smooth non-absorbent material, and shall be free from concealed fouling surface.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 7",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0008",
+   "topic_id": "design_installation",
+   "subtopic": "water_supply_protection",
+   "tags": [
+    "water heater",
+    "overheating",
+    "basic principles"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "Which basic principle in RA 1378 Section 5 applies specifically to devices for heating and storing water?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They shall be designed and installed so as to prevent dangers from explosion through overheating"
+    },
+    {
+     "key": "B",
+     "text": "They shall be connected indirectly to the building drainage system"
+    },
+    {
+     "key": "C",
+     "text": "They shall use the minimum quantity of water consistent with proper performance"
+    },
+    {
+     "key": "D",
+     "text": "They shall extend to the outer air"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5(d) states: \"Devices for heating and storing water shall be so designed and installed as to prevent dangers from explosion through overheating.\"",
+   "distractor_notes": {
+    "B": "Indirect connection is the protection against backflow of sewage in Section 5(o).",
+    "C": "This is principle 5(c), which applies to plumbing in general.",
+    "D": "This is principle 5(l), which applies to terminals."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(d)",
+   "source_quote": "d. Devices for heating and storing water shall be so designed and installed as to prevent dangers from explosion through overheating.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 4",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0009",
+   "topic_id": "design_installation",
+   "subtopic": "water_supply_protection",
+   "tags": [
+    "backflow",
+    "indirect connection",
+    "contamination"
+   ],
+   "difficulty": "intermediate",
+   "classification": "law_or_regulation",
+   "question_text": "To protect food, water, sterile goods and similar materials from contamination by backflow of sewage, RA 1378 Section 5(o) provides that, when necessary, the fixture, device or appliance shall be:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Connected directly to the building sewer"
+    },
+    {
+     "key": "B",
+     "text": "Connected indirectly with the building drainage system"
+    },
+    {
+     "key": "C",
+     "text": "Provided with a second trap in series"
+    },
+    {
+     "key": "D",
+     "text": "Vented into the room it serves"
+    }
+   ],
+   "correct_option": "B",
+   "explanation": "Section 5(o) requires proper protection against contamination by backflow of sewage, and states: \"When necessary, the fixture, device, or appliance shall be connected indirectly with the building drainage system.\"",
+   "distractor_notes": {
+    "A": "A direct connection is what the principle avoids when protection is necessary.",
+    "C": "Not the protection prescribed in Section 5(o).",
+    "D": "Not the protection prescribed in Section 5(o). Terminals must extend to the outer air (Section 5(l))."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(o)",
+   "source_quote": "When necessary, the fixture, device, or appliance shall be connected indirectly with the building drainage system.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 15",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  },
+  {
+   "id": "MP-SDI-0010",
+   "topic_id": "design_installation",
+   "subtopic": "inspection_and_testing",
+   "tags": [
+    "testing",
+    "leaks",
+    "basic principles"
+   ],
+   "difficulty": "basic",
+   "classification": "law_or_regulation",
+   "question_text": "RA 1378 Section 5(m) requires that the plumbing system be subjected to tests that will:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Effectively disclose all leaks and defects in the work"
+    },
+    {
+     "key": "B",
+     "text": "Confirm only that water reaches the highest fixture"
+    },
+    {
+     "key": "C",
+     "text": "Measure the occupants' monthly water consumption"
+    },
+    {
+     "key": "D",
+     "text": "Be carried out only when the owner requests them"
+    }
+   ],
+   "correct_option": "A",
+   "explanation": "Section 5(m) states: \"The plumbing system shall be subject to such tests as will effectively disclose all leaks and defects in the work.\" The test methods themselves are set by the plumbing code.",
+   "distractor_notes": {
+    "B": "Too narrow. The principle covers all leaks and defects."
+   },
+   "given_data": [],
+   "assumptions": [],
+   "formula": null,
+   "solution_steps": [],
+   "source_id": "SRC-RA1378",
+   "source_locator": "Section 5(m)",
+   "source_quote": "m. The plumbing system shall be subject to such tests as will effectively disclose all leaks and defects in the work.",
+   "secondary_refs": [
+    {
+     "source_id": "SRC-IRR-2024",
+     "locator": "Rule IV, Section 14, item 13",
+     "source_title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)"
+    }
+   ],
+   "provenance_note": "original",
+   "provenance_label": "Original practice question",
+   "review_status": "ai_checked",
+   "reviewer": null,
+   "last_verified_at": "2026-12-22",
+   "content_version": 1,
+   "source_type": "law",
+   "source_title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+   "source_edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+   "source_url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+   "source_accessed_at": "2026-12-22",
+   "source_verification": "verified_primary"
+  }
+ ],
+ "sets": [
+  {
+   "id": "SET-TOPIC-ARI",
+   "title": "Topic set: Plumbing Arithmetic",
+   "description": "Every released question in Plumbing Arithmetic.",
+   "kind": "topic",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "arithmetic"
+    ]
+   },
+   "time_limit_minutes": null,
+   "shuffle_questions": false,
+   "shuffle_options": false
+  },
+  {
+   "id": "SET-TOPIC-CODE",
+   "title": "Topic set: Plumbing Code (law and regulations)",
+   "description": "Every released question on RA 1378 and its 2024 IRR.",
+   "kind": "topic",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "code"
+    ]
+   },
+   "time_limit_minutes": null,
+   "shuffle_questions": false,
+   "shuffle_options": false
+  },
+  {
+   "id": "SET-TOPIC-SDI",
+   "title": "Topic set: Sanitation, Plumbing Design and Installation",
+   "description": "Every released question in Sanitation, Plumbing Design and Installation.",
+   "kind": "topic",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "design_installation"
+    ]
+   },
+   "time_limit_minutes": null,
+   "shuffle_questions": false,
+   "shuffle_options": false
+  },
+  {
+   "id": "SET-TOPIC-PRP",
+   "title": "Topic set: Practical Problems",
+   "description": "Every released question in Practical Problems.",
+   "kind": "topic",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "practical"
+    ]
+   },
+   "time_limit_minutes": null,
+   "shuffle_questions": false,
+   "shuffle_options": false
+  },
+  {
+   "id": "SET-MOCK-A",
+   "title": "Mock exam A (20 items, 30 minutes)",
+   "description": "Weighted like IRR Rule V Sec. 16: 2 Arithmetic, 2 Code, 8 Design and Installation, 8 Practical. The time limit is a practice setting.",
+   "kind": "mock",
+   "selection": {
+    "mode": "explicit",
+    "question_ids": [
+     "MP-ARI-0001",
+     "MP-ARI-0006",
+     "MP-CODE-0004",
+     "MP-CODE-0006",
+     "MP-SDI-0001",
+     "MP-SDI-0002",
+     "MP-SDI-0003",
+     "MP-SDI-0004",
+     "MP-SDI-0005",
+     "MP-SDI-0006",
+     "MP-SDI-0007",
+     "MP-SDI-0008",
+     "MP-PRP-0001",
+     "MP-PRP-0002",
+     "MP-PRP-0003",
+     "MP-PRP-0004",
+     "MP-PRP-0005",
+     "MP-PRP-0006",
+     "MP-PRP-0007",
+     "MP-PRP-0008"
+    ]
+   },
+   "time_limit_minutes": 30,
+   "shuffle_questions": true,
+   "shuffle_options": true
+  },
+  {
+   "id": "SET-MOCK-B",
+   "title": "Mock exam B (20 items, 30 minutes)",
+   "description": "Weighted like IRR Rule V Sec. 16, using a different mix of questions from Mock A. The time limit is a practice setting.",
+   "kind": "mock",
+   "selection": {
+    "mode": "explicit",
+    "question_ids": [
+     "MP-ARI-0005",
+     "MP-ARI-0007",
+     "MP-CODE-0008",
+     "MP-CODE-0011",
+     "MP-SDI-0003",
+     "MP-SDI-0004",
+     "MP-SDI-0005",
+     "MP-SDI-0006",
+     "MP-SDI-0007",
+     "MP-SDI-0008",
+     "MP-SDI-0009",
+     "MP-SDI-0010",
+     "MP-PRP-0003",
+     "MP-PRP-0004",
+     "MP-PRP-0005",
+     "MP-PRP-0006",
+     "MP-PRP-0007",
+     "MP-PRP-0008",
+     "MP-PRP-0009",
+     "MP-PRP-0010"
+    ]
+   },
+   "time_limit_minutes": 30,
+   "shuffle_questions": true,
+   "shuffle_options": true
+  },
+  {
+   "id": "SET-MIXED-ALL",
+   "title": "Mixed review: all released questions",
+   "description": "Every released question, untimed, in mixed order.",
+   "kind": "mixed",
+   "selection": {
+    "mode": "all"
+   },
+   "time_limit_minutes": null,
+   "shuffle_questions": true,
+   "shuffle_options": false
+  }
+ ],
+ "stats": {
+  "question_count": 41,
+  "by_topic": {
+   "arithmetic": 10,
+   "code": 11,
+   "design_installation": 10,
+   "practical": 10
+  },
+  "by_difficulty": {
+   "basic": 21,
+   "intermediate": 20
+  },
+  "by_review_status": {
+   "ai_checked": 41
+  }
+ }
+}

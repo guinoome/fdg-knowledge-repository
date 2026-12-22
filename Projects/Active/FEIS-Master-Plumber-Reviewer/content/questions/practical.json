@@ -1,0 +1,274 @@
+{
+  "defaults": {
+    "topic_id": "practical",
+    "content_version": 1,
+    "classification": "practical_scenario",
+    "provenance_note": "original",
+    "provenance_label": "Original practice question",
+    "review_status": "ai_checked",
+    "last_verified_at": "2026-12-22",
+    "review_trail": [
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "drafted", "note": "Original scenario; no third-party problem reproduced."},
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "source_matched", "note": "Calculations recomputed by scripts/recalc_checks.py; law-based answers matched against the cited section of the PRC-hosted copy."}
+    ]
+  },
+  "questions": [
+    {
+      "id": "MP-PRP-0001",
+      "subtopic": "pressure_and_head",
+      "classification": "calculation",
+      "tags": ["pressure head", "riser", "kPa to meters"],
+      "difficulty": "intermediate",
+      "question_text": "A gauge at the base of a water riser reads 300 kPa (gauge) with no water flowing. Ignoring friction, to what height of water column above the gauge does this pressure correspond?",
+      "options": [
+        {"key": "A", "text": "3.06 m"},
+        {"key": "B", "text": "30.6 m"},
+        {"key": "C", "text": "306 m"},
+        {"key": "D", "text": "2,943 m"}
+      ],
+      "correct_option": "B",
+      "given_data": ["p = 300 kPa gauge = 300,000 Pa"],
+      "assumptions": ["Static condition (no flow)", "rho = 1,000 kg/m^3", "g = 9.81 m/s^2"],
+      "formula": "h = p / (rho x g)",
+      "solution_steps": ["h = 300,000 / (1,000 x 9.81)", "h = 30.58 m, or about 30.6 m"],
+      "explanation": "Rearranging p = rho g h gives h = p / (rho g). So 300 kPa supports a water column of about 30.6 m. Each 9.81 kPa is roughly one meter of head.",
+      "distractor_notes": {
+        "A": "The decimal point is one place off.",
+        "C": "This is ten times too large.",
+        "D": "This multiplies by g instead of dividing by rho g."
+      },
+      "check": {"fn": "pressure_head_m", "inputs": {"p_kPa": 300, "rho": 1000, "g": 9.81}, "expected": 30.58, "rel_tol": 0.005},
+      "source_id": "SRC-OSX-UP1",
+      "source_locator": "Section 14.1, Eq. 14.4 (p = p0 + rho h g), rearranged for h"
+    },
+    {
+      "id": "MP-PRP-0002",
+      "subtopic": "pumps",
+      "classification": "calculation",
+      "tags": ["pump", "hydraulic power", "flow", "pressure"],
+      "difficulty": "intermediate",
+      "question_text": "A booster pump delivers 5 L/s of water against a pressure rise of 400 kPa. What hydraulic (water) power does it deliver?",
+      "options": [
+        {"key": "A", "text": "80 kW"},
+        {"key": "B", "text": "2,000 kW"},
+        {"key": "C", "text": "0.20 kW"},
+        {"key": "D", "text": "2.0 kW"}
+      ],
+      "correct_option": "D",
+      "given_data": ["Q = 5 L/s = 0.005 m^3/s", "Delta p = 400 kPa = 400,000 Pa"],
+      "assumptions": ["The pressure rise accounts for all the energy added to the water", "Velocity-head and elevation changes are neglected"],
+      "formula": "P = Delta p x Q",
+      "solution_steps": ["P = 400,000 Pa x 0.005 m^3/s = 2,000 W", "P = 2.0 kW"],
+      "explanation": "Power in fluid flow is pressure times volume flow rate. 400,000 Pa x 0.005 m^3/s = 2,000 W = 2.0 kW. This is the power delivered to the water, not the electrical input.",
+      "distractor_notes": {
+        "A": "This divides the pressure by the flow (400 / 5) instead of multiplying.",
+        "B": "This leaves the result in watts but labels it kW, a factor of 1,000.",
+        "C": "The decimal point is one place off."
+      },
+      "check": {"fn": "hydraulic_power_kW", "inputs": {"p_kPa": 400, "Q_Ls": 5}, "expected": 2.0, "rel_tol": 0.001},
+      "source_id": "SRC-OSX-CP2E",
+      "source_locator": "Section 12.3, 'Power in Fluid Flow', Eq. 12.39 and Eq. 12.40 (power = PQ)"
+    },
+    {
+      "id": "MP-PRP-0003",
+      "subtopic": "pumps",
+      "classification": "calculation",
+      "tags": ["pump", "efficiency", "input power"],
+      "difficulty": "intermediate",
+      "question_text": "A pump delivers 2.0 kW of hydraulic power to the water at an overall efficiency of 70%. What power must be supplied to the pump?",
+      "options": [
+        {"key": "A", "text": "2.86 kW"},
+        {"key": "B", "text": "1.40 kW"},
+        {"key": "C", "text": "2.70 kW"},
+        {"key": "D", "text": "2.00 kW"}
+      ],
+      "correct_option": "A",
+      "given_data": ["Output (hydraulic) power = 2.0 kW", "Efficiency = 70% = 0.70"],
+      "assumptions": ["The efficiency is constant at the operating point"],
+      "formula": "Efficiency = output / input, so input = output / efficiency",
+      "solution_steps": ["Input = 2.0 / 0.70", "Input = 2.857 kW, or about 2.86 kW"],
+      "explanation": "Efficiency is useful output divided by total input. Dividing the output by 0.70 gives the input: 2.86 kW. The input must always be larger than the output.",
+      "distractor_notes": {
+        "B": "This multiplies by the efficiency, which gives a value smaller than the output. That is impossible for an input.",
+        "C": "This adds 0.70 to the output instead of dividing by it.",
+        "D": "This ignores the efficiency."
+      },
+      "check": {"fn": "input_power_kW", "inputs": {"P_out_kW": 2.0, "efficiency": 0.70}, "expected": 2.857, "rel_tol": 0.002},
+      "source_id": "SRC-OSX-CP2E",
+      "source_locator": "Section 7.6, Eq. 7.68 (efficiency = useful work output / total energy input)"
+    },
+    {
+      "id": "MP-PRP-0004",
+      "subtopic": "storage_and_supply",
+      "classification": "calculation",
+      "tags": ["tank filling", "flow rate", "time"],
+      "difficulty": "basic",
+      "question_text": "A 3,600 L storage tank is filled from empty by a supply line delivering a steady 0.5 L/s. How long does it take to fill?",
+      "options": [
+        {"key": "A", "text": "30 minutes"},
+        {"key": "B", "text": "120 hours"},
+        {"key": "C", "text": "2.0 hours"},
+        {"key": "D", "text": "7.2 hours"}
+      ],
+      "correct_option": "C",
+      "given_data": ["V = 3,600 L", "Q = 0.5 L/s"],
+      "assumptions": ["Constant flow; nothing drawn off while filling"],
+      "formula": "t = V / Q",
+      "solution_steps": ["t = 3,600 L / 0.5 L/s = 7,200 s", "t = 7,200 / 3,600 s/h = 2.0 h"],
+      "explanation": "Volume flow rate is volume per unit time, so the time equals volume divided by flow rate. That is 7,200 s, which is 2.0 hours.",
+      "distractor_notes": {
+        "A": "This multiplies the volume by the flow (1,800) and reads the result as seconds converted to minutes.",
+        "B": "This converts 7,200 s to 'hours' by dividing by 60 instead of 3,600.",
+        "D": "This writes 7,200 s as 7.2 hours, mixing up the units."
+      },
+      "check": {"fn": "fill_time_h", "inputs": {"V_L": 3600, "Q_Ls": 0.5}, "expected": 2.0, "rel_tol": 0.001},
+      "source_id": "SRC-OSX-UP1",
+      "source_locator": "Section 14.5, Eq. 14.13 (volume flow rate Q = dV/dt)"
+    },
+    {
+      "id": "MP-PRP-0005",
+      "subtopic": "drainage_layout",
+      "classification": "calculation",
+      "tags": ["slope", "fall", "percent"],
+      "difficulty": "basic",
+      "question_text": "A horizontal drain 12 m long is laid at a uniform slope of 2%. What is the total fall from end to end?",
+      "options": [
+        {"key": "A", "text": "24 mm"},
+        {"key": "B", "text": "600 mm"},
+        {"key": "C", "text": "2,400 mm"},
+        {"key": "D", "text": "240 mm"}
+      ],
+      "correct_option": "D",
+      "given_data": ["Length = 12 m", "Slope = 2% (2 m of fall per 100 m of run)"],
+      "assumptions": ["Slope is fall over horizontal run", "The 2% is given data for this arithmetic, not a citation of a code minimum"],
+      "formula": "Fall = run x (slope% / 100)",
+      "solution_steps": ["Fall = 12 m x 0.02 = 0.24 m", "Fall = 240 mm"],
+      "explanation": "A percent is a ratio out of 100, so 2% is 0.02. The fall is 12 m x 0.02 = 0.24 m = 240 mm.",
+      "distractor_notes": {
+        "A": "This is ten times too small.",
+        "B": "This divides the length by 2 x 10 instead of multiplying by 0.02.",
+        "C": "This is ten times too large."
+      },
+      "check": {"fn": "slope_drop_mm", "inputs": {"run_m": 12, "slope_pct": 2}, "expected": 240, "rel_tol": 0.001},
+      "source_id": "SRC-OSX-PREALG2E",
+      "source_locator": "Section 6.1 (a percent is a ratio whose denominator is 100)"
+    },
+    {
+      "id": "MP-PRP-0006",
+      "subtopic": "troubleshooting",
+      "tags": ["trap seal loss", "siphonage", "venting", "sewer gas"],
+      "difficulty": "intermediate",
+      "question_text": "A lavatory trap repeatedly loses its water seal whenever a nearby water closet is flushed, and sewer odor enters the room. Which part of the plumbing system exists to protect trap seals from this kind of loss?",
+      "options": [
+        {"key": "A", "text": "The building sewer"},
+        {"key": "B", "text": "The storm water drainage"},
+        {"key": "C", "text": "The vent system"},
+        {"key": "D", "text": "The water distribution piping"}
+      ],
+      "correct_option": "C",
+      "explanation": "The IRR defines the vent system as the pipes that provide air flow to or from the drainage system, or air circulation within it, \"to protect traps seals from siphonage and back pressure\". RA 1378 Section 5(k) states the same principle: the drainage system must circulate air with \"no danger of siphonage, aspiration, or forcing of trap seals\". A seal lost when a nearby fixture discharges points first to the venting. The detailed vent sizing and arrangement rules are in the plumbing code, which this bank has not yet verified.",
+      "distractor_notes": {
+        "A": "The building sewer carries the discharge away from the building drain. It does not protect fixture trap seals.",
+        "B": "Storm drainage carries rainwater and is a separate system.",
+        "D": "The water distribution piping supplies water to fixtures. It plays no part in trap-seal protection."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(s) (Vent System)",
+      "source_quote": "to protect traps seals from siphonage and back pressure.",
+      "secondary_refs": [{"source_id": "SRC-RA1378", "locator": "Section 5(k)"}]
+    },
+    {
+      "id": "MP-PRP-0007",
+      "subtopic": "sewage_disposal",
+      "tags": ["no public sewer", "sewage treatment", "basic principles"],
+      "difficulty": "basic",
+      "question_text": "A house with a water closet is being built where there is no sewer within a reasonable distance. Under RA 1378 Section 5(q), what must be done with the building sewage?",
+      "options": [
+        {"key": "A", "text": "Make suitable provision for disposing of it by some accepted method of sewage treatment and disposal"},
+        {"key": "B", "text": "Connect it to the nearest storm drain"},
+        {"key": "C", "text": "Discharge it untreated into a nearby creek"},
+        {"key": "D", "text": "Omit the water closet until a public sewer is built"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(q) provides that, where there is no sewer within a reasonable distance, \"suitable provision shall be made for disposing of the building sewage by some accepted method of sewage treatment and disposal\". A private sewage disposal system, such as a septic tank with a subsurface disposal field or seepage pit (IRR Section 3(p)), is the usual example.",
+      "distractor_notes": {
+        "B": "This is not the method Section 5(q) prescribes. Storm drainage is a separate system.",
+        "C": "Section 5(v) forbids discharging deleterious sewage into any waterway unless it has first been rendered innocuous by acceptable treatment.",
+        "D": "The law requires suitable disposal; it does not require leaving out the fixture."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(q)",
+      "source_quote": "If water closet or other plumbing fixtures are installed in buildings where there is no sewer within a reasonable distance, suitable provision shall be made for disposing of the building sewage by some accepted method of sewage treatment and disposal.",
+      "secondary_refs": [{"source_id": "SRC-RA1378", "locator": "Section 5(v)"}, {"source_id": "SRC-IRR-2024", "locator": "Rule I, Section 3(p)"}]
+    },
+    {
+      "id": "MP-PRP-0008",
+      "subtopic": "drainage_protection",
+      "tags": ["backflow of sewage", "basement", "basic principles"],
+      "difficulty": "intermediate",
+      "question_text": "A basement toilet room drains to a street sewer that backs up during heavy rain. Which requirement of RA 1378 Section 5 applies most directly?",
+      "options": [
+        {"key": "A", "text": "Each fixture shall have a water-seal trap"},
+        {"key": "B", "text": "Plumbing fixtures shall be made of smooth, non-absorbent material"},
+        {"key": "C", "text": "The water closet room shall be properly lighted and ventilated"},
+        {"key": "D", "text": "Where the drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building"}
+      ],
+      "correct_option": "D",
+      "explanation": "Section 5(r) addresses this case directly: \"Where a plumbing drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building.\" The specific devices and arrangements that satisfy it are set out in the plumbing code, which is not yet verified in this bank.",
+      "distractor_notes": {
+        "A": "A trap seal (Section 5(j)) blocks sewer gas, not a surcharge of sewage.",
+        "B": "Fixture material (Section 5(g)) does not address backflow.",
+        "C": "Lighting and ventilation (Section 5(p)) is a real requirement but does not address backflow."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(r)",
+      "source_quote": "Where a plumbing drainage system may be subjected to backflow of sewage, suitable provision shall be made to prevent its overflow in the building."
+    },
+    {
+      "id": "MP-PRP-0009",
+      "subtopic": "water_supply_protection",
+      "tags": ["cross-connection", "unsafe supply", "potable water"],
+      "difficulty": "intermediate",
+      "question_text": "An owner asks you to connect a private well, which has failed a drinking-water test, directly to the house's potable water piping as a back-up supply. Which basic principle of RA 1378 Section 5 does this arrangement violate?",
+      "options": [
+        {"key": "A", "text": "Section 5(t): fixtures shall be reasonably accessible for their intended use"},
+        {"key": "B", "text": "Section 5(a): premises shall have pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage"},
+        {"key": "C", "text": "Section 5(p): water closets shall be in properly lighted and ventilated rooms"},
+        {"key": "D", "text": "Section 5(g): fixtures shall be free from concealed fouling surfaces"}
+      ],
+      "correct_option": "B",
+      "explanation": "Section 5(a) requires a supply of \"pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage\". Connecting a supply known to be unsafe to the potable piping is exactly what this principle forbids.",
+      "distractor_notes": {
+        "A": "Fixture spacing and accessibility (Section 5(t)) are unrelated to supply contamination.",
+        "C": "This principle is about toilet room conditions.",
+        "D": "This principle is about fixture surfaces."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(a)",
+      "source_quote": "All premises intended for human habitation, occupancy, or use shall be provided with a supply of pure and wholesome water, neither connected with unsafe water supplies nor subject to the hazards of backflow or back siphonage."
+    },
+    {
+      "id": "MP-PRP-0010",
+      "subtopic": "troubleshooting",
+      "tags": ["vent terminal", "outer air", "foul air"],
+      "difficulty": "intermediate",
+      "question_text": "During an inspection you find a vent pipe that ends inside the ceiling space instead of continuing through the roof. Which basic principle of RA 1378 Section 5 does this violate?",
+      "options": [
+        {"key": "A", "text": "Section 5(l): each terminal shall extend to the outer air and be installed so as to minimize clogging and the return of foul air to the building"},
+        {"key": "B", "text": "Section 5(c): plumbing shall use the minimum quantity of water consistent with proper performance and cleaning"},
+        {"key": "C", "text": "Section 5(e): a building on premises abutting a public sewer shall be connected to it"},
+        {"key": "D", "text": "Section 5(u): plumbing shall preserve the strength of structural members"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(l) requires each terminal to extend to the outer air. A vent that stops in the ceiling space does not reach the outer air and can return foul air into the building. Note: the law says only \"terminal\", which in plumbing practice refers to the open end of the vent piping. Detailed vent-terminal rules (height, distance from openings) are in the plumbing code, which this bank has not yet verified.",
+      "distractor_notes": {
+        "B": "This principle is about water conservation.",
+        "C": "This principle is about the sewer connection.",
+        "D": "This principle is about protecting structural members."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(l)",
+      "source_quote": "Each terminal shall extend to the outer air and be so installed as to minimize the possibilities of clogging and the return of foul air to the building."
+    }
+  ]
+}

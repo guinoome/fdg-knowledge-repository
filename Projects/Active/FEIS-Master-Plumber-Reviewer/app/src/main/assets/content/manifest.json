@@ -1,0 +1,12 @@
+{
+ "format": "feis-mpr-pack",
+ "format_version": 1,
+ "channel": "preview",
+ "pack_version": 1,
+ "released_at": "2026-12-22",
+ "min_app_version_code": 1,
+ "pack_file": "pack-v1.json",
+ "sha256": "e8053fce78e99c3b40a0816a26a769b4191937dfecb4559089c5138a7414ece6",
+ "size_bytes": 108546,
+ "question_count": 41
+}

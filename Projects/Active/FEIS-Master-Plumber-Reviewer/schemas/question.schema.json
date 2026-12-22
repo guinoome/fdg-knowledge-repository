@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guinoome/fdg-knowledge-repository/Projects/Active/FEIS-Master-Plumber-Reviewer/schemas/question.schema.json",
+  "title": "FEIS Master Plumber Reviewer question (authored form, after file defaults are merged)",
+  "description": "Structural contract for one question. scripts/mpr_content.py enforces this, plus cross-file rules a schema cannot express: unique ids, known sources and subtopics, source verification versus review status, human-only review statuses, forbidden provenance phrases, and recomputed calculation answers.",
+  "type": "object",
+  "required": [
+    "id", "topic_id", "subtopic", "tags", "difficulty", "classification", "question_text", "options",
+    "correct_option", "explanation", "source_id", "source_locator", "provenance_note", "provenance_label",
+    "review_status", "review_trail", "content_version"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^MP-(ARI|CODE|SDI|PRP)-\\d{4}$", "description": "Stable id. Never reused for a different question. 9xxx is reserved for candidates."},
+    "topic_id": {"enum": ["arithmetic", "code", "design_installation", "practical"]},
+    "subtopic": {"type": "string", "description": "Must be listed under the topic in content/topics.json."},
+    "tags": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "difficulty": {"enum": ["basic", "intermediate", "advanced"]},
+    "classification": {"enum": ["law_or_regulation", "definition", "code_requirement", "calculation", "practical_scenario", "conceptual"]},
+    "question_text": {"type": "string", "minLength": 1, "maxLength": 1200},
+    "options": {
+      "type": "array", "minItems": 2, "maxItems": 6,
+      "items": {
+        "type": "object", "required": ["key", "text"], "additionalProperties": false,
+        "properties": {"key": {"enum": ["A", "B", "C", "D", "E", "F"]}, "text": {"type": "string", "minLength": 1, "maxLength": 400}}
+      }
+    },
+    "correct_option": {"enum": ["A", "B", "C", "D", "E", "F"]},
+    "explanation": {"type": "string", "minLength": 1, "maxLength": 3000},
+    "distractor_notes": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}, "description": "Why a wrong option is wrong, keyed by option key."},
+    "given_data": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "formula": {"type": "string"},
+    "solution_steps": {"type": "array", "items": {"type": "string"}},
+    "check": {
+      "type": "object", "required": ["fn", "inputs", "expected"],
+      "description": "Machine recomputation. fn names a function in mpr_content.CHECK_FUNCTIONS; inputs are numbers only.",
+      "properties": {
+        "fn": {"type": "string"},
+        "inputs": {"type": "object", "additionalProperties": {"type": "number"}},
+        "expected": {"type": "number"},
+        "rel_tol": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05}
+      }
+    },
+    "source_id": {"type": "string", "description": "An id in content/sources/sources.json."},
+    "source_locator": {"type": "string", "minLength": 1, "description": "Section, table or equation in the source."},
+    "source_quote": {"type": "string", "maxLength": 1200, "description": "Verbatim text from the source. Required when the source is a law, regulation or code."},
+    "secondary_refs": {
+      "type": "array",
+      "items": {"type": "object", "required": ["source_id", "locator"], "properties": {"source_id": {"type": "string"}, "locator": {"type": "string"}}}
+    },
+    "provenance_note": {"enum": ["original", "adapted_from_public_source", "candidate_from_secondary_notes"]},
+    "provenance_label": {"type": "string", "minLength": 1},
+    "review_status": {"enum": ["draft", "ai_checked", "technically_reviewed", "code_checked", "approved", "rejected"]},
+    "reviewer": {
+      "type": "object", "required": ["name", "role"],
+      "description": "Required for technically_reviewed, code_checked and approved. Must be a human.",
+      "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "credential": {"type": "string"}}
+    },
+    "review_trail": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["date", "actor", "action"],
+        "properties": {"date": {"type": "string", "format": "date"}, "actor": {"type": "string"}, "action": {"type": "string"}, "note": {"type": "string"}}
+      }
+    },
+    "last_verified_at": {"type": ["string", "null"], "format": "date"},
+    "content_version": {"type": "integer", "minimum": 1},
+    "unresolved": {"type": "string", "description": "What blocks a draft from release."}
+  }
+}

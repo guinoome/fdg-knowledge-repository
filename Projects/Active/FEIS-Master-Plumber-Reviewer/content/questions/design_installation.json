@@ -1,0 +1,231 @@
+{
+  "defaults": {
+    "topic_id": "design_installation",
+    "content_version": 1,
+    "classification": "law_or_regulation",
+    "provenance_note": "original",
+    "provenance_label": "Original practice question",
+    "review_status": "ai_checked",
+    "last_verified_at": "2026-12-22",
+    "review_trail": [
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "drafted", "note": "Written from the primary text; no third-party question reproduced."},
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "source_matched", "note": "Answer and quote matched against the cited section of the PRC-hosted copy."}
+    ]
+  },
+  "questions": [
+    {
+      "id": "MP-SDI-0001",
+      "subtopic": "traps_and_vents",
+      "tags": ["trap", "water seal", "basic principles"],
+      "difficulty": "basic",
+      "question_text": "Under RA 1378 Section 5(j), restated in IRR Section 14 item 10, each fixture directly connected to the drainage system shall be equipped with a:",
+      "options": [
+        {"key": "A", "text": "Cleanout plug"},
+        {"key": "B", "text": "Water-seal trap"},
+        {"key": "C", "text": "Check valve"},
+        {"key": "D", "text": "Vacuum breaker"}
+      ],
+      "correct_option": "B",
+      "explanation": "Section 5(j) states: \"Each fixture directly connected to the drainage system shall be equipped with a water-seal trap.\" The next principle, Section 5(k), requires the drainage system to circulate enough air that trap seals are not lost by siphonage, aspiration or forcing.",
+      "distractor_notes": {
+        "A": "Cleanouts are required so that pipes can be cleaned (Section 5(h)). They are not the fixture seal this principle requires.",
+        "C": "Not the device named in Section 5(j).",
+        "D": "Not the device named in Section 5(j)."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(j)",
+      "source_quote": "j. Each fixture directly connected to the drainage system shall be equipped with a water-seal trap.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 10"}]
+    },
+    {
+      "id": "MP-SDI-0002",
+      "subtopic": "traps_and_vents",
+      "tags": ["vent system", "definitions", "siphonage"],
+      "difficulty": "basic",
+      "question_text": "As defined in IRR Section 3(s), a vent system consists of pipes installed to:",
+      "options": [
+        {"key": "A", "text": "Carry storm water from roofs to the storm drain"},
+        {"key": "B", "text": "Provide flow of air to or from a drainage system, or circulation of air within it, to protect trap seals from siphonage and back pressure"},
+        {"key": "C", "text": "Raise the water supply pressure at the upper floors"},
+        {"key": "D", "text": "Convey septic tank effluent to a seepage pit"}
+      ],
+      "correct_option": "B",
+      "explanation": "IRR Section 3(s) defines the vent system as pipes installed to provide a flow of air to or from a drainage system, or a circulation of air within it, to protect trap seals from siphonage and back pressure.",
+      "distractor_notes": {
+        "A": "Storm water is carried by roof drains, leaders and storm drainage, which are listed separately under 'plumbing system' in Section 3(n).",
+        "D": "Effluent disposal belongs to the private sewage disposal system (Section 3(p))."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(s) (Vent System)",
+      "source_quote": "pipes installed to provide flow of air to or from a drainage system or to provide a circulation of air within such system to protect traps seals from siphonage and back pressure."
+    },
+    {
+      "id": "MP-SDI-0003",
+      "subtopic": "drainage_and_sewers",
+      "tags": ["building sewer", "building drain", "definitions"],
+      "difficulty": "basic",
+      "question_text": "Per IRR Section 3(c), the building sewer is the part of the horizontal piping of a drainage system that starts from:",
+      "options": [
+        {"key": "A", "text": "The outlet of the fixture trap"},
+        {"key": "B", "text": "The end of the building drain"},
+        {"key": "C", "text": "The base of the vent stack"},
+        {"key": "D", "text": "The water meter"}
+      ],
+      "correct_option": "B",
+      "explanation": "The building sewer starts from the end of the building drain. It receives the building drain's discharge and conveys it to a public sewer, private sewer, individual sewage disposal system or other point of disposal.",
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(c) (Building Sewer)",
+      "source_quote": "that part of the horizontal piping of a drainage system which starts from the end of the building drain and which receives the discharge of the building drain"
+    },
+    {
+      "id": "MP-SDI-0004",
+      "subtopic": "fixtures",
+      "tags": ["plumbing unit", "definitions", "floor drain"],
+      "difficulty": "intermediate",
+      "question_text": "Under IRR Section 3(o), how many floor drains are included in one 'plumbing unit'?",
+      "options": [
+        {"key": "A", "text": "One"},
+        {"key": "B", "text": "Two"},
+        {"key": "C", "text": "Three"},
+        {"key": "D", "text": "Four"}
+      ],
+      "correct_option": "C",
+      "explanation": "A plumbing unit is a minimum standard quantity of plumbing fixtures: one water meter, one water closet, one lavatory, one shower head and drain for a bathtub or shower stall, one kitchen sink, one laundry tray, three floor drains, and four faucets or hose bibbs.",
+      "distractor_notes": {
+        "D": "Four is the number of faucets or hose bibbs in a plumbing unit, not floor drains."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(o) (Plumbing Unit)",
+      "source_quote": "one (1) laundry tray and three (3) floor drains and four (4) faucets/hose bibb;"
+    },
+    {
+      "id": "MP-SDI-0005",
+      "subtopic": "sewage_disposal",
+      "tags": ["private sewage disposal system", "septic tank", "seepage pit"],
+      "difficulty": "intermediate",
+      "question_text": "Under IRR Section 3(p), a private sewage disposal system is:",
+      "options": [
+        {"key": "A", "text": "A septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits, or into a combination of these"},
+        {"key": "B", "text": "A direct connection of the building drain to the nearest storm drain"},
+        {"key": "C", "text": "A grease interceptor that discharges to a roof leader"},
+        {"key": "D", "text": "An elevated tank for potable water storage"}
+      ],
+      "correct_option": "A",
+      "explanation": "IRR Section 3(p) defines a private sewage disposal system as a septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits, or into a combination of the two, or into other facilities permitted under procedures \"set forth elsewhere in RNCP-2009 edition\". Note: the edition of the plumbing code that the IRR refers to is recorded as an open item in the source register.",
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(p) (Private Sewage Disposal System)",
+      "source_quote": "a septic tank with the effluent discharging into a subsurface disposal field, into one or more seepage pits or into a combination of subsurface disposal field and seepage pit"
+    },
+    {
+      "id": "MP-SDI-0006",
+      "subtopic": "fixtures",
+      "tags": ["minimum fixtures", "dwelling unit", "mandatory vs recommended"],
+      "difficulty": "intermediate",
+      "question_text": "Under RA 1378 Section 5(f), what is the minimum that each family dwelling unit on premises abutting on a sewer, or with a private sewerage-disposal system, SHALL have?",
+      "options": [
+        {"key": "A", "text": "At least one water closet and one kitchen-type sink"},
+        {"key": "B", "text": "At least one water closet, one lavatory and one bathtub or shower"},
+        {"key": "C", "text": "At least two water closets and one shower"},
+        {"key": "D", "text": "At least one lavatory and one laundry tray"}
+      ],
+      "correct_option": "A",
+      "explanation": "The mandatory minimum is \"at least, one water closet and one kitchen-type sink\". The lavatory and the bathtub or shower are only recommended: \"It is further recommended that a lavatory and bathtub or shower shall be installed\". This item tests the difference between what the law requires and what it only recommends. IRR Section 14 item 6 restates the principle.",
+      "distractor_notes": {
+        "B": "Treats the recommended lavatory and bathtub or shower as mandatory."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(f)",
+      "source_quote": "shall have, at least, one water closet and one kitchen-type sink. It is further recommended that a lavatory and bathtub or shower shall be installed",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 6"}]
+    },
+    {
+      "id": "MP-SDI-0007",
+      "subtopic": "fixtures",
+      "tags": ["fixture material", "basic principles"],
+      "difficulty": "basic",
+      "question_text": "Under RA 1378 Section 5(g), plumbing fixtures shall be made of:",
+      "options": [
+        {"key": "A", "text": "Smooth, non-absorbent material, free from concealed fouling surfaces"},
+        {"key": "B", "text": "Porous material that absorbs splashing"},
+        {"key": "C", "text": "Any material the building owner prefers"},
+        {"key": "D", "text": "Galvanized iron only"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(g) states that plumbing fixtures \"shall be made of smooth non-absorbent material, and shall be free from concealed fouling surface\". IRR Section 14 item 7 repeats this.",
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(g)",
+      "source_quote": "g. Plumbing fixtures shall be made of smooth non-absorbent material, and shall be free from concealed fouling surface.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 7"}]
+    },
+    {
+      "id": "MP-SDI-0008",
+      "subtopic": "water_supply_protection",
+      "tags": ["water heater", "overheating", "basic principles"],
+      "difficulty": "basic",
+      "question_text": "Which basic principle in RA 1378 Section 5 applies specifically to devices for heating and storing water?",
+      "options": [
+        {"key": "A", "text": "They shall be designed and installed so as to prevent dangers from explosion through overheating"},
+        {"key": "B", "text": "They shall be connected indirectly to the building drainage system"},
+        {"key": "C", "text": "They shall use the minimum quantity of water consistent with proper performance"},
+        {"key": "D", "text": "They shall extend to the outer air"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(d) states: \"Devices for heating and storing water shall be so designed and installed as to prevent dangers from explosion through overheating.\"",
+      "distractor_notes": {
+        "B": "Indirect connection is the protection against backflow of sewage in Section 5(o).",
+        "C": "This is principle 5(c), which applies to plumbing in general.",
+        "D": "This is principle 5(l), which applies to terminals."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(d)",
+      "source_quote": "d. Devices for heating and storing water shall be so designed and installed as to prevent dangers from explosion through overheating.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 4"}]
+    },
+    {
+      "id": "MP-SDI-0009",
+      "subtopic": "water_supply_protection",
+      "tags": ["backflow", "indirect connection", "contamination"],
+      "difficulty": "intermediate",
+      "question_text": "To protect food, water, sterile goods and similar materials from contamination by backflow of sewage, RA 1378 Section 5(o) provides that, when necessary, the fixture, device or appliance shall be:",
+      "options": [
+        {"key": "A", "text": "Connected directly to the building sewer"},
+        {"key": "B", "text": "Connected indirectly with the building drainage system"},
+        {"key": "C", "text": "Provided with a second trap in series"},
+        {"key": "D", "text": "Vented into the room it serves"}
+      ],
+      "correct_option": "B",
+      "explanation": "Section 5(o) requires proper protection against contamination by backflow of sewage, and states: \"When necessary, the fixture, device, or appliance shall be connected indirectly with the building drainage system.\"",
+      "distractor_notes": {
+        "A": "A direct connection is what the principle avoids when protection is necessary.",
+        "C": "Not the protection prescribed in Section 5(o).",
+        "D": "Not the protection prescribed in Section 5(o). Terminals must extend to the outer air (Section 5(l))."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(o)",
+      "source_quote": "When necessary, the fixture, device, or appliance shall be connected indirectly with the building drainage system.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 15"}]
+    },
+    {
+      "id": "MP-SDI-0010",
+      "subtopic": "inspection_and_testing",
+      "tags": ["testing", "leaks", "basic principles"],
+      "difficulty": "basic",
+      "question_text": "RA 1378 Section 5(m) requires that the plumbing system be subjected to tests that will:",
+      "options": [
+        {"key": "A", "text": "Effectively disclose all leaks and defects in the work"},
+        {"key": "B", "text": "Confirm only that water reaches the highest fixture"},
+        {"key": "C", "text": "Measure the occupants' monthly water consumption"},
+        {"key": "D", "text": "Be carried out only when the owner requests them"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5(m) states: \"The plumbing system shall be subject to such tests as will effectively disclose all leaks and defects in the work.\" The test methods themselves are set by the plumbing code.",
+      "distractor_notes": {
+        "B": "Too narrow. The principle covers all leaks and defects."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5(m)",
+      "source_quote": "m. The plumbing system shall be subject to such tests as will effectively disclose all leaks and defects in the work.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14, item 13"}]
+    }
+  ]
+}

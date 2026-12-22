@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guinoome/fdg-knowledge-repository/Projects/Active/FEIS-Master-Plumber-Reviewer/schemas/question-set.schema.json",
+  "title": "FEIS Master Plumber Reviewer question set",
+  "description": "One entry of content/sets/sets.json. Time limits are practice settings, not official PRC rules. An explicit set ships in a channel only when every listed question is in that channel.",
+  "type": "object",
+  "required": ["id", "title", "kind", "selection", "time_limit_minutes", "shuffle_questions", "shuffle_options"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^SET-[A-Z0-9-]{2,40}$"},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "kind": {"enum": ["topic", "mock", "mixed"]},
+    "selection": {
+      "oneOf": [
+        {"type": "object", "required": ["mode", "question_ids"], "properties": {"mode": {"const": "explicit"}, "question_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}}},
+        {"type": "object", "required": ["mode", "topic_ids"], "properties": {"mode": {"const": "topics"}, "topic_ids": {"type": "array", "minItems": 1, "items": {"enum": ["arithmetic", "code", "design_installation", "practical"]}}}},
+        {"type": "object", "required": ["mode"], "properties": {"mode": {"const": "all"}}}
+      ]
+    },
+    "time_limit_minutes": {"type": ["integer", "null"], "minimum": 1, "maximum": 600},
+    "shuffle_questions": {"type": "boolean"},
+    "shuffle_options": {"type": "boolean"}
+  }
+}

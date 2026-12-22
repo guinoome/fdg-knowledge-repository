@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "id": "SRC-RA1378",
+      "source_type": "law",
+      "title": "Republic Act No. 1378 - An Act To Regulate the Trade Of Master Plumber (the \"Plumbing Law\")",
+      "issuer": "Congress of the Philippines",
+      "edition": "As approved June 18, 1955 (copy hosted by the Professional Regulation Commission)",
+      "url": "https://www.prc.gov.ph/sites/default/files/Master%20Plumbing%20-%20Board%20Law_0.PDF",
+      "accessed_at": "2026-12-22",
+      "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval of the issuing office is needed to exploit it for profit.",
+      "verification_status": "verified_primary",
+      "verification_note": "Sections 1 to 24 read directly from the PRC-hosted copy on 2026-12-22."
+    },
+    {
+      "id": "SRC-IRR-2024",
+      "source_type": "regulation",
+      "title": "Rules and Regulations Implementing Republic Act No. 1378 or the \"Plumbing Law\" and Other Pertinent Laws (Professional Regulatory Board for Master Plumbers Resolution No. 03, Series of 2024)",
+      "issuer": "Professional Regulatory Board for Master Plumbers / Professional Regulation Commission",
+      "edition": "Adopted April 18, 2024; published in the Business Mirror May 3, 2024; effective May 19, 2024",
+      "url": "https://www.prc.gov.ph/sites/default/files/Implementing%20Rules%20and%20Regulations%20(IRR)%20of%20R.A%201378_0.pdf",
+      "accessed_at": "2026-12-22",
+      "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval needed to exploit it for profit.",
+      "verification_status": "verified_primary",
+      "verification_note": "Scanned PDF; pages 1, 2, 5, 7, 8, 9, 10 and 12 read directly on 2026-12-22."
+    },
+    {
+      "id": "SRC-NIST-SP811",
+      "source_type": "official_standard",
+      "title": "Guide for the Use of the International System of Units (SI), NIST Special Publication 811, Appendix B.8: Factors for Units Listed Alphabetically",
+      "issuer": "National Institute of Standards and Technology (U.S.)",
+      "edition": "2008 Edition (version 3.2), web version",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "accessed_at": "2026-12-22",
+      "copyright": "U.S. Government work; conversion factors are facts. Cited, not reproduced.",
+      "verification_status": "verified_primary",
+      "verification_note": "Entries for foot, inch, gallon (U.S.), foot of water (conventional) and standard acceleration of free fall read on 2026-12-22."
+    },
+    {
+      "id": "SRC-OSX-UP1",
+      "source_type": "textbook",
+      "title": "University Physics Volume 1 (OpenStax), Chapter 14 Fluid Mechanics",
+      "issuer": "OpenStax, Rice University",
+      "edition": "Web edition, read 2026-12-22",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+      "accessed_at": "2026-12-22",
+      "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 14.1 Eq. 14.4 (pressure at depth), Sec. 14.2 Table 14.3 (1 psi = 6.895 x 10^3 Pa), Sec. 14.5 Eq. 14.13 and 14.14 (flow rate, continuity) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-OSX-CP2E",
+      "source_type": "textbook",
+      "title": "College Physics 2e (OpenStax)",
+      "issuer": "OpenStax, Rice University",
+      "edition": "2e web edition (Sec. 12.3 page dated Jul 13, 2022)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-3-the-most-general-applications-of-bernoullis-equation",
+      "accessed_at": "2026-12-22",
+      "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 12.3 'Power in Fluid Flow' Eq. 12.39 and 12.40 (power = PQ) and Sec. 7.6 Eq. 7.68 (efficiency) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-OSX-PREALG2E",
+      "source_type": "textbook",
+      "title": "Prealgebra 2e (OpenStax)",
+      "issuer": "OpenStax, Rice University",
+      "edition": "2e web edition",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+      "accessed_at": "2026-12-22",
+      "copyright": "CC BY-NC-SA 4.0. Cited only; no text reproduced.",
+      "verification_status": "verified_secondary",
+      "verification_note": "Sec. 6.1 (percent as a ratio with denominator 100) and Sec. 9.6 (V = LWH, V = pi r^2 h) read on 2026-12-22."
+    },
+    {
+      "id": "SRC-RNPCP",
+      "source_type": "code",
+      "title": "Revised National Plumbing Code of the Philippines",
+      "issuer": "Unresolved: the adopting authority and edition are not yet confirmed from a primary record",
+      "edition": "UNRESOLVED. Secondary sources describe a 1999 code adopted by Board resolution; IRR Sec. 3(p) refers to an 'RNCP-2009 edition'. No authoritative copy has been obtained.",
+      "url": null,
+      "accessed_at": "2026-12-22",
+      "copyright": "Unknown until the authoritative edition and its publisher are identified.",
+      "verification_status": "not_obtained",
+      "verification_note": "Questions citing this source stay in 'draft' and are excluded from every content pack until the provision has been read in an authoritative copy."
+    },
+    {
+      "id": "SRC-OWNER-MATERIALS",
+      "source_type": "secondary_notes",
+      "title": "Owner-supplied review materials (two ZIP archives of reviewer notes, modules and reference copies)",
+      "issuer": "Various third parties (review centers and unattributed compilers)",
+      "edition": "Archives supplied 2026-12-22",
+      "url": null,
+      "accessed_at": "2026-12-22",
+      "copyright": "Third-party material; copyright held by the respective authors or review providers, or unknown. Not reproduced, not committed, not bundled.",
+      "verification_status": "locator_only",
+      "verification_note": "Used only to locate topics and candidate provisions for later checking against primary sources. Never cited as the authority for an answer, and never presented as past board examination content."
+    }
+  ]
+}

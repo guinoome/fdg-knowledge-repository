@@ -1,0 +1,85 @@
+{
+  "practice_settings_note": "Time limits, item counts and pass marks in these sets are practice settings chosen by this app. They are not official PRC examination rules. The official passing rating for the MPLE has not been verified from a primary source.",
+  "sets": [
+    {
+      "id": "SET-TOPIC-ARI",
+      "title": "Topic set: Plumbing Arithmetic",
+      "description": "Every released question in Plumbing Arithmetic.",
+      "kind": "topic",
+      "selection": {"mode": "topics", "topic_ids": ["arithmetic"]},
+      "time_limit_minutes": null,
+      "shuffle_questions": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "SET-TOPIC-CODE",
+      "title": "Topic set: Plumbing Code (law and regulations)",
+      "description": "Every released question on RA 1378 and its 2024 IRR.",
+      "kind": "topic",
+      "selection": {"mode": "topics", "topic_ids": ["code"]},
+      "time_limit_minutes": null,
+      "shuffle_questions": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "SET-TOPIC-SDI",
+      "title": "Topic set: Sanitation, Plumbing Design and Installation",
+      "description": "Every released question in Sanitation, Plumbing Design and Installation.",
+      "kind": "topic",
+      "selection": {"mode": "topics", "topic_ids": ["design_installation"]},
+      "time_limit_minutes": null,
+      "shuffle_questions": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "SET-TOPIC-PRP",
+      "title": "Topic set: Practical Problems",
+      "description": "Every released question in Practical Problems.",
+      "kind": "topic",
+      "selection": {"mode": "topics", "topic_ids": ["practical"]},
+      "time_limit_minutes": null,
+      "shuffle_questions": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "SET-MOCK-A",
+      "title": "Mock exam A (20 items, 30 minutes)",
+      "description": "Weighted like IRR Rule V Sec. 16: 2 Arithmetic, 2 Code, 8 Design and Installation, 8 Practical. The time limit is a practice setting.",
+      "kind": "mock",
+      "selection": {"mode": "explicit", "question_ids": [
+        "MP-ARI-0001", "MP-ARI-0006",
+        "MP-CODE-0004", "MP-CODE-0006",
+        "MP-SDI-0001", "MP-SDI-0002", "MP-SDI-0003", "MP-SDI-0004", "MP-SDI-0005", "MP-SDI-0006", "MP-SDI-0007", "MP-SDI-0008",
+        "MP-PRP-0001", "MP-PRP-0002", "MP-PRP-0003", "MP-PRP-0004", "MP-PRP-0005", "MP-PRP-0006", "MP-PRP-0007", "MP-PRP-0008"
+      ]},
+      "time_limit_minutes": 30,
+      "shuffle_questions": true,
+      "shuffle_options": true
+    },
+    {
+      "id": "SET-MOCK-B",
+      "title": "Mock exam B (20 items, 30 minutes)",
+      "description": "Weighted like IRR Rule V Sec. 16, using a different mix of questions from Mock A. The time limit is a practice setting.",
+      "kind": "mock",
+      "selection": {"mode": "explicit", "question_ids": [
+        "MP-ARI-0005", "MP-ARI-0007",
+        "MP-CODE-0008", "MP-CODE-0011",
+        "MP-SDI-0003", "MP-SDI-0004", "MP-SDI-0005", "MP-SDI-0006", "MP-SDI-0007", "MP-SDI-0008", "MP-SDI-0009", "MP-SDI-0010",
+        "MP-PRP-0003", "MP-PRP-0004", "MP-PRP-0005", "MP-PRP-0006", "MP-PRP-0007", "MP-PRP-0008", "MP-PRP-0009", "MP-PRP-0010"
+      ]},
+      "time_limit_minutes": 30,
+      "shuffle_questions": true,
+      "shuffle_options": true
+    },
+    {
+      "id": "SET-MIXED-ALL",
+      "title": "Mixed review: all released questions",
+      "description": "Every released question, untimed, in mixed order.",
+      "kind": "mixed",
+      "selection": {"mode": "all"},
+      "time_limit_minutes": null,
+      "shuffle_questions": true,
+      "shuffle_options": false
+    }
+  ]
+}

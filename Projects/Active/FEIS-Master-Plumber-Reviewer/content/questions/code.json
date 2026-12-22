@@ -1,0 +1,256 @@
+{
+  "defaults": {
+    "topic_id": "code",
+    "content_version": 1,
+    "classification": "law_or_regulation",
+    "provenance_note": "original",
+    "provenance_label": "Original practice question",
+    "review_status": "ai_checked",
+    "last_verified_at": "2026-12-22",
+    "review_trail": [
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "drafted", "note": "Written from the primary text; no third-party question reproduced."},
+      {"date": "2026-12-22", "actor": "Claude Opus 5.5 (AI assistant, not a licensed professional)", "action": "source_matched", "note": "Answer and quote matched against the cited section of the PRC-hosted copy."}
+    ]
+  },
+  "questions": [
+    {
+      "id": "MP-CODE-0001",
+      "subtopic": "law_and_regulation",
+      "tags": ["RA 1378", "short title"],
+      "difficulty": "basic",
+      "question_text": "Under Section 1 of Republic Act No. 1378, by what short title is the Act known?",
+      "options": [
+        {"key": "A", "text": "The National Plumbing Code"},
+        {"key": "B", "text": "The Plumbing Law"},
+        {"key": "C", "text": "The Sanitation Code"},
+        {"key": "D", "text": "The Master Plumbers Licensure Act"}
+      ],
+      "correct_option": "B",
+      "explanation": "Section 1 states that the Act \"shall be known as the 'Plumbing Law'\". The 2024 IRR also refers to \"Republic Act (RA) No. 1378 or the 'Plumbing Law'\". The full title of the Act is \"An Act To Regulate the Trade Of Master Plumber\".",
+      "distractor_notes": {
+        "A": "The (Revised) National Plumbing Code is the code of plumbing practice. It is not the short title of RA 1378.",
+        "C": "This is not the title used in RA 1378.",
+        "D": "This is not the title used in RA 1378."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 1",
+      "source_quote": "This Act shall be known as the \"Plumbing Law\".",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule I, Section 1 (Short Title)"}]
+    },
+    {
+      "id": "MP-CODE-0002",
+      "subtopic": "board_and_registration",
+      "tags": ["RA 1378", "Board", "composition"],
+      "difficulty": "basic",
+      "question_text": "Under Section 3 of RA 1378, the Board of Examiners for Master Plumbers is composed of:",
+      "options": [
+        {"key": "A", "text": "A Chairman and two members"},
+        {"key": "B", "text": "A Chairman, a Vice-Chairman and three members"},
+        {"key": "C", "text": "A Chairman and four members"},
+        {"key": "D", "text": "Five members elected by the national association of master plumbers"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 3 creates the Board \"to be composed of a Chairman and two members\", appointed by the President of the Philippines on the recommendation of the Commissioner of Civil Service, in consultation with a duly registered national association of master plumbers.",
+      "distractor_notes": {
+        "D": "Board members are appointed by the President. The national association is only consulted; it does not elect the members."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 3",
+      "source_quote": "to be composed of a Chairman and two members who shall be appointed by the President of the Philippines"
+    },
+    {
+      "id": "MP-CODE-0003",
+      "subtopic": "board_and_registration",
+      "tags": ["RA 1378", "Board", "term of office"],
+      "difficulty": "basic",
+      "question_text": "Under Section 3 of RA 1378, what is the regular term of office of a member of the Board?",
+      "options": [
+        {"key": "A", "text": "One year"},
+        {"key": "B", "text": "Two years"},
+        {"key": "C", "text": "Three years"},
+        {"key": "D", "text": "Five years"}
+      ],
+      "correct_option": "C",
+      "explanation": "Section 3 provides that \"the members of the Board shall hold office for a term of three years\". Only the first members appointed under the Act served staggered terms of one, two and three years.",
+      "distractor_notes": {
+        "A": "One year applied only to one of the first members appointed (staggered terms).",
+        "B": "Two years applied only to one of the first members appointed (staggered terms).",
+        "D": "Five years is the trade experience required of a Board member under Section 6(c), not the term of office."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 3",
+      "source_quote": "The members of the Board shall hold office for a term of three years."
+    },
+    {
+      "id": "MP-CODE-0004",
+      "subtopic": "examination_rules",
+      "tags": ["MPLE", "qualifications", "age"],
+      "difficulty": "basic",
+      "question_text": "What minimum age must an applicant establish to be admitted to the Master Plumber Licensure Examination under RA 1378 Section 12 and IRR Section 15?",
+      "options": [
+        {"key": "A", "text": "At least 18 years of age"},
+        {"key": "B", "text": "At least 21 years of age"},
+        {"key": "C", "text": "At least 25 years of age"},
+        {"key": "D", "text": "At least 30 years of age"}
+      ],
+      "correct_option": "B",
+      "explanation": "RA 1378 Section 12(a) requires that the applicant \"is at least twenty-one years of age\". IRR Section 15(a) restates this as \"at least twenty-one (21) years of age\". The other requirements are Philippine citizenship, good moral character, at least a high school diploma, and at least five years of actual plumbing work under a registered master plumber (with the IRR's proviso for certain graduates).",
+      "distractor_notes": {
+        "D": "Thirty years is a qualification for a Board member (RA 1378 Section 6(b)), not for an examinee."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule V, Section 15(a)",
+      "source_quote": "at least twenty-one (21) years of age;",
+      "secondary_refs": [{"source_id": "SRC-RA1378", "locator": "Section 12(a)"}]
+    },
+    {
+      "id": "MP-CODE-0005",
+      "subtopic": "examination_rules",
+      "tags": ["MPLE", "qualifications", "experience", "graduates"],
+      "difficulty": "intermediate",
+      "question_text": "IRR Section 15 (PRB-MP Resolution No. 03, s. 2024) allows graduates of certain courses to take the MPLE without five years of actual plumbing work experience. Which of the following graduates is NOT among those listed?",
+      "options": [
+        {"key": "A", "text": "A graduate in sanitary engineering"},
+        {"key": "B", "text": "A graduate in mechanical engineering"},
+        {"key": "C", "text": "A graduate in electrical engineering"},
+        {"key": "D", "text": "A graduate in architecture"}
+      ],
+      "correct_option": "C",
+      "explanation": "The proviso in IRR Section 15 lists graduates in sanitary engineering, civil engineering, mechanical engineering, chemical engineering, mining engineering, or architecture, from a school, college or university of good standing and duly recognized by the government. Electrical engineering is not listed. The IRR cites the Board's 1956 Rules (Rule 5-A, paragraph 3) as the basis of this proviso.",
+      "distractor_notes": {
+        "A": "Sanitary engineering is listed.",
+        "B": "Mechanical engineering is listed.",
+        "D": "Architecture is listed."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule V, Section 15, proviso after item (e), and footnote 5",
+      "source_quote": "graduates in sanitary engineering, civil engineering, mechanical engineering, chemical engineering, mining engineering, or architecture"
+    },
+    {
+      "id": "MP-CODE-0006",
+      "subtopic": "examination_rules",
+      "tags": ["MPLE", "subjects", "weights"],
+      "difficulty": "basic",
+      "question_text": "Under Section 16 of the 2024 IRR, what weight does the subject 'Practical Problems' carry in the MPLE?",
+      "options": [
+        {"key": "A", "text": "10%"},
+        {"key": "B", "text": "20%"},
+        {"key": "C", "text": "30%"},
+        {"key": "D", "text": "40%"}
+      ],
+      "correct_option": "D",
+      "explanation": "IRR Section 16 lists four subjects: Plumbing Arithmetic 10%; Plumbing Code 10%; Sanitation, Plumbing Design and Installation 40%; and Practical Problems 40%. The Board may modify, adjust, re-cluster or re-classify the subjects.",
+      "distractor_notes": {
+        "A": "10% is the weight of Plumbing Arithmetic and of Plumbing Code.",
+        "B": "20% was the weight of 'Practical problems' in RA 1378 Section 13(d), which also had a separate 20% oral subject. The 2024 IRR lists Practical Problems at 40%."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule V, Section 16",
+      "source_quote": "4.Practical Problems, forty percent (40%)",
+      "secondary_refs": [{"source_id": "SRC-RA1378", "locator": "Section 13"}]
+    },
+    {
+      "id": "MP-CODE-0007",
+      "subtopic": "examination_rules",
+      "tags": ["MPLE", "subjects", "RA 1378 vs IRR"],
+      "difficulty": "intermediate",
+      "question_text": "Which examination subject listed in Section 13 of RA 1378 is NOT listed as a separate subject in Section 16 of the 2024 IRR?",
+      "options": [
+        {"key": "A", "text": "Plumbing arithmetic"},
+        {"key": "B", "text": "Plumbing Code"},
+        {"key": "C", "text": "Sanitation, plumbing design and installation"},
+        {"key": "D", "text": "Oral practice problems and experience"}
+      ],
+      "correct_option": "D",
+      "explanation": "RA 1378 Section 13 lists five subjects, including \"(e) Oral practice problems and experience, twenty percent\". IRR Section 16 lists four: Plumbing Arithmetic (10%), Plumbing Code (10%), Sanitation, Plumbing Design and Installation (40%), and Practical Problems (40%). It states that the Board may re-cluster or re-classify subjects.",
+      "distractor_notes": {
+        "A": "Listed in both: RA 1378 Sec. 13(a) and IRR Sec. 16 item 1.",
+        "B": "Listed in both: RA 1378 Sec. 13(b) and IRR Sec. 16 item 2.",
+        "C": "Listed in both: RA 1378 Sec. 13(c) and IRR Sec. 16 item 3."
+      },
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 13(e)",
+      "source_quote": "e. Oral practice problems and experience, twenty percent.",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule V, Section 16"}]
+    },
+    {
+      "id": "MP-CODE-0008",
+      "subtopic": "penalties",
+      "tags": ["RA 1378", "penalty", "unregistered practice"],
+      "difficulty": "intermediate",
+      "question_text": "Under Section 20 of RA 1378, a person convicted of engaging in plumbing in the Philippines without being registered may be sentenced to a fine of:",
+      "options": [
+        {"key": "A", "text": "Not less than PHP 100 nor more than PHP 500"},
+        {"key": "B", "text": "Not less than PHP 500 nor more than PHP 2,000"},
+        {"key": "C", "text": "Not less than PHP 2,000 nor more than PHP 5,000"},
+        {"key": "D", "text": "Not less than PHP 5,000 nor more than PHP 10,000"}
+      ],
+      "correct_option": "B",
+      "explanation": "Section 20 makes such a violation a misdemeanor. On conviction, the offender may be fined not less than five hundred pesos nor more than two thousand pesos, or imprisoned for not less than six months nor more than one year, or both, at the discretion of the court.",
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 20",
+      "source_quote": "a fine of not less than five hundred pesos nor more than two thousand pesos"
+    },
+    {
+      "id": "MP-CODE-0009",
+      "subtopic": "board_and_registration",
+      "tags": ["COR", "non-issuance", "moral turpitude"],
+      "difficulty": "basic",
+      "question_text": "Under RA 1378 Section 18 and IRR Section 20, the Board shall NOT issue a Certificate of Registration to a person who:",
+      "options": [
+        {"key": "A", "text": "Is below thirty years of age"},
+        {"key": "B", "text": "Has been convicted by a court of competent jurisdiction of a criminal offense involving moral turpitude"},
+        {"key": "C", "text": "Graduated from a private school"},
+        {"key": "D", "text": "Has passed the examination but is not yet a member of a national association"}
+      ],
+      "correct_option": "B",
+      "explanation": "The Board shall not issue a certificate to any person convicted by a court of competent jurisdiction of a criminal offense involving moral turpitude, to any person found guilty of immoral or dishonorable conduct, or to any person of unsound mind. If the Board refuses, it must give the applicant a written statement of its reasons.",
+      "distractor_notes": {
+        "A": "Thirty years of age is a qualification for Board members, not a bar to registration.",
+        "C": "Not a ground in the Act or the IRR.",
+        "D": "Not a ground in the Act or the IRR."
+      },
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule VI, Section 20 (Non-Issuance of Certificate of Registration)",
+      "source_quote": "The Board shall not issue a COR to any person convicted by a court of competent jurisdiction for any criminal offense involving moral turpitude",
+      "secondary_refs": [{"source_id": "SRC-RA1378", "locator": "Section 18"}]
+    },
+    {
+      "id": "MP-CODE-0010",
+      "subtopic": "board_and_registration",
+      "tags": ["IRR", "definitions", "COR", "PIC"],
+      "difficulty": "basic",
+      "question_text": "In Section 3 of the 2024 IRR, the abbreviations 'COR' and 'PIC' mean:",
+      "options": [
+        {"key": "A", "text": "Certificate of Registration and Professional Identification Card"},
+        {"key": "B", "text": "Certificate of Roughing-in and Plumbing Inspection Certificate"},
+        {"key": "C", "text": "Code of Regulations and Permit to Install Connections"},
+        {"key": "D", "text": "Certificate of Occupancy Release and Plumbing Installation Clearance"}
+      ],
+      "correct_option": "A",
+      "explanation": "IRR Section 3(e) defines COR as Certificate of Registration, and Section 3(g) defines PIC as Professional Identification Card. Under Section 18, a registered Master Plumber is issued both on payment of the prescribed fees.",
+      "source_id": "SRC-IRR-2024",
+      "source_locator": "Rule I, Section 3(e) and 3(g)",
+      "source_quote": "COR – Certificate of Registration; ... PIC – Professional Identification Card;"
+    },
+    {
+      "id": "MP-CODE-0011",
+      "subtopic": "law_and_regulation",
+      "tags": ["RA 1378", "basic principles", "exemption"],
+      "difficulty": "intermediate",
+      "question_text": "The basic plumbing principles in RA 1378 Section 5 apply except where they may prove oppressive or excessively burdensome to those without sufficient means, and to buildings, structures or constructions valued at:",
+      "options": [
+        {"key": "A", "text": "PHP 5,000 or less"},
+        {"key": "B", "text": "PHP 50,000 or less"},
+        {"key": "C", "text": "PHP 500,000 or less"},
+        {"key": "D", "text": "PHP 1,000,000 or less"}
+      ],
+      "correct_option": "A",
+      "explanation": "Section 5 lets the President issue rules in accordance with the listed basic principles, \"except in cases where it may prove oppressive or excessively burdensome to those without sufficient means and to such buildings, structures or constructions valued at five thousand pesos or less\". IRR Section 14 repeats the same exception, writing the amount as \"Five Thousand Pesos\".",
+      "source_id": "SRC-RA1378",
+      "source_locator": "Section 5 (introductory paragraph)",
+      "source_quote": "structures or constructions valued at five thousand pesos or less",
+      "secondary_refs": [{"source_id": "SRC-IRR-2024", "locator": "Rule IV, Section 14 (introductory paragraph)"}]
+    }
+  ]
+}

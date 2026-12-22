@@ -1,0 +1,68 @@
+{
+  "weights_source_id": "SRC-IRR-2024",
+  "weights_source_locator": "Rule V, Section 16 (Subjects for the MPLE)",
+  "weights_note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). Mock-exam lengths and time limits in this app are practice settings, not official PRC settings.",
+  "topics": [
+    {
+      "id": "arithmetic",
+      "code": "MP-ARI",
+      "title": "Plumbing Arithmetic",
+      "official_weight_percent": 10,
+      "description": "Unit conversions, geometry of tanks and pipes, percent and slope, hydrostatics, flow and continuity, and other applied computation.",
+      "subtopics": [
+        {"id": "unit_conversion", "title": "Unit conversion"},
+        {"id": "volume_and_capacity", "title": "Volume and capacity"},
+        {"id": "pressure", "title": "Pressure"},
+        {"id": "flow", "title": "Flow and continuity"},
+        {"id": "percent_and_ratio", "title": "Percent and ratio"},
+        {"id": "engineering_economy", "title": "Engineering economy"}
+      ]
+    },
+    {
+      "id": "code",
+      "code": "MP-CODE",
+      "title": "Plumbing Code",
+      "official_weight_percent": 10,
+      "description": "Republic Act No. 1378 (the Plumbing Law), its 2024 Implementing Rules and Regulations, and the plumbing code of practice.",
+      "subtopics": [
+        {"id": "law_and_regulation", "title": "Law and regulation"},
+        {"id": "board_and_registration", "title": "Board and registration"},
+        {"id": "examination_rules", "title": "Examination rules"},
+        {"id": "penalties", "title": "Penalties"},
+        {"id": "code_of_practice", "title": "Plumbing code of practice"}
+      ]
+    },
+    {
+      "id": "design_installation",
+      "code": "MP-SDI",
+      "title": "Sanitation, Plumbing Design and Installation",
+      "official_weight_percent": 40,
+      "description": "Basic plumbing principles, definitions, fixtures, traps and vents, drainage and sewers, water supply protection, sewage disposal, installation and testing.",
+      "subtopics": [
+        {"id": "fixtures", "title": "Fixtures"},
+        {"id": "traps_and_vents", "title": "Traps and vents"},
+        {"id": "drainage_and_sewers", "title": "Drainage and sewers"},
+        {"id": "water_supply_protection", "title": "Water supply protection"},
+        {"id": "sewage_disposal", "title": "Sewage disposal"},
+        {"id": "inspection_and_testing", "title": "Inspection and testing"}
+      ]
+    },
+    {
+      "id": "practical",
+      "code": "MP-PRP",
+      "title": "Practical Problems",
+      "official_weight_percent": 40,
+      "description": "Field situations and applied calculations: pressure and head, pumps, tank filling, drain slopes, trap-seal problems, backflow and cross-connection.",
+      "subtopics": [
+        {"id": "pressure_and_head", "title": "Pressure and head"},
+        {"id": "pumps", "title": "Pumps"},
+        {"id": "storage_and_supply", "title": "Storage and supply"},
+        {"id": "drainage_layout", "title": "Drainage layout"},
+        {"id": "drainage_protection", "title": "Drainage protection"},
+        {"id": "sewage_disposal", "title": "Sewage disposal"},
+        {"id": "water_supply_protection", "title": "Water supply protection"},
+        {"id": "troubleshooting", "title": "Troubleshooting"}
+      ]
+    }
+  ]
+}

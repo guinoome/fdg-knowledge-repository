@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original mark: a pipe elbow and a drop, drawn for this app. 108dp adaptive canvas, art inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35,34 L52,34 Q62,34 62,44 L62,60" />
+    <path
+        android:fillColor="#FF7FD1E8"
+        android:pathData="M62,64 C62,64 71,73 71,78 C71,83 67,86 62,86 C57,86 53,83 53,78 C53,73 62,64 62,64 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28,28 h7 v12 h-7 z" />
+</vector>
