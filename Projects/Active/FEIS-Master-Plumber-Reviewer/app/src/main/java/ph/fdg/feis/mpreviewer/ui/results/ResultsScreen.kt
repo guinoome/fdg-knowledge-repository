@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.db.AttemptItemEntity
@@ -135,7 +136,7 @@ fun ResultsScreen(attemptId: Long, onBack: () -> Unit, onHome: () -> Unit, onPra
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 val missed = view.items.count { it.selectedKey == null || it.selectedKey != it.correctKey }
                                 Button(
-                                    onClick = { scope.launch { vm.practiseMissed(view)?.let(onPracticeStarted) ?: snackbar.showSnackbar("These questions are no longer in the question bank.") } },
+                                    onClick = { scope.launch(Dispatchers.Main.immediate) { vm.practiseMissed(view)?.let(onPracticeStarted) ?: snackbar.showSnackbar("These questions are no longer in the question bank.") } },
                                     enabled = missed > 0,
                                     modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                                 ) { Text(if (missed > 0) "Practise $missed missed" else "Nothing missed") }

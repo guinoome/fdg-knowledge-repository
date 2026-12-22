@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.AppSettings
@@ -119,7 +120,7 @@ fun ExamSetupScreen(onBack: () -> Unit, onStarted: (Long) -> Unit) {
         }
     }
     val launch: (suspend () -> Long?) -> Unit = { block ->
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val id = block()
             if (id != null) onStarted(id) else snackbar.showSnackbar("No questions are available for this exam yet.")
         }

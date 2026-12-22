@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.FinishOutcome
@@ -185,7 +186,7 @@ fun PracticeScreen(attemptId: Long, onBack: () -> Unit, onFinished: () -> Unit) 
             onDismissRequest = { confirmFinish = false },
             title = { Text("Finish this session?") },
             text = { Text(if (open == 0) "You answered every question. Your results and missed questions will be saved." else "$open question${if (open == 1) " is" else "s are"} not answered yet and will be counted as missed.") },
-            confirmButton = { TextButton(onClick = { confirmFinish = false; scope.launch { vm.finish() } }) { Text("Finish") } },
+            confirmButton = { TextButton(onClick = { confirmFinish = false; scope.launch(Dispatchers.Main.immediate) { vm.finish() } }) { Text("Finish") } },
             dismissButton = { TextButton(onClick = { confirmFinish = false }) { Text("Keep studying") } },
         )
     }

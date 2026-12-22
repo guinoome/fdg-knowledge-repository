@@ -116,7 +116,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
     fun run(block: suspend () -> String) {
         if (busy) return
         busy = true
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val msg = try { block() } catch (e: Exception) { "Something went wrong: ${e.message ?: "unknown error"}" }
             busy = false
             snackbar.showSnackbar(msg)

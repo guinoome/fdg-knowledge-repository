@@ -86,7 +86,11 @@ def main() -> int:
         per_class.append((suite.get("name", f.stem).split(".")[-1], t, fl))
         for case in suite.iter("testcase"):
             for bad in list(case.findall("failure")) + list(case.findall("error")):
-                failures.append((f"{case.get('classname', '').split('.')[-1]}.{case.get('name')}", (bad.get("message") or bad.text or "")[:900]))
+                trace = (bad.text or "").splitlines()
+                ours = [l.strip() for l in trace if "ph.fdg." in l][:12]
+                head = [l.strip() for l in trace[:8]]
+                detail = "\n".join(dict.fromkeys(head + ours))
+                failures.append((f"{case.get('classname', '').split('.')[-1]}.{case.get('name')}", detail[:2500] or (bad.get("message") or "")))
     md += ["", f"### Tests: {total - failed - skipped} passed, {failed} failed, {skipped} skipped", ""]
     if per_class:
         md += ["| Test class | Tests | Failed |", "|---|---:|---:|"] + [f"| {n} | {t} | {fl} |" for n, t, fl in per_class]

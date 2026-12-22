@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.StudyRepository
@@ -150,7 +151,7 @@ fun PracticeSetupScreen(initialFilter: String, onBack: () -> Unit, onStarted: (L
                     )
                 }
                 Button(
-                    onClick = { scope.launch { vm.start()?.let(onStarted) } },
+                    onClick = { scope.launch(Dispatchers.Main.immediate) { vm.start()?.let(onStarted) } },
                     enabled = ui.matching.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 ) { Text(if (ui.matching.isEmpty()) "Nothing to practise" else "Start ${ui.matching.size} question${if (ui.matching.size == 1) "" else "s"}") }
