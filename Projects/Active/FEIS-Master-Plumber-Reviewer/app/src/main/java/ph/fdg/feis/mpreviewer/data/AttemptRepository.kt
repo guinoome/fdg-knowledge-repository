@@ -1,5 +1,6 @@
 package ph.fdg.feis.mpreviewer.data
 
+import ph.fdg.feis.mpreviewer.data.pack.PackJson
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import ph.fdg.feis.mpreviewer.data.db.AppDatabase
@@ -74,16 +75,22 @@ class AttemptRepository(
                     packVersion = packVersion, currentIndex = 0,
                 ),
             )
-            dao.insertItems(plan.map { AttemptItemEntity(id, it.position, it.questionId, it.topicId, it.optionOrder, it.correctKey, it.contentVersion) })
+            val byId = questions.associateBy { it.id }
+            dao.insertItems(
+                plan.map {
+                    val snapshot = PackJson.encodeToString(Question.serializer(), byId.getValue(it.questionId))
+                    AttemptItemEntity(id, it.position, it.questionId, it.topicId, it.optionOrder, it.correctKey, it.contentVersion, snapshot)
+                },
+            )
             id
         }
     }
 
     fun remainingMillis(a: AttemptEntity): Long? =
-        ExamEngine.remainingMillis(a.timeLimitSeconds, a.startedAtWall, a.startedAtElapsed, a.bootCount, time.now())
+        ExamEngine.remainingMillis(a.timeLimitSeconds, a.startedAtWall, a.startedAtElapsed, a.bootCount, time.now(), a.elapsedFloorMs)
 
     fun elapsedMillis(a: AttemptEntity): Long =
-        ExamEngine.elapsedMillis(a.startedAtWall, a.startedAtElapsed, a.bootCount, time.now())
+        ExamEngine.elapsedMillis(a.startedAtWall, a.startedAtElapsed, a.bootCount, time.now(), a.elapsedFloorMs)
 
     /** Exam answers stay changeable until submission, but never after the time runs out. */
     suspend fun selectExamAnswer(attemptId: Long, position: Int, key: String?): AnswerOutcome {
@@ -94,7 +101,9 @@ class AttemptRepository(
             return AnswerOutcome.TimeUp
         }
         val changed = dao.setSelection(attemptId, position, key, if (key == null) null else time.now().wallMillis)
-        return if (changed == 1) AnswerOutcome.Saved else AnswerOutcome.Closed
+        if (changed != 1) return AnswerOutcome.Closed
+        dao.raiseElapsedFloor(attemptId, elapsedMillis(a))
+        return AnswerOutcome.Saved
     }
 
     /**
@@ -116,7 +125,20 @@ class AttemptRepository(
     }
 
     suspend fun setFlag(attemptId: Long, position: Int, flagged: Boolean) = dao.setFlag(attemptId, position, flagged)
-    suspend fun setCurrentIndex(attemptId: Long, index: Int) = dao.setCurrentIndex(attemptId, index)
+    suspend fun setCurrentIndex(attemptId: Long, index: Int) {
+        dao.setCurrentIndex(attemptId, index)
+        checkpoint(attemptId)
+    }
+
+    /** Records the time used so far; see [AttemptEntity.elapsedFloorMs]. */
+    suspend fun checkpoint(attemptId: Long) {
+        val a = dao.attempt(attemptId) ?: return
+        if (a.status == AttemptStatus.IN_PROGRESS) dao.raiseElapsedFloor(attemptId, elapsedMillis(a))
+    }
+
+    /** The question as it was when the attempt began, or null if the snapshot cannot be read. */
+    fun snapshot(item: AttemptItemEntity): Question? =
+        runCatching { PackJson.decodeFromString(Question.serializer(), item.questionSnapshot) }.getOrNull()
 
     /**
      * Closes an attempt and scores it against the keys frozen when it started. Safe to call

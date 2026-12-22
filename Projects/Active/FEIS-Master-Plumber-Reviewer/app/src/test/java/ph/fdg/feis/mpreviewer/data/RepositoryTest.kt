@@ -114,6 +114,27 @@ class RepositoryTest {
         val second = attempts.finish(open, FinishReason.SUBMITTED) as FinishOutcome.Finished
         assertEquals(1, second.score.correct)
         assertEquals(1, attempts.items(open).single().contentVersion)
+
+        // And it shows the question exactly as it was asked, not the revised one.
+        val asked = attempts.snapshot(attempts.items(open).single())!!
+        assertEquals("C", asked.correctKey)
+        assertEquals(1, asked.contentVersion)
+        assertTrue(asked.distractorNotes.isNotEmpty())
+        assertTrue(content.question("MP-ARI-0001")!!.distractorNotes.isEmpty())
+    }
+
+    @Test fun switchingChannelsNeverReinstallsAnOlderPack() = runBlocking {
+        val v2 = TestPacks.version2(rekeyId = "MP-ARI-0001", newKey = "A", removeId = "MP-ARI-0002")
+        assertTrue(content.importPack(v2, null, null, "file", allowChannelSwitch = true) is ImportOutcome.Imported)
+        val release = TestPacks.relabel(channel = "release", version = 1, status = "approved")
+        assertTrue(content.importPack(release, null, null, "file", allowChannelSwitch = true) is ImportOutcome.Imported)
+        assertEquals("release", content.currentRelease()!!.channel)
+        // Back to preview with v1, older than the v2 this phone already had: refused, nothing changes.
+        val old = TestPacks.relabel(channel = "preview", version = 1, status = "ai_checked")
+        assertTrue(content.importPack(old, null, null, "file", allowChannelSwitch = true) is ImportOutcome.Rejected)
+        assertEquals("release", content.currentRelease()!!.channel)
+        // The bundled preview pack is not forced back on at the next start either.
+        assertTrue(content.ensureBundled(TestPacks.source) is ImportOutcome.AlreadyCurrent)
     }
 
     @Test fun finishHappensExactlyOnce() = runBlocking {
@@ -157,6 +178,20 @@ class RepositoryTest {
         val a = attempts.attempt(id)!!
         assertEquals(FinishReason.TIMED_OUT, a.finishReason)
         assertEquals(1, a.correctCount)
+    }
+
+    @Test fun rebootWithTheClockSetBackDoesNotGiveTimeBack() = runBlocking {
+        val id = exam(listOf("MP-SDI-0001", "MP-SDI-0002"), limitSeconds = 600)
+        time.advance(300_000)
+        assertEquals(AnswerOutcome.Saved, attempts.selectExamAnswer(id, 0, "B"))
+        time.boot += 1 // reboot, and the wall clock is now an hour behind the exam start
+        time.elapsed = 1_000
+        time.wall -= 3_600_000
+        val restarted = AttemptRepository(db, time)
+        assertEquals(300_000L, restarted.remainingMillis(restarted.attempt(id)!!))
+        time.advance(60_000)
+        restarted.checkpoint(id)
+        assertEquals(300_000L, restarted.remainingMillis(restarted.attempt(id)!!)) // a clock set back never adds time
     }
 
     @Test fun resumeKeepsPositionOrderAndAnswers() = runBlocking {

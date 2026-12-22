@@ -165,7 +165,7 @@ fun PracticeScreen(attemptId: Long, onBack: () -> Unit, onFinished: () -> Unit) 
                         OptionRow(label, option.text, mark, enabled = checked == null, onClick = { pending = option.key })
                     }
                     if (checked != null) {
-                        ExplanationPanel(question, checked, item.optionOrder, correctKey = item.correctKey, answeredVersion = item.contentVersion)
+                        ExplanationPanel(question, checked, item.optionOrder, correctKey = item.correctKey, currentVersion = view.currentVersions[item.questionId])
                         TextButton(onClick = { pending = null; vm.retry(item.position) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Try this question again") }
                     }
                 }

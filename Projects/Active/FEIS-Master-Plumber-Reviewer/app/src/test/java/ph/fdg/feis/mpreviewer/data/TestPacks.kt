@@ -52,6 +52,13 @@ object TestPacks {
         return encode(p.with("pack_version", JsonPrimitive(2)).with("questions", JsonArray(qs)).with("sets", JsonArray(sets)))
     }
 
+    /** The bundled questions relabelled for another channel and version (test fixture only). */
+    fun relabel(channel: String, version: Int, status: String): ByteArray {
+        val p = parse()
+        val qs = p.questions().map { it.with("review_status", JsonPrimitive(status)) }
+        return encode(p.with("channel", JsonPrimitive(channel)).with("pack_version", JsonPrimitive(version)).with("questions", JsonArray(qs)))
+    }
+
     fun manifestFor(bytes: ByteArray, version: Int, channel: String = "preview") = PackManifest(
         format = PackValidator.FORMAT, formatVersion = 1, channel = channel, packVersion = version,
         packFile = "pack-v$version.json", sha256 = PackValidator.sha256Hex(bytes), sizeBytes = bytes.size.toLong(),

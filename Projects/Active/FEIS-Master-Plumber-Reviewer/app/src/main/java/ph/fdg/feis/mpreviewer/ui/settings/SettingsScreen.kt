@@ -95,7 +95,13 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     suspend fun importFile(bytes: ByteArray): String = when (val r = c.content.importPack(bytes, null, null, origin = "file", allowChannelSwitch = true)) {
-        is ImportOutcome.Imported -> "Imported pack v${r.packVersion} (${r.questionCount} questions). Your history is kept."
+        is ImportOutcome.Imported -> {
+            val switched = c.settings.current().channel != r.channel
+            c.settings.setChannel(r.channel)
+            val name = if (r.channel == "release") "reviewed-only" else "preview"
+            "Imported $name pack v${r.packVersion} (${r.questionCount} questions). Your history is kept." +
+                if (switched) " Updates now follow the $name channel." else ""
+        }
         is ImportOutcome.AlreadyCurrent -> "This pack is not newer than the one installed (v${r.packVersion})."
         is ImportOutcome.Rejected -> "Not imported: ${r.errors.first()}" + if (r.errors.size > 1) " (and ${r.errors.size - 1} more problems)" else ""
     }

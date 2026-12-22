@@ -1,5 +1,6 @@
 package ph.fdg.feis.mpreviewer.ui
 
+import ph.fdg.feis.mpreviewer.data.UpdateResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,19 +71,23 @@ class StartupViewModel(private val c: AppContainer) : ViewModel() {
     fun start() {
         _state.value = StartupState.Loading
         viewModelScope.launch {
-            val outcome = withContext(Dispatchers.IO) { c.content.ensureBundled(c.bundled) }
-            val hasContent = c.content.currentRelease() != null
+            val outcome = try {
+                withContext(Dispatchers.IO) { c.content.ensureBundled(c.bundled) }
+            } catch (e: Exception) {
+                ImportOutcome.Rejected(listOf("Could not install the bundled questions: ${e.message ?: "storage error"}"))
+            }
+            val hasContent = runCatching { c.content.currentRelease() != null }.getOrDefault(false)
             if (outcome is ImportOutcome.Rejected && !hasContent) {
                 _state.value = StartupState.Failed(outcome.errors.joinToString("\n").take(600))
                 return@launch
             }
-            c.attempts.finalizeExpired()
+            runCatching { c.attempts.finalizeExpired() }
             _state.value = StartupState.Ready
             val s = c.settings.current()
             val now = System.currentTimeMillis()
             if (s.autoUpdate && now - s.lastUpdateCheck > 24L * 60 * 60 * 1000) {
-                val result = c.updates.check(s.channel)
-                c.settings.recordUpdateCheck(now, result.message())
+                val result = runCatching { c.updates.check(s.channel) }.getOrElse { UpdateResult.Failed(it.message ?: "unexpected error") }
+                runCatching { c.settings.recordUpdateCheck(now, result.message()) }
             }
         }
     }

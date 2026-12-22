@@ -37,9 +37,11 @@ class HttpsFetcher : HttpFetcher {
                 val out = ByteArrayOutputStream()
                 val buf = ByteArray(16 * 1024)
                 var total = 0L
+                val deadline = System.nanoTime() + 120_000_000_000L
                 while (true) {
                     val n = input.read(buf)
                     if (n < 0) break
+                    if (System.nanoTime() > deadline) throw IOException("download took longer than 2 minutes")
                     total += n
                     if (total > maxBytes) throw IOException("response larger than $maxBytes bytes")
                     out.write(buf, 0, n)
@@ -92,7 +94,7 @@ class UpdateService(
         val problems = PackValidator.validateManifest(manifest, appVersionCode)
         if (problems.isNotEmpty()) return UpdateResult.Failed(problems.first())
         if (manifest.channel != channel) return UpdateResult.Failed("manifest is for another channel")
-        val current = content.currentRelease()
+        val current = try { content.currentRelease() } catch (e: Exception) { return UpdateResult.Failed("could not read installed content") }
         if (current != null && current.channel == channel && current.packVersion >= manifest.packVersion) {
             return UpdateResult.UpToDate(current.packVersion)
         }
@@ -102,7 +104,12 @@ class UpdateService(
             return UpdateResult.Failed(e.message ?: "network error")
         }
         if (packBytes.size.toLong() != manifest.sizeBytes) return UpdateResult.Failed("pack size does not match the manifest")
-        return when (val outcome = content.importPack(packBytes, manifest.sha256, channel, origin = "update", allowChannelSwitch = true)) {
+        val result = try {
+            content.importPack(packBytes, manifest.sha256, channel, origin = "update", allowChannelSwitch = true)
+        } catch (e: Exception) {
+            return UpdateResult.Failed("could not save the new questions: ${e.message ?: "storage error"}")
+        }
+        return when (val outcome = result) {
             is ImportOutcome.Imported -> UpdateResult.Updated(outcome.packVersion, outcome.questionCount)
             is ImportOutcome.AlreadyCurrent -> UpdateResult.UpToDate(outcome.packVersion)
             is ImportOutcome.Rejected -> UpdateResult.Failed(outcome.errors.first())

@@ -92,20 +92,21 @@ object ExamEngine {
     /**
      * Time used since the attempt started. Within the same boot, the monotonic clock is used,
      * so changing the phone's date or time neither adds nor removes exam time. After a reboot
-     * the monotonic anchor is gone and the wall clock is the only reference left.
+     * the monotonic anchor is gone and the wall clock is the only reference left; [floorMillis]
+     * (the most time ever recorded as used) stops a clock set backwards from handing time back.
      */
-    fun elapsedMillis(startWall: Long, startElapsed: Long, startBoot: Int, now: ClockReading): Long {
+    fun elapsedMillis(startWall: Long, startElapsed: Long, startBoot: Int, now: ClockReading, floorMillis: Long = 0L): Long {
         val elapsed = if (startBoot >= 0 && now.bootCount == startBoot && now.elapsedRealtimeMillis >= startElapsed) {
             now.elapsedRealtimeMillis - startElapsed
         } else {
             now.wallMillis - startWall
         }
-        return max(0L, elapsed)
+        return max(max(0L, elapsed), floorMillis)
     }
 
-    fun remainingMillis(limitSeconds: Int?, startWall: Long, startElapsed: Long, startBoot: Int, now: ClockReading): Long? {
+    fun remainingMillis(limitSeconds: Int?, startWall: Long, startElapsed: Long, startBoot: Int, now: ClockReading, floorMillis: Long = 0L): Long? {
         if (limitSeconds == null) return null
-        return max(0L, limitSeconds * 1000L - elapsedMillis(startWall, startElapsed, startBoot, now))
+        return max(0L, limitSeconds * 1000L - elapsedMillis(startWall, startElapsed, startBoot, now, floorMillis))
     }
 
     /** Shown labels follow display position, so a shuffled option list still reads A, B, C, D. */

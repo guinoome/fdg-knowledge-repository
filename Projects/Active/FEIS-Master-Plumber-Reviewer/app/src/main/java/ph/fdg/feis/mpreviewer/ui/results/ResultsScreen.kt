@@ -242,7 +242,7 @@ private fun ReviewItem(view: AttemptView, item: AttemptItemEntity, expanded: Boo
                 val labels = orderedOptions(q, item.optionOrder)
                 val yours = labels.firstOrNull { it.second.key == item.selectedKey }
                 Text("Your answer: " + (yours?.let { "${it.first}. ${it.second.text}" } ?: "none"), style = MaterialTheme.typography.bodyMedium)
-                ExplanationPanel(q, item.selectedKey, item.optionOrder, correctKey = item.correctKey, answeredVersion = item.contentVersion)
+                ExplanationPanel(q, item.selectedKey, item.optionOrder, correctKey = item.correctKey, currentVersion = view.currentVersions[item.questionId])
             }
         }
     }

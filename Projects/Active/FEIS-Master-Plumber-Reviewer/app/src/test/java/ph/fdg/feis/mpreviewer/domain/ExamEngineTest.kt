@@ -119,6 +119,14 @@ class ExamEngineTest {
         assertNull(ExamEngine.remainingMillis(null, 0, 0, 3, late))
     }
 
+    @Test fun recordedTimeUsedSurvivesARebootWithTheClockSetBack() {
+        val backwards = ClockReading(500_000, 1_000, 4)
+        assertEquals(300_000, ExamEngine.elapsedMillis(1_000_000, 50_000, 3, backwards, floorMillis = 300_000))
+        val sameBoot = ClockReading(0, 450_000, 3)
+        assertEquals(400_000, ExamEngine.elapsedMillis(1_000_000, 50_000, 3, sameBoot, floorMillis = 300_000))
+        assertEquals(300_000L, ExamEngine.remainingMillis(600, 1_000_000, 50_000, 3, backwards, floorMillis = 300_000))
+    }
+
     @Test fun displayLabelsFollowPosition() {
         assertEquals(listOf("A", "B", "C", "D"), (0..3).map { ExamEngine.displayLabel(it) })
     }

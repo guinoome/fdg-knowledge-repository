@@ -146,6 +146,8 @@ data class AttemptEntity(
     @ColumnInfo(name = "pass_mark_percent") val passMarkPercent: Int,
     @ColumnInfo(name = "pack_version") val packVersion: Int,
     @ColumnInfo(name = "current_index") val currentIndex: Int,
+    /** Largest time used ever recorded, so a reboot plus a clock set backwards cannot hand time back. */
+    @ColumnInfo(name = "elapsed_floor_ms", defaultValue = "0") val elapsedFloorMs: Long = 0,
 )
 
 /**
@@ -165,6 +167,8 @@ data class AttemptItemEntity(
     @ColumnInfo(name = "option_order") val optionOrder: String,
     @ColumnInfo(name = "correct_key") val correctKey: String,
     @ColumnInfo(name = "content_version") val contentVersion: Int,
+    /** The question exactly as shown when the attempt began (JSON), so a later pack never changes what was asked. */
+    @ColumnInfo(name = "question_snapshot") val questionSnapshot: String,
     @ColumnInfo(name = "selected_key") val selectedKey: String? = null,
     val flagged: Boolean = false,
     @ColumnInfo(name = "answered_at") val answeredAt: Long? = null,

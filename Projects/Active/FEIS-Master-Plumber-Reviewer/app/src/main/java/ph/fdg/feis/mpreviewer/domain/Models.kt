@@ -1,9 +1,14 @@
 package ph.fdg.feis.mpreviewer.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class AnswerOption(val key: String, val text: String)
 
+@Serializable
 data class SourceRef(val sourceId: String, val locator: String, val sourceTitle: String)
 
+@Serializable
 data class Question(
     val id: String,
     val topicId: String,

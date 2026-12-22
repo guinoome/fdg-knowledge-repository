@@ -80,7 +80,9 @@ class ExamViewModel(c: AppContainer, attemptId: Long) : AttemptViewModel(c, atte
     init {
         viewModelScope.launch { _index.value = c.attempts.attempt(attemptId)?.currentIndex ?: 0 }
         viewModelScope.launch {
+            var ticks = 0
             while (isActive) {
+                if (++ticks % 15 == 0) c.attempts.checkpoint(attemptId)
                 val a = c.attempts.attempt(attemptId) ?: break
                 if (a.status != AttemptStatus.IN_PROGRESS) break
                 val left = c.attempts.remainingMillis(a)

@@ -13,11 +13,15 @@ import ph.fdg.feis.mpreviewer.data.db.AttemptEntity
 import ph.fdg.feis.mpreviewer.data.db.AttemptItemEntity
 import ph.fdg.feis.mpreviewer.domain.Question
 
-/** An attempt with its frozen items and the questions they point to. */
+/**
+ * An attempt with its frozen items and the questions exactly as they were asked.
+ * [currentVersions] holds each question's version in the bank today, to flag later revisions.
+ */
 data class AttemptView(
     val attempt: AttemptEntity,
     val items: List<AttemptItemEntity>,
     val questions: Map<String, Question>,
+    val currentVersions: Map<String, Int> = emptyMap(),
 ) {
     fun question(item: AttemptItemEntity): Question? = questions[item.questionId]
 }
@@ -29,12 +33,13 @@ sealed interface AttemptState {
 }
 
 /**
- * Shared loading for practice, exam and results screens. Questions are loaded once (they do
- * not change during an attempt); the attempt row and its items stream from the database, so
- * every answer is on disk before the screen shows it.
+ * Shared loading for practice, exam and results screens. Questions come from the snapshots
+ * stored when the attempt began, so a content update can never change what was asked or how
+ * it is scored; the attempt row and its items stream from the database, so every answer is on
+ * disk before the screen shows it.
  */
 open class AttemptViewModel(protected val c: AppContainer, protected val attemptId: Long) : ViewModel() {
-    private val questions = MutableStateFlow<Map<String, Question>?>(null)
+    private val questions = MutableStateFlow<Pair<Map<String, Question>, Map<String, Int>>?>(null)
 
     val state: StateFlow<AttemptState> = combine(
         c.attempts.attemptFlow(attemptId), c.attempts.itemsFlow(attemptId), questions,
@@ -42,14 +47,16 @@ open class AttemptViewModel(protected val c: AppContainer, protected val attempt
         when {
             qs == null -> AttemptState.Loading
             attempt == null -> AttemptState.Missing
-            else -> AttemptState.Ready(AttemptView(attempt, items, qs))
+            else -> AttemptState.Ready(AttemptView(attempt, items, qs.first, qs.second))
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, AttemptState.Loading)
 
     init {
         viewModelScope.launch {
-            val ids = c.attempts.items(attemptId).map { it.questionId }
-            questions.value = c.content.questions(ids).associateBy { it.id }
+            val items = c.attempts.items(attemptId)
+            val live = c.content.questions(items.map { it.questionId }).associateBy { it.id }
+            val asked = items.mapNotNull { item -> (c.attempts.snapshot(item) ?: live[item.questionId])?.let { item.questionId to it } }.toMap()
+            questions.value = asked to live.mapValues { it.value.contentVersion }
         }
     }
 }

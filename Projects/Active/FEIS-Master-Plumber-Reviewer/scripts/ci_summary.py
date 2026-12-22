@@ -7,6 +7,8 @@ run page or the public checks API without downloading logs. Standard library onl
 """
 from __future__ import annotations
 
+import base64
+import gzip
 import hashlib
 import os
 import re
@@ -109,6 +111,12 @@ def main() -> int:
         for i in issues:
             sev[i.get("severity", "?")] = sev.get(i.get("severity", "?"), 0) + 1
         md += ["", "### Lint: " + (", ".join(f"{v} {k.lower()}" for k, v in sorted(sev.items())) or "no issues"), ""]
+        by_id: dict[str, int] = {}
+        for i in issues:
+            key = f"{i.get('severity')}/{i.get('id')}"
+            by_id[key] = by_id.get(key, 0) + 1
+        annotate("notice", (", ".join(f"{v} {k.lower()}" for k, v in sorted(sev.items())) or "no issues") + " | " +
+                 "; ".join(f"{k} x{v}" for k, v in sorted(by_id.items())), title="Lint summary")
         for i in issues:
             if i.get("severity") in ("Error", "Fatal"):
                 loc = i.find("location")
@@ -127,6 +135,11 @@ def main() -> int:
     for schema in sorted((ROOT / "app/schemas").rglob("*.json")):
         digest = hashlib.sha256(schema.read_bytes()).hexdigest()
         md += [f"- Room schema `{schema.relative_to(ROOT).as_posix()}` SHA-256 `{digest}`"]
+        # The exported schema is the baseline every future migration is tested against. Carry it
+        # in an annotation (gzip, base64) so it can be read back without signing in or uploading
+        # a build artifact, then committed.
+        packed = base64.b64encode(gzip.compress(schema.read_bytes(), mtime=0)).decode("ascii")
+        annotate("notice", packed, title=f"Room schema {schema.relative_to(ROOT).as_posix()} sha256 {digest}")
     annotate("notice", f"tests {total - failed - skipped} passed, {failed} failed, {skipped} skipped; apks {len(apks)}", title="Summary")
 
     text = "\n".join(md) + "\n"

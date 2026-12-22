@@ -19,6 +19,7 @@ interface ContentDao {
 
     @Insert suspend fun insertRelease(item: ContentReleaseEntity): Long
     @Query("SELECT * FROM content_releases ORDER BY id DESC LIMIT 1") suspend fun latestRelease(): ContentReleaseEntity?
+    @Query("SELECT MAX(pack_version) FROM content_releases WHERE channel = :channel") suspend fun maxPackVersion(channel: String): Int?
     @Query("SELECT * FROM content_releases ORDER BY id DESC LIMIT 1") fun latestReleaseFlow(): Flow<ContentReleaseEntity?>
     @Query("SELECT * FROM content_releases ORDER BY id DESC") fun releasesFlow(): Flow<List<ContentReleaseEntity>>
 
@@ -80,6 +81,9 @@ interface AttemptDao {
 
     @Query("UPDATE attempts SET current_index = :index WHERE id = :id AND status = 'IN_PROGRESS'")
     suspend fun setCurrentIndex(id: Long, index: Int)
+
+    @Query("UPDATE attempts SET elapsed_floor_ms = MAX(elapsed_floor_ms, :ms) WHERE id = :id AND status = 'IN_PROGRESS'")
+    suspend fun raiseElapsedFloor(id: Long, ms: Long): Int
 
     @Query("UPDATE attempt_items SET is_correct = :isCorrect WHERE attempt_id = :attemptId AND position = :position")
     suspend fun setCorrectness(attemptId: Long, position: Int, isCorrect: Boolean)

@@ -1,5 +1,7 @@
 package ph.fdg.feis.mpreviewer.data
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -93,7 +95,8 @@ class ContentRepository(
         origin: String,
         allowChannelSwitch: Boolean = false,
     ): ImportOutcome {
-        val pack = when (val r = PackValidator.validate(bytes, appVersionCode, expectedSha256, expectedChannel)) {
+        val checked = withContext(Dispatchers.Default) { PackValidator.validate(bytes, appVersionCode, expectedSha256, expectedChannel) }
+        val pack = when (val r = checked) {
             is PackValidator.Result.Invalid -> return ImportOutcome.Rejected(r.errors)
             is PackValidator.Result.Valid -> r
         }
@@ -107,6 +110,10 @@ class ContentRepository(
                 if (current.channel != p.channel && !allowChannelSwitch) {
                     return@withTransaction ImportOutcome.Rejected(listOf("pack is for channel '${p.channel}', but '${current.channel}' is installed"))
                 }
+            }
+            val floor = dao.maxPackVersion(p.channel)
+            if (floor != null && p.packVersion < floor) {
+                return@withTransaction ImportOutcome.Rejected(listOf("pack v${p.packVersion} is older than v$floor, already installed on the ${p.channel} channel"))
             }
             dao.deactivateAllQuestions()
             dao.deactivateAllSets()

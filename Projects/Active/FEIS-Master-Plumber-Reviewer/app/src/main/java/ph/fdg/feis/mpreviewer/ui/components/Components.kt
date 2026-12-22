@@ -231,7 +231,7 @@ fun ExplanationPanel(
     optionOrder: String,
     modifier: Modifier = Modifier,
     correctKey: String = question.correctKey,
-    answeredVersion: Int = question.contentVersion,
+    currentVersion: Int? = null,
 ) {
     val status = LocalStatusColors.current
     val labels = remember(question.id, optionOrder) { orderedOptions(question, optionOrder).associate { it.second.key to it.first } }
@@ -255,10 +255,10 @@ fun ExplanationPanel(
                 )
             }
         }
-        if (answeredVersion != question.contentVersion) {
+        if (currentVersion != null && currentVersion > question.contentVersion) {
             PreviewBanner(
-                "This question was revised after you answered it (version $answeredVersion, now ${question.contentVersion}). " +
-                    "Your score uses the answer key from when you answered; the explanation below is the current one.",
+                "This question has been revised since (you answered version ${question.contentVersion}; the bank now has version $currentVersion). " +
+                    "This review shows the question, answer and explanation as they were when you answered.",
             )
         }
         InfoCard {
