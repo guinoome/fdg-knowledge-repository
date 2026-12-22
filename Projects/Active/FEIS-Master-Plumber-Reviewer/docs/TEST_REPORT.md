@@ -1,0 +1,77 @@
+# Test report — first slice
+
+**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet, no release authorized, and not yet run on a physical phone.
+
+These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
+
+## Where the tests ran
+
+This PC could not run Gradle. Windows had committed 23.44 of 23.86 GB of memory, 0.31 GB of RAM was free, and the Gradle daemon crashed at start-up even with a 640 MB heap. Everything therefore runs on GitHub Actions: `ubuntu-latest`, Temurin JDK 17, Gradle 8.11.1 from the checksum-pinned wrapper, and Robolectric SDK 34. The workflow is [`.github/workflows/feis-mpr-ci.yml`](../../../../.github/workflows/feis-mpr-ci.yml). It has read-only permissions and uploads test reports only, never an APK.
+
+Results are read without signing in, through the public check-run annotations, which `scripts/ci_summary.py` writes:
+
+```
+https://api.github.com/repos/guinoome/fdg-knowledge-repository/actions/runs?branch=claude/feis-mpr-build
+https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job id>/annotations
+```
+
+## Run history
+
+| Run | Commit | Question bank | Build | Tests | Lint | What happened |
+|---|---|---|---|---|---|---|
+| 50947436689 | 3a0b946 | pass | pass | did not compile | skipped | `AppFlowTest.kt:4` imported `SemanticsMatcher.and`, which is a member function, not a top-level one. Fixed by removing the import. |
+| 50948201341 | 66503f3 | pass | pass | 42 pass, 1 fail | skipped | `AppFlowTest` failed: "setCurrentState must be called on the main thread". Screen coroutines waited on Room and then navigated from a Room worker thread. Fixed by pinning those launches to `Dispatchers.Main.immediate`. |
+| 50949126929 | 6b5f8f3 | pass | pass | **43 pass, 0 fail** | 0 errors | First fully green run. |
+| 50950144656 | 86ff812 | pass | pass | **46 pass, 0 fail** | 0 errors, 44 warnings | Fixes from the independent review, plus three new tests. |
+
+Run 50950144656 produced `app-debug.apk`: 11,280,089 bytes, SHA-256 `a574700de08327be159e276fcca017f92af460d5e85ca0eff22301985bc5e6a9`. It was built and not uploaded or distributed.
+
+## What the 46 Android tests cover
+
+| Class | Tests | Kind | Covers |
+|---|---|---|---|
+| `ExamEngineTest` | 14 | JVM | Same seed gives the same frozen order. Authored order is kept when shuffling is off. Shuffled options are permutations that keep the key. Allocation follows the official topic weights, redistributes shortfalls and never exceeds what exists. Random picks are deterministic, distinct and weighted. Unanswered counts as wrong. An empty score is 0, not NaN. The timer ignores clock changes within a boot, falls back to the wall clock after a reboot, never goes negative, and keeps the recorded time used when the clock is set back after a reboot. Labels follow display position. |
+| `PackValidatorTest` | 12 | JVM | The bundled pack is valid. Rejected cases: wrong checksum, wrong channel, an unreviewed question on the release channel, a too-new pack, garbage bytes, a law question without its quote, forbidden "board exam" or PRC phrases, markup, a correct option that is not an option, non-HTTPS links. Manifest rejections: path traversal, bad hash, zero size, unknown channel. |
+| `RepositoryTest` | 14 | Robolectric with in-memory Room | The bundled import is complete and idempotent. An invalid pack changes nothing. A release pack with unreviewed questions is refused. A content upgrade keeps history, bookmarks and frozen keys, and an open attempt keeps showing the question as it was asked. A channel round trip never reinstalls an older pack. Eight concurrent submits finish exactly once. A time-out submits automatically and locks answers. Changing the phone clock neither ends nor extends an exam. An expired exam is closed at the next start, even after a reboot. A reboot with the clock set back gives no time back. Resume keeps position, order, answers and flags. Practice records the first check, a retry and progress. Unanswered exam questions land in Needs Review. Discard removes only open practice. |
+| `UpdateServiceTest` | 5 | Robolectric with a fake network | A newer pack is downloaded, verified and imported. The same version is up to date without being downloaded. A tampered pack is refused and nothing changes. An unpublished channel, being offline and a bad manifest are each reported. A manifest that claims another channel is refused. |
+| `AppFlowTest` | 1 | Robolectric with Compose UI on the real `MainActivity` and an offline network fake | First start installs the bundled pack. The disclaimer is shown. Study by topic: start, see "Question 1 of", pick option A, Check answer, see the explanation and source. Back out to "Continue where you left off". Mock and random exams: start a random exam, answer, open the navigator, submit and confirm. The results show the topic breakdown and the labelled practice pass mark. |
+
+## Question bank checks (job "Question bank", and locally)
+
+- `validate_content.py`: PASS. 41 questions, 8 sources, 7 sets, 0 errors and 0 warnings.
+- `recalc_checks.py`: PASS. All 15 calculation checks recompute the keyed answer within tolerance.
+- `scripts/tests`: 25 tests, OK.
+- Reproducibility: the bundled pack is byte-identical to a fresh build from the sources (`git diff --exit-code` on `content/dist` and the app assets).
+
+## Lint
+
+Run 50950144656 found 0 errors and 44 warnings.
+
+| Warning | Count | Notes |
+|---|---|---|
+| `GradleDependency` | 39 | Newer library versions exist; for example, Compose BOM 2026.12.00 is available against the 2024.12.01 used. |
+| `AndroidGradlePluginVersion` | 3 | AGP 9.5.3 exists against the 8.7.3 used. |
+| `OldTargetApi` | 1 | `targetSdk` is 35. |
+| `ObsoleteSdkInt` | 1 | The `mipmap-anydpi-v26` folder name is redundant with minSdk 26. Renamed to `mipmap-anydpi` in the next commit. |
+
+The versions are pinned on purpose for this slice. Upgrading AGP, Compose and `targetSdk` together is one bounded task before any Play release, because Play sets the target API level it accepts.
+
+## Independent review
+
+A fresh-context reviewer, from the same provider, read the import and update surface, exam integrity and data safety. It found two important defects and four minor ones. All six are fixed in commit 86ff812, and the new tests above cover them:
+
+- An open attempt could show revised text against the frozen key.
+- A file import could switch channel silently, and a channel round trip could reinstall an older pack.
+- Pack validation ran on the main thread.
+- A storage error at start-up could crash the app on every launch.
+- Downloads had no overall deadline.
+- The Room schema was not committed. It is now committed (`app/schemas/.../1.json`, SHA-256 `189706bc…bfe5`), and CI fails if the exported schema drifts from it.
+
+The reviewer judged the HTTPS-only fetch, size caps, path handling, transactional import, exactly-once finish, answer locking, backup rules and manifest permissions sound.
+
+## Not covered yet
+
+- **A real phone or emulator.** None was run. The Compose UI test runs under Robolectric, which does not prove rendering, touch targets, TalkBack, the system back gesture or performance on a mid-range phone. Running on a dedicated test device needs the ARTEMIS set-up (FPJIS-MOBILE-3520) and the owner's permission to install it.
+- **Release build, R8 shrinking and signing.** Not configured. There is no signing key, by design.
+- **The content update channel end to end.** The manifests are served from `raw.githubusercontent.com/.../main/...`, so phones can fetch them only after the branch is merged to `main`. The update logic is tested against a fake network only.
+- **Migration tests.** There is only schema v1 so far. The first schema change must add a `room-testing` migration test against the committed v1 schema.

@@ -24,13 +24,13 @@ One activity, Navigation Compose, manual dependency injection through `AppContai
 - **Content tables**, replaced on import: `topics`, `sources`, `questions` (with `active` and `pack_version`), `question_sets`, `content_releases` (one row per installed pack, with its SHA-256 and origin).
 - **Learner tables**, never touched by an import: `attempts`, `attempt_items`, `bookmarks`, `question_reports`, `study_progress`.
 
-`attempt_items` stores, per position, the question id, the **frozen option order**, the **frozen correct key** and the **content version** at the moment the attempt began. Scoring and review use these frozen values, so a later content fix never changes a past score.
+`attempt_items` stores, per position, the question id, the **frozen option order**, the **frozen correct key**, the **content version** and a **snapshot of the whole question** (JSON) at the moment the attempt began. Scoring uses the frozen key, and the practice, exam and review screens show the snapshot, so a content update that arrives mid-attempt never changes what was asked, how it is scored or what the review shows. When the bank later holds a newer version, the review says so.
 
 There is no `fallbackToDestructiveMigration`. A future schema change must ship a tested `Migration` in `AppDatabase.MIGRATIONS`.
 
 ## Critical behaviours
 
-**Timer.** An attempt stores the wall-clock start, the `elapsedRealtime` start and `Settings.Global.BOOT_COUNT`. Within the same boot, time used is the monotonic difference, so changing the phone's clock neither adds nor removes time. After a reboot the monotonic anchor is gone, and the wall clock is the only reference left. The screen recomputes the remaining time from the stored start several times a second; nothing counts down in memory.
+**Timer.** An attempt stores the wall-clock start, the `elapsedRealtime` start and `Settings.Global.BOOT_COUNT`. Within the same boot, time used is the monotonic difference, so changing the phone's clock neither adds nor removes time. After a reboot the monotonic anchor is gone, and the wall clock is the only reference left; the time used is checkpointed (`elapsed_floor_ms`) on every answer, every move between questions and every 15 s of the timer, so a reboot plus a clock set backwards cannot give time back. The screen recomputes the remaining time from the stored start several times a second; nothing counts down in memory.
 
 **Submission exactly once.** `finish()` runs in a transaction and ends with `UPDATE attempts … WHERE id = ? AND status = 'IN_PROGRESS'`. Only the call that changes the row scores the exam and records progress. Manual submit, the timer reaching zero, and the start-up sweep (`finalizeExpired`) can race safely.
 

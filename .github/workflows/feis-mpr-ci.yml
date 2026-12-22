@@ -73,6 +73,13 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew --no-daemon lintDebug 2>&1 | tee lint.log
+      - name: Database schema matches the committed baseline
+        run: |
+          git status --porcelain -- app/schemas
+          if [ -n "$(git status --porcelain -- app/schemas)" ]; then
+            echo "::error title=Room schema changed::The exported database schema differs from app/schemas. Commit it and add a tested migration (raise the database version once the app has been released)."
+            exit 1
+          fi
       - name: Summarise results
         if: always()
         run: python3 scripts/ci_summary.py

@@ -5,3 +5,5 @@ gradlew text eol=lf
 # Packs are checksummed byte for byte: never let git rewrite them.
 content/dist/** -text
 app/src/main/assets/content/** -text
+# The exported Room schema is the migration baseline: keep it byte for byte.
+app/schemas/** -text
