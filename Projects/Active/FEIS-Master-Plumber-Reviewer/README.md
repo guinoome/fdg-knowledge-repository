@@ -8,10 +8,10 @@ An offline Android study and exam-practice app for the Philippine Master Plumber
 
 | Area | State |
 |---|---|
-| App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Not yet run on a physical phone. |
+| App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
 | Question bank | 41 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet. |
 | Release channel | Empty until a qualified reviewer approves questions. |
-| Distribution | None. Not on Google Play, no APK published. That needs the owner's approval. |
+| Distribution | Personal project, no app store. Signed APKs are published on this repository's Releases page under tags `mpr-v*` ([how](docs/RELEASING.md), [why](decisions/ADR-003-sideloaded-releases-from-github.md)). |
 
 ## What a learner can do
 
@@ -19,9 +19,9 @@ An offline Android study and exam-practice app for the Philippine Master Plumber
 - **Take a timed exam.** A random exam weighted by the official topic shares, a fixed mock set, or a topic exam. The countdown survives closing the app and restarting the phone. Answers stay hidden until submission, and the exam submits itself when time runs out. Questions can be flagged and reached from a navigator.
 - **Review.** Results show the score against the practice pass mark, a per-topic breakdown, and a full review filtered by wrong, unanswered or flagged. One tap practises the missed questions.
 - **Track progress.** History of exams, a score trend, accuracy by topic, weak topics, and a needs-review count.
-- **Stay current.** Once a day, when online, the app checks this repository for a newer question pack, verifies its checksum, validates it and installs it in one step. History, bookmarks and notes are kept. A pack file can also be imported by hand.
+- **Stay current.** Once a day, when online, the app checks this repository for a newer question pack, verifies its checksum, validates it and installs it in one step. History, bookmarks and notes are kept. A pack file can also be imported by hand. The same check looks for a newer app version and, if there is one, offers its download page.
 
-No account, no ads, no analytics. Everything stays on the phone. The only network request is the daily update check, which can be turned off.
+No account, no ads, no analytics. Everything stays on the phone. The only network requests are the daily update checks (question pack and app version), which can be turned off.
 
 ## Repository layout
 
@@ -54,6 +54,10 @@ python scripts/build_pack.py --channel preview --bundle  # publish the preview p
 
 Publishing a changed pack means bumping `pack_version` in `content/release.json`, rebuilding, and committing `content/dist/`. Phones pick it up within a day once it reaches `main`. See [docs/CONTENT_GOVERNANCE.md](docs/CONTENT_GOVERNANCE.md) for who may change a question's review status.
 
+## Installing on a phone
+
+On an Android 8+ phone, open this repository's **Releases** page, open the newest *Master Plumber Reviewer* release, and tap its `.apk`. Allow the browser to install apps when Android asks. Later versions install over it and keep your history. The [phone test checklist](docs/PHONE_TEST_CHECKLIST.md) walks through installing and checking every feature.
+
 ## Building the app
 
 Requires JDK 17+ and the Android SDK (platform 35, build-tools 35.0.0).
@@ -62,6 +66,7 @@ Requires JDK 17+ and the Android SDK (platform 35, build-tools 35.0.0).
 ./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest      # JVM, Robolectric database and Compose UI tests
 ./gradlew lintDebug
+./gradlew assembleRelease        # unsigned unless the signing environment is set; see docs/RELEASING.md
 ```
 
 The wrapper pins Gradle 8.11.1 and checks the distribution's SHA-256. CI runs all of the above and the content checks on every change ([workflow](../../../.github/workflows/feis-mpr-ci.yml)).
@@ -69,10 +74,11 @@ The wrapper pins Gradle 8.11.1 and checks the distribution's SHA-256. CI runs al
 ## Documents
 
 - [Product requirements and acceptance status](docs/PRODUCT_REQUIREMENTS.md)
-- [Architecture](docs/ARCHITECTURE.md) and decisions [ADR-001](decisions/ADR-001-local-first-android-architecture.md), [ADR-002](decisions/ADR-002-content-channels-and-updates.md)
+- [Architecture](docs/ARCHITECTURE.md) and decisions [ADR-001](decisions/ADR-001-local-first-android-architecture.md), [ADR-002](decisions/ADR-002-content-channels-and-updates.md), [ADR-003](decisions/ADR-003-sideloaded-releases-from-github.md)
 - [Content governance](docs/CONTENT_GOVERNANCE.md) and the [source register](content/sources/source-register.md)
 - [Design system and accessibility](docs/DESIGN.md)
-- [Discovery report](docs/DISCOVERY_REPORT.md) and [test report](docs/TEST_REPORT.md)
+- [Discovery report](docs/DISCOVERY_REPORT.md), [test report](docs/TEST_REPORT.md) and [phone test checklist](docs/PHONE_TEST_CHECKLIST.md)
+- [Releasing the app](docs/RELEASING.md)
 - [Changelog](CHANGELOG.md)
 
 ## Licence

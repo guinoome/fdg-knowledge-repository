@@ -1,0 +1,140 @@
+name: FEIS Master Plumber Reviewer release
+
+# Publishes a signed APK on this repository's Releases page when a tag mpr-v<versionName> is
+# pushed. Phones install it from there (no app store), and the app's update check finds it.
+# Nothing is published unless every check below passes.
+
+on:
+  push:
+    tags: ['mpr-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feis-mpr-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: Projects/Active/FEIS-Master-Plumber-Reviewer
+
+jobs:
+  release:
+    name: Build, sign and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            Projects/Active/FEIS-Master-Plumber-Reviewer/**/*.gradle.kts
+            Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/libs.versions.toml
+            Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Tag matches the app version
+        run: |
+          name=$(sed -n 's/^ *versionName = "\([0-9.]*\)"$/\1/p' app/build.gradle.kts)
+          code=$(sed -n 's/^ *versionCode = \([0-9]*\)$/\1/p' app/build.gradle.kts)
+          if [ -z "$name" ] || [ -z "$code" ] || [ "$TAG" != "mpr-v$name" ]; then
+            echo "::error title=Tag and version differ::Tag $TAG does not match versionName '$name' in app/build.gradle.kts."
+            exit 1
+          fi
+          echo "VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+
+      - name: Build number is higher than every earlier release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '[.[] | select(.draft | not) | .assets[].name | select(test("^feis-mpr-[0-9.]+-vc[0-9]+[.]apk$")) | sub("^.*-vc"; "") | sub("[.]apk$"; "") | tonumber] | max // 0')
+          echo "last published build: $last, this build: $VERSION_CODE"
+          if [ "$VERSION_CODE" -le "$last" ]; then
+            echo "::error title=Build number too low::versionCode $VERSION_CODE must be higher than $last, or phones will refuse the update."
+            exit 1
+          fi
+
+      - name: Signing key is configured
+        env:
+          MPR_SIGNING_KEYSTORE_B64: ${{ secrets.MPR_SIGNING_KEYSTORE_B64 }}
+          MPR_SIGNING_PASSWORD: ${{ secrets.MPR_SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$MPR_SIGNING_KEYSTORE_B64" ] || [ -z "$MPR_SIGNING_PASSWORD" ]; then
+            echo "::error title=No signing key::Add the repository secrets MPR_SIGNING_KEYSTORE_B64 and MPR_SIGNING_PASSWORD (see docs/RELEASING.md)."
+            exit 1
+          fi
+
+      - name: Question bank checks
+        run: |
+          python scripts/validate_content.py
+          python scripts/recalc_checks.py
+          python -m unittest discover -s scripts/tests
+          python scripts/build_pack.py --channel preview --bundle
+          git diff --exit-code -- content/dist app/src/main/assets/content
+
+      - name: Unit, database and UI tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Build the signed release app
+        env:
+          MPR_SIGNING_KEYSTORE_B64: ${{ secrets.MPR_SIGNING_KEYSTORE_B64 }}
+          MPR_SIGNING_PASSWORD: ${{ secrets.MPR_SIGNING_PASSWORD }}
+        run: |
+          ks="$RUNNER_TEMP/mpr-release.p12"
+          printf '%s' "$MPR_SIGNING_KEYSTORE_B64" | base64 -d > "$ks"
+          MPR_SIGNING_KEYSTORE="$ks" ./gradlew --no-daemon assembleRelease
+          rm -f "$ks"
+
+      - name: Signed with the expected key
+        run: |
+          apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          [ -x "$apksigner" ] || apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          apk=app/build/outputs/apk/release/app-release.apk
+          "$apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/certs.txt"
+          got=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt")
+          want=$(tr -d ' \n' < release/signing-cert.sha256)
+          if [ "$got" != "$want" ]; then
+            echo "::error title=Wrong signing key::The APK is signed by $got, not the committed key $want."
+            exit 1
+          fi
+          echo "CERT_SHA256=$got" >> "$GITHUB_ENV"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="feis-mpr-$VERSION_NAME-vc$VERSION_CODE.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$file"
+          sha=$(sha256sum "$file" | cut -d' ' -f1)
+          size=$(stat -c %s "$file")
+          checklist="https://github.com/$GITHUB_REPOSITORY/blob/$TAG/Projects/Active/FEIS-Master-Plumber-Reviewer/docs/PHONE_TEST_CHECKLIST.md"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Personal study app for the Philippine Master Plumber Licensure Examination. **Not affiliated with or endorsed by the Professional Regulation Commission.**
+
+          **Preview content:** the questions are AI-checked against their cited sources and have not yet been reviewed by a licensed Master Plumber.
+
+          **Install (Android 8 or newer):** on the phone, tap \`$file\` below, open the download, and allow your browser to install apps when Android asks. A newer release installs over this one and keeps your answers and history. Testing steps: [phone test checklist]($checklist).
+
+          | | |
+          |---|---|
+          | Version | $VERSION_NAME (build $VERSION_CODE) |
+          | File | \`$file\`, $size bytes |
+          | APK SHA-256 | \`$sha\` |
+          | Signing certificate SHA-256 | \`$CERT_SHA256\` |
+          | Built from | $GITHUB_SHA |
+          EOF
+          gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
+            --title "Master Plumber Reviewer $VERSION_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "::notice title=Published::$TAG $file $size bytes sha256 $sha"

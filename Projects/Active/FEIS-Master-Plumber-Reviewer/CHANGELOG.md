@@ -17,6 +17,8 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 - Imports never reinstall a pack older than one this phone already had on that channel; a file import moves the update channel with it.
 - Exam time used is checkpointed, so a reboot plus a clock set backwards gives no time back.
 - Room schema v1 committed as the migration baseline; CI fails if it drifts.
+- Distribution without an app store: signed APKs on GitHub Releases (tag `mpr-v*`), checked against the committed signing certificate before publishing; the app shows when a newer version is out and opens its download page. Release builds run unshrunk, exactly the tested code.
+- Phone test checklist and release guide.
 
 ### Verified
 - GitHub Actions runs 50950144656 and 50950966539: 46 Android tests pass (JVM, Robolectric database, Compose UI), lint 0 errors; question bank 41/41 valid, 15/15 calculations recompute, 25 tool tests pass. See docs/TEST_REPORT.md.

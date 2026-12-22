@@ -61,10 +61,11 @@ jobs:
             Projects/Active/FEIS-Master-Plumber-Reviewer/**/*.gradle.kts
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/libs.versions.toml
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/wrapper/gradle-wrapper.properties
-      - name: Build the debug app
+      - name: Build the debug and release apps
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee build.log
+          # The release variant is built unsigned here, so release-only problems show up before a tag.
+          ./gradlew --no-daemon --stacktrace assembleDebug assembleRelease 2>&1 | tee build.log
       - name: Unit, database and UI tests
         run: |
           set -o pipefail

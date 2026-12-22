@@ -42,11 +42,13 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 
 **Content import.** `importPack` validates the bytes (size, SHA-256 against the manifest, format, channel, statuses, sources, quotes, forbidden phrases, markup), then in one transaction deactivates all questions and sets, upserts the new ones and records the release. A question absent from the new pack stays in the database as inactive, so old attempts can still show it. An invalid pack changes nothing.
 
+**App versions.** See ADR-003: the same daily check reads this repository's release list and, if a newer signed build exists, Home and Settings offer its release page. The app never installs anything itself.
+
 **Updates.** See ADR-002. Once a day, when auto-update is on: fetch `<base>/<channel>/manifest.json` (HTTPS only, capped at 64 KiB). If newer, fetch the pack (capped at the manifest size, at most 10 MiB), check the size and hash, then import. Failures leave content as it was and are shown in Settings.
 
 ## Privacy and security
 
-- No account, analytics, ads or crash reporting. The only network request is the update check. GitHub sees the phone's IP address when it runs, as the About screen says.
+- No account, analytics, ads or crash reporting. The only network requests are the daily update checks: the question pack (raw.githubusercontent.com) and the app release list (api.github.com, see ADR-003). GitHub sees the phone's IP address when they run, as the About screen says.
 - `HttpsFetcher` refuses non-HTTPS URLs and redirects away from HTTPS, and caps response sizes.
 - Imported packs are data only: text is rendered as plain text, and the validator rejects markup and control characters.
 - Android backup includes the database and settings (as the About screen discloses), so a phone restore keeps the learner's history.

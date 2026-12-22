@@ -1,0 +1,48 @@
+# Releasing the app
+
+The app is installed straight from this repository's GitHub Releases page, with no app store in between (see [ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)). New questions reach phones separately, through the content channel (see [ADR-002](../decisions/ADR-002-content-channels-and-updates.md) and [CONTENT_GOVERNANCE](CONTENT_GOVERNANCE.md)), and need no new app release.
+
+## The signing key, once
+
+Android installs an update over an existing app only if both are signed with **the same key**. If the key is lost, the next version can only be installed by uninstalling the app first, and that deletes the learner's history on the phone. Treat the key like a house key.
+
+- **Where it lives:** the key was generated on the owner's PC in `C:\fdg-build\keys\`, outside every git folder. That folder holds:
+  - `feis-mpr-release.p12`, the key itself (PKCS#12, alias `feis-mpr`, RSA 3072, valid until 2056)
+  - `feis-mpr-release-password.txt`, its password
+  - `feis-mpr-release.p12.base64.txt`, the same key as text, ready to paste into GitHub
+- **Back it up:** copy those three files somewhere safe and off this PC, such as a password manager or an encrypted USB drive. Never commit them, email them or paste them into a chat.
+- **The public half is committed:** `release/signing-cert.sha256` holds the certificate's SHA-256 fingerprint. Every release is checked against it, and the release page shows it.
+
+To let GitHub Actions sign releases, the owner adds two repository secrets once. Go to **github.com/guinoome/fdg-knowledge-repository → Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Name | Value |
+|---|---|
+| `MPR_SIGNING_KEYSTORE_B64` | the whole content of `feis-mpr-release.p12.base64.txt` |
+| `MPR_SIGNING_PASSWORD` | the content of `feis-mpr-release-password.txt` |
+
+GitHub keeps secrets encrypted, hides them in logs, and does not give them to pull requests from forks.
+
+## Cutting a release
+
+1. Raise `versionCode` by one and set `versionName` in `app/build.gradle.kts`. Add a section to `CHANGELOG.md`.
+2. Commit, push, and wait for the normal CI run to pass. It builds the release variant unsigned, so release-only problems show up here.
+3. Tag the commit and push the tag:
+   ```
+   git tag mpr-v<versionName>
+   git push origin mpr-v<versionName>
+   ```
+4. The **FEIS Master Plumber Reviewer release** workflow then refuses to publish if any of these fail:
+   - the tag must match `versionName`
+   - the build number must be higher than every earlier release
+   - the signing secrets must be present
+   - all question-bank checks and Android tests must pass
+   - the APK must be signed by the committed certificate
+
+   If everything passes, it publishes `feis-mpr-<versionName>-vc<versionCode>.apk` with its SHA-256 and install notes. The release is not marked as the repository's "latest", because this repository holds other work too.
+5. Within a day, or at once with **Check for updates now**, installed apps show "App version … is available". The learner opens the release page from Settings and installs the new APK over the old one.
+
+## If something goes wrong
+
+- **A bad release:** publish a fixed version with a higher build number. Android does not install an older build over a newer one, so "rolling back" means releasing a newer build of the old code.
+- **The key leaked:** generate a new key, replace both secrets and `release/signing-cert.sha256`, and release. Learners have to uninstall and reinstall, which loses on-phone history. Say so in the release notes.
+- **The key is lost:** the same as a leak, but there is nothing to revoke.

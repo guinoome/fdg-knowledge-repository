@@ -1,5 +1,7 @@
 package ph.fdg.feis.mpreviewer.ui
 
+import ph.fdg.feis.mpreviewer.data.AppUpdateResult
+import ph.fdg.feis.mpreviewer.BuildConfig
 import ph.fdg.feis.mpreviewer.data.UpdateResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -88,6 +90,8 @@ class StartupViewModel(private val c: AppContainer) : ViewModel() {
             if (s.autoUpdate && now - s.lastUpdateCheck > 24L * 60 * 60 * 1000) {
                 val result = runCatching { c.updates.check(s.channel) }.getOrElse { UpdateResult.Failed(it.message ?: "unexpected error") }
                 runCatching { c.settings.recordUpdateCheck(now, result.message()) }
+                val app = runCatching { c.appUpdates.check() }.getOrElse { AppUpdateResult.Failed(it.message ?: "unexpected error") }
+                runCatching { c.settings.recordAppCheck(app, BuildConfig.VERSION_NAME) }
             }
         }
     }

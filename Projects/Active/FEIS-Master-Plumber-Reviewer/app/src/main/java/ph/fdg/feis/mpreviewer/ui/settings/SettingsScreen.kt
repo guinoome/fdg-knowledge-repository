@@ -1,5 +1,9 @@
 package ph.fdg.feis.mpreviewer.ui.settings
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalUriHandler
+import ph.fdg.feis.mpreviewer.data.AppUpdateResult
+import ph.fdg.feis.mpreviewer.BuildConfig
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -91,7 +95,9 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         val s = c.settings.current()
         val message = c.updates.check(s.channel).message()
         c.settings.recordUpdateCheck(System.currentTimeMillis(), message)
-        return message
+        val app = runCatching { c.appUpdates.check() }.getOrElse { AppUpdateResult.Failed(it.message ?: "unexpected error") }
+        c.settings.recordAppCheck(app, BuildConfig.VERSION_NAME)
+        return message + " " + app.message(BuildConfig.VERSION_NAME)
     }
 
     suspend fun importFile(bytes: ByteArray): String = when (val r = c.content.importPack(bytes, null, null, origin = "file", allowChannelSwitch = true)) {
@@ -115,6 +121,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
+    val uri = LocalUriHandler.current
     var busy by remember { mutableStateOf(false) }
     var textScale by remember(s.textScale) { mutableFloatStateOf(s.textScale) }
     var passMark by remember(s.passMarkPercent) { mutableFloatStateOf(s.passMarkPercent.toFloat()) }
@@ -193,8 +200,8 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                     )
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Check for new questions daily", style = MaterialTheme.typography.bodyLarge)
-                            Text("Downloads only the question pack. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Check for updates daily", style = MaterialTheme.typography.bodyLarge)
+                            Text("Downloads new question packs and looks for a newer app version. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(checked = s.autoUpdate, onCheckedChange = { vm.setAutoUpdate(it) })
                     }
@@ -219,6 +226,25 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+
+                SectionTitle("App version")
+                InfoCard {
+                    Text("Installed: ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})", style = MaterialTheme.typography.bodyMedium)
+                    if (s.latestAppCode > BuildConfig.VERSION_CODE && s.latestAppUrl.startsWith(BuildConfig.APP_RELEASES_PAGE)) {
+                        Text("Version ${s.latestAppName} is available.", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "Open the download page on this phone, download the .apk file and open it. Android installs it over this version and keeps your answers and history.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Button(
+                            onClick = { if (runCatching { uri.openUri(s.latestAppUrl) }.isFailure) scope.launch { snackbar.showSnackbar("No browser is available to open the download page.") } },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) { Text("Open the download page") }
+                    } else if (s.appCheckMessage.isNotBlank()) {
+                        Text(s.appCheckMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
 
                 SectionTitle("Your reports")

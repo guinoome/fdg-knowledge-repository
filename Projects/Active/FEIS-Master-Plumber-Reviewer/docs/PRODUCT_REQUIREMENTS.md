@@ -28,6 +28,7 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | F16 | Configurable practice settings, clearly labelled | Count, minutes and pass mark are adjustable and called practice settings | Built (manual check pending) |
 | F17 | No login, ads, analytics or cloud account | None present in the code or dependencies | Built: dependency list in `app/build.gradle.kts` |
 | F18 | Independence disclaimer | On Home, About and every pack | Built: `AppFlowTest` asserts it on Home; validator requires it in packs |
+| F19 | Updates without an app store | Signed APK releases on this repository's Releases page; the app shows when a newer build exists and opens its page; a new build installs over the old one and keeps history | Built: `AppUpdateCheckerTest` (5 cases); release workflow refuses wrong tag, lower build number, missing key or wrong signer. Install over an older build on a real phone: pending (checklist step 10) |
 
 ## Content requirements
 

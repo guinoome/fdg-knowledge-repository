@@ -1,5 +1,6 @@
 package ph.fdg.feis.mpreviewer
 
+import ph.fdg.feis.mpreviewer.data.AppUpdateChecker
 import android.content.Context
 import android.os.SystemClock
 import android.provider.Settings
@@ -42,4 +43,5 @@ class AppContainer(context: Context, db: AppDatabase? = null, fetcher: HttpFetch
     val settings = SettingsRepository(app.settingsStore)
     val bundled: BundledPackSource = AssetPackSource(app)
     val updates = UpdateService(content, fetcher, BuildConfig.CONTENT_BASE_URL, BuildConfig.VERSION_CODE)
+    val appUpdates = AppUpdateChecker(fetcher, BuildConfig.APP_RELEASES_API, BuildConfig.APP_RELEASES_PAGE, BuildConfig.VERSION_CODE)
 }

@@ -1,5 +1,6 @@
 package ph.fdg.feis.mpreviewer.ui.home
 
+import ph.fdg.feis.mpreviewer.BuildConfig
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,13 +64,16 @@ data class HomeUi(
     val questionCount: Int = 0,
     val inProgress: List<AttemptEntity> = emptyList(),
     val needsReview: Int = 0,
+    /** Name of a newer app version on the releases page, if there is one. */
+    val appUpdate: String? = null,
 )
 
 class HomeViewModel(private val c: AppContainer) : ViewModel() {
     val ui: StateFlow<HomeUi> = combine(
-        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress,
-    ) { release, count, open, progress ->
-        HomeUi(release, count, open, progress.count { it.needsReview })
+        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress, c.settings.settings,
+    ) { release, count, open, progress, s ->
+        val newer = s.latestAppCode > BuildConfig.VERSION_CODE && s.latestAppUrl.startsWith(BuildConfig.APP_RELEASES_PAGE)
+        HomeUi(release, count, open, progress.count { it.needsReview }, if (newer) s.latestAppName else null)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUi())
 
     fun remaining(a: AttemptEntity): Long? = c.attempts.remainingMillis(a)
@@ -107,6 +111,12 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (release?.channel == "preview") PreviewBanner(release.previewNotice)
+                ui.appUpdate?.let { version ->
+                    InfoCard {
+                        Text("App version $version is available.", style = MaterialTheme.typography.titleSmall)
+                        TextButton(onClick = onSettings, modifier = Modifier.heightIn(min = 48.dp)) { Text("Update in Settings") }
+                    }
+                }
                 if (release?.origin == "file") {
                     PreviewBanner("These questions were imported from a file, not from the app's update channel. Check where the file came from before relying on it.")
                 }

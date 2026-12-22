@@ -6,6 +6,11 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Release signing comes only from the environment (CI secrets), never from the repository.
+// Without it, assembleRelease still builds, unsigned, so CI can check the release variant.
+val releaseKeystore: String? = System.getenv("MPR_SIGNING_KEYSTORE")?.takeIf { it.isNotBlank() }
+val releaseKeyPassword: String? = System.getenv("MPR_SIGNING_PASSWORD")
+
 android {
     namespace = "ph.fdg.feis.mpreviewer"
     compileSdk = 35
@@ -23,13 +28,31 @@ android {
             "CONTENT_BASE_URL",
             "\"https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/main/Projects/Active/FEIS-Master-Plumber-Reviewer/content/dist\"",
         )
+        // Where the app looks for a newer version of itself (GitHub Releases tagged mpr-v*).
+        buildConfigField("String", "APP_RELEASES_API", "\"https://api.github.com/repos/guinoome/fdg-knowledge-repository/releases?per_page=30\"")
+        buildConfigField("String", "APP_RELEASES_PAGE", "\"https://github.com/guinoome/fdg-knowledge-repository/releases/\"")
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storeType = "pkcs12"
+                storePassword = releaseKeyPassword
+                keyAlias = "feis-mpr"
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // No R8 shrinking until a device or instrumented test can catch a missing keep
+            // rule: the release app runs exactly the code the tests run.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

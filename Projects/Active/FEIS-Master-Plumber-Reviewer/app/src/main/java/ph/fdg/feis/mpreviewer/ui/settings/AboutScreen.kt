@@ -56,8 +56,8 @@ fun AboutScreen(onBack: () -> Unit) {
                 InfoCard {
                     Text("No account, no ads, no analytics, no tracking. Your answers, scores, bookmarks and reports stay on this phone.", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "The only network use is the optional question-update check, which downloads a public file from raw.githubusercontent.com (GitHub). " +
-                            "Like any web server, GitHub can see your IP address when it serves the file. Turn the daily check off in Settings if you prefer.",
+                        "The only network use is the optional daily update check: it downloads public question files from raw.githubusercontent.com and reads the public list of app releases from api.github.com (both GitHub). " +
+                            "Like any web server, GitHub can see your IP address when it answers. Turn the daily check off in Settings if you prefer.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("Phone backup may include your study history if your phone's backup is on.", style = MaterialTheme.typography.bodyMedium)

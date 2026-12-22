@@ -28,6 +28,11 @@ data class AppSettings(
     val channel: String = "preview",
     val lastUpdateCheck: Long = 0L,
     val lastUpdateMessage: String = "",
+    /** Newest app build seen on the releases page; 0 when none is newer than this one. */
+    val latestAppCode: Int = 0,
+    val latestAppName: String = "",
+    val latestAppUrl: String = "",
+    val appCheckMessage: String = "",
 )
 
 class SettingsRepository(private val store: DataStore<Preferences>) {
@@ -41,6 +46,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val channel = stringPreferencesKey("channel")
         val lastCheck = longPreferencesKey("last_check")
         val lastMessage = stringPreferencesKey("last_message")
+        val appCode = intPreferencesKey("app_latest_code")
+        val appName = stringPreferencesKey("app_latest_name")
+        val appUrl = stringPreferencesKey("app_latest_url")
+        val appMessage = stringPreferencesKey("app_check_message")
     }
 
     val settings: Flow<AppSettings> = store.data.map { p ->
@@ -54,6 +63,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             channel = p[Keys.channel]?.takeIf { it == "preview" || it == "release" } ?: "preview",
             lastUpdateCheck = p[Keys.lastCheck] ?: 0L,
             lastUpdateMessage = p[Keys.lastMessage] ?: "",
+            latestAppCode = p[Keys.appCode] ?: 0,
+            latestAppName = p[Keys.appName] ?: "",
+            latestAppUrl = p[Keys.appUrl] ?: "",
+            appCheckMessage = p[Keys.appMessage] ?: "",
         )
     }
 
@@ -71,5 +84,19 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun recordUpdateCheck(at: Long, message: String) = store.edit {
         it[Keys.lastCheck] = at
         it[Keys.lastMessage] = message.take(300)
+    }
+
+    /** A failed check keeps the last known newer version, so the notice does not flicker offline. */
+    suspend fun recordAppCheck(result: AppUpdateResult, installedName: String) = store.edit {
+        it[Keys.appMessage] = result.message(installedName).take(300)
+        when (result) {
+            is AppUpdateResult.Available -> {
+                it[Keys.appCode] = result.release.versionCode
+                it[Keys.appName] = result.release.versionName
+                it[Keys.appUrl] = result.release.pageUrl
+            }
+            AppUpdateResult.Current -> { it[Keys.appCode] = 0; it[Keys.appName] = ""; it[Keys.appUrl] = "" }
+            is AppUpdateResult.Failed -> Unit
+        }
     }
 }
