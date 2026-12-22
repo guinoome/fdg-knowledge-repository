@@ -267,6 +267,7 @@ Where specs become running code.
 - [[Projects/Active/FWIS/README|FWIS]] — the production build, 458 total assertions (457 passing, 1 known non-blocking failure). Recovered 2026-08-06 after accidental deletion; verified byte-exact via codeload.github.com archive at the pre-deletion commit.
 - [[Projects/Active/FWIS-Shift-Turnover-Prototype/README|FWIS Shift Turnover Prototype]] — verified.
 - [[Projects/Active/FDG Business Platform/fuel-station/README|FDG Fuel Station Operations]] — current local validation build for NJ Gas Station — Habay, coordinated across FPIS, FBPOIS, FBIS, FSIS, and FWAIS.
+- [[Projects/Active/FEIS-Master-Plumber-Reviewer/README|FEIS Master Plumber Reviewer]] — offline Android study and exam-practice app for the Philippine Master Plumber licensure exam (added 2026-12-22, PROPOSED). 41 AI-checked preview questions, none approved yet; built and tested on CI, not yet on a phone.
 
 ## Second Brain (flattened 2026-08-04)
 

@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to the FEIS Master Plumber Reviewer. App versions follow `versionName`; question packs follow `pack_version` in `content/release.json`.
+
+## [Unreleased]
+
+## App 0.1.0, pack 1 (preview) — 2026-12-22
+
+### Added
+- Offline Android app: home, study by topic with instant feedback, timed exam simulation (random, mock and topic exams), results with topic breakdown and full review, history with score trend and weak topics, settings and about.
+- Persistent exam timer that survives app restarts, clock changes and reboots; single, atomic submission; automatic submission at zero.
+- Validated, checksummed content packs, imported in one transaction; daily update check against `content/dist/<channel>/` on this repository; manual pack file import.
+- Preview question pack v1: 41 original questions (Plumbing Arithmetic 10, Plumbing Code 11, Sanitation, Design and Installation 10, Practical Problems 10), all `ai_checked`, with 7 sets.
+- Content tooling: validate, recalculate, build pack, import, CI summary.
+- Tests: exam engine, pack validator, repositories, update service and an end-to-end UI flow; GitHub Actions workflow.
+
+### Known limits
+- No question is approved by a licensed Master Plumber yet; the release channel is empty.
+- Revised National Plumbing Code edition unresolved; code-provision questions held back.
+- Not yet tested on a physical device.

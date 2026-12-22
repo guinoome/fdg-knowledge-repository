@@ -1,0 +1,61 @@
+# Architecture
+
+## Shape
+
+```
+Compose screens ──> ViewModels ──> Repositories ──> Room DAOs ──> SQLite (mpr.db)
+                                     │   ExamEngine (pure Kotlin: plan, allocate, score, time)
+                                     │   PackValidator (pure Kotlin)
+                                     ├─> SettingsRepository ──> DataStore (settings)
+                                     └─> UpdateService ──> HttpsFetcher ──> raw.githubusercontent.com
+```
+
+One activity, Navigation Compose, manual dependency injection through `AppContainer` (created by `MprApplication`). No Hilt, Firebase, analytics or ads. Package `ph.fdg.feis.mpreviewer`.
+
+| Layer | Files | Rule |
+|---|---|---|
+| Domain | `domain/Models.kt`, `domain/ExamEngine.kt` | No Android imports, so all of it is unit-tested on the JVM |
+| Pack format | `data/pack/PackModels.kt`, `PackValidator.kt` | Mirrors `scripts/mpr_content.py`. A pack that fails here never reaches the database |
+| Data | `data/db/*`, `ContentRepository`, `AttemptRepository`, `StudyRepository`, `SettingsRepository`, `UpdateService` | Every multi-row change runs in one Room transaction |
+| UI | `ui/**` | Screens read state from ViewModels, and ViewModels call repositories |
+
+## Data model (Room v1, exported schema)
+
+- **Content tables**, replaced on import: `topics`, `sources`, `questions` (with `active` and `pack_version`), `question_sets`, `content_releases` (one row per installed pack, with its SHA-256 and origin).
+- **Learner tables**, never touched by an import: `attempts`, `attempt_items`, `bookmarks`, `question_reports`, `study_progress`.
+
+`attempt_items` stores, per position, the question id, the **frozen option order**, the **frozen correct key** and the **content version** at the moment the attempt began. Scoring and review use these frozen values, so a later content fix never changes a past score.
+
+There is no `fallbackToDestructiveMigration`. A future schema change must ship a tested `Migration` in `AppDatabase.MIGRATIONS`.
+
+## Critical behaviours
+
+**Timer.** An attempt stores the wall-clock start, the `elapsedRealtime` start and `Settings.Global.BOOT_COUNT`. Within the same boot, time used is the monotonic difference, so changing the phone's clock neither adds nor removes time. After a reboot the monotonic anchor is gone, and the wall clock is the only reference left. The screen recomputes the remaining time from the stored start several times a second; nothing counts down in memory.
+
+**Submission exactly once.** `finish()` runs in a transaction and ends with `UPDATE attempts … WHERE id = ? AND status = 'IN_PROGRESS'`. Only the call that changes the row scores the exam and records progress. Manual submit, the timer reaching zero, and the start-up sweep (`finalizeExpired`) can race safely.
+
+**Time-out.** Any answer arriving after time is up finalizes the attempt as timed out instead of being recorded. Elapsed time is capped at the limit.
+
+**Resume.** Every answer, flag and current position is written as it happens. Reopening the app shows *Continue where you left off*, and an exam resumes with the same order and the true remaining time.
+
+**Randomization.** A random exam is drawn by `ExamEngine.pickRandom`, weighted by the official topic shares (largest-remainder allocation that never over-asks a topic), from a seed. The plan is stored, so a resume never reshuffles. Displayed letters follow position, which means a shuffled option list still reads A, B, C, D.
+
+**Content import.** `importPack` validates the bytes (size, SHA-256 against the manifest, format, channel, statuses, sources, quotes, forbidden phrases, markup), then in one transaction deactivates all questions and sets, upserts the new ones and records the release. A question absent from the new pack stays in the database as inactive, so old attempts can still show it. An invalid pack changes nothing.
+
+**Updates.** See ADR-002. Once a day, when auto-update is on: fetch `<base>/<channel>/manifest.json` (HTTPS only, capped at 64 KiB). If newer, fetch the pack (capped at the manifest size, at most 10 MiB), check the size and hash, then import. Failures leave content as it was and are shown in Settings.
+
+## Privacy and security
+
+- No account, analytics, ads or crash reporting. The only network request is the update check. GitHub sees the phone's IP address when it runs, as the About screen says.
+- `HttpsFetcher` refuses non-HTTPS URLs and redirects away from HTTPS, and caps response sizes.
+- Imported packs are data only: text is rendered as plain text, and the validator rejects markup and control characters.
+- Android backup includes the database and settings (as the About screen discloses), so a phone restore keeps the learner's history.
+
+## Testing
+
+| Level | Where | Covers |
+|---|---|---|
+| Content | `scripts/tests` (Python) | Validator rules, recalculation, pack build and import |
+| Unit (JVM) | `ExamEngineTest`, `PackValidatorTest` | Plan, shuffle determinism, allocation, scoring, timer across clock change and reboot; malformed, tampered and dishonest packs |
+| Database (Robolectric) | `RepositoryTest`, `UpdateServiceTest` | Upgrade keeps history and frozen keys; double submit; time-out; expiry after reboot; resume; practice progress; update download, tamper, offline and channel cases |
+| UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: study a question with feedback and source, leave and see resume, take and submit an exam, see results |

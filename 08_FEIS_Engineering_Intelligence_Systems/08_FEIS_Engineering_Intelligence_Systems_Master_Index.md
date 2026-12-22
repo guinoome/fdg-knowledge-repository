@@ -235,3 +235,10 @@ The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE
 - QTO commercial benchmarks: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam Revu]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|build and token estimate]]
 
 Research evidence only; not FDG standards and not build authorization.
+
+## Master Plumber licensure reviewer — 2026-12-22 (PROPOSED)
+
+- [[Projects/Active/FEIS-Master-Plumber-Reviewer/README|FEIS Master Plumber Reviewer]] — offline Android app for the Philippine Master Plumber Licensure Examination (brief FDG-EDU-MP-APP-001): study mode with sourced explanations, timed exam simulation, progress, and a validated question pack that updates from this repository.
+- [[Projects/Active/FEIS-Master-Plumber-Reviewer/content/sources/source-register|Source register]] · [[Projects/Active/FEIS-Master-Plumber-Reviewer/docs/CONTENT_GOVERNANCE|Content governance]] · [[Projects/Active/FEIS-Master-Plumber-Reviewer/docs/DISCOVERY_REPORT|Discovery report]]
+
+Status: 41 AI-checked preview questions; none approved by a licensed Master Plumber. The Revised National Plumbing Code edition is unresolved, so code-provision questions are held back. Not an FDG standard, and not release authorization.
