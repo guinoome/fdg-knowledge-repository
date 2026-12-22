@@ -16,8 +16,13 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 - Squares and cubes read as m² and m³. Each question opens at its top.
 - The emulator check installs the published 0.1.0 first, updates it, and then runs with the network off.
 
+### Verified
+- GitHub Actions run 50971367385: 56 Android tests pass, lint 0 errors; 123 questions valid, 79 calculations recompute, 30 tool tests pass.
+- Run 50972793253: on Android 8, 14 and 15 emulators, the published APK updates 0.1.0 with its history kept, then works with the network off. The weekly job was rehearsed in run 50971441635. See docs/TEST_REPORT.md.
+
 ### Known limits
 - No question is approved by a licensed Master Plumber yet.
+- Not yet tested on a physical phone. The weekly schedule and the download of new packs start only once this is on `main`.
 - The weekly job makes new numbers for known problem types. New problem types and law questions still have to be written.
 - Real past board questions are not included, and will not be without written permission (ADR-004).
 

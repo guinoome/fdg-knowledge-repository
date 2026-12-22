@@ -1,6 +1,6 @@
-# Test report — first slice
+# Test report
 
-**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.1.0 is published for that test.
+**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.1.1 is published for that test.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -25,10 +25,13 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 50950144656 | 86ff812 | pass | pass | **46 pass, 0 fail** | 0 errors, 44 warnings | Fixes from the independent review, plus three new tests. |
 | 50950966539 | 671a052 | pass | pass | **46 pass, 0 fail** | 0 errors, 43 warnings | Room schema v1 committed. The new step "Database schema matches the committed baseline" passes. |
 | 50958453295 | 04eabaf | pass | pass, debug and release | **51 pass, 0 fail** | 0 errors, 43 warnings | Install from GitHub Releases: env-only release signing, the in-app check for a newer app version (5 new tests), and the release variant now built on every run. |
+| 50971367385 | 61507c0 | pass | pass, debug and release | **56 pass, 0 fail** | 0 errors, 43 warnings | App 0.1.1 and pack 2: instant checking in exams, 123 questions, the question generator. |
 
-Run 50958453295, the latest, produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
+Run 50958453295 produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
 
-## What the 51 Android tests cover
+## What the Android tests cover
+
+The table describes the 51 tests of 0.1.0. Version 0.1.1 adds five: three in `RepositoryTest` (an exam answer is marked at once, then locked and counted once; checking after time runs out; checking while the exam is being submitted) and two in the new `ComponentsTest` (option marks, squares and cubes). `AppFlowTest` now follows the check-as-you-go exam.
 
 | Class | Tests | Kind | Covers |
 |---|---|---|---|
@@ -41,9 +44,10 @@ Run 50958453295, the latest, produced `app-debug.apk` (11,296,473 bytes, SHA-256
 
 ## Question bank checks (job "Question bank", and locally)
 
-- `validate_content.py`: PASS. 41 questions, 8 sources, 7 sets, 0 errors and 0 warnings.
-- `recalc_checks.py`: PASS. All 15 calculation checks recompute the keyed answer within tolerance.
-- `scripts/tests`: 25 tests, OK.
+- `validate_content.py`: PASS. 126 questions (123 packed, 3 drafts held back), 12 sources, 9 sets, 0 errors and 0 warnings.
+- `recalc_checks.py`: PASS. All 79 calculation checks recompute the keyed answer within tolerance.
+- `scripts/tests`: 30 tests, OK. The new ones make up to 25 questions from each of the 32 templates and validate them all, show that a wrong answer is caught, simulate 26 weekly runs with no repeated id, and check that a broken bank is refused.
+- The 18 new law questions: every RA 1378 quote was matched by script to the PRC-hosted text; the two IRR quotes were read from the scanned pages 7 and 8.
 - Reproducibility: the bundled pack is byte-identical to a fresh build from the sources (`git diff --exit-code` on `content/dist` and the app assets).
 
 ## Lint
@@ -91,10 +95,29 @@ The steps: install; first start loads 41 questions; the disclaimer is shown; a s
 
 Known defect in 0.1.0: the bookmark star looks filled whether or not the question is bookmarked (`PracticeScreen.kt` uses `Icons.Outlined.Star`, which is drawn filled). Bookmarking itself is a separate function and was not exercised here.
 
+## Release 0.1.1 on emulators
+
+Run 50972793253 used the signed file that was then published: `feis-mpr-0.1.1-vc2.apk`, 7,809,204 bytes, SHA-256 `7147731b081e60100ac1885172f790d9a5837035fb373ba07ebb682c1ba5f11f`. `scripts/emulator_smoke.py` first finished an exam in the published 0.1.0, then installed 0.1.1 over it.
+
+| Android | Result |
+|---|---|
+| 8.0 (API 26) | 10 of 10 steps pass |
+| 14 (API 34) | 10 of 10 steps pass |
+| 15 (API 35) | 10 of 10 steps pass |
+
+The steps: an exam is finished in 0.1.0; 0.1.1 installs over it and loads 123 questions; the earlier exam is still in the history; the app opens with the network off; a study answer is checked with its explanation; the study session survives a force-stop; exam answers are marked at once with the explanation; the running score survives a force-stop; submitting shows results by topic; both exams are in the history.
+
+- **Offline use is now shown on emulators.** The script checks that the phone has a network, switches it off, and confirms twice (before studying and at the end) that Android reports no network and the emulator's gateway no longer answers.
+- An earlier round (50971428176) passed on Android 14 and 15 and stopped on Android 8, because that version has no airplane-mode command and the network stayed on. The script now uses a second method there. This also confirms that the 0.1.0 run on Android 8 was not offline.
+- The bookmark star defect noted for 0.1.0 is fixed: an unmarked question shows an outline.
+
+## The weekly job
+
+Run 50971441635 rehearsed `feis-mpr-weekly.yml` on a throwaway branch: the same file, with only its trigger and branch name changed. It added ten questions, passed every check and the app's tests, and pushed pack 3 (133 questions). The pushed pack matched its checksum, and no earlier question was changed or removed. That branch was deleted. **The schedule itself has not run**, because GitHub runs schedules only from `main`.
+
 ## Not covered yet
 
 - **A real phone.** Not run. The emulators do not prove TalkBack, touch comfort or performance on a mid-range phone.
 - **The tag-triggered release workflow.** `feis-mpr-release.yml` ran once (50963048256) and stopped, as designed, because the signing secrets were missing. Its signing and publishing steps have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
-- **Updating to a newer version.** Installing the same build over itself keeps the history on emulators. Installing a higher build over 0.1.0 needs a second release (checklist step 10).
 - **The content update channel end to end.** The manifests are served from `raw.githubusercontent.com/.../main/...`, so phones can fetch them only after the branch is merged to `main`. The update logic is tested against a fake network only.
 - **Migration tests.** There is only schema v1 so far. The first schema change must add a `room-testing` migration test against the committed v1 schema.
