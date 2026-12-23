@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07151A" />
+  <title>FDG Sample Hotel — pre-opening</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>This prototype needs JavaScript.</noscript>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- order matters: constants first, data, rules, screens, boot -->
+  <script src="src/property.js"></script>
+  <script src="src/seed.js"></script>
+  <script src="src/db.js"></script>
+  <script src="src/moves.js"></script>
+  <script src="src/access.js"></script>
+  <script src="src/gates.js"></script>
+  <script src="src/building.js"></script>
+  <script src="src/screens.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+// Sample Hotel settings. Per BUILDING.md + 02 section 6.
+// All dates stored as "days from today" so the sample never goes stale.
+// Clock anchor for the pack: 23 December 2026 (per 02 section 6).
+
+window.PROPERTY = {
+  id: 'prop-sample-hotel',
+  name: 'Sample Hotel',
+  sample: true,
+  timeZone: 'Asia/Manila',
+  steps: [
+    { id: 'floors-2',  label: '2 floors',     daysFromToday: 20, floors: [5, 6] },
+    { id: 'soft-open', label: 'Soft opening', daysFromToday: 41, floors: 'all' }
+  ],
+  floors: [3, 4, 5, 6, 7, 8, 9, 10],
+  roomsPerFloor: 12,
+  publicAreas: [
+    { id: 'area-lobby',    name: 'Lobby' },
+    { id: 'area-kitchen',  name: 'Kitchen' },
+    { id: 'area-ballroom', name: 'Ballroom' },
+    { id: 'area-pool',     name: 'Pool' },
+    { id: 'area-boh',      name: 'Back of house' },
+    { id: 'area-corridor', name: 'Stairs and corridors' }
+  ],
+  machines: [
+    { id: 'm-stp-blower', name: 'STP blower',  system: 'sys-water' },
+    { id: 'm-chiller-1',  name: 'Chiller 1',   system: 'sys-chiller' },
+    { id: 'm-fire-pump',  name: 'Fire pump',   system: 'sys-fire' },
+    { id: 'm-serv-lift',  name: 'Service lift', system: 'sys-lift' },
+    { id: 'm-gen-1',      name: 'Generator 1', system: 'sys-power' },
+    { id: 'm-wpump-1',    name: 'Water pump 1', system: 'sys-water' }
+  ],
+  meters: [
+    { id: 'meter-water',    name: 'Water meter',    due: '18:00' },
+    { id: 'meter-electric', name: 'Electric meter', due: '18:00' }
+  ],
+  purchaseLimit: 50000,
+  areas: [
+    { manager: 'u-ben', floors: [3, 4, 5, 6], systems: [], publicAreas: [] }
+  ]
+};
+
+// System → department → gate (from 02 section 2)
+window.SYSTEMS = {
+  'sys-ac':       { name: 'Room AC',             short: 'AC',       dept: 'maintenance', gate: 'cooling' },
+  'sys-chiller':  { name: 'Chillers',            short: 'chiller',  dept: 'operations',  gate: 'cooling' },
+  'sys-light':    { name: 'Lights and sockets',  short: 'light',    dept: 'maintenance', gate: 'power' },
+  'sys-power':    { name: 'Main power',          short: 'power',    dept: 'operations',  gate: 'power' },
+  'sys-plumbing': { name: 'Room plumbing',       short: 'plumbing', dept: 'maintenance', gate: 'water' },
+  'sys-water':    { name: 'Water and sewage',    short: 'water',    dept: 'operations',  gate: 'water' },
+  'sys-fire':     { name: 'Fire',                short: 'fire',     dept: 'operations',  gate: 'fire' },
+  'sys-lift':     { name: 'Lifts',               short: 'lift',     dept: 'maintenance', gate: 'lifts' },
+  'sys-door':     { name: 'Doors',               short: 'door',     dept: 'maintenance', gate: null },
+  'sys-finish':   { name: 'Paint and finishes',  short: 'paint',    dept: 'maintenance', gate: null },
+  'sys-unknown':  { name: 'Not sure',            short: 'unsorted', dept: 'unsorted',    gate: null }
+};
+
+// 10 opening gates (02 section 5)
+window.GATES = [
+  { id: 'fire',     name: 'Fire',     place: 'basement' },
+  { id: 'power',    name: 'Power',    place: 'basement' },
+  { id: 'water',    name: 'Water',    place: 'basement' },
+  { id: 'cooling',  name: 'Cooling',  place: 'roof' },
+  { id: 'lifts',    name: 'Lifts',    place: 'shaft' },
+  { id: 'rooms',    name: 'Rooms',    place: 'windows' },
+  { id: 'areas',    name: 'Areas',    place: 'lower' },
+  { id: 'permits',  name: 'Permits',  place: 'slip' },
+  { id: 'team',     name: 'Team',     place: 'slip' },
+  { id: 'handover', name: 'Handover', place: 'slip' }
+];
+
+// People (sample). Every tap on a Position opens as this sample person.
+window.PEOPLE = [
+  { id: 'u-ana',  name: 'Ana',  position: 'chief-engineer',         dept: null },
+  { id: 'u-ben',  name: 'Ben',  position: 'area-manager',           dept: null },
+  { id: 'u-cora', name: 'Cora', position: 'duty-engineer',          dept: null },
+  { id: 'u-sam',  name: 'Sam',  position: 'service-manager',        dept: null },
+  { id: 'u-dino', name: 'Dino', position: 'maintenance-supervisor', dept: 'maintenance' },
+  { id: 'u-ed',   name: 'Ed',   position: 'plant-supervisor',       dept: 'operations' },
+  { id: 'u-rey',  name: 'Rey',  position: 'technician',             dept: 'maintenance' },
+  { id: 'u-joel', name: 'Joel', position: 'technician',             dept: 'maintenance' },
+  { id: 'u-dan',  name: 'Dan',  position: 'technician',             dept: 'operations' },
+  { id: 'u-faye', name: 'Faye', position: 'admin-assistant',        dept: null }
+];

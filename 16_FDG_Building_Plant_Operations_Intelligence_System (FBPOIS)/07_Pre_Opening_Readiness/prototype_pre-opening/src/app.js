@@ -1,0 +1,435 @@
+// Router, boot, event wiring. Hash-based. The screen re-renders on every
+// state change (DB.onChange) and route change (hashchange).
+
+(function () {
+  const root = document.getElementById('app');
+  const toast = document.getElementById('toast');
+
+  let currentRoute = { name: 'building' };
+
+  function parseHash() {
+    var h = (location.hash || '#!building').replace(/^#!?/, '');
+    var parts = h.split('/');
+    if (parts[0] === 'building' || parts[0] === '') return { name: 'building' };
+    if (parts[0] === 'position') return { name: 'position' };
+    if (parts[0] === 'home')     return { name: 'home', position: parts[1] };
+    if (parts[0] === 'folder')   return { name: 'folder', position: parts[1], folder: parts[2] };
+    if (parts[0] === 'record')   return { name: 'record', id: parts[1], position: parts[2], folder: parts[3] };
+    if (parts[0] === 'report')   return { name: 'report', position: parts[1] };
+    return { name: 'building' };
+  }
+
+  function go(route) {
+    var h = '#!';
+    if (route.name === 'building') h += 'building';
+    else if (route.name === 'position') h += 'position';
+    else if (route.name === 'home') h += 'home/' + route.position;
+    else if (route.name === 'folder') h += 'folder/' + route.position + '/' + route.folder;
+    else if (route.name === 'record') h += 'record/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
+    else if (route.name === 'report') h += 'report/' + (route.position || '');
+    if (location.hash !== h) location.hash = h; else render();
+  }
+
+  function render() {
+    currentRoute = parseHash();
+    var html = '';
+    switch (currentRoute.name) {
+      case 'building': html = window.SCREENS.buildingScreen(); break;
+      case 'position': html = window.SCREENS.positionScreen(); break;
+      case 'home':     html = window.SCREENS.home(currentRoute.position); break;
+      case 'folder':   html = window.SCREENS.folder(currentRoute.position, currentRoute.folder); break;
+      case 'record':   html = window.SCREENS.record(currentRoute.id, currentRoute.position, currentRoute.folder); break;
+      case 'report':   html = window.SCREENS.report(currentRoute.position); break;
+      default: html = window.SCREENS.buildingScreen();
+    }
+    root.innerHTML = html;
+    document.body.classList.toggle('dark', ['building','position','home'].indexOf(currentRoute.name) >= 0 || !!document.querySelector('.band--dark'));
+  }
+
+  // ---- toast -----------------------------------------------------------
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  // ---- clicks ----------------------------------------------------------
+  root.addEventListener('click', function (e) {
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add]');
+    if (!tgt) return;
+
+    if (tgt.dataset.canwait) {
+      e.preventDefault();
+      toggleCanWait(tgt.dataset.canwait);
+      return;
+    }
+
+    if (tgt.dataset.add) {
+      e.preventDefault();
+      runAdd(tgt.dataset.add);
+      return;
+    }
+
+    if (tgt.dataset.go) {
+      e.preventDefault();
+      var name = tgt.dataset.go;
+      if (name === 'position' && tgt.dataset.sample) window.DB.setPerson(tgt.dataset.sample);
+      if (name === 'home' && tgt.dataset.sample) window.DB.setPerson(tgt.dataset.sample);
+      go({
+        name: name,
+        position: tgt.dataset.pos || currentRoute.position,
+        folder:   tgt.dataset.folder,
+        id:       tgt.dataset.id
+      });
+      return;
+    }
+
+    if (tgt.dataset.move && tgt.dataset.id) {
+      e.preventDefault();
+      runMove(tgt.dataset.move, tgt.dataset.id);
+      return;
+    }
+
+    if (tgt.dataset.step) {
+      e.preventDefault();
+      window.DB.setStep(tgt.dataset.step);
+      return;
+    }
+
+    if (tgt.hasAttribute('data-switch-person')) {
+      e.preventDefault();
+      switchSamplePerson();
+      return;
+    }
+
+    if (tgt.dataset.gate) {
+      // Build a quick folder navigation from a tapped gate
+      var gid = tgt.dataset.gate;
+      var pos = currentRoute.position || 'chief-engineer';
+      var map = { permits: 'permits', team: 'people', handover: 'files', fire: 'tests', power: 'tests', water: 'tests', cooling: 'tests', lifts: 'tests' };
+      var folder = map[gid] || 'problems';
+      // Chief has no tests folder; redirect to problems.
+      if (pos === 'chief-engineer' && folder === 'tests') folder = 'problems';
+      go({ name: 'folder', position: pos, folder: folder });
+    }
+  });
+
+  // Hotel card click (no data-go on the card itself)
+  root.addEventListener('click', function (e) {
+    var card = e.target.closest('.hotel-card[data-go]');
+    if (card) { go({ name: card.dataset.go }); }
+  });
+
+  // Form submit (report)
+  root.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'reportForm') {
+      e.preventDefault();
+      submitReport(e.target);
+    }
+  });
+
+  function switchSamplePerson() {
+    // If multiple sample people on this position, cycle them.
+    var cur = window.DB.person();
+    if (!cur) return;
+    var sameRole = window.PEOPLE.filter(function (p) { return p.position === cur.position; });
+    if (sameRole.length <= 1) return;
+    var idx = sameRole.findIndex(function (p) { return p.id === cur.id; });
+    var nextPerson = sameRole[(idx + 1) % sameRole.length];
+    window.DB.setPerson(nextPerson.id);
+    showToast('Signed in as ' + nextPerson.name);
+  }
+
+  function runMove(button, id) {
+    const r = window.DB.byId(id);
+    const p = window.DB.person();
+    if (!r || !p) return;
+    if (!window.ACCESS.can(p, r, button)) { showToast('Not allowed'); return; }
+
+    var entry = (window.MOVES_BY_TYPE[r.type] || []).find(function (m) { return m.button === button; });
+    if (!entry) { showToast('Not allowed'); return; }
+
+    // Table-level guards (not in history): e.g. room moves refuse while an open critical snag exists.
+    if (entry.guard === 'noCriticalSnag') {
+      var hasCrit = window.DB.of('snag').some(function (s) { return s.place === r.id && s.critical && s.state !== 'Closed'; });
+      if (hasCrit) { showToast('Open critical snag — not allowed'); return; }
+    }
+    // Purchase: Area Manager approves up to the building's limit. Over that → Chief only.
+    if (entry.guard === 'withinLimitOrChief') {
+      var limit = (window.PROPERTY && window.PROPERTY.purchaseLimit) || 0;
+      var total = (r.cost || 0) * (r.quantity || 1);
+      if (total > limit && p.position === 'area-manager') { showToast('Over limit — Chief only'); return; }
+    }
+
+    collectNeeds(entry.needs || [], r, function (values) {
+      if (!values) return;                                       // user cancelled
+      // Retest creates a sibling record; all other moves update the existing one.
+      if (entry.to === '__new' && r.type === 'test') {
+        var nt = Object.assign({}, r, {
+          id: null,
+          state: 'Planned',
+          due: typeof values.due === 'number' ? values.due : (r.due || 0),
+          history: []
+        });
+        delete nt.photoAfter; delete nt.reading;
+        var created = window.DB.create(nt);
+        window.DB.move(created.id, { parentTest: r.id }, { move: 'Retest', by: p.id, state: 'Planned', reason: 'retest of ' + r.id });
+        showToast('Retest scheduled');
+        return;
+      }
+      // Normal path: patch the record + add one history line.
+      var patch = Object.assign({ state: entry.to }, values);
+      if (button === 'Assign' && values.person) patch.person = values.person;
+      if (button === 'Reassign' && values.person) patch.person = values.person;
+      if (button === 'Ready' && r.type === 'test' && values.tester) patch.person = values.tester;
+      var histLine = Object.assign({ move: button, by: p.id, state: entry.to }, needsForHistory(values));
+      window.DB.move(id, patch, histLine);
+      showToast(button);
+    });
+  }
+
+  // Keep history values human: drop blobs like photoAfter, keep text.
+  function needsForHistory(values) {
+    var out = {};
+    Object.keys(values || {}).forEach(function (k) {
+      if (k === 'photoAfter' || k === 'copy') return;            // blobs
+      out[k] = values[k];
+    });
+    return out;
+  }
+
+  // Slide-up panel to collect every "needs" field one at a time.
+  // Kinds: photo | days | text | one-of | tech-of-dept.
+  function collectNeeds(needs, record, cb) {
+    if (!needs || !needs.length) return cb({});
+    var out = {};
+    var i = 0;
+    function next() {
+      if (i >= needs.length) return cb(out);
+      var n = needs[i++];
+      askOne(n, record, function (val) {
+        if (val === null) return cb(null);
+        out[n.field] = val;
+        next();
+      });
+    }
+    next();
+  }
+
+  function askOne(n, record, done) {
+    if (n.kind === 'photo') { promptPhoto(function (v) { done(v || 'stub.png'); }); return; }
+    if (n.kind === 'tech-of-dept') {
+      var dept = window.ACCESS.deptOf(record);
+      var techs = window.PEOPLE.filter(function (x) { return x.position === 'technician' && x.dept === dept; });
+      if (!techs.length) { showToast('No technician in this dept'); return done(null); }
+      openPanel(n.label, techs.map(function (t) { return { value: t.id, label: t.name }; }), done);
+      return;
+    }
+    if (n.kind === 'system') {
+      var opts = Object.keys(window.SYSTEMS).map(function (k) { return { value: k, label: window.SYSTEMS[k].name }; });
+      openPanel(n.label, opts, done);
+      return;
+    }
+    if (n.kind === 'one-of') {
+      openPanel(n.label, (n.options || []).map(function (o) { return { value: o, label: o }; }), done);
+      return;
+    }
+    if (n.kind === 'days') {
+      openInput(n.label, 'number', function (v) {
+        if (v === null) return done(null);
+        var d = parseInt(v, 10);
+        if (isNaN(d)) { showToast('A number, please'); return done(null); }
+        done(d);
+      });
+      return;
+    }
+    // text (default)
+    openInput(n.label, 'text', done);
+  }
+
+  function openPanel(label, options, done) {
+    var panel = document.createElement('div');
+    panel.className = 'needs-panel';
+    panel.innerHTML = '<div class="needs-card">' +
+      '<h3>' + escHtml(label) + '</h3>' +
+      options.map(function (o) { return '<button class="needs-opt" data-v="' + escAttr(o.value) + '">' + escHtml(o.label) + '</button>'; }).join('') +
+      '<button class="needs-cancel">Cancel</button>' +
+      '</div>';
+    document.body.appendChild(panel);
+    panel.addEventListener('click', function (e) {
+      if (e.target.classList.contains('needs-opt')) {
+        var v = e.target.getAttribute('data-v');
+        document.body.removeChild(panel);
+        done(v);
+      }
+      if (e.target.classList.contains('needs-cancel')) {
+        document.body.removeChild(panel);
+        done(null);
+      }
+    });
+  }
+
+  function openInput(label, kind, done) {
+    var panel = document.createElement('div');
+    panel.className = 'needs-panel';
+    panel.innerHTML = '<div class="needs-card">' +
+      '<h3>' + escHtml(label) + '</h3>' +
+      '<input class="needs-input" type="' + (kind === 'number' ? 'number' : 'text') + '" />' +
+      '<div class="needs-row">' +
+        '<button class="needs-cancel">Cancel</button>' +
+        '<button class="needs-ok">OK</button>' +
+      '</div></div>';
+    document.body.appendChild(panel);
+    var input = panel.querySelector('.needs-input');
+    input.focus();
+    panel.addEventListener('click', function (e) {
+      if (e.target.classList.contains('needs-ok')) {
+        var v = input.value.trim();
+        document.body.removeChild(panel);
+        done(v === '' ? null : v);
+      }
+      if (e.target.classList.contains('needs-cancel')) {
+        document.body.removeChild(panel);
+        done(null);
+      }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); panel.querySelector('.needs-ok').click(); }
+      if (e.key === 'Escape') { panel.querySelector('.needs-cancel').click(); }
+    });
+  }
+
+  function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]; }); }
+  function escAttr(s) { return escHtml(s); }
+
+  function runAdd(type) {
+    var p = window.DB.person();
+    if (!p) return;
+    var entry = (window.MOVES_BY_TYPE[type] || []).find(function (m) {
+      return (m.button === 'Add' || m.button === 'Ask' || m.button === 'Post') && m.from === null;
+    });
+    if (!entry) { showToast('Not addable'); return; }
+    if (entry.who.indexOf(p.position) < 0 && entry.who.indexOf('*') < 0) { showToast('Not allowed'); return; }
+    collectNeeds(entry.needs || [], { type: type }, function (values) {
+      if (!values) return;
+      var rec = Object.assign({ type: type, state: entry.to, by: p.id, due: typeof values.due === 'number' ? values.due : 0 }, values);
+      // For purchases the Approve guard needs the cost as a number
+      if (type === 'purchase') {
+        rec.cost = parseFloat(values.cost) || 0;
+        rec.quantity = parseFloat(values.quantity) || 1;
+      }
+      // For permits the Add state is "To confirm" per 02 section 7, not in moves table — admins/area add permits to confirm
+      // For memos, timestamp
+      if (type === 'memo') rec.at = new Date().toISOString();
+      window.DB.create(rec);
+      showToast(entry.button + 'ed');
+    });
+  }
+
+  function toggleCanWait(id) {
+    var r = window.DB.byId(id);
+    var p = window.DB.person();
+    if (!r || !p) return;
+    if (window.CAN_WAIT_TYPES.indexOf(r.type) < 0) return;
+    window.DB.move(id, { canWait: !r.canWait }, { move: r.canWait ? "Can't wait" : 'Can wait', by: p.id, state: r.state });
+    showToast(r.canWait ? "No longer waiting" : 'Marked can wait');
+  }
+
+  function promptPhoto(cb) {
+    // Create a hidden file input to capture a photo
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.capture = 'environment';
+    inp.onchange = function () {
+      var file = inp.files && inp.files[0];
+      if (!file) return cb(null);
+      shrinkToDataUrl(file, cb);
+    };
+    inp.click();
+    // If the user cancels, Done is not pressed again automatically.
+  }
+
+  function shrinkToDataUrl(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var W = 640;
+        var scale = Math.min(1, W / img.width);
+        var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        try { cb(c.toDataURL('image/jpeg', 0.8)); } catch (e) { cb(reader.result); }
+      };
+      img.onerror = function () { cb(reader.result); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function submitReport(form) {
+    var place = form.querySelector('#rp-place').value;
+    var system = form.querySelector('#rp-system').value;
+    var problem = (form.querySelector('input[name="rp-problem"]:checked') || {}).value;
+    var critical = form.querySelector('#rp-critical').checked;
+    var photoInput = form.querySelector('#rp-photo');
+    if (!place || !system || !problem) { showToast('Fill all fields'); return; }
+
+    var finish = function (photoDataUrl) {
+      var p = window.DB.person();
+      var sys = window.SYSTEMS[system] || {};
+      var r = {
+        type: 'snag',
+        place: place,
+        system: system,
+        problem: problem,
+        critical: !!critical,
+        state: 'New',
+        reporter: p ? p.id : null,
+        due: 0,
+        photo: photoDataUrl || null,
+        gate: sys.gate || null
+      };
+      window.DB.create(r);
+      // If the place is a room and already Released, it reopens
+      if (/^room-/.test(place)) {
+        var room = window.DB.byId(place);
+        if (room && room.state === 'Released' && critical) {
+          window.DB.move(place, { state: 'Inspection Required' }, { move: 'Reopen', by: 'app', state: 'Inspection Required', reason: 'critical snag' });
+        }
+      }
+      showToast('Reported');
+      go({ name: 'home', position: (p && p.position) || 'technician' });
+    };
+
+    var file = photoInput.files && photoInput.files[0];
+    if (file) shrinkToDataUrl(file, finish);
+    else finish(null);
+  }
+
+  // ---- auto-fill system when a machine is picked -----------------------
+  root.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'rp-place') {
+      var opt = e.target.options[e.target.selectedIndex];
+      var sys = opt ? opt.getAttribute('data-system') : null;
+      if (sys) {
+        var sel = document.getElementById('rp-system');
+        if (sel) { sel.value = sys; sel.disabled = true; }
+      } else {
+        var sel2 = document.getElementById('rp-system');
+        if (sel2) sel2.disabled = false;
+      }
+    }
+  });
+
+  // ---- boot ------------------------------------------------------------
+  window.addEventListener('hashchange', render);
+  window.DB.onChange(function () { render(); });
+  if (!location.hash) location.hash = '#!building';
+  render();
+
+  // Expose for debugging & smoke tests
+  window.APP = { go: go, render: render, showToast: showToast };
+})();
