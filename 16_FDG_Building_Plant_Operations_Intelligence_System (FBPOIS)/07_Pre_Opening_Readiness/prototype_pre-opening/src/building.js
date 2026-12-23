@@ -228,5 +228,30 @@ window.BUILDING = (function () {
     return '<svg class="bldg bldg-single" viewBox="0 0 ' + W + ' ' + H + '">' + parts.join('') + '</svg>';
   }
 
-  return { fullBuilding: fullBuilding, fourCells: fourCells, threeSlips: threeSlips, singleRoom: singleRoom, gateColor: gateColor };
+  // Slice 6 — per-floor room grid. One big row of 12 rooms coloured by
+  // state, with the room number drawn in each window. Used by the Floors
+  // detail screen so a Chief or Area Manager can see which rooms on a
+  // given floor are released, in repair, or holding a critical snag.
+  function floorGrid(floor) {
+    const rooms = window.DB.of('room').filter(function (r) { return r.floor === floor; });
+    const W = 400, rowH = 84, pad = 10;
+    const winW = (W - pad * 2) / 12;
+    const parts = ['<rect x="0" y="0" width="' + W + '" height="' + rowH + '" fill="' + C.night + '"/>'];
+    for (var i = 0; i < 12; i++) {
+      const room = rooms.find(function (r) { return r.number % 100 === (i + 1); });
+      if (!room) continue;
+      var fill = C.dark;
+      if (window.GATES_LOGIC.hasOpenCriticalSnagInRoom(room)) fill = C.block;
+      else if (room.state === 'Released') fill = C.lit;
+      else if (room.state === 'Ready for Inspection') fill = '#2b4a4f';
+      else if (room.state === 'Repair In Progress') fill = '#3a2c10';
+      const wx = pad + i * winW;
+      const fg = fill === C.lit ? C.ink : C.paper;
+      parts.push('<rect x="' + wx.toFixed(1) + '" y="' + 14 + '" width="' + (winW - 2).toFixed(1) + '" height="' + (rowH - 28) + '" fill="' + fill + '" stroke="#0a1416"/>');
+      parts.push('<text x="' + (wx + winW / 2).toFixed(1) + '" y="' + (rowH / 2 + 5) + '" fill="' + fg + '" font-size="11" text-anchor="middle">' + room.number + '</text>');
+    }
+    return '<svg class="floor-grid" viewBox="0 0 ' + W + ' ' + rowH + '" role="img" aria-label="Floor ' + floor + ' rooms">' + parts.join('') + '</svg>';
+  }
+
+  return { fullBuilding: fullBuilding, fourCells: fourCells, threeSlips: threeSlips, singleRoom: singleRoom, floorGrid: floorGrid, gateColor: gateColor };
 })();

@@ -17,6 +17,7 @@
     if (parts[0] === 'folder')   return { name: 'folder', position: parts[1], folder: parts[2] };
     if (parts[0] === 'record')   return { name: 'record', id: parts[1], position: parts[2], folder: parts[3] };
     if (parts[0] === 'report')   return { name: 'report', position: parts[1] };
+    if (parts[0] === 'floors')   return { name: 'floors', position: parts[1] };
     return { name: 'building' };
   }
 
@@ -29,6 +30,7 @@
     else if (route.name === 'folder') h += 'folder/' + route.position + '/' + route.folder;
     else if (route.name === 'record') h += 'record/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     else if (route.name === 'report') h += 'report/' + (route.position || '');
+    else if (route.name === 'floors') h += 'floors/' + (route.position || '');
     if (location.hash !== h) location.hash = h; else render();
   }
 
@@ -49,6 +51,7 @@
       case 'folder':   html = window.SCREENS.folder(currentRoute.position, currentRoute.folder); break;
       case 'record':   html = window.SCREENS.record(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       case 'report':   html = window.SCREENS.report(currentRoute.position); break;
+      case 'floors':   html = window.SCREENS.floors(currentRoute.position); break;
       default: html = window.SCREENS.buildingScreen();
     }
     root.innerHTML = html;

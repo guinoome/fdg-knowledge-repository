@@ -179,6 +179,10 @@ window.SCREENS = (function () {
     else if (positionId === 'admin-assistant')       content = homeAdmin(p);
     else content = '<p>Unknown position.</p>';
 
+    // Slice 6 — the "All floors" expand-view is offered to roles whose
+    // home already shows the big building picture.
+    var hasBuildingPic = ['chief-engineer','area-manager','duty-engineer','service-manager','maintenance-supervisor'].indexOf(positionId) >= 0;
+    var floorsLink = hasBuildingPic ? '<button class="floors-link" data-go="floors" data-pos="' + positionId + '">All floors →</button>' : '';
     return '' +
       '<div class="screen home" data-position="' + positionId + '">' +
       safetyBanner() +
@@ -190,6 +194,7 @@ window.SCREENS = (function () {
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
       content +
+      floorsLink +
       '  <button class="report-fab" data-go="report" aria-label="Report a snag">' + iconSvg('tool') + ' Report</button>' +
       '</div>';
   }
@@ -1068,10 +1073,43 @@ window.SCREENS = (function () {
       '</div>';
   }
 
+  // ---- Floors detail (slice 6) -------------------------------------------
+  // Full-page Sample Hotel drawing: every floor at larger scale with the
+  // per-floor room grid underneath. No real hotel photo (master prompt
+  // §9); the SVG is a generic placeholder footprint.
+  function floors(backPos) {
+    var step = window.DB.step();
+    var all = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
+    var released = window.DB.of('room').filter(function (r) { return r.state === 'Released'; }).length;
+    var total = window.DB.of('room').length;
+    var grids = all.map(function (fl) {
+      var rooms = window.DB.of('room').filter(function (r) { return r.floor === fl; });
+      var relCount = rooms.filter(function (r) { return r.state === 'Released'; }).length;
+      return '<section class="floor">' +
+        '<header class="floor-head"><h2>Floor ' + fl + '</h2>' +
+        '<span class="floor-sub">' + relCount + '/' + rooms.length + ' released</span></header>' +
+        window.BUILDING.floorGrid(fl) +
+        '</section>';
+    }).join('');
+    return '' +
+      '<div class="screen floors-screen">' +
+      '  <header class="band band--dark">' +
+      '    <button class="back" data-go="home" data-pos="' + esc(backPos || '') + '" aria-label="Back">←</button>' +
+      '    <h1>All floors</h1>' +
+      '    <span class="sample-tag">Sample</span>' +
+      '  </header>' +
+      '  <div class="floors-headline"><b>' + released + '/' + total + '</b> rooms released</div>' +
+      '  <div class="floors-pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
+      '  <div class="floors-list">' + grids + '</div>' +
+      '  <p class="floors-note">Sample footprint only. A real build does not put a hotel photo here (master prompt §9).</p>' +
+      '</div>';
+  }
+
   return {
     loginScreen: loginScreen,
     buildingScreen: buildingScreen, positionScreen: positionScreen,
     home: home, folder: folder, record: record, report: report,
+    floors: floors,
     POSITIONS: POSITIONS
   };
 })();
