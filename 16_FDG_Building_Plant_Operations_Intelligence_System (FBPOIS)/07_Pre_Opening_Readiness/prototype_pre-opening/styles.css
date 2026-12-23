@@ -338,3 +338,31 @@ button { font-family: inherit; }
 
 /* ----- utility ----- */
 .folders[data-scope="chief"] { grid-template-columns: repeat(3, 1fr); }
+
+/* ----- login (slice 3) ----- */
+.login-screen { background: var(--night); color: var(--paper); min-height: 100vh; }
+.login-screen .band { background: var(--night); color: var(--paper); border-bottom-color: #0b1e24; }
+.login-note { color: var(--mute); padding: 4px 16px 10px; font-size: 13px; }
+.login-list { padding: 8px 12px 24px; display: grid; gap: 14px; }
+.login-pos { background: var(--dark-pane); border: 1px solid #1a2a30; border-radius: 12px; padding: 10px 12px; }
+.login-pos-label { display: flex; align-items: center; gap: 8px; color: var(--lime); font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.login-pos-icon svg { width: 16px; height: 16px; }
+.login-people { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.login-btn {
+  width: 100%; min-height: 56px; padding: 10px 14px;
+  background: #0d1a1e; color: var(--paper);
+  border: 1px solid #1a2a30; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  text-align: left; cursor: pointer;
+}
+.login-btn:hover, .login-btn:focus-visible { border-color: var(--lime); outline: none; }
+.login-name { font-size: 16px; font-weight: 600; }
+.login-sub { color: var(--mute); font-size: 12px; margin-top: 2px; }
+
+.band .signout {
+  background: transparent; color: var(--paper);
+  border: 1px solid #2a3a40; border-radius: 999px;
+  padding: 6px 12px; font-size: 12px; cursor: pointer;
+  margin-left: 4px;
+}
+.band .signout:hover, .band .signout:focus-visible { border-color: var(--lime); outline: none; }

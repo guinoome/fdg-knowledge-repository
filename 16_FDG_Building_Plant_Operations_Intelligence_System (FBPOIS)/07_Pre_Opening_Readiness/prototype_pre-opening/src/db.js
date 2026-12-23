@@ -6,6 +6,7 @@ window.DB = (function () {
   const state = {
     records: [],
     person: null,     // active sample person id
+    signedIn: false,  // true once the login screen has been used (slice 3 gate)
     step: 'floors-2', // which opening step the Chief/Area views are on
     safety: null,     // active safety notice text (slice 5 real; slice 1 stub)
     anchor: null      // ISO date string of the sample's clock anchor (23 Dec 2026)
@@ -19,6 +20,7 @@ window.DB = (function () {
         const parsed = JSON.parse(raw);
         state.records = parsed.records || [];
         state.person = parsed.person || null;
+        state.signedIn = !!parsed.signedIn;
         state.step = parsed.step || 'floors-2';
         state.safety = parsed.safety || null;
         state.anchor = parsed.anchor || null;
@@ -49,6 +51,21 @@ window.DB = (function () {
   function person() {
     return window.PEOPLE.find(function (p) { return p.id === state.person; }) || null;
   }
+
+  // Slice 3 — sample sign-in. No real auth, no token: a role-picker that
+  // the app remembers. FSIS-0805 real-release gate still applies to any
+  // production deployment (JWT, session revocation, deletion, lockouts).
+  function signIn(id) {
+    state.person = id;
+    state.signedIn = true;
+    save(); emit();
+  }
+  function signOut() {
+    state.person = null;
+    state.signedIn = false;
+    save(); emit();
+  }
+  function isSignedIn() { return !!state.signedIn && !!state.person; }
   function setStep(id) { state.step = id; save(); emit(); }
   function step() { return window.PROPERTY.steps.find(function (s) { return s.id === state.step; }) || window.PROPERTY.steps[0]; }
   function setSafety(text) { state.safety = text || null; save(); emit(); }
@@ -102,6 +119,7 @@ window.DB = (function () {
   return {
     all: all, byId: byId, of: of, move: move, create: create,
     person: person, setPerson: setPerson,
+    signIn: signIn, signOut: signOut, isSignedIn: isSignedIn,
     step: step, setStep: setStep,
     safety: safety, setSafety: setSafety,
     onChange: onChange, reseed: reseed,

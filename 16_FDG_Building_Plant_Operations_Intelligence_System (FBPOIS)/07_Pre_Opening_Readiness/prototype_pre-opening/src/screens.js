@@ -49,6 +49,40 @@ window.SCREENS = (function () {
     return '<span class="' + cls + '">' + esc(state) + '</span>';
   }
 
+  // ---- entry: Login (slice 3) --------------------------------------------
+  // Sample sign-in only: pick one of 10 sample people. No password, no
+  // token, no backend — the app remembers who you picked. A real build
+  // must pass FSIS-0805 (JWT, session revocation, deletion, lockouts)
+  // before release; this screen is NOT that.
+  function loginScreen() {
+    var byPosition = {};
+    window.PEOPLE.forEach(function (p) { (byPosition[p.position] = byPosition[p.position] || []).push(p); });
+    var sections = POSITIONS.map(function (pos) {
+      var list = byPosition[pos.id] || [];
+      if (!list.length) return '';
+      return '<div class="login-pos">' +
+        '<div class="login-pos-label"><span class="login-pos-icon">' + iconSvg(pos.icon) + '</span>' + esc(pos.label) + '</div>' +
+        '<ul class="login-people">' +
+        list.map(function (p) {
+          return '<li><button class="login-btn" data-signin="' + esc(p.id) + '">' +
+            '<span class="login-name">' + esc(p.name) + '</span>' +
+            '<span class="login-sub">' + esc(pos.label) + (p.dept ? ' · ' + esc(p.dept) : '') + '</span>' +
+          '</button></li>';
+        }).join('') +
+        '</ul>' +
+        '</div>';
+    }).join('');
+    return '' +
+      '<div class="screen login-screen">' +
+      '  <header class="band">' +
+      '    <h1>Sign in</h1>' +
+      '    <span class="sample-tag">Sample</span>' +
+      '  </header>' +
+      '  <p class="login-note">Pick a sample person. No password — a real build needs FSIS-0805 first.</p>' +
+      '  <div class="login-list">' + sections + '</div>' +
+      '</div>';
+  }
+
   // ---- entry: Building ----------------------------------------------------
   function buildingScreen() {
     var step = window.DB.step();
@@ -152,6 +186,7 @@ window.SCREENS = (function () {
       '    <button class="back" data-go="position" aria-label="Back to position">←</button>' +
       '    <h1 data-switch-person>' + esc(title) + '</h1>' +
       '    <span class="person" title="Sample person">' + esc((p && p.name) || '-') + '</span>' +
+      '    <button class="signout" data-signout aria-label="Sign out">Sign out</button>' +
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
       content +
@@ -1034,6 +1069,7 @@ window.SCREENS = (function () {
   }
 
   return {
+    loginScreen: loginScreen,
     buildingScreen: buildingScreen, positionScreen: positionScreen,
     home: home, folder: folder, record: record, report: report,
     POSITIONS: POSITIONS

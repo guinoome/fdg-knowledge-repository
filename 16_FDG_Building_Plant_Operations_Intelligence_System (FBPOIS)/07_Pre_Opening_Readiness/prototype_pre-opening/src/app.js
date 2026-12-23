@@ -10,6 +10,7 @@
   function parseHash() {
     var h = (location.hash || '#!building').replace(/^#!?/, '');
     var parts = h.split('/');
+    if (parts[0] === 'login')    return { name: 'login' };
     if (parts[0] === 'building' || parts[0] === '') return { name: 'building' };
     if (parts[0] === 'position') return { name: 'position' };
     if (parts[0] === 'home')     return { name: 'home', position: parts[1] };
@@ -21,7 +22,8 @@
 
   function go(route) {
     var h = '#!';
-    if (route.name === 'building') h += 'building';
+    if (route.name === 'login') h += 'login';
+    else if (route.name === 'building') h += 'building';
     else if (route.name === 'position') h += 'position';
     else if (route.name === 'home') h += 'home/' + route.position;
     else if (route.name === 'folder') h += 'folder/' + route.position + '/' + route.folder;
@@ -32,8 +34,15 @@
 
   function render() {
     currentRoute = parseHash();
+    // Slice 3 gate: if nobody is signed in, the login screen owns the
+    // route regardless of what the hash says. No real auth, no token —
+    // a pretend sign-in only. Real builds need FSIS-0805 first.
+    if (!window.DB.isSignedIn() && currentRoute.name !== 'login') {
+      currentRoute = { name: 'login' };
+    }
     var html = '';
     switch (currentRoute.name) {
+      case 'login':    html = window.SCREENS.loginScreen(); break;
       case 'building': html = window.SCREENS.buildingScreen(); break;
       case 'position': html = window.SCREENS.positionScreen(); break;
       case 'home':     html = window.SCREENS.home(currentRoute.position); break;
@@ -56,8 +65,26 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout]');
     if (!tgt) return;
+
+    if (tgt.hasAttribute('data-signin')) {
+      e.preventDefault();
+      var who = window.PEOPLE.find(function (p) { return p.id === tgt.dataset.signin; });
+      if (!who) { showToast('No such sample'); return; }
+      window.DB.signIn(who.id);
+      showToast('Signed in as ' + who.name);
+      go({ name: 'home', position: who.position });
+      return;
+    }
+
+    if (tgt.hasAttribute('data-signout')) {
+      e.preventDefault();
+      window.DB.signOut();
+      showToast('Signed out');
+      go({ name: 'login' });
+      return;
+    }
 
     if (tgt.dataset.canwait) {
       e.preventDefault();
@@ -427,7 +454,7 @@
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);
   window.DB.onChange(function () { render(); });
-  if (!location.hash) location.hash = '#!building';
+  if (!location.hash) location.hash = window.DB.isSignedIn() ? '#!building' : '#!login';
   render();
 
   // Expose for debugging & smoke tests
