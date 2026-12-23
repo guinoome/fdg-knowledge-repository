@@ -14,6 +14,10 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 ### Changed
 - CI builds, tests and lints side by side, and checks the library project too.
 
+### Fixed
+- A quick double tap on Back closed two screens and could leave a blank one. Now only the screen on top reacts. (Also in 0.1.1.)
+- A double tap on a start button began two exams or practice sessions and left the first unfinished in the history. (Also in 0.1.1.)
+
 ## App 0.1.1, pack 2 (preview) — 2026-12-22
 
 ### Added

@@ -275,11 +275,12 @@ private const val DAY_MILLIS = 86_400_000L
 @Composable
 fun NameDialog(title: String, label: String, initial: String, confirm: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(initial) }
+    var done by remember { mutableStateOf(false) } // a double tap must not create two
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { WordsField(label, name, { name = it }) },
-        confirmButton = { TextButton(onClick = { onConfirm(name.trim()) }, enabled = name.isNotBlank()) { Text(confirm) } },
+        confirmButton = { TextButton(onClick = { if (!done) { done = true; onConfirm(name.trim()) } }, enabled = name.isNotBlank()) { Text(confirm) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }

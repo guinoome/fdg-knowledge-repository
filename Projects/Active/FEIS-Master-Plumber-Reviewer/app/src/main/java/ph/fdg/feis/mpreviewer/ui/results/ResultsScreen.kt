@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
@@ -43,8 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.db.AttemptItemEntity
 import ph.fdg.feis.mpreviewer.data.db.AttemptMode
@@ -68,6 +65,7 @@ import ph.fdg.feis.mpreviewer.ui.components.formatDuration
 import ph.fdg.feis.mpreviewer.ui.components.formatPercent
 import ph.fdg.feis.mpreviewer.ui.components.orderedOptions
 import ph.fdg.feis.mpreviewer.ui.components.pretty
+import ph.fdg.feis.mpreviewer.ui.components.rememberStarter
 import ph.fdg.feis.mpreviewer.ui.theme.LocalStatusColors
 import java.text.DateFormat
 import java.util.Date
@@ -95,7 +93,7 @@ fun ResultsScreen(attemptId: Long, onBack: () -> Unit, onHome: () -> Unit, onPra
     val vm = appViewModel(key = "results-$attemptId") { ResultsViewModel(it, attemptId) }
     val state by vm.state.collectAsStateWithLifecycle()
     val topics by vm.topics.collectAsStateWithLifecycle(initialValue = emptyList())
-    val scope = rememberCoroutineScope()
+    val starter = rememberStarter()
     val snackbar = remember { SnackbarHostState() }
     var filter by rememberSaveable { mutableStateOf(ReviewFilter.ALL) }
     var expanded by rememberSaveable { mutableStateOf(setOf<Int>()) }
@@ -137,7 +135,13 @@ fun ResultsScreen(attemptId: Long, onBack: () -> Unit, onHome: () -> Unit, onPra
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 val missed = view.items.count { it.selectedKey == null || it.selectedKey != it.correctKey }
                                 Button(
-                                    onClick = { scope.launch(Dispatchers.Main.immediate) { vm.practiseMissed(view)?.let(onPracticeStarted) ?: snackbar.showSnackbar("These questions are no longer in the question bank.") } },
+                                    onClick = {
+                                        starter {
+                                            val id = vm.practiseMissed(view)
+                                            if (id != null) onPracticeStarted(id) else snackbar.showSnackbar("These questions are no longer in the question bank.")
+                                            id != null
+                                        }
+                                    },
                                     enabled = missed > 0,
                                     modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                                 ) { Text(if (missed > 0) "Practise $missed missed" else "Nothing missed") }

@@ -21,7 +21,9 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -72,6 +74,14 @@ class AppFlowTest {
 
     private fun back() = rule.onNodeWithContentDescription("Back").performClick()
 
+    /** Two taps before the screen has had time to change. */
+    private fun doubleTap(node: SemanticsNodeInteraction) {
+        rule.mainClock.autoAdvance = false
+        node.performClick()
+        node.performClick()
+        rule.mainClock.autoAdvance = true
+    }
+
     @Test fun dashboardLibraryAndReviewerEndToEnd() {
         // The app opens on the dashboard once both halves are ready.
         awaitText("${TestLibrary.pack.items.size} titles", substring = true)
@@ -82,6 +92,12 @@ class AppFlowTest {
 
     /** Reads a guide, uses a calculator, keeps an RFI in a project and marks a checklist. */
     private fun library() {
+        // A hasty double tap on Back closes one screen, not the dashboard with it.
+        tapText("HVAC & MEP Library")
+        awaitText("Search the library")
+        doubleTap(rule.onNodeWithContentDescription("Back"))
+        awaitText("Dashboard")
+
         tapText("HVAC & MEP Library")
         awaitText("Search the library")
         rule.onNodeWithText("Search the library").performTextInput("duct design")
@@ -127,7 +143,7 @@ class AppFlowTest {
         rule.onNodeWithText("Save").performScrollTo().performClick()
         awaitText("Fill this in")
         rule.onNode(hasSetTextAction() and hasText("Subject", substring = true)).performScrollTo().performTextInput("Beam clash at grid B")
-        rule.onNodeWithText("Save").performScrollTo().performClick()
+        doubleTap(rule.onNodeWithText("Save").performScrollTo()) // saved once, and the project stays open
         await(hasText("RFIs still open") and hasText("1"))
         row(hasText("Beam clash at grid B")).assertIsDisplayed()
         back()
@@ -159,7 +175,9 @@ class AppFlowTest {
      * goes idle in Robolectric while any dialog holds a text field, even a bare one. The emulator
      * walk (scripts/emulator_smoke.py) fills in the real boxes on real Android.
      */
-    private val records get() = (rule.activity.application as MprApplication).container.records
+    private val records get() = container.records
+    private val container get() = (rule.activity.application as MprApplication).container
+    private fun unfinished() = runBlocking { container.attempts.inProgress.first().size }
 
     /** Studies one question, then takes an exam that marks answers as it goes. */
     private fun reviewer() {
@@ -171,8 +189,9 @@ class AppFlowTest {
         rule.onNodeWithText("Study by topic").performClick()
         awaitText("questions match", substring = true)
         val startButton = hasText("Start ", substring = true) and hasClickAction()
-        rule.onNode(startButton).performScrollTo().performClick()
+        doubleTap(rule.onNode(startButton).performScrollTo())
         awaitText("Question 1 of", substring = true)
+        assertEquals("a double tap starts one practice session", 1, unfinished())
         rule.onNodeWithContentDescription("Option A.", substring = true).performClick()
         rule.onNodeWithText("Check answer").performClick()
         awaitText("Explanation")
@@ -187,8 +206,9 @@ class AppFlowTest {
         rule.onNodeWithText("Mock and random exams").performScrollTo().performClick()
         val startRandom = hasText("Start random exam") and isEnabled()
         await(startRandom)
-        rule.onNode(startRandom).performScrollTo().performClick()
+        doubleTap(rule.onNode(startRandom).performScrollTo())
         await(hasContentDescription("All questions"))
+        assertEquals("a double tap starts one exam, beside the practice session", 2, unfinished())
         rule.onAllNodes(hasText("Explanation")).assertCountEquals(0)
         rule.onNodeWithContentDescription("Option A.", substring = true).performClick()
         await(hasText("Check answer") and isEnabled())

@@ -128,7 +128,9 @@ def go_offline():
 
     off = "svc wifi disable; svc data disable"
     adb("shell", "cmd connectivity airplane-mode enable; " + off)
-    if not is_off(35):  # Android 10 and older have no such command; the emulator allows root instead
+    # Android 10 and older have no such command, and there Wi-Fi alone comes back after a minute.
+    # The emulator allows root, which can set airplane mode directly.
+    if int(API) < 30 or not is_off(35):
         net["root"] = adb("root").strip()
         time.sleep(3)
         adb("wait-for-device")

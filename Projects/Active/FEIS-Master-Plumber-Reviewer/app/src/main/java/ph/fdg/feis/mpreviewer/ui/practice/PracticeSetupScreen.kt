@@ -18,7 +18,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.stateDescription
@@ -33,7 +32,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.StudyRepository
@@ -45,6 +43,7 @@ import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.ReadableColumn
 import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
+import ph.fdg.feis.mpreviewer.ui.components.rememberStarter
 
 data class PracticeChoice(
     val topicId: String? = null,
@@ -103,7 +102,7 @@ fun PracticeSetupScreen(initialFilter: String, onBack: () -> Unit, onStarted: (L
     val filter = runCatching { PracticeFilter.valueOf(initialFilter) }.getOrDefault(PracticeFilter.ALL)
     val vm = appViewModel(key = "practiceSetup-$filter") { PracticeSetupViewModel(it, filter) }
     val ui by vm.ui.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
+    val starter = rememberStarter()
     AppScaffold(title = "Study by topic", onBack = onBack) { padding ->
         ReadableColumn(Modifier.padding(padding)) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -151,7 +150,7 @@ fun PracticeSetupScreen(initialFilter: String, onBack: () -> Unit, onStarted: (L
                     )
                 }
                 Button(
-                    onClick = { scope.launch(Dispatchers.Main.immediate) { vm.start()?.let(onStarted) } },
+                    onClick = { starter { vm.start()?.let(onStarted) != null } },
                     enabled = ui.matching.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 ) { Text(if (ui.matching.isEmpty()) "Nothing to practise" else "Start ${ui.matching.size} question${if (ui.matching.size == 1) "" else "s"}") }

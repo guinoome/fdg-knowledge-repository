@@ -18,7 +18,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,8 +32,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.AppSettings
 import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
@@ -48,6 +45,7 @@ import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.ReadableColumn
 import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
+import ph.fdg.feis.mpreviewer.ui.components.rememberStarter
 
 data class SetRow(val set: QuestionSetEntity, val count: Int)
 
@@ -109,7 +107,7 @@ class ExamSetupViewModel(private val c: AppContainer) : ViewModel() {
 fun ExamSetupScreen(onBack: () -> Unit, onStarted: (Long) -> Unit) {
     val vm = appViewModel { ExamSetupViewModel(it) }
     val ui by vm.ui.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
+    val starter = rememberStarter()
     val snackbar = remember { SnackbarHostState() }
     var count by rememberSaveable { mutableIntStateOf(-1) }
     var minutes by rememberSaveable { mutableIntStateOf(-1) }
@@ -120,9 +118,10 @@ fun ExamSetupScreen(onBack: () -> Unit, onStarted: (Long) -> Unit) {
         }
     }
     val launch: (suspend () -> Long?) -> Unit = { block ->
-        scope.launch(Dispatchers.Main.immediate) {
+        starter {
             val id = block()
             if (id != null) onStarted(id) else snackbar.showSnackbar("No questions are available for this exam yet.")
+            id != null
         }
     }
 

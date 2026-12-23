@@ -84,6 +84,13 @@ jobs:
           python scripts/build_pack.py --channel preview --bundle
           git diff --exit-code -- content/dist app/src/main/assets/content
 
+      - name: HVAC and MEP library checks
+        working-directory: Projects/Active/FEIS-HVAC-MEP-Library
+        run: |
+          python -m unittest discover -s scripts/tests
+          python scripts/build_library.py --write
+          git diff --exit-code -- content/dist ../FEIS-Master-Plumber-Reviewer/app/src/main/assets/library
+
       - name: Unit, database and UI tests
         run: ./gradlew --no-daemon testDebugUnitTest
 

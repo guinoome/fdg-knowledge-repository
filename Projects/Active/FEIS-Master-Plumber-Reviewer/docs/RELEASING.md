@@ -35,7 +35,7 @@ GitHub keeps secrets encrypted, hides them in logs, and does not give them to pu
    - the tag must match `versionName`
    - the build number must be higher than every earlier release
    - the signing secrets must be present
-   - all question-bank checks and Android tests must pass
+   - all question-bank checks, library checks and Android tests must pass
    - the APK must be signed by the committed certificate
 
    If everything passes, it publishes `feis-mpr-<versionName>-vc<versionCode>.apk` with its SHA-256 and install notes. The release is not marked as the repository's "latest", because this repository holds other work too.

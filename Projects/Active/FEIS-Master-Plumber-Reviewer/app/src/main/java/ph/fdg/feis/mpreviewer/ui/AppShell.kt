@@ -21,6 +21,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -150,83 +151,88 @@ fun AppRoot() {
 @Composable
 fun AppNavHost() {
     val nav = rememberNavController()
-    val back: () -> Unit = { nav.popBackStack() }
-    val links = LibraryLinks(
-        back = back,
-        item = { nav.navigate("library/item/$it") },
-        tool = { nav.navigate("library/tool/$it") },
-        register = { nav.navigate("library/register/$it") },
-        book = { nav.navigate("library/book/$it") },
-        entry = { book, id -> nav.navigate("library/entry/$book/$id") },
-        checklist = { nav.navigate("library/checklist/$it") },
-        run = { nav.navigate("library/run/$it") },
+    // Only the screen on top can open or close anything. While a screen slides away it still takes
+    // taps, and a quick second one would otherwise open the next screen twice, or close the screen
+    // below as well, even the dashboard.
+    fun onTop(entry: NavBackStackEntry) = nav.currentBackStackEntry?.id == entry.id
+    fun back(from: NavBackStackEntry): () -> Unit = { if (onTop(from)) nav.popBackStack() }
+    fun open(from: NavBackStackEntry, route: String) { if (onTop(from)) nav.navigate(route) }
+    fun links(from: NavBackStackEntry) = LibraryLinks(
+        back = back(from),
+        item = { open(from, "library/item/$it") },
+        tool = { open(from, "library/tool/$it") },
+        register = { open(from, "library/register/$it") },
+        book = { open(from, "library/book/$it") },
+        entry = { book, id -> open(from, "library/entry/$book/$id") },
+        checklist = { open(from, "library/checklist/$it") },
+        run = { open(from, "library/run/$it") },
     )
     val number = navArgument("id") { type = NavType.LongType }
     NavHost(nav, startDestination = Routes.DASHBOARD) {
-        composable(Routes.DASHBOARD) {
+        composable(Routes.DASHBOARD) { entry ->
             DashboardScreen(
-                onLibrary = { nav.navigate(Routes.LIBRARY) },
-                onReviewer = { nav.navigate(Routes.HOME) },
-                onSettings = { nav.navigate(Routes.SETTINGS) },
-                onAbout = { nav.navigate(Routes.ABOUT) },
+                onLibrary = { open(entry, Routes.LIBRARY) },
+                onReviewer = { open(entry, Routes.HOME) },
+                onSettings = { open(entry, Routes.SETTINGS) },
+                onAbout = { open(entry, Routes.ABOUT) },
             )
         }
-        composable(Routes.LIBRARY) { LibraryHomeScreen(links) }
-        composable(Routes.LIBRARY_ITEM) { LibraryItemScreen(it.arguments!!.getString("id")!!, links) }
-        composable(Routes.TOOL) { ToolScreen(it.arguments!!.getString("id")!!, links) }
-        composable(Routes.REGISTER) { BooksScreen(it.arguments!!.getString("id")!!, links) }
-        composable(Routes.BOOK, arguments = listOf(number)) { BookScreen(it.arguments!!.getLong("id"), links) }
+        composable(Routes.LIBRARY) { LibraryHomeScreen(links(it)) }
+        composable(Routes.LIBRARY_ITEM) { LibraryItemScreen(it.arguments!!.getString("id")!!, links(it)) }
+        composable(Routes.TOOL) { ToolScreen(it.arguments!!.getString("id")!!, links(it)) }
+        composable(Routes.REGISTER) { BooksScreen(it.arguments!!.getString("id")!!, links(it)) }
+        composable(Routes.BOOK, arguments = listOf(number)) { BookScreen(it.arguments!!.getLong("id"), links(it)) }
         composable(Routes.ENTRY, arguments = listOf(navArgument("book") { type = NavType.LongType }, number)) {
-            EntryScreen(it.arguments!!.getLong("book"), it.arguments!!.getLong("id"), links)
+            EntryScreen(it.arguments!!.getLong("book"), it.arguments!!.getLong("id"), links(it))
         }
-        composable(Routes.CHECKLIST) { ChecklistScreen(it.arguments!!.getString("id")!!, links) }
-        composable(Routes.RUN, arguments = listOf(number)) { RunScreen(it.arguments!!.getLong("id"), links) }
-        composable(Routes.HOME) {
+        composable(Routes.CHECKLIST) { ChecklistScreen(it.arguments!!.getString("id")!!, links(it)) }
+        composable(Routes.RUN, arguments = listOf(number)) { RunScreen(it.arguments!!.getLong("id"), links(it)) }
+        composable(Routes.HOME) { entry ->
             HomeScreen(
-                onBack = back,
-                onStudy = { nav.navigate(Routes.practiceSetup()) },
-                onReviewMissed = { nav.navigate(Routes.practiceSetup("NEEDS_REVIEW")) },
-                onExams = { nav.navigate(Routes.EXAM_SETUP) },
-                onHistory = { nav.navigate(Routes.HISTORY) },
-                onSettings = { nav.navigate(Routes.SETTINGS) },
-                onAbout = { nav.navigate(Routes.ABOUT) },
-                onResume = { id, isExam -> nav.navigate(if (isExam) Routes.exam(id) else Routes.practice(id)) },
+                onBack = back(entry),
+                onStudy = { open(entry, Routes.practiceSetup()) },
+                onReviewMissed = { open(entry, Routes.practiceSetup("NEEDS_REVIEW")) },
+                onExams = { open(entry, Routes.EXAM_SETUP) },
+                onHistory = { open(entry, Routes.HISTORY) },
+                onSettings = { open(entry, Routes.SETTINGS) },
+                onAbout = { open(entry, Routes.ABOUT) },
+                onResume = { id, isExam -> open(entry, if (isExam) Routes.exam(id) else Routes.practice(id)) },
             )
         }
         composable(Routes.PRACTICE_SETUP, arguments = listOf(navArgument("filter") { type = NavType.StringType; defaultValue = "ALL" })) { entry ->
             PracticeSetupScreen(
                 initialFilter = entry.arguments?.getString("filter") ?: "ALL",
-                onBack = back,
+                onBack = back(entry),
                 onStarted = { id -> nav.navigate(Routes.practice(id)) { popUpTo(Routes.HOME) } },
             )
         }
         composable(Routes.PRACTICE, arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
             val id = entry.arguments!!.getLong("id")
-            PracticeScreen(id, onBack = back, onFinished = { nav.navigate(Routes.results(id)) { popUpTo(Routes.HOME) } })
+            PracticeScreen(id, onBack = back(entry), onFinished = { nav.navigate(Routes.results(id)) { popUpTo(Routes.HOME) } })
         }
-        composable(Routes.EXAM_SETUP) {
-            ExamSetupScreen(onBack = back, onStarted = { id -> nav.navigate(Routes.exam(id)) { popUpTo(Routes.HOME) } })
+        composable(Routes.EXAM_SETUP) { entry ->
+            ExamSetupScreen(onBack = back(entry), onStarted = { id -> nav.navigate(Routes.exam(id)) { popUpTo(Routes.HOME) } })
         }
         composable(Routes.EXAM, arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
             val id = entry.arguments!!.getLong("id")
-            ExamScreen(id, onBack = back, onFinished = { nav.navigate(Routes.results(id)) { popUpTo(Routes.HOME) } })
+            ExamScreen(id, onBack = back(entry), onFinished = { nav.navigate(Routes.results(id)) { popUpTo(Routes.HOME) } })
         }
         composable(Routes.RESULTS, arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
             ResultsScreen(
                 entry.arguments!!.getLong("id"),
-                onBack = back,
+                onBack = back(entry),
                 onHome = { nav.popBackStack(Routes.HOME, inclusive = false) },
                 onPracticeStarted = { pid -> nav.navigate(Routes.practice(pid)) { popUpTo(Routes.HOME) } },
             )
         }
-        composable(Routes.HISTORY) {
+        composable(Routes.HISTORY) { entry ->
             HistoryScreen(
-                onBack = back,
-                onOpen = { id -> nav.navigate(Routes.results(id)) },
-                onReviewMissed = { nav.navigate(Routes.practiceSetup("NEEDS_REVIEW")) },
+                onBack = back(entry),
+                onOpen = { id -> open(entry, Routes.results(id)) },
+                onReviewMissed = { open(entry, Routes.practiceSetup("NEEDS_REVIEW")) },
             )
         }
-        composable(Routes.SETTINGS) { SettingsScreen(onBack = back, onAbout = { nav.navigate(Routes.ABOUT) }) }
-        composable(Routes.ABOUT) { AboutScreen(onBack = back) }
+        composable(Routes.SETTINGS) { SettingsScreen(onBack = back(it), onAbout = { open(it, Routes.ABOUT) }) }
+        composable(Routes.ABOUT) { AboutScreen(onBack = back(it)) }
     }
 }

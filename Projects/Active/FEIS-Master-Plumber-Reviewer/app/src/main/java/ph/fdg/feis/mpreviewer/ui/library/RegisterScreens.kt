@@ -274,8 +274,17 @@ class EntryViewModel(private val c: AppContainer, private val bookId: Long, priv
         }
     }
 
-    fun save(then: () -> Unit) = viewModelScope.launch { c.records.saveEntry(bookId, entryId, fields.toMap()); then() }
-    fun delete(then: () -> Unit) = viewModelScope.launch { c.records.deleteEntry(entryId); then() }
+    private var leaving = false
+
+    /** Saving or deleting closes the screen, so it happens once: a double tap must not add a line twice. */
+    private fun once(action: suspend () -> Unit, then: () -> Unit) {
+        if (leaving) return
+        leaving = true
+        viewModelScope.launch { action(); then() }
+    }
+
+    fun save(then: () -> Unit) = once({ c.records.saveEntry(bookId, entryId, fields.toMap()) }, then)
+    fun delete(then: () -> Unit) = once({ c.records.deleteEntry(entryId) }, then)
 }
 
 @Composable
