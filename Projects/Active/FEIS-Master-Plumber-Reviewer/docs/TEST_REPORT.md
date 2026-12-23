@@ -1,6 +1,6 @@
 # Test report
 
-**Date:** 2026-12-22 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.1.1 is published for that test.
+**Date:** 2026-12-24 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.2.0 is published for that test.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -26,6 +26,11 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 50950966539 | 671a052 | pass | pass | **46 pass, 0 fail** | 0 errors, 43 warnings | Room schema v1 committed. The new step "Database schema matches the committed baseline" passes. |
 | 50958453295 | 04eabaf | pass | pass, debug and release | **51 pass, 0 fail** | 0 errors, 43 warnings | Install from GitHub Releases: env-only release signing, the in-app check for a newer app version (5 new tests), and the release variant now built on every run. |
 | 50971367385 | 61507c0 | pass | pass, debug and release | **56 pass, 0 fail** | 0 errors, 43 warnings | App 0.1.1 and pack 2: instant checking in exams, 123 questions, the question generator. |
+| 51420998320 | 1b647ee | pass | did not build | not run | not run | First commit of the dashboard and the HVAC & MEP Library. Two icons used a theme colour this app does not have (`?attr/colorControlNormal`). Fixed by removing the tint. |
+| 51455772747 | 25ad1ed | pass | pass, debug and release | 68 pass, 1 fail | not run | `AppFlowTest` stalled when the "New project" name box opened. See "The dialog stall" below. |
+| 51457162419 | 8eba78d | pass | pass, debug and release | 68 pass, 1 fail | pass | Same failure. Build, tests and lint now run side by side. The library's database schema v1 is committed. |
+| 51459969292 | 2b8c258 | pass | pass, debug and release | **69 pass, 0 fail** | pass | App 0.2.0 and library 1. The new job "HVAC and MEP library" passes too. |
+| 51462082045 | c1c14a2 | pass | pass, debug and release | **69 pass, 0 fail** | pass | The double-tap fixes. Version 0.2.0 is built from this commit. |
 
 Run 50958453295 produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
 
@@ -41,6 +46,26 @@ The table describes the 51 tests of 0.1.0. Version 0.1.1 adds five: three in `Re
 | `UpdateServiceTest` | 5 | Robolectric with a fake network | A newer pack is downloaded, verified and imported. The same version is up to date without being downloaded. A tampered pack is refused and nothing changes. An unpublished channel, being offline and a bad manifest are each reported. A manifest that claims another channel is refused. |
 | `AppUpdateCheckerTest` | 5 | JVM with a fake network | A newer release is offered with its page, and the same or an older build counts as current. The highest of several builds wins. Ignored: drafts, other projects' tags, a file name that disagrees with its tag, an APK with no build number, a release with no APK, pages or files outside this repository, and non-version tags. Offline, an HTML error page and a missing list are reported, never thrown. |
 | `AppFlowTest` | 1 | Robolectric with Compose UI on the real `MainActivity` and an offline network fake | First start installs the bundled pack. The disclaimer is shown. Study by topic: start, see "Question 1 of", pick option A, Check answer, see the explanation and source. Back out to "Continue where you left off". Mock and random exams: start a random exam, answer, open the navigator, submit and confirm. The results show the topic breakdown and the labelled practice pass mark. |
+
+Version 0.2.0 adds thirteen: nine in `LibraryCalcTest` and four in `LibraryStorageTest`, described in the [library's test report](../../FEIS-HVAC-MEP-Library/docs/TEST_REPORT.md). `AppFlowTest` now starts at the dashboard and walks through the library before the reviewer.
+
+### The dialog stall
+
+Compose's test tools never go idle in Robolectric while a dialog holds a text field. Run 51458738702 tried it in separate jobs: a bare dialog with a plain text box stalled for the full 60 seconds, and the "Report a problem" dialog that 0.1.1 already ships ran the test out of memory. The same text box outside a dialog did not. On real Android the boxes work: the emulators type into "New project" and "Start a check". So the app was left as it is. The simulated walk creates its project and check through the app's own storage, and **the name boxes themselves are covered only by the emulator walk.**
+
+### The double taps
+
+Reading the code before the release showed that a screen still takes taps while it slides away. A second quick tap could therefore close two screens, save an entry twice, or start two exams. The first and last were also in 0.1.1. `AppFlowTest` now double-taps Back, Save and both start buttons.
+
+Run 51462089681 repeated that test three times, each time with one safeguard taken out. All three failed where they should:
+
+| Safeguard removed | Where the test failed |
+|---|---|
+| Only the top screen reacts | The dashboard did not come back after a double tap on Back |
+| Save acts once | The project never showed exactly one open RFI |
+| Start acts once | "a double tap starts one practice session expected: 1 but was: 2" |
+
+The Create button in the name boxes has the same safeguard, but no test double-taps it, because of the dialog stall above.
 
 ## Question bank checks (job "Question bank", and locally)
 
@@ -111,6 +136,18 @@ The steps: an exam is finished in 0.1.0; 0.1.1 installs over it and loads 123 qu
 - An earlier round (50971428176) passed on Android 14 and 15 and stopped on Android 8, because that version has no airplane-mode command and the network stayed on. The script now uses a second method there. This also confirms that the 0.1.0 run on Android 8 was not offline.
 - The bookmark star defect noted for 0.1.0 is fixed: an unmarked question shows an outline.
 
+## Release 0.2.0 on emulators
+
+Run 51462892908 tested the signed file and published it only after every check had passed. `feis-mpr-0.2.0-vc3.apk` is 8,096,183 bytes, SHA-256 `747d68179800b8a8dcd6586834190d4220cd5fb1a3121cb73c7fa9745ee35ad9`, built from `c1c14a2`. The public download was then fetched again and is the same file.
+
+| Check | Android 8 | Android 14 | Android 15 |
+|---|---|---|---|
+| Update: take an exam in the published 0.1.1, install 0.2.0 over it, keep the history, then study and take an exam with the network off | 10 of 10 | 10 of 10 | 10 of 10 |
+| Library, with the network off | 3 of 3 | 3 of 3 | 3 of 3 |
+| Sync: new library and new questions downloaded over the real network, then opened with the network off | pass | pass | pass |
+
+The sync row used a test build of the same code, pointed at a throwaway branch and signed with a throwaway key. Everything else used the published file. Earlier rounds failed only because of the test script: it checked the network before the emulator had connected, and Wi-Fi came back by itself on Android 8. Both are fixed in `scripts/emulator_smoke.py`.
+
 ## The weekly job
 
 Run 50971441635 rehearsed `feis-mpr-weekly.yml` on a throwaway branch: the same file, with only its trigger and branch name changed. It added ten questions, passed every check and the app's tests, and pushed pack 3 (133 questions). The pushed pack matched its checksum, and no earlier question was changed or removed. That branch was deleted. **The schedule itself has not run**, because GitHub runs schedules only from `main`.
@@ -119,5 +156,5 @@ Run 50971441635 rehearsed `feis-mpr-weekly.yml` on a throwaway branch: the same 
 
 - **A real phone.** Not run. The emulators do not prove TalkBack, touch comfort or performance on a mid-range phone.
 - **The tag-triggered release workflow.** `feis-mpr-release.yml` ran once (50963048256) and stopped, as designed, because the signing secrets were missing. Its signing and publishing steps have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
-- **The content update channel end to end.** The manifests are served from `raw.githubusercontent.com/.../main/...`, so phones can fetch them only after the branch is merged to `main`. The update logic is tested against a fake network only.
+- **A download from `main`.** Phones look for new content on `main`, so it can work only after the merge. The same download, over the real network, is tested on emulators from a throwaway branch (release 0.2.0 above).
 - **Migration tests.** There is only schema v1 so far. The first schema change must add a `room-testing` migration test against the committed v1 schema.

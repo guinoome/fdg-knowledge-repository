@@ -18,6 +18,14 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 - A quick double tap on Back closed two screens and could leave a blank one. Now only the screen on top reacts. (Also in 0.1.1.)
 - A double tap on a start button began two exams or practice sessions and left the first unfinished in the history. (Also in 0.1.1.)
 
+### Verified
+- GitHub Actions run 51462082045: 69 Android tests pass, 0 fail; the question bank and library checks pass.
+- Run 51462892908: on Android 8, 14 and 15 emulators, the published APK updates 0.1.1 with its history kept and works with the network off, and a test build downloads newer content for both sections. See docs/TEST_REPORT.md.
+
+### Known limits
+- No licensed engineer has reviewed the library, and no licensed Master Plumber has approved a question.
+- Not yet tested on a physical phone. New content reaches phones only once this is on `main`.
+
 ## App 0.1.1, pack 2 (preview) — 2026-12-22
 
 ### Added
