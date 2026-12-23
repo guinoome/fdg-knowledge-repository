@@ -1,0 +1,13 @@
+{
+ "patm": {"params": ["z"], "expr": "101.325*(1-2.25577e-5*z)^5.2559", "about": "Standard air pressure in kPa at z metres above sea level"},
+ "psat": {"params": ["t"], "expr": "exp(-5800.2206/(t+273.15)+1.3914993-0.048640239*(t+273.15)+4.1764768e-5*(t+273.15)^2-1.4452093e-8*(t+273.15)^3+6.5459673*ln(t+273.15))/1000", "about": "Saturation vapour pressure of water in kPa, t in deg C above freezing"},
+ "humrat": {"params": ["t", "rh", "p"], "expr": "0.621945*(rh/100*psat(t))/(p-rh/100*psat(t))", "about": "Humidity ratio, kg water per kg dry air"},
+ "enth": {"params": ["t", "w"], "expr": "1.006*t+w*(2501+1.86*t)", "about": "Enthalpy of moist air, kJ per kg dry air"},
+ "vol": {"params": ["t", "w", "p"], "expr": "0.287042*(t+273.15)*(1+1.607858*w)/p", "about": "Specific volume, m3 per kg dry air"},
+ "rhodry": {"params": ["t", "z"], "expr": "patm(z)/(0.287042*(t+273.15))", "about": "Density of dry air, kg/m3"},
+ "muair": {"params": ["t"], "expr": "1.458e-6*(t+273.15)^1.5/(t+383.55)", "about": "Viscosity of air (Sutherland), Pa.s"},
+ "rhowat": {"params": ["t"], "expr": "1000*(1-(t+288.9414)*(t-3.9863)^2/(508929.2*(t+68.12963)))", "about": "Density of water, kg/m3"},
+ "muwat": {"params": ["t"], "expr": "2.414e-5*10^(247.8/(t+133.15))", "about": "Viscosity of water, Pa.s"},
+ "fric": {"params": ["re", "rr"], "expr": "if(re<2300,64/re,solve(x,1,60,x+2*log10(rr/3.7+2.51*x/re))^(-2))", "about": "Darcy friction factor: laminar below Re 2,300, Colebrook above"},
+ "motor": {"params": ["kw"], "expr": "next(kw,0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315)", "about": "Next standard motor size in kW"}
+}

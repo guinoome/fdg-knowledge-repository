@@ -62,10 +62,10 @@ sealed interface UpdateResult {
 }
 
 fun UpdateResult.message(): String = when (this) {
-    is UpdateResult.Updated -> "Updated to question pack v$packVersion ($questionCount questions)."
-    is UpdateResult.UpToDate -> "Up to date (pack v$packVersion)."
-    UpdateResult.NotPublished -> "No pack has been published on this channel yet."
-    is UpdateResult.Failed -> "Update check failed: $reason"
+    is UpdateResult.Updated -> "Questions updated to v$packVersion ($questionCount questions)."
+    is UpdateResult.UpToDate -> "Questions are up to date (v$packVersion)."
+    UpdateResult.NotPublished -> "No questions are published on this channel yet."
+    is UpdateResult.Failed -> "Questions not updated: $reason."
 }
 
 /**

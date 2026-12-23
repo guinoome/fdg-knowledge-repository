@@ -1,27 +1,20 @@
 package ph.fdg.feis.mpreviewer.ui.home
 
-import ph.fdg.feis.mpreviewer.BuildConfig
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -32,11 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,6 +41,7 @@ import ph.fdg.feis.mpreviewer.data.db.AttemptEntity
 import ph.fdg.feis.mpreviewer.data.db.AttemptMode
 import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
 import ph.fdg.feis.mpreviewer.ui.appViewModel
+import ph.fdg.feis.mpreviewer.ui.components.ActionCard
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.PreviewBanner
@@ -64,16 +54,13 @@ data class HomeUi(
     val questionCount: Int = 0,
     val inProgress: List<AttemptEntity> = emptyList(),
     val needsReview: Int = 0,
-    /** Name of a newer app version on the releases page, if there is one. */
-    val appUpdate: String? = null,
 )
 
 class HomeViewModel(private val c: AppContainer) : ViewModel() {
     val ui: StateFlow<HomeUi> = combine(
-        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress, c.settings.settings,
-    ) { release, count, open, progress, s ->
-        val newer = s.latestAppCode > BuildConfig.VERSION_CODE && s.latestAppUrl.startsWith(BuildConfig.APP_RELEASES_PAGE)
-        HomeUi(release, count, open, progress.count { it.needsReview }, if (newer) s.latestAppName else null)
+        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress,
+    ) { release, count, open, progress ->
+        HomeUi(release, count, open, progress.count { it.needsReview })
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUi())
 
     fun remaining(a: AttemptEntity): Long? = c.attempts.remainingMillis(a)
@@ -83,6 +70,7 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
 
 @Composable
 fun HomeScreen(
+    onBack: () -> Unit,
     onStudy: () -> Unit,
     onReviewMissed: () -> Unit,
     onExams: () -> Unit,
@@ -98,7 +86,7 @@ fun HomeScreen(
         vm.expireNow()
         while (ui.inProgress.any { it.timeLimitSeconds != null }) { delay(1_000); tick++ }
     }
-    AppScaffold(title = "Master Plumber Reviewer", onBack = null) { padding ->
+    AppScaffold(title = "Master Plumber Reviewer", onBack = onBack) { padding ->
         ReadableColumn(Modifier.padding(padding)) {
             Column(
                 Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
@@ -111,12 +99,6 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (release?.channel == "preview") PreviewBanner(release.previewNotice)
-                ui.appUpdate?.let { version ->
-                    InfoCard {
-                        Text("App version $version is available.", style = MaterialTheme.typography.titleSmall)
-                        TextButton(onClick = onSettings, modifier = Modifier.heightIn(min = 48.dp)) { Text("Update in Settings") }
-                    }
-                }
                 if (release?.origin == "file") {
                     PreviewBanner("These questions were imported from a file, not from the app's update channel. Check where the file came from before relying on it.")
                 }
@@ -167,26 +149,6 @@ fun HomeScreen(
                     modifier = Modifier.padding(vertical = 12.dp),
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun ActionCard(icon: ImageVector, title: String, body: String, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
-            Spacer(Modifier.size(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

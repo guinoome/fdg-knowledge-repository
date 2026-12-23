@@ -1,8 +1,5 @@
 package ph.fdg.feis.mpreviewer.ui
 
-import ph.fdg.feis.mpreviewer.data.AppUpdateResult
-import ph.fdg.feis.mpreviewer.BuildConfig
-import ph.fdg.feis.mpreviewer.data.UpdateResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,7 +34,6 @@ import kotlinx.coroutines.withContext
 import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.MprApplication
 import ph.fdg.feis.mpreviewer.data.ImportOutcome
-import ph.fdg.feis.mpreviewer.data.message
 import ph.fdg.feis.mpreviewer.ui.exam.ExamScreen
 import ph.fdg.feis.mpreviewer.ui.exam.ExamSetupScreen
 import ph.fdg.feis.mpreviewer.ui.history.HistoryScreen
@@ -45,6 +41,16 @@ import ph.fdg.feis.mpreviewer.ui.home.HomeScreen
 import ph.fdg.feis.mpreviewer.ui.practice.PracticeScreen
 import ph.fdg.feis.mpreviewer.ui.practice.PracticeSetupScreen
 import ph.fdg.feis.mpreviewer.ui.results.ResultsScreen
+import ph.fdg.feis.mpreviewer.ui.dashboard.DashboardScreen
+import ph.fdg.feis.mpreviewer.ui.library.BookScreen
+import ph.fdg.feis.mpreviewer.ui.library.BooksScreen
+import ph.fdg.feis.mpreviewer.ui.library.ChecklistScreen
+import ph.fdg.feis.mpreviewer.ui.library.EntryScreen
+import ph.fdg.feis.mpreviewer.ui.library.LibraryHomeScreen
+import ph.fdg.feis.mpreviewer.ui.library.LibraryItemScreen
+import ph.fdg.feis.mpreviewer.ui.library.LibraryLinks
+import ph.fdg.feis.mpreviewer.ui.library.RunScreen
+import ph.fdg.feis.mpreviewer.ui.library.ToolScreen
 import ph.fdg.feis.mpreviewer.ui.settings.AboutScreen
 import ph.fdg.feis.mpreviewer.ui.settings.SettingsScreen
 
@@ -72,6 +78,7 @@ class StartupViewModel(private val c: AppContainer) : ViewModel() {
 
     fun start() {
         _state.value = StartupState.Loading
+        viewModelScope.launch { runCatching { c.library.load() } }
         viewModelScope.launch {
             val outcome = try {
                 withContext(Dispatchers.IO) { c.content.ensureBundled(c.bundled) }
@@ -86,18 +93,23 @@ class StartupViewModel(private val c: AppContainer) : ViewModel() {
             runCatching { c.attempts.finalizeExpired() }
             _state.value = StartupState.Ready
             val s = c.settings.current()
-            val now = System.currentTimeMillis()
-            if (s.autoUpdate && now - s.lastUpdateCheck > 24L * 60 * 60 * 1000) {
-                val result = runCatching { c.updates.check(s.channel) }.getOrElse { UpdateResult.Failed(it.message ?: "unexpected error") }
-                runCatching { c.settings.recordUpdateCheck(now, result.message()) }
-                val app = runCatching { c.appUpdates.check() }.getOrElse { AppUpdateResult.Failed(it.message ?: "unexpected error") }
-                runCatching { c.settings.recordAppCheck(app, BuildConfig.VERSION_NAME) }
-            }
+            if (s.autoUpdate && System.currentTimeMillis() - s.lastUpdateCheck > 24L * 60 * 60 * 1000) runCatching { c.checkForUpdates() }
         }
     }
 }
 
 object Routes {
+    const val DASHBOARD = "dashboard"
+    const val LIBRARY = "library"
+    const val LIBRARY_ITEM = "library/item/{id}"
+    const val TOOL = "library/tool/{id}"
+    const val REGISTER = "library/register/{id}"
+    const val BOOK = "library/book/{id}"
+    const val ENTRY = "library/entry/{book}/{id}"
+    const val CHECKLIST = "library/checklist/{id}"
+    const val RUN = "library/run/{id}"
+
+    /** The Master Plumber Reviewer's own first screen. */
     const val HOME = "home"
     const val PRACTICE_SETUP = "practiceSetup?filter={filter}"
     fun practiceSetup(filter: String = "ALL") = "practiceSetup?filter=$filter"
@@ -139,9 +151,39 @@ fun AppRoot() {
 fun AppNavHost() {
     val nav = rememberNavController()
     val back: () -> Unit = { nav.popBackStack() }
-    NavHost(nav, startDestination = Routes.HOME) {
+    val links = LibraryLinks(
+        back = back,
+        item = { nav.navigate("library/item/$it") },
+        tool = { nav.navigate("library/tool/$it") },
+        register = { nav.navigate("library/register/$it") },
+        book = { nav.navigate("library/book/$it") },
+        entry = { book, id -> nav.navigate("library/entry/$book/$id") },
+        checklist = { nav.navigate("library/checklist/$it") },
+        run = { nav.navigate("library/run/$it") },
+    )
+    val number = navArgument("id") { type = NavType.LongType }
+    NavHost(nav, startDestination = Routes.DASHBOARD) {
+        composable(Routes.DASHBOARD) {
+            DashboardScreen(
+                onLibrary = { nav.navigate(Routes.LIBRARY) },
+                onReviewer = { nav.navigate(Routes.HOME) },
+                onSettings = { nav.navigate(Routes.SETTINGS) },
+                onAbout = { nav.navigate(Routes.ABOUT) },
+            )
+        }
+        composable(Routes.LIBRARY) { LibraryHomeScreen(links) }
+        composable(Routes.LIBRARY_ITEM) { LibraryItemScreen(it.arguments!!.getString("id")!!, links) }
+        composable(Routes.TOOL) { ToolScreen(it.arguments!!.getString("id")!!, links) }
+        composable(Routes.REGISTER) { BooksScreen(it.arguments!!.getString("id")!!, links) }
+        composable(Routes.BOOK, arguments = listOf(number)) { BookScreen(it.arguments!!.getLong("id"), links) }
+        composable(Routes.ENTRY, arguments = listOf(navArgument("book") { type = NavType.LongType }, number)) {
+            EntryScreen(it.arguments!!.getLong("book"), it.arguments!!.getLong("id"), links)
+        }
+        composable(Routes.CHECKLIST) { ChecklistScreen(it.arguments!!.getString("id")!!, links) }
+        composable(Routes.RUN, arguments = listOf(number)) { RunScreen(it.arguments!!.getLong("id"), links) }
         composable(Routes.HOME) {
             HomeScreen(
+                onBack = back,
                 onStudy = { nav.navigate(Routes.practiceSetup()) },
                 onReviewMissed = { nav.navigate(Routes.practiceSetup("NEEDS_REVIEW")) },
                 onExams = { nav.navigate(Routes.EXAM_SETUP) },

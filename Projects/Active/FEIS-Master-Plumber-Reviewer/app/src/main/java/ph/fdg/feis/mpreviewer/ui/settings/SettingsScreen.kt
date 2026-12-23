@@ -2,7 +2,6 @@ package ph.fdg.feis.mpreviewer.ui.settings
 
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalUriHandler
-import ph.fdg.feis.mpreviewer.data.AppUpdateResult
 import ph.fdg.feis.mpreviewer.BuildConfig
 import android.content.Intent
 import android.net.Uri
@@ -60,8 +59,8 @@ import ph.fdg.feis.mpreviewer.data.ImportOutcome
 import ph.fdg.feis.mpreviewer.data.ThemeMode
 import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
 import ph.fdg.feis.mpreviewer.data.db.QuestionReportEntity
-import ph.fdg.feis.mpreviewer.data.message
 import ph.fdg.feis.mpreviewer.data.pack.PackValidator
+import ph.fdg.feis.mpreviewer.library.Library
 import ph.fdg.feis.mpreviewer.ui.appViewModel
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
@@ -75,10 +74,11 @@ data class SettingsUi(
     val settings: AppSettings = AppSettings(),
     val release: ContentReleaseEntity? = null,
     val reports: List<QuestionReportEntity> = emptyList(),
+    val library: Library? = null,
 )
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
-    val ui: StateFlow<SettingsUi> = combine(c.settings.settings, c.content.latestRelease, c.study.reports) { s, r, reports -> SettingsUi(s, r, reports) }
+    val ui: StateFlow<SettingsUi> = combine(c.settings.settings, c.content.latestRelease, c.study.reports, c.library.library) { s, r, reports, l -> SettingsUi(s, r, reports, l) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUi())
 
     fun setTheme(v: ThemeMode) = viewModelScope.launch { c.settings.setTheme(v) }
@@ -91,14 +91,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         return checkNow()
     }
 
-    suspend fun checkNow(): String {
-        val s = c.settings.current()
-        val message = c.updates.check(s.channel).message()
-        c.settings.recordUpdateCheck(System.currentTimeMillis(), message)
-        val app = runCatching { c.appUpdates.check() }.getOrElse { AppUpdateResult.Failed(it.message ?: "unexpected error") }
-        c.settings.recordAppCheck(app, BuildConfig.VERSION_NAME)
-        return message + " " + app.message(BuildConfig.VERSION_NAME)
-    }
+    suspend fun checkNow(): String = c.checkForUpdates()
 
     suspend fun importFile(bytes: ByteArray): String = when (val r = c.content.importPack(bytes, null, null, origin = "file", allowChannelSwitch = true)) {
         is ImportOutcome.Imported -> {
@@ -188,24 +181,30 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                     )
                 }
 
-                SectionTitle("Question updates")
+                SectionTitle("Library and question updates")
                 InfoCard {
                     val r = ui.release
                     Text(
                         if (r == null) "No question pack installed."
-                        else "Installed: pack v${r.packVersion}, ${r.questionCount} questions, ${r.channel} channel, " +
+                        else "Questions: v${r.packVersion}, ${r.questionCount} questions, ${r.channel} channel, " +
                             (if (r.origin == "file") "imported from a file" else if (r.origin == "update") "downloaded update" else "built into the app") +
                             ", released ${r.releasedAt}.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
+                    ui.library?.let { l ->
+                        Text(
+                            "Library: v${l.pack.packVersion}, ${l.pack.items.size} titles, ${if (l.downloaded) "downloaded update" else "built into the app"}, released ${l.pack.releasedAt}.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text("Check for updates daily", style = MaterialTheme.typography.bodyLarge)
-                            Text("Downloads new question packs and looks for a newer app version. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Downloads new library content and questions, and looks for a newer app version. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(checked = s.autoUpdate, onCheckedChange = { vm.setAutoUpdate(it) })
                     }
-                    Text("Channel", style = MaterialTheme.typography.bodyLarge)
+                    Text("Which questions to use", style = MaterialTheme.typography.bodyLarge)
                     Column(Modifier.selectableGroup()) {
                         ChannelOption("preview", "Preview", "AI-checked against the cited source; not yet reviewed by a licensed Master Plumber. More questions, sooner.", s.channel) { run { vm.setChannelAndCheck("preview") } }
                         ChannelOption("release", "Reviewed only", "Only questions a qualified human reviewer has approved. Fewer questions until reviews are done.", s.channel) { run { vm.setChannelAndCheck("release") } }
@@ -234,7 +233,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                     if (s.latestAppCode > BuildConfig.VERSION_CODE && s.latestAppUrl.startsWith(BuildConfig.APP_RELEASES_PAGE)) {
                         Text("Version ${s.latestAppName} is available.", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                         Text(
-                            "Open the download page on this phone, download the .apk file and open it. Android installs it over this version and keeps your answers and history.",
+                            "Open the download page on this phone, download the .apk file and open it. Android installs it over this version and keeps your history and saved records.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

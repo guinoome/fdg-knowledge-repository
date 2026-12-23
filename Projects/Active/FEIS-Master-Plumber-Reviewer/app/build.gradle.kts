@@ -20,14 +20,13 @@ android {
         applicationId = "ph.fdg.feis.mpreviewer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1"
-        // Where the app looks for newer content packs. Public, read-only, HTTPS.
-        buildConfigField(
-            "String",
-            "CONTENT_BASE_URL",
-            "\"https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/main/Projects/Active/FEIS-Master-Plumber-Reviewer/content/dist\"",
-        )
+        versionCode = 3
+        versionName = "0.2.0"
+        // Where the app looks for newer questions and library content. Public, read-only, HTTPS.
+        // Only a test build uses another branch: -PcontentBranch=some/branch
+        val contentRoot = "https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/${providers.gradleProperty("contentBranch").getOrElse("main")}/Projects/Active"
+        buildConfigField("String", "CONTENT_BASE_URL", "\"$contentRoot/FEIS-Master-Plumber-Reviewer/content/dist\"")
+        buildConfigField("String", "LIBRARY_BASE_URL", "\"$contentRoot/FEIS-HVAC-MEP-Library/content/dist\"")
         // Where the app looks for a newer version of itself (GitHub Releases tagged mpr-v*).
         buildConfigField("String", "APP_RELEASES_API", "\"https://api.github.com/repos/guinoome/fdg-knowledge-repository/releases?per_page=30\"")
         buildConfigField("String", "APP_RELEASES_PAGE", "\"https://github.com/guinoome/fdg-knowledge-repository/releases/\"")
@@ -84,6 +83,8 @@ android {
                 // in jar URLs, and so the cache survives a clean build.
                 val home = rootProject.layout.projectDirectory.dir(".robolectric-home").asFile
                 it.systemProperty("user.home", home.absolutePath)
+                // The library project's formula answers, which this app must reproduce.
+                it.systemProperty("library.project", rootDir.resolve("../FEIS-HVAC-MEP-Library").absolutePath)
                 it.systemProperty("java.io.tmpdir", home.resolve("tmp").absolutePath)
                 it.doFirst { home.resolve("tmp").mkdirs() }
                 it.maxHeapSize = "1g"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Used only to fetch newer question packs over HTTPS. No ads, analytics or accounts. -->
+    <!-- Used only to fetch newer library content and questions over HTTPS. No ads, analytics or accounts. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application

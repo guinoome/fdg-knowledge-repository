@@ -1,12 +1,17 @@
 package ph.fdg.feis.mpreviewer.ui
 
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
@@ -14,6 +19,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -23,6 +31,8 @@ import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.MainActivity
 import ph.fdg.feis.mpreviewer.MprApplication
 import ph.fdg.feis.mpreviewer.data.HttpFetcher
+import ph.fdg.feis.mpreviewer.data.TestPacks
+import ph.fdg.feis.mpreviewer.library.TestLibrary
 
 /** The real app, with the network replaced by a fetcher that finds nothing. */
 class OfflineTestApp : MprApplication() {
@@ -35,8 +45,8 @@ class OfflineTestApp : MprApplication() {
 }
 
 /**
- * End-to-end through the real screens, database and bundled question pack:
- * study one question with instant feedback, then take a random exam that marks answers as it goes.
+ * End-to-end through the real screens, databases and bundled content: the dashboard, the
+ * library's guides, calculators, trackers and checklists, then study and exams.
  * One test method on purpose: the app's DataStore is a process-wide singleton.
  */
 @RunWith(AndroidJUnit4::class)
@@ -49,8 +59,105 @@ class AppFlowTest {
 
     private fun awaitText(text: String, substring: Boolean = false) = await(hasText(text, substring = substring))
 
-    @Test fun studyThenExamEndToEnd() {
-        // Home appears once the bundled pack is imported, with the independence disclaimer.
+    private fun tapText(text: String, substring: Boolean = false) {
+        awaitText(text, substring)
+        rule.onAllNodes(hasText(text, substring = substring) and hasClickAction()).onFirst().performScrollTo().performClick()
+    }
+
+    /** Brings a row of a long list on screen, then returns it. */
+    private fun row(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        await(hasScrollToNodeAction())
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
+        return rule.onAllNodes(matcher).onFirst()
+    }
+
+    private fun back() = rule.onNodeWithContentDescription("Back").performClick()
+
+    @Test fun dashboardLibraryAndReviewerEndToEnd() {
+        // The app opens on the dashboard once both halves are ready.
+        awaitText("${TestLibrary.pack.items.size} titles", substring = true)
+        awaitText("${TestPacks.bundledManifest.questionCount} questions", substring = true)
+        library()
+        reviewer()
+    }
+
+    /** Reads a guide, uses a calculator, keeps an RFI in a project and marks a checklist. */
+    private fun library() {
+        tapText("HVAC & MEP Library")
+        awaitText("Search the library")
+        rule.onNodeWithText("Search the library").performTextInput("duct design")
+        row(hasText("3. Duct Design and Sizing")).performClick()
+        awaitText("Guide")
+        row(hasText("Open all sections")).performClick()
+        row(hasText("Open the source")).assertIsDisplayed()
+        back()
+        awaitText("Search the library")
+        rule.onNodeWithContentDescription("Clear search").performClick()
+
+        // A calculator answers at once, explains a wrong value and remembers what was typed.
+        rule.onNodeWithText("Calculators").performClick()
+        row(hasText("12. Duct Pressure Loss and Sizing")).performClick()
+        row(hasText("Size a duct")).performClick()
+        awaitText("Results")
+        val airflow = hasSetTextAction() and hasText("Airflow")
+        rule.onNode(airflow).performTextReplacement("1,5")
+        awaitText("Enter a number, such as 12.5")
+        awaitText("Fix the values marked above to see the answer.")
+        rule.onNode(airflow).performTextReplacement("1000")
+        awaitText("500 mm")
+        back()
+        row(hasText("Size a duct")).performClick()
+        await(hasSetTextAction() and hasText("1000"))
+        rule.onNodeWithText("Start over").performScrollTo().performClick()
+        await(hasSetTextAction() and hasText("500"))
+        back(); row(hasText("Size a duct")); back()
+
+        // A tracker: a project, one RFI, and the totals.
+        awaitText("Templates")
+        rule.onNodeWithText("Templates").performClick()
+        row(hasText("20. RFI Register and Forms")).performClick()
+        row(hasText("RFI register")).performClick()
+        tapDialog("New project", "Name", "Clinic", "Create")
+        awaitText("Nothing added yet")
+        row(hasText("Add RFI")).performClick()
+        awaitText("Save")
+        rule.onNodeWithText("Save").performScrollTo().performClick()
+        awaitText("Fill this in")
+        rule.onNode(hasSetTextAction() and hasText("Subject", substring = true)).performScrollTo().performTextInput("Beam clash at grid B")
+        rule.onNodeWithText("Save").performScrollTo().performClick()
+        await(hasText("RFIs still open") and hasText("1"))
+        row(hasText("Beam clash at grid B")).assertIsDisplayed()
+        back()
+        row(hasText("Clinic")).assertIsDisplayed()
+        back(); row(hasText("RFI register")); back()
+
+        // A checklist: marks and notes are kept.
+        awaitText("Templates")
+        row(hasText("19. Maintenance Checklists")).performClick()
+        row(hasText("Air handling unit")).performClick()
+        tapDialog("Start a check", "Unit and place", "AHU-1", "Start")
+        awaitText("0 of 15 checked", substring = true)
+        rule.onAllNodes(hasContentDescription("Needs work:", substring = true)).onFirst().performClick()
+        awaitText("1 of 15 checked \u00b7 1 to fix", substring = true)
+        rule.onNode(hasSetTextAction() and hasText("Note")).performTextInput("Belt worn")
+        back()
+        row(hasText("1 of 15 checked \u00b7 1 to fix", substring = true)).performClick()
+        await(hasText("Belt worn"))
+        back(); awaitText("What it covers"); back(); awaitText("Checklists", substring = true); back(); awaitText("Search the library"); back()
+        awaitText("Dashboard")
+    }
+
+    private fun tapDialog(open: String, label: String, value: String, confirm: String) {
+        row(hasText(open)).performClick()
+        val field = hasSetTextAction() and hasText(label, substring = true) and hasAnyAncestor(isDialog())
+        await(field)
+        rule.onNode(field).performTextInput(value)
+        rule.onNode(hasText(confirm) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+    }
+
+    /** Studies one question, then takes an exam that marks answers as it goes. */
+    private fun reviewer() {
+        tapText("Master Plumber Reviewer")
         awaitText("Study by topic")
         rule.onAllNodes(hasText("Not affiliated", substring = true)).onFirst().performScrollTo().assertIsDisplayed()
 

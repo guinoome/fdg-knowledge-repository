@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn for this app: a four-blade fan, for the HVAC and MEP library. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:tint="?attr/colorControlNormal">
+    <path android:fillColor="#FF000000" android:pathData="M12,9.5a2.5,2.5 0 1,0 0,5a2.5,2.5 0 1,0 0,-5z" />
+    <path android:fillColor="#FF000000" android:pathData="M11,8.2C8.2,7 7.6,2 12,2c3.6,0 3.8,4 1.6,6.4C12.8,8 11.8,8 11,8.2z" />
+    <path android:fillColor="#FF000000" android:pathData="M15.8,11C17,8.2 22,7.6 22,12c0,3.6 -4,3.8 -6.4,1.6C16,12.8 16,11.8 15.8,11z" />
+    <path android:fillColor="#FF000000" android:pathData="M13,15.8C15.8,17 16.4,22 12,22c-3.6,0 -3.8,-4 -1.6,-6.4C11.2,16 12.2,16 13,15.8z" />
+    <path android:fillColor="#FF000000" android:pathData="M8.2,13C7,15.8 2,16.4 2,12c0,-3.6 4,-3.8 6.4,-1.6C8,11.2 8,12.2 8.2,13z" />
+</vector>

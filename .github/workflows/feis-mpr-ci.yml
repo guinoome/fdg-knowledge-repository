@@ -1,15 +1,18 @@
 name: FEIS Master Plumber Reviewer
 
-# Checks the question bank and builds and tests the Android app whenever either changes.
+# Checks the question bank and the HVAC & MEP library, and builds and tests the Android app that
+# shows both, whenever any of them changes.
 # Read-only: it publishes nothing and uploads only test and lint reports (no APK).
 on:
   push:
     paths:
       - "Projects/Active/FEIS-Master-Plumber-Reviewer/**"
+      - "Projects/Active/FEIS-HVAC-MEP-Library/**"
       - ".github/workflows/feis-mpr-ci.yml"
   pull_request:
     paths:
       - "Projects/Active/FEIS-Master-Plumber-Reviewer/**"
+      - "Projects/Active/FEIS-HVAC-MEP-Library/**"
       - ".github/workflows/feis-mpr-ci.yml"
   workflow_dispatch:
 
@@ -45,6 +48,26 @@ jobs:
         run: |
           python scripts/build_pack.py --channel preview --bundle
           git diff --exit-code -- content/dist app/src/main/assets/content
+
+  library:
+    name: HVAC and MEP library
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Projects/Active/FEIS-HVAC-MEP-Library
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Recalculate every calculator and tracker a second way
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Published and bundled library are exactly what the content builds
+        run: |
+          python scripts/build_library.py --write
+          git status --porcelain -- content/dist ../FEIS-Master-Plumber-Reviewer/app/src/main/assets/library | tee changed.txt
+          [ ! -s changed.txt ]
 
   android:
     name: Android build and tests

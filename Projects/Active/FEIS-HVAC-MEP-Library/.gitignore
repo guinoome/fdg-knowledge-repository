@@ -1,0 +1,4 @@
+# The published library lives here and must be committed (the root .gitignore excludes dist/).
+!/content/dist/
+__pycache__/
+*.pyc
