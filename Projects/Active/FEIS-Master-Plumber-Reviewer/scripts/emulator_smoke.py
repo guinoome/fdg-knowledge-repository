@@ -110,25 +110,30 @@ def network():
 
 
 def go_offline():
+    end = time.time() + 90  # a phone that has just started may still be connecting
+    while time.time() < end and network()[0] in ("none", "unknown"):
+        time.sleep(3)
     net["before"] = network()
     assert net["before"][0] not in ("none", "unknown"), f"no network to switch off: {net}"
 
     def is_off(seconds):
-        end = time.time() + seconds
+        """Off, and still off some seconds later: between Wi-Fi and mobile data there is a short gap."""
+        end, quiet = time.time() + seconds, 0
         while time.time() < end:
-            if network() == ("none", False):
+            quiet = quiet + 1 if network() == ("none", False) else 0
+            if quiet == 4:
                 return True
             time.sleep(2)
         return False
 
     off = "svc wifi disable; svc data disable"
     adb("shell", "cmd connectivity airplane-mode enable; " + off)
-    if not is_off(20):  # Android 10 and older have no such command; the emulator allows root instead
+    if not is_off(35):  # Android 10 and older have no such command; the emulator allows root instead
         net["root"] = adb("root").strip()
         time.sleep(3)
         adb("wait-for-device")
         net["said"] = adb("shell", "settings put global airplane_mode_on 1; am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; " + off)[-300:]
-        if not is_off(40):
+        if not is_off(60):
             net["links"] = adb("shell", "ip -o addr")[-900:]
     still_offline()
 

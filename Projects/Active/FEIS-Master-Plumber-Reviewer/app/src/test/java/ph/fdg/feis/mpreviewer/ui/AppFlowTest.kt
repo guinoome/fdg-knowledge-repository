@@ -5,13 +5,11 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
@@ -23,6 +21,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -117,7 +116,11 @@ class AppFlowTest {
         rule.onNodeWithText("Templates").performClick()
         row(hasText("20. RFI Register and Forms")).performClick()
         row(hasText("RFI register")).performClick()
-        tapDialog("New project", "Name", "Clinic", "Create")
+        row(hasText("New project")).assertIsDisplayed()
+        val rfis = TestLibrary.pack.items.flatMap { it.registers }.single { it.title == "RFI register" }
+        runBlocking { records.addBook(rfis.id, "Clinic") }
+        awaitText("Clinic")
+        row(hasText("Clinic")).performClick()
         awaitText("Nothing added yet")
         row(hasText("Add RFI")).performClick()
         awaitText("Save")
@@ -135,7 +138,11 @@ class AppFlowTest {
         awaitText("Templates")
         row(hasText("19. Maintenance Checklists")).performClick()
         row(hasText("Air handling unit")).performClick()
-        tapDialog("Start a check", "Unit and place", "AHU-1", "Start")
+        row(hasText("Start a check")).assertIsDisplayed()
+        val ahu = TestLibrary.pack.items.flatMap { it.checklists }.single { it.title == "Air handling unit" }
+        runBlocking { records.startRun(ahu, "AHU-1") }
+        awaitText("AHU-1")
+        row(hasText("AHU-1")).performClick()
         awaitText("0 of 15 checked", substring = true)
         rule.onAllNodes(hasContentDescription("Needs work:", substring = true)).onFirst().performClick()
         awaitText("1 of 15 checked \u00b7 1 to fix", substring = true)
@@ -147,13 +154,12 @@ class AppFlowTest {
         awaitText("Dashboard")
     }
 
-    private fun tapDialog(open: String, label: String, value: String, confirm: String) {
-        row(hasText(open)).performClick()
-        val field = hasSetTextAction() and hasText(label, substring = true) and hasAnyAncestor(isDialog())
-        await(field)
-        rule.onNode(field).performTextInput(value)
-        rule.onNode(hasText(confirm) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
-    }
+    /**
+     * New projects and checks are made here directly, not through their name boxes: Compose never
+     * goes idle in Robolectric while any dialog holds a text field, even a bare one. The emulator
+     * walk (scripts/emulator_smoke.py) fills in the real boxes on real Android.
+     */
+    private val records get() = (rule.activity.application as MprApplication).container.records
 
     /** Studies one question, then takes an exam that marks answers as it goes. */
     private fun reviewer() {

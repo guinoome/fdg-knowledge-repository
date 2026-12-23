@@ -47,6 +47,8 @@ The secrets were not set yet, so 0.1.0 did not come from the workflow above. A t
 
 0.1.1 was released the same way, for the same reason, with one more check: the emulators first install the published 0.1.0, finish an exam in it, install 0.1.1 over it, and then do everything else with the network switched off. The tag was created together with the release.
 
+0.2.0 is released the same way. Its emulator check has three parts that run side by side on each Android version: updating from the published 0.1.1 with history kept; the library on a clean, offline install; and a real download of newer content, using a test build that points at a throwaway branch (`-PcontentBranch=…`). The published APK always points at `main`.
+
 ## If something goes wrong
 
 - **A bad release:** publish a fixed version with a higher build number. Android does not install an older build over a newer one, so "rolling back" means releasing a newer build of the old code.

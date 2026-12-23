@@ -27,6 +27,14 @@ WCAG 2.x contrast ratios, computed from the hex values in `Theme.kt`.
 
 All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light outline was changed from `#94A3B8` (2.56:1, failing) to `#64748B`.
 
+## Dashboard and library (0.2.0)
+
+- The dashboard has two large cards, one per section, each with an icon, a name, what is inside and its version. Settings and About sit below them. The whole card is the touch target.
+- The library's list is one search box, four filter chips (All, Guides, Calculators, Templates) and the 22 titles in their numbered order.
+- A guide opens with short sections that expand one at a time or all at once. Formulas, examples, notes and warnings each have their own tinted block, and warnings also carry an icon and the word "Warning" for TalkBack.
+- A calculator shows its main answer large and the rest as rows. It works while you type. A wrong value is explained under its own box, and the answer is hidden until it is fixed.
+- Table rows are read out as "heading: value".
+
 ## Status is never colour alone
 
 - Answer options show an icon **and** a word: *Correct*, *Your answer, incorrect*, *Correct answer*. The TalkBack description of each option includes the verdict.
