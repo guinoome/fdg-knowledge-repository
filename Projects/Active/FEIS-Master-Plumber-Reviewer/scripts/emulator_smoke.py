@@ -1,14 +1,20 @@
-"""Uses the app on the running emulator as a learner would.
+"""Uses the app on the running emulator as its owner would.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API OLD.apk
-Makes history in the old version, installs the new one over it, then cuts the network and
-studies, takes an exam with instant checking, and looks at the history.
+Makes history in the old version (one without the dashboard), installs the new one over it, then
+cuts the network and uses the library (a guide, a calculator, a tracker and a checklist), studies,
+takes an exam with instant checking, and looks at the history.
+
+usage: emulator_smoke.py NEW.apk OUTDIR API sync
+For a build whose content address has newer packs than the build contains: downloads them, then
+restarts without a network and shows that the new content is still there.
 """
 import json, os, re, subprocess, sys, time, zipfile
 import xml.etree.ElementTree as ET
 
 APK, OUT, API, OLD = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 PACK = json.loads(zipfile.ZipFile(APK).read("assets/content/manifest.json"))
+LIB = json.loads(zipfile.ZipFile(APK).read("assets/library/manifest.json"))
 PKG = "ph.fdg.feis.mpreviewer"
 os.makedirs(OUT, exist_ok=True)
 steps, shots = [], 0
@@ -28,7 +34,7 @@ def nodes():
         found = []
         for n in ET.fromstring(raw[raw.index("<"):raw.index("</hierarchy>") + 12]).iter("node"):
             x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", n.get("bounds")))
-            found.append(dict(text=n.get("text") or "", desc=n.get("content-desc") or "", on=n.get("enabled") == "true", box=(x1, y1, x2, y2)))
+            found.append(dict(text=n.get("text") or "", desc=n.get("content-desc") or "", on=n.get("enabled") == "true", box=(x1, y1, x2, y2), edit="EditText" in (n.get("class") or "")))
         anr = [n for n in found if n["text"] in ("Wait", "Close app") and any("responding" in m["text"] for m in found)]
         if anr:
             tap([n for n in anr if n["text"] == "Wait"][0])
@@ -130,6 +136,135 @@ def still_offline():
     assert net["after"] == ("none", False), f"the network is still on: {net}"
 
 
+def dashboard():
+    launch()
+    return see(r"^HVAC & MEP Library$", timeout=90)
+
+
+def reviewer():
+    """The reviewer's own home screen, from wherever the app was."""
+    dashboard()
+    tap(see(r"^Master Plumber Reviewer$", scroll=True))
+    see(r"^\d+ practice questions", timeout=90)
+
+
+def keyboard_away():
+    if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1)
+
+
+def fill(label, text, clear=0, **where):
+    """Types into the box with this label, first removing up to `clear` characters."""
+    y1, y2 = (lambda b: (b[1], b[3]))(see(label, **where)["box"])
+    boxes = [n for n in nodes() if n["edit"] and n["box"][3] > (y1 + y2) // 2]
+    tap(min(boxes, key=lambda n: n["box"][1]))  # the box itself: a floating label sits on its edge
+    time.sleep(1)
+    if clear:
+        adb("shell", "input", "keyevent", "123", *["67"] * clear)
+    adb("shell", "input", "text", text.replace(" ", "%s"))
+    keyboard_away()
+
+
+def open_title(kind, title, part):
+    """From the library's list to one calculator, tracker or checklist."""
+    tap(see(rf"^{kind}$"))
+    tap(see(title, scroll=True, timeout=120))
+    tap(see(part, scroll=True, timeout=120))
+
+
+def use_library():
+    dashboard()
+    see(rf"^{LIB['item_count']} titles")
+    shot("dashboard")
+    tap(see(r"^HVAC & MEP Library$"))
+    see(r"^Search the library$")
+    shot("library")
+    tap(see(r"^3\. Duct Design and Sizing$", scroll=True, timeout=120))
+    see(r"^Guide$")
+    shot("guide")
+    see(r"^Sources$", scroll=True, timeout=120)
+    step("a guide opens and shows its sources")
+    tap(see(r"^Back$"))
+
+    open_title("Calculators", r"^12\. Duct Pressure Loss and Sizing$", r"^Size a duct$")
+    see(r"^400 mm$", scroll=True)
+    see(r"^Airflow$", scroll=True)
+    fill(r"^Airflow$", "1000", clear=6)
+    see(r"^500 mm$", scroll=True)
+    shot("calculator")
+    adb("shell", "am", "force-stop", PKG)
+    dashboard()
+    tap(see(r"^HVAC & MEP Library$"))
+    open_title("Calculators", r"^12\. Duct Pressure Loss and Sizing$", r"^Size a duct$")
+    see(r"^500 mm$", scroll=True)
+    step("a calculator answers a new value and remembers it after a force-stop")
+
+    dashboard_again()
+    open_title("Templates", r"^20\. RFI Register and Forms$", r"^RFI register$")
+    tap(see(r"^New project$"))
+    fill(r"^Name$", "Clinic")
+    tap(see(r"^Create$"))
+    tap(see(r"^Add RFI$", scroll=True))
+    fill(r"^Subject", "Beam clash", scroll=True)
+    tap(see(r"^Save$", scroll=True))
+    see(r"^Beam clash$", scroll=True)
+    see(r"^RFIs still open$", scroll=True)
+    shot("tracker")
+
+    dashboard_again()
+    open_title("Templates", r"^19\. Maintenance Checklists$", r"^Air handling unit$")
+    tap(see(r"^Start a check$"))
+    fill(r"^Unit and place", "AHU-1")
+    tap(see(r"^Start$"))
+    see(r"0 of 15 checked")
+    tap(see(r"^Needs work: "))
+    see(r"1 of 15 checked \W 1 to fix")
+    shot("checklist")
+    adb("shell", "am", "force-stop", PKG)
+    dashboard()
+    tap(see(r"^HVAC & MEP Library$"))
+    open_title("Templates", r"^20\. RFI Register and Forms$", r"^RFI register$")
+    tap(see(r"^Clinic$", scroll=True))
+    see(r"^Beam clash$", scroll=True)
+    dashboard_again()
+    open_title("Templates", r"^19\. Maintenance Checklists$", r"^Air handling unit$")
+    see(r"1 of 15 checked \W 1 to fix", scroll=True)
+    step("an RFI and a checklist are kept after a force-stop")
+
+
+def dashboard_again():
+    """Back to the library's list, whatever is open."""
+    adb("shell", "am", "force-stop", PKG)
+    dashboard()
+    tap(see(r"^HVAC & MEP Library$"))
+    see(r"^Search the library$")
+
+
+def sync():
+    out = adb("install", APK)
+    assert "Success" in out, out
+    dashboard()
+    tap(see(r"^Settings and updates$", scroll=True))
+    tap(see(r"^Check for updates now$", scroll=True))
+    said = see(r"Library (is up to date|updated)", scroll=True, timeout=120)
+    message = said["text"] or said["desc"]
+    shot("updated")
+    adb("shell", "am", "force-stop", PKG)
+    go_offline()
+    dashboard()
+    found = {}
+    for what, pattern, built in (("library", r"titles \W version (\d+)", LIB["pack_version"]), ("questions", r"questions \W version (\d+)", PACK["pack_version"])):
+        found[what] = int(re.search(pattern, see(pattern, scroll=True)["text"]).group(1))
+        assert found[what] > built, f"{what} stayed at {found[what]}; said {message}"
+    shot("new-content-offline")
+    tap(see(r"^HVAC & MEP Library$", scroll=True))
+    tap(see(r"^1\. .*sync test", scroll=True))
+    see(r"^Guide$")
+    still_offline()
+    step(f"new library v{found['library']} and questions v{found['questions']} were downloaded and open without a network")
+
+
 def start_exam():
     tap(see(r"^Mock and random exams$", scroll=True))
     tap(see(r"^Start random exam$", scroll=True))
@@ -148,6 +283,10 @@ net = {}
 W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 ANDROID = adb("shell", "getprop", "ro.build.version.release").strip()
 try:
+    if OLD == "sync":
+        sync()
+        finish()
+        sys.exit(0)
     out = adb("install", OLD)
     assert "Success" in out, out
     launch()
@@ -160,7 +299,9 @@ try:
     adb("shell", "am", "force-stop", PKG)
     out = adb("install", "-r", APK)
     assert "Success" in out, out
-    launch()
+    dashboard()
+    see(rf"^{PACK['question_count']} questions")
+    reviewer()
     see(rf"^{PACK['question_count']} practice questions .* pack v{PACK['pack_version']} \(preview\)", timeout=90)
     shot("home")
     step(f"the new version installs over it and loads {PACK['question_count']} questions")
@@ -170,9 +311,10 @@ try:
 
     adb("shell", "am", "force-stop", PKG)
     go_offline()
-    launch()
-    see(rf"^{PACK['question_count']} practice questions")
-    step("the network is off and the app opens")
+    use_library()
+    adb("shell", "am", "force-stop", PKG)
+    reviewer()
+    step("the network is off and the reviewer opens from the dashboard")
     see(r"[Nn]ot affiliated", scroll=True)
 
     tap(see(r"^Study by topic$", scroll=True))
@@ -183,7 +325,7 @@ try:
     see(r"^Explanation$", scroll=True)
     step("study: answer checked with explanation")
     adb("shell", "am", "force-stop", PKG)
-    launch()
+    reviewer()
     tap(see(r"^Resume$", scroll=True, after=r"^Practice \W question"))
     see(r"^Question 1 of")
     step("study session survives a force-stop")
@@ -213,7 +355,7 @@ try:
     done = rf"^{right + wrong} of \d+ answered"
     see(done, scroll=True, timeout=90)
     adb("shell", "am", "force-stop", PKG)
-    launch()
+    reviewer()
     tap(see(r"^Resume$", scroll=True, timeout=90, after=r"^Exam \W question"))
     line = see(done, scroll=True, timeout=90)["text"]
     assert (not right or f"{right} correct" in line) and f"{wrong} wrong" in line, line
@@ -228,7 +370,7 @@ try:
     step("submitting shows results by topic")
 
     adb("shell", "am", "force-stop", PKG)
-    launch()
+    reviewer()
     tap(see(r"^History and progress$", scroll=True))
     see(r"pass mark", scroll=True)
     assert not any(match(n, r"^Your first exam\.|No exams finished yet") for n in nodes()), "history was lost"
