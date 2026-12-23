@@ -19,6 +19,15 @@ One activity, Navigation Compose, manual dependency injection through `AppContai
 | Data | `data/db/*`, `ContentRepository`, `AttemptRepository`, `StudyRepository`, `SettingsRepository`, `UpdateService` | Every multi-row change runs in one Room transaction |
 | UI | `ui/**` | Screens read state from ViewModels, and ViewModels call repositories |
 
+**Two sections, one app.** `ui/dashboard` is the start screen. The library section is separate from the reviewer: `library/` (formulas, pack reader, sync, records) and `ui/library/` (screens). They share only the theme, the settings, the HTTPS fetcher and the update button. The reviewer's database is untouched by the library.
+
+| Library part | Files | Rule |
+|---|---|---|
+| Formulas | `library/Formulas.kt` | Arithmetic only, with limits on work and depth. Must give the same answers as `scripts/expr.py` in the library project; both read one list of cases |
+| Pack | `library/LibraryModels.kt`, `LibraryRepository.kt` | A pack is checked for size, SHA-256, links and formulas, and every solved calculator case is reworked, before it replaces the current one. The pack file is saved first and the manifest last |
+| Working out | `library/LibraryCalc.kt` | Calculators, trackers, number entry and spreadsheet export, with no Android imports |
+| Records | `library/LibraryDatabase.kt` (`library.db`, Room v1) | Projects, entries, typed values and checklists. A sync never writes here. A started checklist keeps its own copy of the questions |
+
 ## Data model (Room v1, exported schema)
 
 - **Content tables**, replaced on import: `topics`, `sources`, `questions` (with `active` and `pack_version`), `question_sets`, `content_releases` (one row per installed pack, with its SHA-256 and origin).
@@ -48,7 +57,7 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 
 ## Privacy and security
 
-- No account, analytics, ads or crash reporting. The only network requests are the daily update checks: the question pack (raw.githubusercontent.com) and the app release list (api.github.com, see ADR-003). GitHub sees the phone's IP address when they run, as the About screen says.
+- No account, analytics, ads or crash reporting. The only network requests are the daily update checks: the question pack and the library (raw.githubusercontent.com) and the app release list (api.github.com, see ADR-003). GitHub sees the phone's IP address when they run, as the About screen says.
 - `HttpsFetcher` refuses non-HTTPS URLs and redirects away from HTTPS, and caps response sizes.
 - Imported packs are data only: text is rendered as plain text, and the validator rejects markup and control characters.
 - Android backup includes the database and settings (as the About screen discloses), so a phone restore keeps the learner's history.
@@ -60,4 +69,5 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 | Content | `scripts/tests` (Python) | Validator rules, recalculation, pack build and import |
 | Unit (JVM) | `ExamEngineTest`, `PackValidatorTest` | Plan, shuffle determinism, allocation, scoring, timer across clock change and reboot; malformed, tampered and dishonest packs |
 | Database (Robolectric) | `RepositoryTest`, `UpdateServiceTest` | Upgrade keeps history and frozen keys; double submit; time-out; expiry after reboot; resume; practice progress; update download, tamper, offline and channel cases |
-| UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: study a question with feedback and source, leave and see resume, take and submit an exam, see results |
+| Library (JVM and Robolectric) | `LibraryCalcTest`, `LibraryStorageTest` | Same formula answers as the content builder; all solved cases; trackers against hand figures; strict number entry; safe spreadsheet export; download, tampered and wrong packs, damaged saved copy, offline; projects and checklists kept |
+| UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: dashboard; a guide, a calculator, an RFI and a checklist; then study a question with feedback and source, leave and see resume, take and submit an exam, see results |

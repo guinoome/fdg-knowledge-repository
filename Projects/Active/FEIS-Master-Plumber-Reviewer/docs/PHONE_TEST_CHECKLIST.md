@@ -1,23 +1,24 @@
 # Phone test checklist
 
-This is a hands-on check on a real Android phone (Android 8 or newer). It takes about 25 minutes, plus a 5-minute wait in step 6. Each step says what to do and what you should see. Note any step where you see something else, with the step number, what you saw, and a screenshot if you're willing to share it. Then send me your notes together with your phone model and Android version (Settings → About phone).
+This is a hands-on check on a real Android phone (Android 8 or newer). It takes about 35 minutes, plus a 5-minute wait in step 6. Each step says what to do and what you should see. Note any step where you see something else, with the step number, what you saw, and a screenshot if you're willing to share it. Then send me your notes together with your phone model and Android version (Settings → About phone).
 
-Nothing here uses your accounts, contacts or files. The app keeps everything on the phone. It goes online only to look for new questions and a newer app version.
+Nothing here uses your accounts, contacts or files. The app keeps everything on the phone. It goes online only to look for new questions, new library content and a newer app version.
 
 ## 1. Install
 
-1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.1.1**.
-2. Under **Assets**, tap `feis-mpr-0.1.1-vc2.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
+1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.2.0**.
+2. Under **Assets**, tap `feis-mpr-0.2.0-vc3.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
 3. Open the download. Android asks whether to let Chrome install apps: tap **Settings**, switch on **Allow from this source**, then go back.
 4. Tap **Install**. Google Play Protect may say it doesn't recognise the developer. Choose **More details → Install anyway** (or **Scan app**, then install).
-5. ✅ You should see an app called **Master Plumber Reviewer**. It shows the version on its About screen: 0.1.1. If you already had 0.1.0, it installs over it and your history is still there.
+5. ✅ You should see an app called **MP Reviewer**. It shows the version on its About screen: 0.2.0. If you already had 0.1.0 or 0.1.1, it installs over it and your history is still there.
 
 ## 2. First start
 
 1. Open the app with the phone **online**.
-2. ✅ The home screen shows "123 practice questions · pack v2 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
-3. Scroll down. ✅ It says the app is not affiliated with the Professional Regulation Commission.
-4. ✅ The home screen lists Study by topic, Mock and random exams, and History and progress. You can reach Settings and About from there.
+2. ✅ The **Dashboard** opens with two large cards: **HVAC & MEP Library** (22 titles) and **Master Plumber Reviewer** (123 questions or more). Tap **Master Plumber Reviewer**.
+3. ✅ Its home screen shows "123 practice questions · pack v2 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
+4. Scroll down. ✅ It says the app is not affiliated with the Professional Regulation Commission.
+5. ✅ The home screen lists Study by topic, Mock and random exams, and History and progress. The back arrow returns to the Dashboard, where Settings and About are. In the steps below, "home screen" means the reviewer's own.
 
 ## 3. Study mode
 
@@ -32,7 +33,7 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 ## 4. Leave and come back
 
 1. In the middle of a study session, press the phone's **Home** button. Then swipe the app away in the recent-apps view, so it is fully closed.
-2. Open the app again. ✅ The home screen shows **Continue where you left off**. **Resume** opens the same question.
+2. Open the app again and tap **Master Plumber Reviewer**. ✅ The home screen shows **Continue where you left off**. **Resume** opens the same question.
 
 ## 5. Timed exam
 
@@ -75,10 +76,22 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 
 ## 10. Updates
 
-1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.1.1 (build 2)".
-2. Tap **Check for updates now**. ✅ The app says it is the newest version. Before the branch is merged into `main`, it also says no question pack has been published yet. After the merge, it reports that the questions are up to date.
-3. New **questions** need nothing from you. After the merge, open the app once a day or so while online. ✅ The pack number on the home screen goes up by itself, usually on Mondays.
-4. A new **app version** needs one tap from you, because Android does not let an app outside a store replace itself. When there is one, the home screen says so. Tap **Update in Settings → Open the download page**, then download and install it. ✅ It installs **over** the old one, and your history and bookmarks are still there.
+1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.2.0 (build 3)".
+2. Tap **Check for updates now**. ✅ The app says it is the newest version. Before the branch is merged into `main`, it also says that no questions and no library have been published yet. After the merge, it reports that both are up to date.
+3. New **questions and library content** need nothing from you. After the merge, open the app once a day or so while online. ✅ The version numbers on the Dashboard go up by themselves. New questions usually come on Mondays.
+4. A new **app version** needs one tap from you, because Android does not let an app outside a store replace itself. When there is one, the Dashboard says so. Tap **Update in Settings → Open the download page**, then download and install it. ✅ It installs **over** the old one, and your history and bookmarks are still there.
+
+## 11. HVAC & MEP Library
+
+1. On the Dashboard, tap **HVAC & MEP Library**. ✅ 22 titles are listed, with a notice that no licensed engineer has reviewed them yet.
+2. Type **pump** in the search box. ✅ The list shortens. Clear it again.
+3. Open **3. Duct Design and Sizing** and tap a section to open it. ✅ The text, tables and formulas are easy to read. The sources are at the end.
+4. Tap the **Calculators** filter, open **12. Duct Pressure Loss and Sizing**, then **Size a duct**. Change **Airflow** to 1000. ✅ The answer changes to 500 mm as you type. Try a wrong value such as "1,5". ✅ The box says what is wrong.
+5. Close the app fully and return to the same calculator. ✅ Your value is still there. **Start over** clears it.
+6. Tap the **Templates** filter, open **20. RFI Register and Forms → RFI register**, and create a project. Add an RFI with a subject. ✅ The totals count it. Open it and tap **Share**. ✅ Your phone offers its apps to send the text.
+7. In the project, open the ⋮ menu and choose **Save as a spreadsheet file**. ✅ The file opens in a spreadsheet app.
+8. Open **19. Maintenance Checklists → Air handling unit** and start a check. Mark a line **Needs work** and add a note. Leave and come back. ✅ The marks and the note are kept.
+9. **Compare one calculation with your own work or with a program you trust.** This is the most useful check you can do here. Note the title, the values you typed and both answers if they differ.
 
 ## Result
 
@@ -94,5 +107,6 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 | 8 History and progress | | |
 | 9 Look and feel | | |
 | 10 Updates | | |
+| 11 HVAC & MEP Library | | |
 
 Phone model and Android version:

@@ -93,7 +93,8 @@ def main() -> int:
                 head = [l.strip() for l in trace[:8]]
                 detail = "\n".join(dict.fromkeys(head + ours))
                 failures.append((f"{case.get('classname', '').split('.')[-1]}.{case.get('name')}", detail[:2500] or (bad.get("message") or "")))
-    md += ["", f"### Tests: {total - failed - skipped} passed, {failed} failed, {skipped} skipped", ""]
+    if results:
+        md += ["", f"### Tests: {total - failed - skipped} passed, {failed} failed, {skipped} skipped", ""]
     if per_class:
         md += ["| Test class | Tests | Failed |", "|---|---:|---:|"] + [f"| {n} | {t} | {fl} |" for n, t, fl in per_class]
     for name, msg in failures[:30]:
@@ -140,7 +141,8 @@ def main() -> int:
         # a build artifact, then committed.
         packed = base64.b64encode(gzip.compress(schema.read_bytes(), mtime=0)).decode("ascii")
         annotate("notice", packed, title=f"Room schema {schema.relative_to(ROOT).as_posix()} sha256 {digest}")
-    annotate("notice", f"tests {total - failed - skipped} passed, {failed} failed, {skipped} skipped; apks {len(apks)}", title="Summary")
+    if results or apks:  # the lint machine has neither
+        annotate("notice", f"tests {total - failed - skipped} passed, {failed} failed, {skipped} skipped; apks {len(apks)}", title="Summary")
 
     text = "\n".join(md) + "\n"
     target = os.environ.get("GITHUB_STEP_SUMMARY")

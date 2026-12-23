@@ -30,6 +30,14 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | F18 | Independence disclaimer | On Home, About and every pack | Built: `AppFlowTest` asserts it on Home; validator requires it in packs |
 | F19 | Updates without an app store | Signed APK releases on this repository's Releases page; the app shows when a newer build exists and opens its page; a new build installs over the old one and keeps history | Built: `AppUpdateCheckerTest` (5 cases); release workflow refuses wrong tag, lower build number, missing key or wrong signer. Install over an older build on a real phone: pending (checklist step 10) |
 
+### Added on 2026-12-24 (app 0.2.0)
+
+| # | Requirement | Acceptance | Status |
+|---|---|---|---|
+| F20 | A dashboard with two sections: HVAC & MEP Library and Master Plumber Reviewer | It is the first screen; both open from it; the reviewer keeps its history | Built: `AppFlowTest`; emulator update from 0.1.1 |
+| F21 | The library covers the 22 requested subjects with original content | 11 guides, 7 calculator sets, 4 templates, each with sources and an AI-checked notice | Built: `test_all_22_items`. **Review by a licensed engineer: open** |
+| F22 | Library content syncs to the phone | A newer pack is verified, tested and installed; a bad one changes nothing; the person's records are never touched | Built: `LibraryStorageTest`; real download on emulators from a test branch. From `main`: after the merge |
+
 ## Content requirements
 
 | # | Requirement | Status |

@@ -10,7 +10,7 @@ source: SRC-FDG-METHOD | Split unit and VRF lists: general practice
 related: ahu-selection chilled-water ac-energy
 ---
 ## How to use them
-Start a new check for each piece of equipment and give it a name, such as "AHU-3, 5th floor". Mark each line OK, needs work or not applicable, and add a note where you find a problem. You can share the result as text.
+Start a new check for each piece of equipment and give it a name, such as "AHU-3, 5th floor". Mark each line OK, Needs work or Not here, and add a note where you find a problem. You can share the result as text.
 The times shown are common starting points. The maker's manual, the warranty and the law come first.
 !> Lock and tag the power before you open equipment. Opening a refrigerant circuit is work for a trained and certified technician.
 

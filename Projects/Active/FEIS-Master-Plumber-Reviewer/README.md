@@ -2,14 +2,17 @@
 
 An offline Android study and exam-practice app for the Philippine Master Plumber Licensure Examination, built under FEIS (FDG Engineering Intelligence Systems) from brief FDG-EDU-MP-APP-001.
 
+Since version 0.2.0 the app opens on a **dashboard** with two sections: this reviewer, and the [HVAC & MEP Library](../FEIS-HVAC-MEP-Library/README.md), a parallel project with its own content, tests and version number.
+
 > **Independent study aid.** Not affiliated with, endorsed by, or approved by the Professional Regulation Commission (PRC) or the Professional Regulatory Board for Master Plumbers. Every question is original and cites its source. None is a past board examination question. Exam length, time limit and pass mark are practice settings, not the official rules.
 
-## Status (2026-12-22)
+## Status (2026-12-24)
 
 | Area | State |
 |---|---|
 | App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
 | Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
+| HVAC & MEP Library | 22 titles, 24 calculators, 6 trackers and 8 checklists, all AI-checked. **Not reviewed by a licensed engineer.** See [its README](../FEIS-HVAC-MEP-Library/README.md). |
 | Release channel | Empty until a qualified reviewer approves questions. |
 | Distribution | Personal project, no app store. Signed APKs are published on this repository's Releases page under tags `mpr-v*` ([how](docs/RELEASING.md), [why](decisions/ADR-003-sideloaded-releases-from-github.md)). |
 
@@ -19,14 +22,15 @@ An offline Android study and exam-practice app for the Philippine Master Plumber
 - **Take a timed exam.** A random exam weighted by the official topic shares, a fixed mock set, or a topic exam. The countdown survives closing the app and restarting the phone. *Check answer* marks each answer right or wrong at once, with the explanation and calculations, and a running count shows progress. The exam submits itself when time runs out. Questions can be flagged and reached from a navigator.
 - **Review.** Results show the score against the practice pass mark, a per-topic breakdown, and a full review filtered by wrong, unanswered or flagged. One tap practises the missed questions.
 - **Track progress.** History of exams, a score trend, accuracy by topic, weak topics, and a needs-review count.
-- **Stay current.** Once a day, when online, the app checks this repository for a newer question pack, verifies its checksum, validates it and installs it in one step. History, bookmarks and notes are kept. A pack file can also be imported by hand. The same check looks for a newer app version and, if there is one, offers its download page.
+- **Use the HVAC & MEP Library.** Read 11 design guides, work out ducts, pumps, cooling loads, pools and stairwells, keep bills of quantities, RFIs, price lists and job costs, and run maintenance checklists. Trackers can be saved as a spreadsheet file or shared as text.
+- **Stay current.** Once a day, when online, the app checks this repository for newer questions and library content, verifies the checksum, validates each pack and installs it in one step. History, bookmarks, notes and projects are kept. A pack file can also be imported by hand. The same check looks for a newer app version and, if there is one, offers its download page.
 
-No account, no ads, no analytics. Everything stays on the phone. The only network requests are the daily update checks (question pack and app version), which can be turned off.
+No account, no ads, no analytics. Everything stays on the phone. The only network requests are the daily update checks (questions, library and app version), which can be turned off.
 
 ## Repository layout
 
 ```
-app/                      Android app (Kotlin, Jetpack Compose, Room, DataStore)
+app/                      Android app (Kotlin, Jetpack Compose, Room, DataStore), for both sections
 content/
   topics.json             The four exam subjects and their official weights
   questions/*.json        Question bank, one file per subject

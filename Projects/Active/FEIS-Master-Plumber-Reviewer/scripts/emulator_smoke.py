@@ -2,8 +2,10 @@
 
 usage: emulator_smoke.py NEW.apk OUTDIR API OLD.apk
 Makes history in the old version (one without the dashboard), installs the new one over it, then
-cuts the network and uses the library (a guide, a calculator, a tracker and a checklist), studies,
-takes an exam with instant checking, and looks at the history.
+cuts the network, studies, takes an exam with instant checking, and looks at the history.
+
+usage: emulator_smoke.py NEW.apk OUTDIR API library
+On a clean install without a network: a guide, a calculator, a tracker and a checklist.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API sync
 For a build whose content address has newer packs than the build contains: downloads them, then
@@ -174,6 +176,9 @@ def open_title(kind, title, part):
 
 
 def use_library():
+    out = adb("install", APK)
+    assert "Success" in out, out
+    go_offline()
     dashboard()
     see(rf"^{LIB['item_count']} titles")
     shot("dashboard")
@@ -230,6 +235,7 @@ def use_library():
     dashboard_again()
     open_title("Templates", r"^19\. Maintenance Checklists$", r"^Air handling unit$")
     see(r"1 of 15 checked \W 1 to fix", scroll=True)
+    still_offline()
     step("an RFI and a checklist are kept after a force-stop")
 
 
@@ -283,8 +289,8 @@ net = {}
 W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 ANDROID = adb("shell", "getprop", "ro.build.version.release").strip()
 try:
-    if OLD == "sync":
-        sync()
+    if OLD in ("library", "sync"):
+        use_library() if OLD == "library" else sync()
         finish()
         sys.exit(0)
     out = adb("install", OLD)
@@ -311,8 +317,8 @@ try:
 
     adb("shell", "am", "force-stop", PKG)
     go_offline()
-    use_library()
-    adb("shell", "am", "force-stop", PKG)
+    dashboard()
+    see(rf"^{LIB['item_count']} titles")
     reviewer()
     step("the network is off and the reviewer opens from the dashboard")
     see(r"[Nn]ot affiliated", scroll=True)

@@ -69,10 +69,19 @@ jobs:
           git status --porcelain -- content/dist ../FEIS-Master-Plumber-Reviewer/app/src/main/assets/library | tee changed.txt
           [ ! -s changed.txt ]
 
+  # Three machines at once: the packaged apps, the tests and lint do not depend on each other.
   android:
-    name: Android build and tests
+    name: Android ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The release app is built unsigned here, so release-only problems show up before a tag.
+          - { part: build, tasks: "--stacktrace assembleDebug assembleRelease", log: build.log }
+          - { part: tests, tasks: testDebugUnitTest, log: test.log }
+          - { part: lint, tasks: lintDebug, log: lint.log }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -84,19 +93,10 @@ jobs:
             Projects/Active/FEIS-Master-Plumber-Reviewer/**/*.gradle.kts
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/libs.versions.toml
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/wrapper/gradle-wrapper.properties
-      - name: Build the debug and release apps
+      - name: Run ${{ matrix.part }}
         run: |
           set -o pipefail
-          # The release variant is built unsigned here, so release-only problems show up before a tag.
-          ./gradlew --no-daemon --stacktrace assembleDebug assembleRelease 2>&1 | tee build.log
-      - name: Unit, database and UI tests
-        run: |
-          set -o pipefail
-          ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee test.log
-      - name: Android lint
-        run: |
-          set -o pipefail
-          ./gradlew --no-daemon lintDebug 2>&1 | tee lint.log
+          ./gradlew --no-daemon ${{ matrix.tasks }} 2>&1 | tee ${{ matrix.log }}
       - name: Database schema matches the committed baseline
         run: |
           git status --porcelain -- app/schemas
@@ -111,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: feis-mpr-reports
+          name: feis-mpr-reports-${{ matrix.part }}
           retention-days: 14
           if-no-files-found: ignore
           path: |

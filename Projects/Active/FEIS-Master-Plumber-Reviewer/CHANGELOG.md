@@ -4,6 +4,16 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 
 ## [Unreleased]
 
+## App 0.2.0, library pack 1 (preview) — 2026-12-24
+
+### Added
+- A dashboard as the first screen, with two sections: **HVAC & MEP Library** and **Master Plumber Reviewer**. The reviewer itself works as before.
+- The [HVAC & MEP Library](../FEIS-HVAC-MEP-Library/README.md): 22 original titles with 24 calculators, 6 trackers and 8 maintenance checklists. It works offline, keeps typed values, projects and checklists on the phone, and can save a tracker as a spreadsheet file.
+- Library content syncs like the questions: checked once a day, verified and tested on the phone before use. One button in Settings checks questions, library and app version together.
+
+### Changed
+- CI builds, tests and lints side by side, and checks the library project too.
+
 ## App 0.1.1, pack 2 (preview) — 2026-12-22
 
 ### Added
