@@ -1,0 +1,60 @@
+> Task :app:generateDebugResources FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :app:processDebugResources FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+
+LiveExamTest > everyTopicReadsWellOverItsWholeRange PASSED
+
+LiveExamTest > theDrawingsAgreeWithTheQuestionBank PASSED
+
+LiveExamTest > aShortExamOnOneDrawingNeverRepeatsATask PASSED
+
+LiveExamTest > numbersAreWrittenTheWayPeopleWriteThem PASSED
+
+LiveExamTest > aQuestionOpensADrawingAboutTheSameThing PASSED
+
+LiveExamTest > tasksOnTheHouseAskForPlacesThatHaveALetter PASSED
+
+LiveExamTest > wordsAreCleanAndDoNotGiveTheAnswerAway PASSED
+
+LiveExamTest > lettersOnTheHouseAreFarEnoughApartToTap PASSED
+
+LiveExamTest > everyValueTaskCanBeAnsweredAndNeverStartsAnswered PASSED
+
+LiveExamTest > aCommonMistakeNeverCounts PASSED
+
+LiveExamTest > pointsRewardRightAnswersAndSpareTime PASSED
+
+LiveExamTest > everyValueTaskHasTheRightAnswer PASSED
+
+LiveExamTest > anExamMixesDifferentKindsAndIsNewEveryTime PASSED
+
+BUILD SUCCESSFUL in 1m 22s
+30 actionable tasks: 17 executed, 13 from cache
