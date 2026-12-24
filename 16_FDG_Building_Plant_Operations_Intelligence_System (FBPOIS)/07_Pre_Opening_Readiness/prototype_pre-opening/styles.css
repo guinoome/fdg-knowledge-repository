@@ -129,7 +129,7 @@ button { font-family: inherit; }
 .big-step em { display: block; margin-top: 6px; color: var(--block); font-style: normal; font-size: 13px; }
 
 .pic { background: var(--night); padding: 4px 8px; }
-.pic svg { width: 100%; height: auto; max-height: 440px; display: block; }
+.pic svg { width: 100%; height: auto; display: block; }
 
 /* ----- folders ----- */
 .folders {

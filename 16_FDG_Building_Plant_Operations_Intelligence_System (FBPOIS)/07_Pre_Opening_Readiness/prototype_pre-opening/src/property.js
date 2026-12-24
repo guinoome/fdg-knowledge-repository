@@ -49,6 +49,14 @@ window.PROPERTY = {
     { id: 'm-overhead-tank',   name: 'Overhead tank',                 short: 'OH tank' },
     { id: 'm-hz-heatpumps',    name: 'HZ heat pumps (high zone)',     short: 'HZ HP' }
   ],
+  // Podium levels between the ground and the guest floors. Francis will
+  // assign what sits on each later; building.js draws a "+" tile per row
+  // so he can add equipment, zones or notes without touching code.
+  podium: [
+    { id: 'podium-l4', label: 'L4' },
+    { id: 'podium-l3', label: 'L3' },
+    { id: 'podium-gf', label: 'GF' }
+  ],
   meters: [
     { id: 'meter-water',    name: 'Water meter',    due: '18:00' },
     { id: 'meter-electric', name: 'Electric meter', due: '18:00' }

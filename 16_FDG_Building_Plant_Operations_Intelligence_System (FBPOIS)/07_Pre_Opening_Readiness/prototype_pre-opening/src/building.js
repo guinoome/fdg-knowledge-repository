@@ -49,18 +49,24 @@ window.BUILDING = (function () {
     const countedFloors = step.floors === 'all' ? window.PROPERTY.floors : step.floors;
     const highlightSet = new Set(opts.focusFloors || countedFloors);
 
-    // Dimensions — scales to container. Taller now to fit 15 floors + the
-    // roof-deck plant row above the Cooling strip.
-    const W = 400, H = 740;
-    const roofDeckH = 50;             // new: plant items + "+" tile
+    // Dimensions — scales to container. Taller now to fit 15 guest floors,
+    // the roof-deck plant row above the Cooling strip, and the podium rows
+    // (L4, L3, GF added 2026-12-24) below the guest floors.
+    const podiumList = window.PROPERTY.podium || [];
+    const podiumRowH = 34;
+    const podiumBlockH = podiumList.length * podiumRowH;
+    const W = 400, H = 740 + podiumBlockH + 8;
+    const roofDeckH = 50;             // plant items + "+" tile
     const roofStripH = 20;            // Cooling strip under the roof deck
     const roofTop = 6;
-    const roofStripY = roofTop + roofDeckH + 2;  // Cooling strip top
+    const roofStripY = roofTop + roofDeckH + 2;
     const floorsTop = roofStripY + roofStripH + 6;
     const floorH = 22;                // 15 floors * 22 = 330
     const floorsBottom = floorsTop + floorH * window.PROPERTY.floors.length;
+    const podiumTop = floorsBottom + 6;
+    const podiumBottom = podiumTop + podiumBlockH;
     const areaH = 44;
-    const areasTop = floorsBottom + 8;
+    const areasTop = podiumBottom + 8;
     const groundY = areasTop + areaH + 10;
     const basementH = 90;
     const left = 48, buildingW = 280;
@@ -114,6 +120,16 @@ window.BUILDING = (function () {
     parts.push('<text x="' + (left + 22) + '" y="' + (roofStripY + roofStripH / 2 + 4) + '" fill="' + C.paper + '" font-size="10">Cooling ' + gs.cooling.x + '/' + gs.cooling.y + '</text>');
     parts.push('</g>');
 
+    // Lift shaft drawn FIRST (before the guest and podium floor labels)
+    // so the floor-number text paints on top of the shaft's dark fill and
+    // stays readable.
+    const liftColor = gateColor(gs.lifts.state);
+    parts.push('<g data-gate="lifts" style="cursor:pointer" tabindex="0" role="button" aria-label="Lifts, ' + gs.lifts.state + ', ' + gs.lifts.x + ' of ' + gs.lifts.y + '">');
+    parts.push('<rect x="' + (left - 32) + '" y="' + floorsTop + '" width="18" height="' + (podiumBottom - floorsTop) + '" fill="#0d1a1e" stroke="' + liftColor + '" stroke-width="2"/>');
+    parts.push('<circle cx="' + (left - 23) + '" cy="' + (podiumBottom + 10) + '" r="5" fill="' + liftColor + '"/>');
+    parts.push('<text x="' + (left - 23) + '" y="' + (podiumBottom + 28) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">Lifts ' + gs.lifts.x + '/' + gs.lifts.y + '</text>');
+    parts.push('</g>');
+
     // Guest floors — one row per floor, 19 at the top, 5 at the bottom.
     // Columns line up on the maxRooms grid; a short floor (19's 7 rooms) is
     // centred so it reads like a penthouse strip rather than a half-row.
@@ -124,7 +140,7 @@ window.BUILDING = (function () {
       const dim = !isCounted;
       const rpf = window.PROPERTY.roomsPerFloor(floor);
 
-      const floorColor = isCounted ? C.paper : C.dimFloor;
+      const floorColor = isCounted ? C.paper : C.nodata;
       if (highlightSet.has(floor) && !dim) {
         parts.push('<rect x="' + (left - 10) + '" y="' + (y + 4) + '" width="4" height="' + (floorH - 8) + '" fill="' + C.paper + '"/>');
       }
@@ -148,6 +164,41 @@ window.BUILDING = (function () {
       }
     });
 
+    // Podium levels (GF, L3, L4 — order top-to-bottom as PROPERTY.podium).
+    // Each row shows its label on the left, any assigned plant-items as
+    // chips, and a dashed "+" tile that prompts for a new item. Keeping
+    // podium rows the same horizontal extent as the guest floors makes
+    // the building read as one block.
+    const podiumChipPad = 6, podiumChipH = 22;
+    podiumList.forEach(function (lvl, idx) {
+      const py = podiumTop + idx * podiumRowH;
+      const items = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === lvl.id; });
+      // Row background
+      parts.push('<rect x="' + left + '" y="' + py + '" width="' + buildingW + '" height="' + (podiumRowH - 2) + '" fill="#0d1a1e" stroke="#1b2a30"/>');
+      // Level label on the left (mirrors the floor numbers above)
+      parts.push('<text x="' + (left - 18) + '" y="' + (py + podiumRowH / 2 + 3) + '" fill="' + C.paper + '" font-size="10" text-anchor="end">' + esc(lvl.label) + '</text>');
+      // Chip strip inside the row
+      const chipZoneX = left + podiumChipPad;
+      const chipZoneW = buildingW - podiumChipPad * 2;
+      const slots = items.length + 1;
+      const slotW = chipZoneW / Math.max(slots, 4);
+      items.forEach(function (it, i) {
+        const cx = chipZoneX + i * slotW;
+        const cy = py + (podiumRowH - podiumChipH) / 2;
+        parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
+        parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="#132227" stroke="' + C.lime + '"/>');
+        parts.push('<text x="' + (cx + slotW / 2).toFixed(1) + '" y="' + (cy + podiumChipH / 2 + 3) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
+        parts.push('</g>');
+      });
+      // "+" tile for this podium level
+      const addCx = chipZoneX + items.length * slotW;
+      const addCy = py + (podiumRowH - podiumChipH) / 2;
+      parts.push('<g data-add-plant="' + esc(lvl.id) + '" style="cursor:pointer" tabindex="0" role="button" aria-label="Add an item to ' + esc(lvl.label) + '">');
+      parts.push('<rect x="' + addCx.toFixed(1) + '" y="' + addCy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
+      parts.push('<text x="' + (addCx + slotW / 2).toFixed(1) + '" y="' + (addCy + podiumChipH / 2 + 4) + '" fill="' + C.lime + '" font-size="12" text-anchor="middle">+</text>');
+      parts.push('</g>');
+    });
+
     // Public areas band (across the lower face)
     parts.push('<rect x="' + left + '" y="' + areasTop + '" width="' + buildingW + '" height="' + areaH + '" fill="#132227" stroke="#0a1416"/>');
     const areas = window.DB.of('area');
@@ -159,13 +210,9 @@ window.BUILDING = (function () {
       parts.push('<rect x="' + ax.toFixed(1) + '" y="' + (areasTop + 6) + '" width="' + (abw - 8).toFixed(1) + '" height="' + (areaH - 14) + '" fill="' + fill + '" stroke="#0a1416" aria-label="' + a.name + ' ' + a.state + '"><title>' + a.name + '</title></rect>');
     });
 
-    // Lift shaft (left column)
-    const liftColor = gateColor(gs.lifts.state);
-    parts.push('<g data-gate="lifts" style="cursor:pointer" tabindex="0" role="button" aria-label="Lifts, ' + gs.lifts.state + ', ' + gs.lifts.x + ' of ' + gs.lifts.y + '">');
-    parts.push('<rect x="' + (left - 32) + '" y="' + floorsTop + '" width="18" height="' + (floorsBottom - floorsTop) + '" fill="#0d1a1e" stroke="' + liftColor + '" stroke-width="2"/>');
-    parts.push('<circle cx="' + (left - 23) + '" cy="' + (floorsBottom + 10) + '" r="5" fill="' + liftColor + '"/>');
-    parts.push('<text x="' + (left - 23) + '" y="' + (floorsBottom + 28) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">Lifts ' + gs.lifts.x + '/' + gs.lifts.y + '</text>');
-    parts.push('</g>');
+    // Lift shaft was drawn earlier (above the floor rows) so the floor
+    // labels paint on top of it. Its "Lifts N/N" caption sits just below
+    // the podium rows — handled there.
 
     // Basement: 3 cells (Power, Water, Fire)
     const cellIds = ['power', 'water', 'fire'];
