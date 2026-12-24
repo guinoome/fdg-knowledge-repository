@@ -1,0 +1,20 @@
+{
+ "api": 35,
+ "android": "15",
+ "network": {
+  "before": [
+   "100",
+   true
+  ],
+  "after": [
+   "none",
+   false
+  ]
+ },
+ "passed": [
+  "a guide opens and shows its sources",
+  "a calculator answers a new value and remembers it after a force-stop",
+  "an RFI and a checklist are kept after a force-stop"
+ ],
+ "error": null
+}

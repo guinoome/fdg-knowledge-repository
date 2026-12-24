@@ -1,0 +1,402 @@
+--------- beginning of main
+12-24 01:17:43.726  1620  1728 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-24 01:17:43.750  1911  1911 D CarrierSvcBindHelper: No carrier app for: 0
+--------- beginning of system
+12-24 01:17:43.756  1620  1653 W VoiceInteractionManagerService: no available voice interaction services found for user 0
+12-24 01:17:43.763  1911  1911 I chatty  : uid=1001(radio) com.android.phone identical 1 line
+12-24 01:17:43.775  1911  1911 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 01:17:43.775  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
+12-24 01:17:43.787  1911  1911 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 01:17:43.788  1786  1786 I InputAttributes: InputType.TYPE_NULL is specified
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f080128
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f120dcc
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f080127
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f1203c5
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f080126
+12-24 01:17:43.789  1620  1653 W ResourceType: No known package when getting value for resource number 0x7f12084e
+12-24 01:17:43.796  1911  1911 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 01:17:43.806  1911  1911 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 01:17:43.806  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.calendar
+12-24 01:17:43.807  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.gallery3d
+12-24 01:17:43.807  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.inputmethod.latin
+12-24 01:17:43.807  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-24 01:17:43.807  1911  1911 D ImsResolver: maybeAddedImsService, packageName: com.android.email
+12-24 01:17:44.286  2847  2847 I zygote64: Deoptimizing java.lang.Object androidx.compose.runtime.snapshots.Snapshot$Companion.observe(kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0) due to JIT inline cache
+12-24 01:17:44.313  2847  2852 I zygote64: Do partial code cache collection, code=230KB, data=174KB
+12-24 01:17:44.313  2847  2852 I zygote64: After code cache collection, code=213KB, data=164KB
+12-24 01:17:44.313  2847  2852 I zygote64: Increasing code cache capacity to 1024KB
+12-24 01:17:44.313  2847  2852 I zygote64: Compiler allocated 5MB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+12-24 01:17:44.316  2891  2891 W AccessibilityNodeInfoDumper: Fetch time: 10ms
+12-24 01:17:43.791  1620  1653 I chatty  : uid=1000(system) android.bg identical 5 lines
+12-24 01:17:43.800  1620  1653 W VoiceInteractionManagerService: no available voice interaction services found for user 0
+12-24 01:17:44.316  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@219849a
+12-24 01:17:44.325  2891  2891 D AndroidRuntime: Shutting down VM
+12-24 01:17:45.132  2922  2922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:45.158  2922  2922 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:45.167  2922  2922 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:45.453  1620  1783 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 01:17:45.789  1786  1786 I LatinIME: Timeout waiting for dictionary load
+12-24 01:17:46.194  2922  2922 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:17:46.194  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f47f67f
+12-24 01:17:46.199  2922  2922 D AndroidRuntime: Shutting down VM
+12-24 01:17:47.010  2936  2936 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:47.034  2936  2936 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:47.042  2936  2936 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:47.328  2847  2946 D ProfileInstaller: Installing profile for ph.fdg.feis.mpreviewer
+12-24 01:17:48.061  2936  2936 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:17:48.062  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d069695
+12-24 01:17:48.064  2936  2936 D AndroidRuntime: Shutting down VM
+12-24 01:17:48.763  1620  1979 I ActivityManager: Killing 2188:android.ext.services/u0a10 (adj 906): empty #17
+12-24 01:17:48.864  2952  2952 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:48.888  2952  2952 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:48.898  2952  2952 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:49.912  2952  2952 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:17:49.913  1620  1979 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@66f7b9b
+12-24 01:17:49.915  2952  2952 D AndroidRuntime: Shutting down VM
+12-24 01:17:50.716  2966  2966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:50.740  2966  2966 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:50.748  2966  2966 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:51.764  2966  2966 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:17:51.764  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6070711
+12-24 01:17:51.767  2966  2966 D AndroidRuntime: Shutting down VM
+12-24 01:17:52.372  1620  1654 I ActivityManager: Waited long enough for: ServiceRecord{a80dbd3 u0 com.android.calendar/.alerts.InitAlarmsService}
+12-24 01:17:52.568  2980  2980 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:52.592  2980  2980 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:52.601  2980  2980 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:53.616  2980  2980 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:17:53.616  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1c03677
+12-24 01:17:53.618  2980  2980 D AndroidRuntime: Shutting down VM
+12-24 01:17:53.722  1620  1660 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-24 01:17:54.183  1620  1645 D AlarmManagerService: Kernel timezone updated to 0 minutes west of GMT
+12-24 01:17:54.184  1620  1645 D AlarmManagerService: Setting time of day to sec=1798075078
+12-24 01:17:58.002  1620  1645 W AlarmManagerService: Unable to set rtc to 1798075078: No such device
+12-24 01:17:58.004  1620  1620 D ConditionProviders.SCP: onReceive android.intent.action.TIME_SET
+12-24 01:17:58.004  1620  1620 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=6.7&start=23.30&end=10.0&exitAtAlarm=false STATE_FALSE reason=!meetsSchedule
+12-24 01:17:58.004  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:17:58.004  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:17:58.004  1620  1620 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5&start=22.0&end=7.0&exitAtAlarm=false STATE_TRUE reason=meetsSchedule
+12-24 01:17:58.005  1620  1620 D ConditionProviders.SCP: Scheduling evaluate for Thu Dec 24 07:00:00 UTC 2026 (1798095600000), in +5h42m1s996ms, now=Thu Dec 24 01:17:58 UTC 2026 (1798075078004)
+12-24 01:17:58.009  2095  2095 I AlarmClock: AlarmInitReceiver android.intent.action.TIME_SET
+12-24 01:17:58.010  2095  2114 I AlarmClock: Fixing alarm instances
+12-24 01:17:58.012  2095  2114 V AlarmClock: AlarmInitReceiver finished
+12-24 01:17:58.015  2095  2095 I DigitalWidgetProvider: onReceive: Intent { act=android.intent.action.TIME_SET flg=0x25200010 cmp=com.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider }
+12-24 01:17:58.015  1795  1951 D EGL_emulation: eglMakeCurrent: 0x70df8bed5f40: ver 3 0 (tinfo 0x70df8be59740)
+12-24 01:17:58.019  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:17:58.019  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:17:58.027  1620  1653 I UsageStatsService: Time changed in UsageStats by 3 seconds
+12-24 01:17:58.027  1620  1653 I UsageStatsService: User[0] Flushing usage stats to disk
+12-24 01:17:58.048  1620  1653 I UsageStatsDatabase: Time changed by +3s818ms. files deleted: 0 files moved: 4
+12-24 01:17:58.049  1620  1653 I UsageStatsService: User[0] Rollover scheduled @ 2026-12-25 01:17:35(1798161455908)
+12-24 01:17:58.236  2999  2999 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:17:58.259  2999  2999 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:17:58.270  2999  2999 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:17:59.283  2999  2999 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:17:59.284  2999  2999 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:17:59.284  1620  1882 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5a00950
+12-24 01:17:59.287  2999  2999 D AndroidRuntime: Shutting down VM
+12-24 01:18:00.099  3014  3014 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:00.126  3014  3014 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:00.135  3014  3014 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:01.149  3014  3014 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:01.151  3014  3014 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-24 01:18:01.151  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@eb25b5a
+12-24 01:18:01.155  3014  3014 D AndroidRuntime: Shutting down VM
+12-24 01:18:01.697  1620  1979 D WificondControl: Scan result ready event
+12-24 01:18:01.699  1620  1761 W WifiConfigManager: Looking up network with invalid networkId -1
+12-24 01:18:01.700  1620  1761 W WifiConfigManager: Looking up network with invalid networkId -1
+12-24 01:18:01.700  1620  1761 D WifiStateMachine: CMD_START_CONNECT sup state UninitializedState my state DisconnectedState nid=0 roam=false
+12-24 01:18:01.700  1544  1544 W wificond: Scan is not started. Ignore abort request
+12-24 01:18:01.700  1620  1761 D SupplicantStaIfaceHal: connectToNetwork "AndroidWifi"NONE
+12-24 01:18:01.700  1620  1761 I SupplicantStaIfaceHal: addSupplicantStaNetwork via HIDL
+12-24 01:18:01.704  2008  2008 I wpa_supplicant: wlan0: SME: Trying to authenticate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-24 01:18:01.708  1690  1690 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-24 01:18:01.708  1690  1690 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-24 01:18:01.709  2008  2008 I wpa_supplicant: wlan0: Trying to associate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-24 01:18:01.718  1690  1690 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-24 01:18:01.718  1690  1690 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-24 01:18:01.718  1690  1690 I hostapd : wlan1: AP-STA-CONNECTED 02:00:00:44:55:66
+12-24 01:18:01.721  2008  2008 I wpa_supplicant: wlan0: Associated with 02:00:00:00:01:00
+12-24 01:18:01.721  2008  2008 I wpa_supplicant: wlan0: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:01:00 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%22-1%22%7D]
+12-24 01:18:01.721  2008  2008 I wpa_supplicant: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+12-24 01:18:01.723  1620  1761 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{LinkAddresses: []  Routes: [] DnsAddresses: [] Domains: null MTU: 0}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps]}  Score{20}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-24 01:18:01.723  1620  1765 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from null to CONNECTING
+12-24 01:18:01.787  1620  3029 D DhcpClient: Receive thread started
+12-24 01:18:01.788  1620  3027 D DhcpClient: Broadcasting DHCPDISCOVER
+12-24 01:18:01.789  1620  3029 D DhcpClient: Received packet: 02:00:00:44:55:66 OFFER, ip /192.168.232.2, mask /255.255.248.0, DNS servers: /10.0.2.3 , gateways [/192.168.232.1] lease time 1476526080, domain null
+12-24 01:18:01.789  1620  3027 D DhcpClient: Got pending lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-24 01:18:01.789  1620  3027 D DhcpClient: Broadcasting DHCPREQUEST ciaddr=0.0.0.0 request=192.168.232.2 serverid=192.168.232.1
+12-24 01:18:01.790  1620  3029 D DhcpClient: Received packet: 02:00:00:44:55:66 ACK: your new IP /192.168.232.2, netmask /255.255.248.0, gateways [/192.168.232.1] DNS servers: /10.0.2.3 , lease time 1476526080
+12-24 01:18:01.790  1620  3027 D DhcpClient: Confirmed lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-24 01:18:01.791  1542  1619 D CommandListener: Setting iface cfg
+12-24 01:18:01.791  1620  3027 D DhcpClient: Scheduling renewal in 738263039s
+12-24 01:18:01.791  1620  3027 D DhcpClient: Scheduling rebind in 1291960319s
+12-24 01:18:01.791  1620  3027 D DhcpClient: Scheduling expiry in 1476526079s
+12-24 01:18:01.792  1620  1765 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-24 01:18:01.792  1620  1765 D ConnectivityService: Adding iface wlan0 to network 101
+12-24 01:18:01.793  1620  1761 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-24 01:18:01.796  1620  1765 D ConnectivityService: Setting DNS servers for network 101 to [/10.0.2.3]
+12-24 01:18:01.794  1620  1761 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-24 01:18:01.800  1620  1761 D WifiNetworkAgent: NetworkAgent: Received signal strength thresholds: []
+12-24 01:18:01.801  1620  1761 E WifiVendorHal: stopRssiMonitoring(l.2115) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-24 01:18:01.801  1620  1775 I GnssLocationProvider: WakeLock acquired by sendMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-24 01:18:01.801  1620  1775 I GnssLocationProvider: WakeLock acquired by sendMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-24 01:18:01.802  1620  1653 D GnssLocationProvider: handleDownloadXtraData() called when Xtra not supported
+12-24 01:18:01.802  1620  1653 I GnssLocationProvider: WakeLock released by handleMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-24 01:18:01.802  1620  1653 I GnssLocationProvider: WakeLock released by handleMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-24 01:18:01.803  1620  3032 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS connectivitycheck.gstatic.com 2ms OK 142.251.150.120
+12-24 01:18:01.805  1620  3031 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS www.google.com 3ms OK 142.251.152.119,142.251.155.119,142.251.156.119,142.251.151.119,142.251.157.119,142.251.154.119,142.251.150.119,142.251.153.119
+12-24 01:18:01.812  1620  3032 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=8ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 01:18:01 GMT], X-Android-Received-Millis=[1798075081812], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798075081808]}
+12-24 01:18:01.820  1620  3031 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTPS https://www.google.com/generate_204 time=15ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 01:18:01 GMT], X-Android-Received-Millis=[1798075081820], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798075081816]}
+12-24 01:18:01.820  1620  1765 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] validation passed
+12-24 01:18:01.822  1620  1765 D ConnectivityService: Switching to new default network: NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{InterfaceName: wlan0 LinkAddresses: [fe80::ff:fe44:5566/64,192.168.232.2/21,]  Routes: [fe80::/64 -> :: wlan0,192.168.232.0/21 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.232.1 wlan0,] DnsAddresses: [10.0.2.3,] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&FOREGROUND LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -50]}  Score{57}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-24 01:18:01.831  1542  1619 V IdletimerController: runCmd(/system/bin/ip6tables -w -t raw -A idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-24 01:18:01.835  1542  1619 V IdletimerController: runCmd(/system/bin/ip6tables -w -t mangle -A idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-24 01:18:01.836  1620  1765 D ConnectivityService: Lingering NetworkAgentInfo [MOBILE (LTE) - 100] for 30000ms
+12-24 01:18:01.837  1620  1765 D ConnectivityService: Sending DISCONNECTED broadcast for type 0 NetworkAgentInfo [MOBILE (LTE) - 100] isDefaultNetwork=true
+12-24 01:18:01.837  1620  1765 D ConnectivityService: Sending CONNECTED broadcast for type 1 NetworkAgentInfo [WIFI () - 101] isDefaultNetwork=true
+12-24 01:18:01.976  3062  3062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:02.000  3062  3062 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:02.010  3062  3062 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:02.729  1542  1619 E Netd    : Error adding route ::/0 -> fe80::ff:fe00:100 wlan0 to table 1003: File exists
+12-24 01:18:03.004  1620  1654 I ActivityManager: Killing 2174:com.android.carrierconfig/u0a6 (adj 906): empty #17
+12-24 01:18:03.005  1620  1654 I ActivityManager: Killing 2399:com.android.keychain/1000 (adj 906): empty #18
+12-24 01:18:03.008  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:03.008  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:03.012  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:03.012  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:03.024  3062  3062 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:03.024  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@bf98cc2
+12-24 01:18:03.027  3062  3062 D AndroidRuntime: Shutting down VM
+12-24 01:18:03.826  3119  3119 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:03.850  3119  3119 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:03.858  3119  3119 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:04.872  3119  3119 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:04.872  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c8d2509
+12-24 01:18:04.875  3119  3119 D AndroidRuntime: Shutting down VM
+12-24 01:18:05.673  3133  3133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:05.697  3133  3133 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:05.706  3133  3133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:06.719  3133  3133 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:06.719  1620  1882 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3b9b12f
+12-24 01:18:06.721  3133  3133 D AndroidRuntime: Shutting down VM
+12-24 01:18:07.523  3147  3147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:07.548  3147  3147 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:07.557  3147  3147 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:07.876  3157  3157 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:07.882  1620  1645 I ActivityManager: Start proc 3157:com.android.keychain/1000 for service com.android.keychain/.KeyChainService
+12-24 01:18:07.890  1620  1645 I ActivityManager: Killing 2425:com.android.launcher3:wallpaper_chooser/u0a14 (adj 906): empty #17
+12-24 01:18:08.567  3147  3147 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:08.569  3147  3147 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:08.569  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d5a08c5
+12-24 01:18:08.573  3147  3147 D AndroidRuntime: Shutting down VM
+12-24 01:18:09.372  3179  3179 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:09.395  3179  3179 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:09.405  3179  3179 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:10.417  3179  3179 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:10.418  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ff89727
+12-24 01:18:10.420  3179  3179 D AndroidRuntime: Shutting down VM
+12-24 01:18:11.189  2646  2704 D InitAlarmsService: Clearing and rescheduling alarms.
+12-24 01:18:11.192  1620  2000 I ActivityManager: Killing 2525:com.android.quicksearchbox/u0a54 (adj 906): empty #17
+12-24 01:18:11.194  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.194  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.200  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.200  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.204  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.204  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.207  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.207  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.211  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.211  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.228  3193  3193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:11.238  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.238  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.242  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:11.242  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:11.251  3193  3193 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:11.265  3193  3193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:12.281  3193  3193 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:12.281  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6d8b7d
+12-24 01:18:12.284  3193  3193 D AndroidRuntime: Shutting down VM
+12-24 01:18:12.740  1620  1660 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-24 01:18:13.087  3208  3208 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:13.111  3208  3208 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:13.120  3208  3208 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:14.133  3208  3208 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:14.133  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5cd7ec3
+12-24 01:18:14.135  3208  3208 D AndroidRuntime: Shutting down VM
+12-24 01:18:14.937  3222  3222 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:14.961  3222  3222 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:14.969  3222  3222 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:15.979  3222  3222 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:15.981  3222  3222 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:15.981  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@cc6279
+12-24 01:18:15.984  3222  3222 D AndroidRuntime: Shutting down VM
+12-24 01:18:15.995  1388  1415 D hwcomposer: hw_composer sent 104 syncs in 61s
+12-24 01:18:16.192  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.192  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.196  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.196  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.199  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.199  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.203  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.203  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.206  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.206  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.210  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:16.210  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:16.789  3240  3240 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:16.814  3240  3240 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:16.824  3240  3240 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:17.836  3240  3240 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:17.836  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b2915ca
+12-24 01:18:17.838  3240  3240 D AndroidRuntime: Shutting down VM
+12-24 01:18:18.640  3255  3255 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:18.664  3255  3255 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:18.674  3255  3255 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:18.680  1795  1808 I zygote64: Do partial code cache collection, code=122KB, data=83KB
+12-24 01:18:18.680  1795  1808 I zygote64: After code cache collection, code=122KB, data=83KB
+12-24 01:18:18.680  1795  1808 I zygote64: Increasing code cache capacity to 512KB
+12-24 01:18:18.732  1620  1761 W AlarmManager: Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$1@7ada961
+12-24 01:18:18.735  1620  1761 D WifiConfigStore: Writing to stores completed in 4 ms.
+12-24 01:18:19.685  3255  3255 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:19.687  3255  3255 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:19.687  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ca58a58
+12-24 01:18:19.689  3255  3255 D AndroidRuntime: Shutting down VM
+12-24 01:18:20.490  3270  3270 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:20.514  3270  3270 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:20.523  3270  3270 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:21.534  3270  3270 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:21.535  1620  1645 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4aac496
+12-24 01:18:21.541  3270  3270 D AndroidRuntime: Shutting down VM
+12-24 01:18:21.697  1620  1817 D WificondControl: Scan result ready event
+12-24 01:18:22.341  3285  3285 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:22.365  3285  3285 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:22.374  3285  3285 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:23.384  3285  3285 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:23.385  3285  3285 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:23.386  1620  1979 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b14f404
+12-24 01:18:23.389  3285  3285 D AndroidRuntime: Shutting down VM
+12-24 01:18:24.190  3299  3299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:24.215  3299  3299 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:24.224  3299  3299 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:25.236  3299  3299 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:25.236  1620  1882 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@cc69422
+12-24 01:18:25.238  3299  3299 D AndroidRuntime: Shutting down VM
+12-24 01:18:26.040  3313  3313 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:26.064  3313  3313 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:26.073  3313  3313 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:27.085  3313  3313 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:27.085  1620  1979 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7ef4c70
+12-24 01:18:27.088  3313  3313 D AndroidRuntime: Shutting down VM
+12-24 01:18:27.579  1620  1660 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-24 01:18:27.887  3328  3328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:27.911  3328  3328 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:27.921  3328  3328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:28.935  3328  3328 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:28.936  1620  1979 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7ddd06e
+12-24 01:18:28.938  3328  3328 D AndroidRuntime: Shutting down VM
+12-24 01:18:29.740  3342  3342 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:29.764  3342  3342 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:29.772  3342  3342 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:30.783  3342  3342 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:30.785  3342  3342 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:30.785  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ed4bf9c
+12-24 01:18:30.787  3342  3342 D AndroidRuntime: Shutting down VM
+12-24 01:18:31.592  3356  3356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:31.616  3356  3356 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:31.625  3356  3356 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:31.820  1620  1765 D ConnectivityService: handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+12-24 01:18:32.639  3356  3356 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-24 01:18:32.639  1620  1979 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d1a857a
+12-24 01:18:32.641  3356  3356 D AndroidRuntime: Shutting down VM
+12-24 01:18:33.440  3373  3373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:33.464  3373  3373 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:33.474  3373  3373 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:34.485  3373  3373 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:34.486  3373  3373 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:34.487  1620  1882 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@33c3988
+12-24 01:18:34.490  3373  3373 D AndroidRuntime: Shutting down VM
+12-24 01:18:35.289  3387  3387 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:35.313  3387  3387 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:35.323  3387  3387 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:36.333  3387  3387 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:36.335  3387  3387 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:36.335  1620  2000 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a3b7f46
+12-24 01:18:36.342  3387  3387 D AndroidRuntime: Shutting down VM
+12-24 01:18:37.141  3401  3401 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:37.166  3401  3401 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:37.176  3401  3401 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:38.189  3401  3401 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:38.191  3401  3401 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:38.191  1620  1817 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@71f6634
+12-24 01:18:38.195  3401  3401 D AndroidRuntime: Shutting down VM
+12-24 01:18:38.996  3415  3415 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:39.021  3415  3415 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:39.030  3415  3415 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:39.406  1620  1620 I ActivityManager: Killing 2017:com.android.settings/1000 (adj 906): empty #17
+12-24 01:18:39.406  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:39.406  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:39.430  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:39.430  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:39.435  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:39.438  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:39.438  1620  1668 W ActivityManager: setHasOverlayUi called on unknown pid: 2017
+12-24 01:18:39.445  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:39.445  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:39.452  1620  3426 I BackgroundDexOptService: Pinning optimized code {}
+12-24 01:18:40.040  3415  3415 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:40.041  3415  3415 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:40.041  1620  3429 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@82049d2
+12-24 01:18:40.044  3415  3415 D AndroidRuntime: Shutting down VM
+12-24 01:18:40.188  2226  2594 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-24 01:18:40.188  2226  2226 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-24 01:18:40.189  2226  2226 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-24 01:18:40.189  2226  2226 I Dialer  : VvmTaskReceiver - task received
+12-24 01:18:40.189  2226  2226 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-24 01:18:40.189  2226  2226 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-24 01:18:40.189  2226  2226 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@71a663c queued, executing in 5000
+12-24 01:18:40.190  2226  2226 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@71a663c added
+12-24 01:18:40.190  2226  2226 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-24 01:18:40.190  2226  2226 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-24 01:18:40.268  1395  1395 I boot-pipe: done populating /dev/random
+12-24 01:18:40.844  3434  3434 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:40.869  3434  3434 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:40.877  3434  3434 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:41.879  1620  1660 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-24 01:18:41.889  3434  3434 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:41.889  1620  1819 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@63514b8
+12-24 01:18:41.891  3434  3434 D AndroidRuntime: Shutting down VM
+12-24 01:18:42.367  1620  3429 D WificondControl: Scan result ready event
+12-24 01:18:42.692  3449  3449 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:42.717  3449  3449 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:42.724  3449  3449 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:43.736  3449  3449 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:43.736  1620  3429 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a8845f6
+12-24 01:18:43.739  3449  3449 D AndroidRuntime: Shutting down VM
+12-24 01:18:44.540  3463  3463 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:44.564  3463  3463 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:44.573  3463  3463 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:45.192  2226  2594 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@71a663c
+12-24 01:18:45.193  2226  2594 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0} already migrated
+12-24 01:18:45.197  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:45.197  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:45.201  1620  1653 E memtrack: Couldn't load memtrack module
+12-24 01:18:45.201  1620  1653 W android.os.Debug: failed to get memory consumption info: -1
+12-24 01:18:45.206  2226  2594 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-24 01:18:45.206  2226  2594 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-24 01:18:45.213  2226  2594 I Dialer  : TelephonyMangerCompat.setVisualVoicemailSmsFilterSettings - using TelephonyManager
+12-24 01:18:45.215  2226  2594 I Dialer  : TelephonyMangerCompat.sendVisualVoicemailSms - using TelephonyManager
+12-24 01:18:45.584  3463  3463 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-24 01:18:45.584  1620  2371 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@182c464
+12-24 01:18:45.592  3463  3463 D AndroidRuntime: Shutting down VM
+12-24 01:18:46.399  3477  3477 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:46.426  3477  3477 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 01:18:46.435  3477  3477 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:47.445  3477  3477 I app_process: Deoptimizing java.lang.String com.android.uiautomator.core.AccessibilityNodeInfoDumper.stripInvalidXMLChars(java.lang.CharSequence) due to JIT inline cache
+12-24 01:18:47.446  3477  3477 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:47.446  1620  2371 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ff382c9
+12-24 01:18:47.449  3477  3477 D AndroidRuntime: Shutting down VM
+12-24 01:18:48.200  1397  2015 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 01:18:48.201  1397  2015 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (168 us)
+12-24 01:18:48.205  1387  1387 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-24 01:18:48.207  3494  3494 D         : HostConnection::get() New Host Connection established 0x7cfcfee2f780, tid 3494

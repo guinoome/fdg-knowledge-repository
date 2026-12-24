@@ -1,0 +1,24 @@
+{
+ "api": 35,
+ "android": "15",
+ "network": {
+  "before": [
+   "100",
+   true
+  ],
+  "after": [
+   "none",
+   false
+  ]
+ },
+ "passed": [
+  "a finger drags the tank up, the page stays put, and the gauge goes from 132 to 324 kPa",
+  "the drawing moves, and can be paused",
+  "a blocked vent costs the trap its water seal",
+  "the clock waits while the app is away (56 s, then 51 s after 29 s)",
+  "a task left alone is marked when its time runs out, with the explanation",
+  "five tasks answered on the drawings and marked at once (0 right)",
+  "the live exam is in the history after a force-stop, and opens again"
+ ],
+ "error": null
+}

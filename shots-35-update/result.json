@@ -1,0 +1,7 @@
+{
+ "api": 35,
+ "android": "15",
+ "network": {},
+ "passed": [],
+ "error": "AssertionError: not on screen: ^\\d+ practice questions .* pack v\\d+ \\(preview\\); saw ['HVAC & MEP Library', 'Design guides, calculators, project trackers and maintenance checklists.', '22 titles \u00b7 version 1', 'Master Plumber Reviewer', 'Study by topic, practice exams and your progress.', '123 questions \u00b7 version 2', 'App', 'Settings and updates', 'Text size, theme, and updates for the library, questions and app.', 'About, sources and disclaimer', 'Where the content comes from, and what this app is not.', 'Last checked for updates Dec 24, 2026 1:18 AM. No questions are published on this channel yet. The library has no online copy yet.', 'Dashboard']"
+}

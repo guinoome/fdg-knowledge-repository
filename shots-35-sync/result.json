@@ -1,0 +1,18 @@
+{
+ "api": 35,
+ "android": "15",
+ "network": {
+  "before": [
+   "100",
+   true
+  ],
+  "after": [
+   "none",
+   false
+  ]
+ },
+ "passed": [
+  "new library v2 and questions v3 were downloaded and open without a network"
+ ],
+ "error": null
+}

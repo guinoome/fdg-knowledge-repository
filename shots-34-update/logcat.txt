@@ -1,0 +1,428 @@
+--------- beginning of main
+12-24 01:18:08.503  2581  2581 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:08.503  2581  2581 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:08.514  2581  2581 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:08.514  2581  2581 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:08.514  2581  2581 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:08.515  2581  2581 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:08.517  2581  2581 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:08.517  2581  2581 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:08.517  2581  2581 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:08.512  2581  2581 W main    : type=1400 audit(0.0:48): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of system
+12-24 01:18:08.518   505   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:08.518   505   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:08.519   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:08.520   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:08.521   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:08.522  2581  2594 V UiAutomation: Init UiAutomation@3e11614[id=12, displayId=0, flags=0]
+12-24 01:18:08.512  2581  2581 W main    : type=1400 audit(0.0:49): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:08.512  2581  2581 W main    : type=1400 audit(0.0:50): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:08.531   505   519 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:09.539  1524  2489 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:09.544  2581  2581 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-24 01:18:09.545   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:09.545   505   519 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:09.546  2581  2581 D AndroidRuntime: Shutting down VM
+12-24 01:18:09.547   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:09.804   505   715 D WifiNl80211Manager: Scan result ready event
+12-24 01:18:09.804   505   715 D WifiNative: Scan result ready event
+12-24 01:18:10.103   505   589 D ActivityManager: freezing 799 com.android.permissioncontroller
+12-24 01:18:11.093  1524  1769 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:11.151  2600  2600 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:11.154  2600  2600 I AndroidRuntime: Using default boot image
+12-24 01:18:11.154  2600  2600 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:11.155  2600  2600 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:11.156  2600  2600 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:11.203  2600  2600 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:11.211  2600  2600 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:11.211  2600  2600 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:11.216  2600  2600 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:11.216  2600  2600 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:11.217  2600  2600 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:11.217  2600  2600 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:11.224  2600  2600 W main    : type=1400 audit(0.0:51): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:11.231  2600  2600 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:11.228  2600  2600 W main    : type=1400 audit(0.0:52): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:11.234  2600  2600 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:11.234  2600  2600 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:11.235  2600  2600 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:11.237  2600  2600 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:11.237  2600  2600 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:11.237  2600  2600 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:11.232  2600  2600 W main    : type=1400 audit(0.0:53): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:11.238   505   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:11.238   505   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:11.238   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:11.239   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:11.240   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:11.240  2600  2613 V UiAutomation: Init UiAutomation@55a4c33[id=13, displayId=0, flags=0]
+12-24 01:18:11.475   796   796 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 01:18:12.243  1524  1769 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:12.246  2600  2600 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:12.247   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:12.247   505   519 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:12.247  2600  2600 D AndroidRuntime: Shutting down VM
+12-24 01:18:12.248   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:13.112   505   589 D ActivityManager: freezing 1006 com.android.settings
+12-24 01:18:13.315   505   720 E WifiHealthMonitor:  Hit PackageManager exception
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1190)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:367)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:588)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:523)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:514)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:190)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:122)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.os.Looper.loop(Looper.java:294)
+12-24 01:18:13.315   505   720 E WifiHealthMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+--------- beginning of kernel
+12-24 01:18:13.571     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 01:18:13.533   796   796 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 01:18:13.791  1524  2489 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:13.847  2618  2618 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:13.851  2618  2618 I AndroidRuntime: Using default boot image
+12-24 01:18:13.851  2618  2618 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:13.853  2618  2618 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:13.853  2618  2618 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:13.901  2618  2618 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:13.910  2618  2618 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:13.910  2618  2618 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:13.914  2618  2618 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:13.914  2618  2618 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:13.916  2618  2618 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:13.916  2618  2618 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:13.927  2618  2618 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:13.928  2618  2618 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:13.928  2618  2618 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:13.929  2618  2618 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:13.930  2618  2618 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:13.930  2618  2618 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:13.930  2618  2618 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:13.924  2618  2618 W main    : type=1400 audit(0.0:54): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:13.931   505   519 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:13.931   505   519 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:13.932   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:13.933   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:13.935   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:13.935  2618  2631 V UiAutomation: Init UiAutomation@655c59d[id=14, displayId=0, flags=0]
+12-24 01:18:13.924  2618  2618 W main    : type=1400 audit(0.0:55): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:13.924  2618  2618 W main    : type=1400 audit(0.0:56): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:14.940  1524  2489 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:14.942  2618  2618 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:14.943   505  2536 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:14.943   505  2536 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:14.945  2618  2618 D AndroidRuntime: Shutting down VM
+12-24 01:18:14.945   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:16.487  1524  1769 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:16.543  2636  2636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:16.546  2636  2636 I AndroidRuntime: Using default boot image
+12-24 01:18:16.546  2636  2636 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:16.548  2636  2636 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:16.548  2636  2636 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:16.597  2636  2636 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:16.606  2636  2636 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:16.606  2636  2636 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:16.610  2636  2636 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:16.610  2636  2636 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:16.611  2636  2636 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:16.612  2636  2636 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:16.623  2636  2636 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:16.623  2636  2636 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:16.623  2636  2636 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:16.624  2636  2636 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:16.626  2636  2636 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:16.626  2636  2636 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:16.626  2636  2636 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:16.620  2636  2636 W main    : type=1400 audit(0.0:57): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:16.627   505   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:16.627   505   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:16.628   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:16.629   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:16.630   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:16.630  2636  2649 V UiAutomation: Init UiAutomation@7cefbbc[id=15, displayId=0, flags=0]
+12-24 01:18:16.620  2636  2636 W main    : type=1400 audit(0.0:58): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:16.620  2636  2636 W main    : type=1400 audit(0.0:59): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:17.640  1524  1769 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:17.643  2636  2636 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-24 01:18:17.644   505  1635 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:17.644   505  1635 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:17.645  2636  2636 D AndroidRuntime: Shutting down VM
+12-24 01:18:17.646   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:19.188  1524  1829 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:19.246  2654  2654 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:19.250  2654  2654 I AndroidRuntime: Using default boot image
+12-24 01:18:19.250  2654  2654 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:19.251  2654  2654 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:19.252  2654  2654 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:19.299  2654  2654 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:19.308  2654  2654 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:19.308  2654  2654 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:19.312  2654  2654 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:19.312  2654  2654 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:19.313  2654  2654 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:19.314  2654  2654 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:19.328  2654  2654 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:19.328  2654  2654 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:19.324  2654  2654 W main    : type=1400 audit(0.0:60): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:19.329  2654  2654 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:19.330  2654  2654 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:19.333  2654  2654 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:19.333  2654  2654 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:19.333  2654  2654 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:19.334   505  2014 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:19.334   505  2014 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:19.328  2654  2654 W main    : type=1400 audit(0.0:61): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:19.335   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:19.337   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:19.328  2654  2654 W main    : type=1400 audit(0.0:62): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:19.344   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:19.345  2654  2667 V UiAutomation: Init UiAutomation@94831db[id=16, displayId=0, flags=0]
+12-24 01:18:19.541   796   796 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 01:18:20.348  1524  1770 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:20.350  2654  2654 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:20.351   505  2235 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:20.351   505  2235 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:20.352  2654  2654 D AndroidRuntime: Shutting down VM
+12-24 01:18:20.353   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:21.475   796   796 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 01:18:21.491   796   875 D EGL_emulation: app_time_stats: avg=21481.90ms min=21481.90ms max=21481.90ms count=1
+12-24 01:18:21.901  1524  1770 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:21.958  2672  2672 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:21.961  2672  2672 I AndroidRuntime: Using default boot image
+12-24 01:18:21.961  2672  2672 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:21.963  2672  2672 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:21.963  2672  2672 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:22.012  2672  2672 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:22.021  2672  2672 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:22.021  2672  2672 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:22.025  2672  2672 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:22.025  2672  2672 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:22.027  2672  2672 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:22.027  2672  2672 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:22.038  2672  2672 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:22.039  2672  2672 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:22.039  2672  2672 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:22.040  2672  2672 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:22.043  2672  2672 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:22.043  2672  2672 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:22.043  2672  2672 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:22.036  2672  2672 W main    : type=1400 audit(0.0:63): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:22.044   505   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:22.045   505   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:22.046   505   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:22.046   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:22.036  2672  2672 W main    : type=1400 audit(0.0:64): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:22.051   505  2235 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:22.051  2672  2685 V UiAutomation: Init UiAutomation@a43ab45[id=17, displayId=0, flags=0]
+12-24 01:18:22.036  2672  2672 W main    : type=1400 audit(0.0:65): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:23.056  1524  1769 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:23.058  2672  2672 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:23.059   505  2235 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:23.059   505  2235 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:23.060  2672  2672 D AndroidRuntime: Shutting down VM
+12-24 01:18:23.061   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:24.601  1524  2489 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:24.658  2690  2690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:24.661  2690  2690 I AndroidRuntime: Using default boot image
+12-24 01:18:24.661  2690  2690 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:24.663  2690  2690 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:24.663  2690  2690 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:24.710  2690  2690 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:24.718  2690  2690 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:24.718  2690  2690 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:24.722  2690  2690 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:24.722  2690  2690 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:24.723  2690  2690 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:24.724  2690  2690 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:24.734  2690  2690 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:24.734  2690  2690 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:24.734  2690  2690 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:24.735  2690  2690 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:24.737  2690  2690 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:24.737  2690  2690 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:24.737  2690  2690 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:24.732  2690  2690 W main    : type=1400 audit(0.0:66): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:24.738   505  1635 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:24.738   505  1635 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:24.739   505  1635 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:24.740   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:24.732  2690  2690 W main    : type=1400 audit(0.0:67): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:24.743   505  2254 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:24.744  2690  2703 V UiAutomation: Init UiAutomation@bbce164[id=18, displayId=0, flags=0]
+12-24 01:18:24.732  2690  2690 W main    : type=1400 audit(0.0:68): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:25.400   505   780 D ActivityManager: sync unfroze 799 com.android.permissioncontroller for 6
+12-24 01:18:25.402   505   780 D OomAdjuster: Not killing cached processes
+12-24 01:18:25.403   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.404   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.405   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.406   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.406   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.407   505  2254 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:25.408   799   823 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-24 01:18:25.747  1524  2489 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:25.749  2690  2690 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 01:18:25.750   505  1635 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:25.750   505  1635 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:25.751  2690  2690 D AndroidRuntime: Shutting down VM
+12-24 01:18:25.751   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:27.294  1524  1829 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:27.348  2709  2709 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:27.351  2709  2709 I AndroidRuntime: Using default boot image
+12-24 01:18:27.351  2709  2709 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:27.353  2709  2709 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:27.353  2709  2709 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:27.406  2709  2709 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:27.415  2709  2709 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:27.415  2709  2709 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:27.419  2709  2709 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:27.419  2709  2709 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:27.421  2709  2709 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:27.422  2709  2709 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:27.432  2709  2709 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:27.432  2709  2709 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:27.432  2709  2709 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:27.433  2709  2709 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:27.435  2709  2709 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:27.435  2709  2709 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:27.435  2709  2709 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:27.435   505  2254 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:27.435   505  2254 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:27.432  2709  2709 W main    : type=1400 audit(0.0:69): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:27.437   505  2254 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:27.437   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:27.438  2709  2721 V UiAutomation: Init UiAutomation@20f2e32[id=19, displayId=0, flags=0]
+12-24 01:18:27.439   505  2254 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:27.443   505  2235 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:27.432  2709  2709 W main    : type=1400 audit(0.0:70): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:27.432  2709  2709 W main    : type=1400 audit(0.0:71): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:28.449  1524  1829 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:28.452  2709  2709 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:28.453   505  2235 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:28.453   505  2235 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:28.459   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:28.460  2709  2709 D AndroidRuntime: Shutting down VM
+12-24 01:18:30.009  1524  1769 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:30.068  2727  2727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:30.071  2727  2727 I AndroidRuntime: Using default boot image
+12-24 01:18:30.071  2727  2727 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:30.073  2727  2727 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:30.073  2727  2727 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:30.122  2727  2727 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:30.131  2727  2727 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:30.131  2727  2727 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:30.135  2727  2727 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:30.135  2727  2727 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:30.136  2727  2727 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:30.137  2727  2727 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:30.148  2727  2727 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:30.148  2727  2727 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:30.148  2727  2727 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:30.149  2727  2727 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:30.151  2727  2727 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:30.151  2727  2727 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:30.151  2727  2727 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:30.144  2727  2727 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:30.152   505  1635 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:30.152   505  1635 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:30.153   505  1635 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:30.153   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:30.155  2727  2740 V UiAutomation: Init UiAutomation@9f6fd6d[id=20, displayId=0, flags=0]
+12-24 01:18:30.155   505  1635 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:30.160   505  1635 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:30.144  2727  2727 W main    : type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:30.144  2727  2727 W main    : type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:30.595   505  2014 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-24 01:18:31.174  1524  2489 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:31.177  2727  2727 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-24 01:18:31.179   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:31.179   505  2014 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:31.180  2727  2727 D AndroidRuntime: Shutting down VM
+12-24 01:18:31.181   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:31.475   796   796 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 01:18:32.723  1524  1770 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:32.778  2745  2745 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:32.781  2745  2745 I AndroidRuntime: Using default boot image
+12-24 01:18:32.781  2745  2745 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:32.783  2745  2745 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:32.783  2745  2745 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:32.830  2745  2745 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:32.838  2745  2745 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:32.839  2745  2745 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:32.843  2745  2745 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:32.843  2745  2745 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:32.844  2745  2745 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:32.844  2745  2745 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:32.855  2745  2745 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:32.855  2745  2745 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:32.855  2745  2745 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:32.856  2745  2745 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:32.858  2745  2745 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:32.858  2745  2745 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:32.858  2745  2745 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:32.852  2745  2745 W main    : type=1400 audit(0.0:75): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:32.859   505  2014 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:32.859   505  2014 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:32.860   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:32.861   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:32.852  2745  2745 W main    : type=1400 audit(0.0:76): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:32.864   505  2014 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:32.866   505  2014 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:32.852  2745  2745 W main    : type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:33.869  1524  1770 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:33.871  2745  2745 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:33.872   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:33.872   505   519 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:33.873  2745  2745 D AndroidRuntime: Shutting down VM
+12-24 01:18:33.874   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:35.415  1524  2489 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-24 01:18:35.442   505   780 D OomAdjuster: Not killing cached processes
+12-24 01:18:35.480  2763  2763 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 01:18:35.483  2763  2763 I AndroidRuntime: Using default boot image
+12-24 01:18:35.483  2763  2763 I AndroidRuntime: Leaving lock profiling enabled
+12-24 01:18:35.485  2763  2763 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 01:18:35.485  2763  2763 I app_process: Using CollectorTypeCC GC.
+12-24 01:18:35.532  2763  2763 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 01:18:35.540  2763  2763 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 01:18:35.540  2763  2763 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 01:18:35.544  2763  2763 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 01:18:35.544  2763  2763 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 01:18:35.546  2763  2763 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 01:18:35.546  2763  2763 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 01:18:35.557  2763  2763 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 01:18:35.557  2763  2763 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 01:18:35.558  2763  2763 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 01:18:35.559  2763  2763 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 01:18:35.556  2763  2763 W main    : type=1400 audit(0.0:78): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:35.561  2763  2763 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 01:18:35.561  2763  2763 I UiAutomation: Initialized for user 0 on display 0
+12-24 01:18:35.561  2763  2763 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 01:18:35.562   505   519 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 01:18:35.562   505   519 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 01:18:35.563   505   519 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:35.564   505   505 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 01:18:35.564  2763  2775 V UiAutomation: Init UiAutomation@724017a[id=22, displayId=0, flags=0]
+12-24 01:18:35.556  2763  2763 W main    : type=1400 audit(0.0:79): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:35.566   505  1669 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:35.568   505  1883 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-24 01:18:35.556  2763  2763 W main    : type=1400 audit(0.0:80): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 01:18:36.570  1524  1770 W MediaProvider: isAppCloneUserPair for user 0: false
+12-24 01:18:36.572  2763  2763 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-24 01:18:36.573   505  1883 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 01:18:36.573   505  1883 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 01:18:36.573   505   505 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 01:18:36.574  2763  2763 D AndroidRuntime: Shutting down VM
+12-24 01:18:37.563   796   796 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 01:18:38.316     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2779 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-24 01:18:38.178  2784  2784 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 01:18:38.179  2784  2784 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 01:18:38.180   390  1032 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=2784
+12-24 01:18:38.180   390  1032 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (190 us)
+12-24 01:18:38.194   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 01:18:38.194  2784  2785 I Gralloc4: mapper 4.x is not supported
+12-24 01:18:38.393     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
