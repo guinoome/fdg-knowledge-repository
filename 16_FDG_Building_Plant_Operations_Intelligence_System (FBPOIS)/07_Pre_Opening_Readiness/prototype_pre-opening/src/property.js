@@ -67,6 +67,50 @@ window.PROPERTY = {
   ]
 };
 
+// Pre-opening punchlist template: the standard checkpoints an inspector
+// walks through in each guest room before the room can be released.
+// Each item names a system so a Fail creates a snag routed to the right
+// department (sys-light → Maintenance, sys-ac → Maintenance, etc.) using
+// the existing SYSTEMS table. The "+" button on the punchlist form lets
+// the inspector add a one-off checkpoint for this room without editing
+// the template.
+window.PUNCHLIST_TEMPLATE = [
+  { category: 'Door and entry', items: [
+    { key: 'door-close',    label: 'Door closes and latches',       system: 'sys-door' },
+    { key: 'door-lock',     label: 'Lock and card reader work',     system: 'sys-door' },
+    { key: 'door-number',   label: 'Room number plate installed',   system: 'sys-finish' },
+    { key: 'door-peephole', label: 'Peephole clear',                system: 'sys-door' }
+  ]},
+  { category: 'Lights and power', items: [
+    { key: 'lights-all',    label: 'All lights work',               system: 'sys-light' },
+    { key: 'switches',      label: 'All switches work',             system: 'sys-light' },
+    { key: 'sockets',       label: 'All sockets work and plated',   system: 'sys-light' },
+    { key: 'bedside-lamp',  label: 'Bedside lamps work',            system: 'sys-light' }
+  ]},
+  { category: 'AC and cooling', items: [
+    { key: 'ac-cold',       label: 'AC blows cold on set',          system: 'sys-ac' },
+    { key: 'ac-controls',   label: 'AC controls respond',           system: 'sys-ac' },
+    { key: 'ac-quiet',      label: 'AC not noisy',                  system: 'sys-ac' },
+    { key: 'ac-no-leak',    label: 'AC not leaking',                system: 'sys-ac' }
+  ]},
+  { category: 'Plumbing', items: [
+    { key: 'hot-cold',      label: 'Hot and cold taps OK',          system: 'sys-plumbing' },
+    { key: 'shower',        label: 'Shower flow and drain OK',      system: 'sys-plumbing' },
+    { key: 'toilet-flush',  label: 'Toilet flushes cleanly',        system: 'sys-plumbing' },
+    { key: 'no-leak',       label: 'No visible leaks',              system: 'sys-plumbing' }
+  ]},
+  { category: 'Finishes', items: [
+    { key: 'paint',         label: 'Paint even, no touch-ups',      system: 'sys-finish' },
+    { key: 'floor-clean',   label: 'Floor clean, no bubbles',       system: 'sys-finish' },
+    { key: 'mirrors',       label: 'Mirrors clean, no chips',       system: 'sys-finish' }
+  ]},
+  { category: 'Fire and safety', items: [
+    { key: 'smoke-detector',label: 'Smoke detector tested',         system: 'sys-fire' },
+    { key: 'sprinkler',     label: 'Sprinkler head clear',          system: 'sys-fire' },
+    { key: 'fire-exit-sign',label: 'Fire exit map on door',         system: 'sys-fire' }
+  ]}
+];
+
 // System → department → gate (from 02 section 2)
 window.SYSTEMS = {
   'sys-ac':       { name: 'Room AC',             short: 'AC',       dept: 'maintenance', gate: 'cooling' },

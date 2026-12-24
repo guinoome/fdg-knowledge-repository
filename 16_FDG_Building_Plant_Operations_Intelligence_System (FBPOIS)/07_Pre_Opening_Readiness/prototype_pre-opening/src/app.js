@@ -18,6 +18,7 @@
     if (parts[0] === 'record')   return { name: 'record', id: parts[1], position: parts[2], folder: parts[3] };
     if (parts[0] === 'report')   return { name: 'report', position: parts[1] };
     if (parts[0] === 'floors')   return { name: 'floors', position: parts[1] };
+    if (parts[0] === 'punchlist')return { name: 'punchlist', id: parts[1], position: parts[2], folder: parts[3] };
     return { name: 'building' };
   }
 
@@ -31,6 +32,7 @@
     else if (route.name === 'record') h += 'record/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     else if (route.name === 'report') h += 'report/' + (route.position || '');
     else if (route.name === 'floors') h += 'floors/' + (route.position || '');
+    else if (route.name === 'punchlist') h += 'punchlist/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     if (location.hash !== h) location.hash = h; else render();
   }
 
@@ -52,6 +54,7 @@
       case 'record':   html = window.SCREENS.record(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       case 'report':   html = window.SCREENS.report(currentRoute.position); break;
       case 'floors':   html = window.SCREENS.floors(currentRoute.position); break;
+      case 'punchlist':html = window.SCREENS.punchlist(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       default: html = window.SCREENS.buildingScreen();
     }
     root.innerHTML = html;
@@ -68,8 +71,96 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]');
     if (!tgt) return;
+
+    if (tgt.hasAttribute('data-pl-start')) {
+      e.preventDefault();
+      // New punchlist on this room, inspector = current sample person.
+      var roomId = tgt.dataset.plStart;
+      var pos = tgt.dataset.pos || '';
+      var fld = tgt.dataset.folder || '';
+      var inspectorId = (window.DB.person() || {}).id || null;
+      var pl = window.DB.create({
+        type: 'punchlist',
+        roomId: roomId,
+        inspector: inspectorId,
+        state: 'In progress',
+        results: {},
+        custom: []
+      });
+      go({ name: 'punchlist', id: pl.id, position: pos, folder: fld });
+      return;
+    }
+
+    if (tgt.hasAttribute('data-pl-verdict')) {
+      e.preventDefault();
+      var pid = tgt.dataset.plVerdict;
+      var itemKey = tgt.dataset.item;
+      var verdict = tgt.dataset.value;
+      var pl = window.DB.byId(pid);
+      if (!pl || pl.state === 'Complete') return;
+      var results = Object.assign({}, pl.results || {});
+      var prev = results[itemKey] || {};
+      // Same button tapped again clears the verdict.
+      if (prev.verdict === verdict) {
+        delete results[itemKey];
+        window.DB.move(pid, { results: results }, { move: 'Clear', by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
+        return;
+      }
+      // Fail → create a snag the first time (reuse existing one on re-click).
+      var snagId = prev.snagId;
+      if (verdict === 'Fail' && !snagId) {
+        var item = lookupPunchlistItem(pl, itemKey);
+        var snag = window.DB.create({
+          type: 'snag',
+          place: pl.roomId,
+          system: (item && item.system) || 'sys-unknown',
+          problem: (item && item.label) || 'Punchlist fail',
+          critical: false,
+          state: 'New',
+          person: null,
+          due: 5,
+          reporter: (window.DB.person() || {}).id,
+          source: 'punchlist',
+          punchlistId: pid
+        });
+        snagId = snag.id;
+        showToast('Snag created');
+      }
+      results[itemKey] = Object.assign({}, prev, { verdict: verdict });
+      if (snagId) results[itemKey].snagId = snagId;
+      window.DB.move(pid, { results: results }, { move: verdict, by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
+      return;
+    }
+
+    if (tgt.hasAttribute('data-pl-add')) {
+      e.preventDefault();
+      var pid2 = tgt.dataset.plAdd;
+      var pl2 = window.DB.byId(pid2);
+      if (!pl2 || pl2.state === 'Complete') return;
+      var input = document.querySelector('[data-pl-add-input="' + pid2 + '"]');
+      var val = input ? input.value.trim() : '';
+      if (!val) { showToast('Give the checkpoint a name'); return; }
+      var custom = (pl2.custom || []).slice();
+      var newKey = 'custom-' + (custom.length + 1);
+      custom.push({ key: newKey, label: val, system: 'sys-unknown' });
+      window.DB.move(pid2, { custom: custom }, { move: 'Add checkpoint', by: (window.DB.person() || {}).id, state: 'In progress', item: newKey });
+      return;
+    }
+
+    if (tgt.hasAttribute('data-pl-complete')) {
+      e.preventDefault();
+      var pid3 = tgt.dataset.plComplete;
+      var pl3 = window.DB.byId(pid3);
+      if (!pl3 || pl3.state === 'Complete') return;
+      window.DB.move(pid3, { state: 'Complete', completedAt: new Date().toISOString() }, { move: 'Complete', by: (window.DB.person() || {}).id, state: 'Complete' });
+      showToast('Punchlist complete');
+      var pos3 = tgt.dataset.pos || '';
+      var fld3 = tgt.dataset.folder || '';
+      go({ name: 'record', id: pl3.roomId, position: pos3, folder: fld3 });
+      return;
+    }
 
     if (tgt.hasAttribute('data-add-plant')) {
       e.preventDefault();
@@ -481,6 +572,39 @@
       }
     }
   });
+
+  // ---- punchlist fail-note save (debounced on blur) --------------------
+  // Save the note when the inspector tabs/clicks out of the textarea, not
+  // every keystroke — a re-render on every keystroke would blow focus.
+  root.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!el || !el.hasAttribute) return;
+    if (!el.hasAttribute('data-pl-note')) return;
+    var pid = el.getAttribute('data-pl-note');
+    var itemKey = el.getAttribute('data-item');
+    var pl = window.DB.byId(pid);
+    if (!pl || pl.state === 'Complete') return;
+    var results = Object.assign({}, pl.results || {});
+    var cur = results[itemKey] || {};
+    if ((cur.note || '') === el.value) return;
+    results[itemKey] = Object.assign({}, cur, { note: el.value });
+    // Also push the note onto the generated snag so it carries the detail.
+    if (cur.snagId) {
+      var snag = window.DB.byId(cur.snagId);
+      if (snag) window.DB.move(snag.id, { note: el.value }, { move: 'Note', by: (window.DB.person() || {}).id, state: snag.state });
+    }
+    window.DB.move(pid, { results: results }, { move: 'Note', by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
+  });
+
+  // Find the template or custom checkpoint a results key refers to.
+  function lookupPunchlistItem(pl, key) {
+    var found = null;
+    window.PUNCHLIST_TEMPLATE.forEach(function (cat) {
+      cat.items.forEach(function (it) { if (it.key === key) found = it; });
+    });
+    if (!found) (pl.custom || []).forEach(function (it) { if (it.key === key) found = it; });
+    return found;
+  }
 
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);

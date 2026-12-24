@@ -982,11 +982,127 @@ window.SCREENS = (function () {
       '  <div class="record-body">' +
       '    <div class="record-sub">' + esc(sub) + '</div>' +
       '    <div class="record-state">' + badge(window.GATES_LOGIC.done(r) ? 'Done' : (r.state === 'Failed' ? 'Blocker' : 'On time')) + ' · ' + esc(r.state) + '</div>' +
+      (r.type === 'room' ? roomPunchlistBlock(r, backPos, backFolder) : '') +
       (r.photo ? '<figure class="record-photo"><img src="' + r.photo + '" alt=""/></figure>' : '') +
       '    <div class="record-actions">' + buttons + '</div>' +
       '    <h3>History</h3>' +
       '    <ul class="record-history">' + hist + '</ul>' +
       '  </div>' +
+      '</div>';
+  }
+
+  // ---- Punchlist block on the room record screen -------------------------
+  function roomPunchlistBlock(room, backPos, backFolder) {
+    var all = window.DB.of('punchlist').filter(function (p) { return p.roomId === room.id; });
+    var inProgress = all.find(function (p) { return p.state === 'In progress'; });
+    var completed  = all.filter(function (p) { return p.state === 'Complete'; });
+    var header = '<h3 class="pl-head">Pre-opening punchlist</h3>';
+    var body = '';
+    if (inProgress) {
+      var counts = punchlistCounts(inProgress);
+      body = '<a class="pl-link pl-link--resume" href="#!punchlist/' + esc(inProgress.id) + '/' + esc(backPos || '') + '/' + esc(backFolder || '') + '">' +
+        'Resume punchlist · ' + counts.verdicts + '/' + counts.total + ' answered' +
+        (counts.fail ? ' · ' + counts.fail + ' fail' : '') +
+      '</a>';
+    } else {
+      body = '<button class="action-btn pl-start" data-pl-start="' + esc(room.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '">Start punchlist</button>';
+    }
+    if (completed.length) {
+      var past = completed.slice(-3).reverse().map(function (p) {
+        var c = punchlistCounts(p);
+        var who = ((window.PEOPLE.find(function (x) { return x.id === p.inspector; }) || {}).name) || p.inspector || '-';
+        return '<li><a href="#!punchlist/' + esc(p.id) + '/' + esc(backPos || '') + '/' + esc(backFolder || '') + '">' +
+          who + ' · ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A' +
+        '</a></li>';
+      }).join('');
+      body += '<ul class="pl-history">' + past + '</ul>';
+    }
+    return '<div class="pl-block">' + header + body + '</div>';
+  }
+
+  function punchlistCounts(pl) {
+    var custom = pl.custom || [];
+    var total = window.PUNCHLIST_TEMPLATE.reduce(function (n, c) { return n + c.items.length; }, 0) + custom.length;
+    var results = pl.results || {};
+    var pass = 0, fail = 0, na = 0;
+    Object.keys(results).forEach(function (k) {
+      var v = results[k] && results[k].verdict;
+      if (v === 'Pass') pass++;
+      else if (v === 'Fail') fail++;
+      else if (v === 'N/A') na++;
+    });
+    return { total: total, verdicts: pass + fail + na, pass: pass, fail: fail, na: na };
+  }
+
+  // ---- Punchlist form screen ---------------------------------------------
+  function punchlistScreen(id, backPos, backFolder) {
+    var pl = window.DB.byId(id);
+    if (!pl) return noAccess(backPos);
+    var room = window.DB.byId(pl.roomId);
+    var inspector = (window.PEOPLE.find(function (x) { return x.id === pl.inspector; }) || {}).name || '-';
+    var c = punchlistCounts(pl);
+    var isDone = pl.state === 'Complete';
+    var canComplete = !isDone && c.verdicts === c.total;
+    var categories = window.PUNCHLIST_TEMPLATE.slice();
+    if ((pl.custom || []).length) categories = categories.concat([{ category: 'Custom', items: pl.custom, isCustom: true }]);
+
+    var catsHtml = categories.map(function (cat) {
+      var rows = cat.items.map(function (it) {
+        var res = (pl.results || {})[it.key] || {};
+        var v = res.verdict;
+        var sys = window.SYSTEMS[it.system] || {};
+        var btn = function (label, cls) {
+          var active = (v === label) ? ' pl-v--on' : '';
+          var dis = isDone ? ' disabled' : '';
+          return '<button class="pl-v pl-v--' + cls + active + '" data-pl-verdict="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" data-value="' + label + '"' + dis + '>' + label + '</button>';
+        };
+        var note = (v === 'Fail')
+          ? '<textarea class="pl-note" data-pl-note="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" placeholder="What is wrong?"' + (isDone ? ' disabled' : '') + '>' + esc(res.note || '') + '</textarea>'
+          + (res.snagId ? '<div class="pl-snagged">Snag created — <a href="#!record/' + esc(res.snagId) + '/' + esc(backPos || '') + '/snags">open</a></div>' : '')
+          : '';
+        return '<li class="pl-item pl-item--' + (v ? v.toLowerCase().replace('/', '-') : 'open') + '">' +
+          '<div class="pl-item-row">' +
+            '<div class="pl-item-label"><b>' + esc(it.label) + '</b><span class="pl-item-sys">' + esc(sys.short || sys.name || '') + '</span></div>' +
+            '<div class="pl-v-group">' + btn('Pass','pass') + btn('Fail','fail') + btn('N/A','na') + '</div>' +
+          '</div>' +
+          note +
+        '</li>';
+      }).join('');
+      return '<section class="pl-cat">' +
+        '<h3 class="pl-cat-head">' + esc(cat.category) + '</h3>' +
+        '<ul class="pl-items">' + rows + '</ul>' +
+      '</section>';
+    }).join('');
+
+    var addRow = isDone ? '' :
+      '<div class="pl-add">' +
+        '<input class="pl-add-input" placeholder="Add a checkpoint for this room" data-pl-add-input="' + esc(pl.id) + '"/>' +
+        '<button class="pl-add-btn" data-pl-add="' + esc(pl.id) + '">+</button>' +
+      '</div>';
+
+    var completeBtn = isDone
+      ? '<div class="pl-complete-badge">Complete — ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A</div>'
+      : '<button class="pl-complete" data-pl-complete="' + esc(pl.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '"' + (canComplete ? '' : ' disabled') + '>Mark complete</button>';
+
+    return '' +
+      '<div class="screen punchlist-screen">' +
+      '  <header class="band band--dark">' +
+      '    <button class="back" data-go="record" data-id="' + esc(room.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '" aria-label="Back">←</button>' +
+      '    <h1>Room ' + esc(room.number) + ' punchlist</h1>' +
+      '    <span class="sample-tag">Sample</span>' +
+      '  </header>' +
+      '  <div class="pl-summary">' +
+      '    <span class="pl-sum pl-sum--pass">' + c.pass + ' pass</span>' +
+      '    <span class="pl-sum pl-sum--fail">' + c.fail + ' fail</span>' +
+      '    <span class="pl-sum pl-sum--na">' + c.na + ' N/A</span>' +
+      '    <span class="pl-sum pl-sum--open">' + (c.total - c.verdicts) + ' open</span>' +
+      '    <span class="pl-sum pl-sum--who">' + esc(inspector) + '</span>' +
+      '  </div>' +
+      '  <div class="pl-body">' +
+      catsHtml +
+      addRow +
+      '  </div>' +
+      '  <div class="pl-footer">' + completeBtn + '</div>' +
       '</div>';
   }
   function recordButtons(r, p) {
@@ -1109,7 +1225,7 @@ window.SCREENS = (function () {
     loginScreen: loginScreen,
     buildingScreen: buildingScreen, positionScreen: positionScreen,
     home: home, folder: folder, record: record, report: report,
-    floors: floors,
+    floors: floors, punchlist: punchlistScreen,
     POSITIONS: POSITIONS
   };
 })();
