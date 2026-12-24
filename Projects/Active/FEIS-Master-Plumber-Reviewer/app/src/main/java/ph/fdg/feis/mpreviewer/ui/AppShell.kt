@@ -52,6 +52,11 @@ import ph.fdg.feis.mpreviewer.ui.library.LibraryItemScreen
 import ph.fdg.feis.mpreviewer.ui.library.LibraryLinks
 import ph.fdg.feis.mpreviewer.ui.library.RunScreen
 import ph.fdg.feis.mpreviewer.ui.library.ToolScreen
+import ph.fdg.feis.mpreviewer.ui.live.LiveExamScreen
+import ph.fdg.feis.mpreviewer.ui.live.LiveResultsScreen
+import ph.fdg.feis.mpreviewer.ui.live.LiveSetupScreen
+import ph.fdg.feis.mpreviewer.ui.live.LiveTopicScreen
+import ph.fdg.feis.mpreviewer.ui.live.LiveTopicsScreen
 import ph.fdg.feis.mpreviewer.ui.settings.AboutScreen
 import ph.fdg.feis.mpreviewer.ui.settings.SettingsScreen
 
@@ -122,6 +127,13 @@ object Routes {
     const val RESULTS = "results/{id}"
     fun results(id: Long) = "results/$id"
     const val HISTORY = "history"
+    const val LIVE_TOPICS = "live/topics"
+    const val LIVE_TOPIC = "live/topic/{id}"
+    const val LIVE_SETUP = "live/setup"
+    const val LIVE_EXAM = "live/exam/{id}"
+    fun liveExam(id: Long) = "live/exam/$id"
+    const val LIVE_RESULTS = "live/results/{id}"
+    fun liveResults(id: Long) = "live/results/$id"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
 }
@@ -193,6 +205,9 @@ fun AppNavHost() {
                 onStudy = { open(entry, Routes.practiceSetup()) },
                 onReviewMissed = { open(entry, Routes.practiceSetup("NEEDS_REVIEW")) },
                 onExams = { open(entry, Routes.EXAM_SETUP) },
+                onLiveTopics = { open(entry, Routes.LIVE_TOPICS) },
+                onLiveExam = { open(entry, Routes.LIVE_SETUP) },
+                onResumeLive = { open(entry, Routes.liveExam(it)) },
                 onHistory = { open(entry, Routes.HISTORY) },
                 onSettings = { open(entry, Routes.SETTINGS) },
                 onAbout = { open(entry, Routes.ABOUT) },
@@ -230,6 +245,21 @@ fun AppNavHost() {
                 onBack = back(entry),
                 onOpen = { id -> open(entry, Routes.results(id)) },
                 onReviewMissed = { open(entry, Routes.practiceSetup("NEEDS_REVIEW")) },
+                onOpenLive = { open(entry, Routes.liveResults(it)) },
+            )
+        }
+        fun startLive(id: Long) = nav.navigate(Routes.liveExam(id)) { popUpTo(Routes.HOME) }
+        composable(Routes.LIVE_TOPICS) { entry -> LiveTopicsScreen(onBack = back(entry), onOpen = { open(entry, "live/topic/$it") }) }
+        composable(Routes.LIVE_TOPIC) { entry -> LiveTopicScreen(entry.arguments!!.getString("id")!!, onBack = back(entry), onStarted = ::startLive) }
+        composable(Routes.LIVE_SETUP) { entry -> LiveSetupScreen(onBack = back(entry), onStarted = ::startLive) }
+        composable(Routes.LIVE_EXAM, arguments = listOf(number)) { entry ->
+            val id = entry.arguments!!.getLong("id")
+            LiveExamScreen(id, onBack = back(entry), onFinished = { if (onTop(entry)) nav.navigate(Routes.liveResults(id)) { popUpTo(Routes.HOME) } })
+        }
+        composable(Routes.LIVE_RESULTS, arguments = listOf(number)) { entry ->
+            LiveResultsScreen(
+                entry.arguments!!.getLong("id"), onBack = back(entry),
+                onNew = { if (onTop(entry)) nav.navigate(Routes.LIVE_SETUP) { popUpTo(Routes.HOME) } }, onStarted = ::startLive,
             )
         }
         composable(Routes.SETTINGS) { SettingsScreen(onBack = back(it), onAbout = { open(it, Routes.ABOUT) }) }

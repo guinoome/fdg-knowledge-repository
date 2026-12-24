@@ -20,8 +20,8 @@ android {
         applicationId = "ph.fdg.feis.mpreviewer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.3.0"
         // Where the app looks for newer questions and library content. Public, read-only, HTTPS.
         // Only a test build uses another branch: -PcontentBranch=some/branch
         val contentRoot = "https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/${providers.gradleProperty("contentBranch").getOrElse("main")}/Projects/Active"

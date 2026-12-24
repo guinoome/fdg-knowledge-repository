@@ -36,6 +36,7 @@ import ph.fdg.feis.mpreviewer.data.TopicProgress
 import ph.fdg.feis.mpreviewer.data.db.AttemptEntity
 import ph.fdg.feis.mpreviewer.data.db.AttemptMode
 import ph.fdg.feis.mpreviewer.domain.Topic
+import ph.fdg.feis.mpreviewer.live.LiveRoundEntity
 import ph.fdg.feis.mpreviewer.ui.appViewModel
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.ContentMaxWidth
@@ -61,15 +62,17 @@ class HistoryViewModel(c: AppContainer) : ViewModel() {
     val ui: StateFlow<HistoryUi> = combine(c.attempts.finished, c.content.topics, c.study.topicProgress, c.study.progress, c.settings.settings) { f, t, p, all, s ->
         HistoryUi(f, t, p, all.count { it.needsReview }, s.passMarkPercent)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HistoryUi())
+    val live: StateFlow<List<LiveRoundEntity>> = c.liveRounds.finished.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 }
 
 /** A topic counts as weak once it has enough answers to judge and is below the pass mark. */
 private const val MIN_ANSWERS_TO_JUDGE = 3
 
 @Composable
-fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, onReviewMissed: () -> Unit) {
+fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, onReviewMissed: () -> Unit, onOpenLive: (Long) -> Unit) {
     val vm = appViewModel { HistoryViewModel(it) }
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val live by vm.live.collectAsStateWithLifecycle()
     val exams = ui.finished.filter { it.mode == AttemptMode.EXAM }
     val trend = exams.take(10).reversed().mapNotNull { it.scorePercent }
     AppScaffold(title = "History and progress", onBack = onBack) { padding ->
@@ -122,6 +125,14 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, onReviewMissed: ()
                         )
                         if (ui.needsReview > 0) OutlinedButton(onClick = onReviewMissed, modifier = Modifier.heightIn(min = 48.dp)) { Text("Review them now") }
                     }
+                }
+            }
+            if (live.isNotEmpty()) {
+                item { SectionTitle("Live exams", Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) }
+                items(live, key = { "live-${it.id}" }) { r -> LiveRow(r, onOpenLive, Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) }
+            }
+            item {
+                Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SectionTitle("All finished sessions")
                     if (ui.finished.isEmpty()) EmptyState("Nothing here yet", "Finished practice sessions and exams are listed here.")
                 }
@@ -134,8 +145,26 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, onReviewMissed: ()
 }
 
 @Composable
+private fun LiveRow(r: LiveRoundEntity, onOpen: (Long) -> Unit, modifier: Modifier) = Card(
+    onClick = { onOpen(r.id) },
+    modifier = modifier.heightIn(min = 64.dp),
+    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+) {
+    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(r.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
+            Text("${shortDate(r.finishedAt)} \u00b7 ${r.points} points", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("${r.correct} of ${r.total} right", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+private fun shortDate(at: Long?): String = at?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it)) } ?: ""
+
+@Composable
 private fun AttemptRow(a: AttemptEntity, onOpen: (Long) -> Unit, modifier: Modifier) {
-    val date = a.finishedAtWall?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it)) } ?: ""
+    val date = shortDate(a.finishedAtWall)
     val score = a.scorePercent ?: 0.0
     val passed = score >= a.passMarkPercent
     Card(

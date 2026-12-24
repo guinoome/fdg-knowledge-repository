@@ -25,9 +25,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -48,13 +52,16 @@ import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.ReadableColumn
 import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
+import ph.fdg.feis.mpreviewer.ui.live.animationsOff
+import ph.fdg.feis.mpreviewer.ui.live.rememberClock
 import java.text.DateFormat
 import java.util.Date
+import kotlin.math.sin
 
 data class DashboardUi(
     val library: String = "",
     val questions: String = "",
-    /** Practice sessions and exams that were started and not finished. */
+    /** Practice sessions and exams, live ones too, that were started and not finished. */
     val unfinished: Int = 0,
     /** Name of a newer app version on the releases page, if there is one. */
     val appUpdate: String? = null,
@@ -63,13 +70,13 @@ data class DashboardUi(
 
 class DashboardViewModel(c: AppContainer) : ViewModel() {
     val ui: StateFlow<DashboardUi> = combine(
-        c.library.library, c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.settings.settings,
+        c.library.library, c.content.latestRelease, c.content.activeCount, combine(c.attempts.inProgress, c.liveRounds.open) { a, b -> a.size + b.size }, c.settings.settings,
     ) { library, release, count, open, s ->
         val newer = s.latestAppCode > BuildConfig.VERSION_CODE && s.latestAppUrl.startsWith(BuildConfig.APP_RELEASES_PAGE)
         DashboardUi(
             library = library?.pack?.let { "${it.items.size} titles \u00b7 version ${it.packVersion}" } ?: "",
             questions = release?.let { "$count questions \u00b7 version ${it.packVersion}" } ?: "",
-            unfinished = open.size,
+            unfinished = open,
             appUpdate = if (newer) s.latestAppName else null,
             lastCheck = if (s.lastUpdateCheck == 0L) "Not checked for updates yet." else
                 "Last checked for updates ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(s.lastUpdateCheck))}. ${s.lastUpdateMessage}",
@@ -83,6 +90,8 @@ fun DashboardScreen(onLibrary: () -> Unit, onReviewer: () -> Unit, onSettings: (
     val vm = appViewModel { DashboardViewModel(it) }
     val ui by vm.ui.collectAsStateWithLifecycle()
     val scheme = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val clock = rememberClock(remember { !animationsOff(context) })
     AppScaffold(title = "Dashboard", onBack = null) { padding ->
         ReadableColumn(Modifier.padding(padding)) {
             Column(
@@ -95,11 +104,11 @@ fun DashboardScreen(onLibrary: () -> Unit, onReviewer: () -> Unit, onSettings: (
                         TextButton(onClick = onSettings, modifier = Modifier.heightIn(min = 48.dp)) { Text("Update in Settings") }
                     }
                 }
-                DoorCard(R.drawable.ic_fan, scheme.secondaryContainer, scheme.onSecondaryContainer, "HVAC & MEP Library", "Design guides, calculators, project trackers and maintenance checklists.", ui.library, onLibrary)
+                DoorCard(R.drawable.ic_fan, scheme.secondaryContainer, scheme.onSecondaryContainer, "HVAC & MEP Library", "Design guides, calculators, project trackers and maintenance checklists.", ui.library, onLibrary) { rotationZ = clock.floatValue * 40f % 360f }
                 DoorCard(
                     R.drawable.ic_drop, scheme.primaryContainer, scheme.onPrimaryContainer, "Master Plumber Reviewer", "Study by topic, practice exams and your progress.",
                     ui.questions + if (ui.unfinished > 0) "\n${ui.unfinished} to continue" else "", onReviewer,
-                )
+                ) { translationY = 2.dp.toPx() * sin(clock.floatValue * 2f) }
                 SectionTitle("App")
                 ActionCard(Icons.Filled.Settings, "Settings and updates", "Text size, theme, and updates for the library, questions and app.", onSettings)
                 ActionCard(Icons.Filled.Info, "About, sources and disclaimer", "Where the content comes from, and what this app is not.", onAbout)
@@ -110,7 +119,7 @@ fun DashboardScreen(onLibrary: () -> Unit, onReviewer: () -> Unit, onSettings: (
 }
 
 @Composable
-private fun DoorCard(@DrawableRes icon: Int, tint: Color, onTint: Color, title: String, body: String, detail: String, onClick: () -> Unit) = Card(
+private fun DoorCard(@DrawableRes icon: Int, tint: Color, onTint: Color, title: String, body: String, detail: String, onClick: () -> Unit, move: GraphicsLayerScope.() -> Unit) = Card(
     onClick = onClick,
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(20.dp),
@@ -118,7 +127,7 @@ private fun DoorCard(@DrawableRes icon: Int, tint: Color, onTint: Color, title: 
 ) {
     Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(64.dp).background(onTint, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-            Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(40.dp))
+            Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(40.dp).graphicsLayer(move))
         }
         Spacer(Modifier.size(16.dp))
         Column(Modifier.weight(1f).heightIn(min = 112.dp), verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {

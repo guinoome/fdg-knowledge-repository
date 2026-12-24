@@ -1,0 +1,68 @@
+name: probe
+on: { push: { branches: [claude/feis-mpr-diag] } }
+permissions: { contents: write }
+concurrency: { group: probe, cancel-in-progress: true }
+defaults: { run: { shell: bash, working-directory: Projects/Active/FEIS-Master-Plumber-Reviewer } }
+jobs:
+  probe:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: exam, tests: "--tests *LiveExamTest" }
+          - { part: rounds, tests: "--tests *LiveRoundsTest" }
+          - { part: paint, tests: "--tests *DrawingsTest.everyPlumbing*" }
+          - { part: handles, tests: "--tests *DrawingsTest.everyExam* --tests *DrawingsTest.dragging*" }
+          - { part: tools, tests: "--tests *DrawingsTest.everyCalculator* --tests *DrawingsTest.parts*" }
+          - { part: play, tests: "--tests *DrawingsTest.everyDiagram* --tests *DrawingsTest.anExplanation*" }
+          - { part: flow, tests: "--tests *AppFlowTest" }
+          - { part: rest, tests: "--tests *.data.* --tests *.domain.* --tests *.library.* --tests *ComponentsTest" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: "17", cache: gradle }
+      - env: { LIVE_SHOTS: "${{ contains('paint handles tools', matrix.part) && '/tmp/shots' || '' }}", TESTS: "${{ matrix.tests }}" }
+        run: |
+          [ -n "$LIVE_SHOTS" ] || unset LIVE_SHOTS
+          set -o pipefail -f
+          (sleep 330; for p in $(pgrep -f 'Gradle Test Executor'); do jstack $p | grep -A45 '"main"\|SDK 34 Main' > /tmp/stack.txt; done; sleep 5; pkill -f 'Gradle Test Executor') &
+          ./gradlew --no-daemon testDebugUnitTest $TESTS 2>&1 | tee test.log
+      - if: always()
+        run: |
+          python3 scripts/ci_summary.py || true
+          grep -E '^e: ' test.log | sed -E 's#file:///home/runner/work/[^ ]*/mpreviewer/##' | sort -u | head -60 > /tmp/errors.txt || true
+          python3 - <<'PY'
+          import glob,re,xml.etree.ElementTree as E
+          with open('/tmp/errors.txt','a') as o:
+              for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+                  r=E.parse(f).getroot(); o.write(f"{r.get('name')} tests={r.get('tests')} failures={r.get('failures')} errors={r.get('errors')} time={r.get('time')}\n")
+                  for c in r.iter('testcase'):
+                      for x in list(c.findall('failure'))+list(c.findall('error')):
+                          t=x.text or ''; mine=[l.strip() for l in t.split('\n') if 'ph.fdg' in l][:8]
+                          o.write(f"FAIL {c.get('classname')}.{c.get('name')}\n  {(x.get('message') or t)[:1500]}\n  "+'\n  '.join(mine)+'\n')
+          PY
+          mkdir -p /tmp/out && cp /tmp/errors.txt /tmp/out/${{ matrix.part }}.txt && cp -r app/schemas /tmp/out/schemas
+          cp /tmp/stack.txt /tmp/out/ 2>/dev/null && { echo STUCK; head -60 /tmp/stack.txt; } >> /tmp/out/${{ matrix.part }}.txt || true
+          tail -n 60 test.log > /tmp/out/${{ matrix.part }}-tail.txt
+          if [ -d /tmp/shots ]; then pip -q install pillow; python3 - <<'PY'
+          import glob,os
+          from PIL import Image,ImageDraw
+          fs=sorted(glob.glob('/tmp/shots/*.png')); groups={}
+          for f in fs:
+              n=os.path.basename(f)[:-4]; g='house' if n.startswith('house') else n.split('-')[0] if n.startswith(('tool','exam')) else ('small' if n.endswith('small') else 'ends' if n.split('-')[-1] not in('light','dark') else 'topics')
+              groups.setdefault(g,[]).append((n,Image.open(f).convert('RGB')))
+          for g,items in groups.items():
+              per=12 if g!='house' else 9
+              for k in range(0,len(items),per):
+                  part=items[k:k+per]; cols=3; w=460; h=max(int(i.height*w/i.width) for _,i in part)+18
+                  sheet=Image.new('RGB',(cols*w,h*((len(part)+cols-1)//cols)),'white'); d=ImageDraw.Draw(sheet)
+                  for j,(n,i) in enumerate(part):
+                      x,y=(j%cols)*w,(j//cols)*h; sheet.paste(i.resize((w-6,int(i.height*(w-6)/i.width))),(x,y+16)); d.text((x+4,y+2),n,fill='black')
+                  sheet.save(f'/tmp/out/{g}-{k//per:02d}.png')
+          PY
+          fi
+          cd /tmp/out && git init -q && git checkout -q -b x && git add -A && git -c user.name=probe -c user.email=probe@users.noreply.github.com commit -qm "probe ${{ matrix.part }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/feis-mpr-out-${{ matrix.part }}

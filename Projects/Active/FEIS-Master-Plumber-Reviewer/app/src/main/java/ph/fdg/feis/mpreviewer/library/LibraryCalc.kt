@@ -6,7 +6,12 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class ToolResult(val values: Map<String, Double>, val alerts: List<LibAlert>)
+class ToolResult(
+    val values: Map<String, Double>,
+    val alerts: List<LibAlert>,
+    /** Inputs, steps and outputs together, for the drawing of a calculator. */
+    val all: Map<String, Double> = values,
+)
 
 /** A calculator as the person sees it: which inputs apply, what needs fixing, and the answer once nothing does. */
 class ToolState(val visible: Set<String>, val problems: Map<String, String>, val result: ToolResult?)
@@ -20,7 +25,7 @@ object LibraryCalc {
         tool.inputs.forEach { env[it.id] = inputs[it.id] ?: it.default }
         tool.steps.forEach { env[it.id] = f.eval(it.expr, env) }
         tool.outputs.forEach { env[it.id] = f.eval(it.expr, env) }
-        return ToolResult(tool.outputs.associate { it.id to env.getValue(it.id) }, tool.alerts.filter { f.holds(it.shownWhen, env) })
+        return ToolResult(tool.outputs.associate { it.id to env.getValue(it.id) }, tool.alerts.filter { f.holds(it.shownWhen, env) }, env)
     }
 
     /** [raw] holds only what the person changed; everything else has its starting value. */

@@ -38,6 +38,15 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | F21 | The library covers the 22 requested subjects with original content | 11 guides, 7 calculator sets, 4 templates, each with sources and an AI-checked notice | Built: `test_all_22_items`. **Review by a licensed engineer: open** |
 | F22 | Library content syncs to the phone | A newer pack is verified, tested and installed; a bad one changes nothing; the person's records are never touched | Built: `LibraryStorageTest`; real download on emulators from a test branch. From `main`: after the merge |
 
+### Added after 0.2.0 (app 0.3.0)
+
+| # | Requirement | Acceptance | Status |
+|---|---|---|---|
+| F23 | Live interactive graphics | Ten diagrams respond to dragging, sliders and taps; every library calculator has a picture or chart and sliders | Built: `DrawingsTest`; `AppFlowTest`; emulator walk `live` |
+| F24 | A live exam answered on the drawings | Marked at once with the solution; new numbers each time; optional clock; points, runs, personal best, retry of missed kinds; kept in the history | Built: `LiveExamTest`, `LiveRoundsTest`; `AppFlowTest`; emulator walk `live` |
+| F25 | The drawing beside the explanation | An explanation offers the matching diagram without leaving the exam | Built: `aQuestionOpensADrawingAboutTheSameThing`, `anExplanationOpensItsDrawingInPlace` |
+| F26 | Earlier history untouched | The exam and library databases do not change | Built: a separate `live.db`; emulator update from 0.2.0 |
+
 ## Content requirements
 
 | # | Requirement | Status |

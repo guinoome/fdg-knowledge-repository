@@ -34,6 +34,7 @@ import ph.fdg.feis.mpreviewer.MprApplication
 import ph.fdg.feis.mpreviewer.data.HttpFetcher
 import ph.fdg.feis.mpreviewer.data.TestPacks
 import ph.fdg.feis.mpreviewer.library.TestLibrary
+import ph.fdg.feis.mpreviewer.live.LiveTopics
 
 /** The real app, with the network replaced by a fetcher that finds nothing. */
 class OfflineTestApp : MprApplication() {
@@ -120,6 +121,12 @@ class AppFlowTest {
         awaitText("Fix the values marked above to see the answer.")
         rule.onNode(airflow).performTextReplacement("1000")
         awaitText("500 mm")
+        // The slider and the box are the same value.
+        rule.onNodeWithContentDescription("More: Slide: airflow").performScrollTo().performClick()
+        await(airflow and hasText("1050"))
+        rule.onNodeWithContentDescription("Less: Slide: airflow").performScrollTo().performClick()
+        await(airflow and hasText("1000"))
+        awaitText("500 mm")
         back()
         row(hasText("Size a duct")).performClick()
         await(hasSetTextAction() and hasText("1000"))
@@ -179,11 +186,64 @@ class AppFlowTest {
     private val container get() = (rule.activity.application as MprApplication).container
     private fun unfinished() = runBlocking { container.attempts.inProgress.first().size }
 
+    /** Plays with a diagram, tests it, leaves and comes back, then finishes; starts a timed mixed exam once. */
+    private fun live() {
+        fun open() = runBlocking { container.liveRounds.open.first() }
+        fun giveUp(task: String) {
+            awaitText(task)
+            rule.onNodeWithText("I don't know").performClick()
+            await(hasText("Wrong.") and isEnabled())
+            awaitText("Why")
+        }
+        tapText("Live diagrams")
+        row(hasText(LiveTopics.find("slope")!!.title)).performClick()
+        rule.onNodeWithContentDescription("More: Slope").performScrollTo().performClick()
+        doubleTap(rule.onNodeWithText("Test yourself on this").performScrollTo())
+        awaitText("Task 1 of 5")
+        assertEquals("a double tap starts one live exam", 1, open().size)
+        rule.onNodeWithText("Check answer").assertIsNotEnabled()
+        rule.onAllNodes(hasContentDescription("More: ", substring = true) or hasContentDescription("Less: ", substring = true) and isEnabled()).onFirst().performScrollTo().performClick()
+        await(hasText("Check answer") and isEnabled())
+        rule.onNodeWithText("Check answer").performClick()
+        awaitText("Next task")
+        awaitText("Solution")
+        back()
+        awaitText("Continue where you left off")
+        awaitText("1 of 5 tasks done", substring = true)
+        rule.onNodeWithText("Resume").performScrollTo().performClick()
+        awaitText("Task 2 of 5")
+        for (n in 2..5) {
+            giveUp("Task $n of 5")
+            rule.onNodeWithText(if (n < 5) "Next task" else "See your score").performClick()
+        }
+        awaitText("Live exam result")
+        awaitText("Your answers")
+        rule.onNodeWithContentDescription("Show the solution of task 5").performScrollTo().performClick()
+        awaitText("Hide the solution")
+        rule.onNodeWithText("New live exam").performScrollTo().performClick()
+        awaitText("Number of tasks")
+        rule.onNodeWithText("5 tasks").performClick()
+        rule.onNodeWithText("1 minute each").performClick()
+        doubleTap(rule.onNodeWithText("Start").performScrollTo())
+        awaitText("Task 1 of 5")
+        assertEquals("a double tap starts one mixed exam", 1, open().size)
+        await(hasContentDescription("Time left", substring = true))
+        back()
+        tapText("Discard")
+        rule.waitUntil(20_000) { open().isEmpty() }
+        tapText("History and progress")
+        row(hasText("Live exams")).assertIsDisplayed()
+        row(hasText("of 5 right", substring = true)).assertIsDisplayed()
+        back()
+        awaitText("Study by topic")
+    }
+
     /** Studies one question, then takes an exam that marks answers as it goes. */
     private fun reviewer() {
         tapText("Master Plumber Reviewer")
         awaitText("Study by topic")
         rule.onAllNodes(hasText("Not affiliated", substring = true)).onFirst().performScrollTo().assertIsDisplayed()
+        live()
 
         // Study mode: answer, check, see the explanation and its source.
         rule.onNodeWithText("Study by topic").performClick()

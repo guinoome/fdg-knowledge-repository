@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,7 +41,12 @@ import ph.fdg.feis.mpreviewer.AppContainer
 import ph.fdg.feis.mpreviewer.data.db.AttemptEntity
 import ph.fdg.feis.mpreviewer.data.db.AttemptMode
 import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
+import ph.fdg.feis.mpreviewer.live.LiveRoundEntity
 import ph.fdg.feis.mpreviewer.ui.appViewModel
+import ph.fdg.feis.mpreviewer.ui.live.PreviewCard
+import ph.fdg.feis.mpreviewer.ui.live.animationsOff
+import ph.fdg.feis.mpreviewer.ui.live.rememberClock
+import ph.fdg.feis.mpreviewer.ui.live.rememberInk
 import ph.fdg.feis.mpreviewer.ui.components.ActionCard
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
@@ -54,17 +60,19 @@ data class HomeUi(
     val questionCount: Int = 0,
     val inProgress: List<AttemptEntity> = emptyList(),
     val needsReview: Int = 0,
+    val liveOpen: List<LiveRoundEntity> = emptyList(),
 )
 
 class HomeViewModel(private val c: AppContainer) : ViewModel() {
     val ui: StateFlow<HomeUi> = combine(
-        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress,
-    ) { release, count, open, progress ->
-        HomeUi(release, count, open, progress.count { it.needsReview })
+        c.content.latestRelease, c.content.activeCount, c.attempts.inProgress, c.study.progress, c.liveRounds.open,
+    ) { release, count, open, progress, live ->
+        HomeUi(release, count, open, progress.count { it.needsReview }, live)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUi())
 
     fun remaining(a: AttemptEntity): Long? = c.attempts.remainingMillis(a)
     fun discard(a: AttemptEntity) = viewModelScope.launch { c.attempts.discardPractice(a.id) }
+    fun discardLive(id: Long) = viewModelScope.launch { c.liveRounds.discard(id) }
     fun expireNow() = viewModelScope.launch { c.attempts.finalizeExpired() }
 }
 
@@ -74,6 +82,9 @@ fun HomeScreen(
     onStudy: () -> Unit,
     onReviewMissed: () -> Unit,
     onExams: () -> Unit,
+    onLiveTopics: () -> Unit,
+    onLiveExam: () -> Unit,
+    onResumeLive: (Long) -> Unit,
     onHistory: () -> Unit,
     onSettings: () -> Unit,
     onAbout: () -> Unit,
@@ -103,7 +114,7 @@ fun HomeScreen(
                     PreviewBanner("These questions were imported from a file, not from the app's update channel. Check where the file came from before relying on it.")
                 }
 
-                if (ui.inProgress.isNotEmpty()) {
+                if (ui.inProgress.isNotEmpty() || ui.liveOpen.isNotEmpty()) {
                     SectionTitle("Continue where you left off")
                     ui.inProgress.forEach { a ->
                         val isExam = a.mode == AttemptMode.EXAM
@@ -125,8 +136,24 @@ fun HomeScreen(
                             }
                         }
                     }
+                    ui.liveOpen.forEach { r ->
+                        InfoCard {
+                            Text(r.title, style = MaterialTheme.typography.titleMedium)
+                            Text("Live exam \u00b7 ${r.answered} of ${r.total} tasks done \u00b7 ${r.points} points", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedButton(onClick = { onResumeLive(r.id) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Resume") }
+                                TextButton(onClick = { vm.discardLive(r.id) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Discard") }
+                            }
+                        }
+                    }
                 }
 
+                SectionTitle("Live practice")
+                val context = LocalContext.current
+                val ink = rememberInk(labels = false)
+                val clock = rememberClock(remember { !animationsOff(context) })
+                PreviewCard("house", ink, clock, "Live diagrams", "Drag, slide and tap moving drawings of tanks, drains, pumps and a whole house.", onLiveTopics)
+                PreviewCard("pressure", ink, clock, "Live exam", "Answer on the drawing: set the slope, turn the needle, find the fault.", onLiveExam)
                 SectionTitle("Study")
                 ActionCard(Icons.AutoMirrored.Filled.List, "Study by topic", "Answer one question at a time with instant explanations and sources.", onStudy)
                 ActionCard(
