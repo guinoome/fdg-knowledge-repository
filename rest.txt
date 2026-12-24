@@ -1,0 +1,8 @@
+ph.fdg.feis.mpreviewer.ui.ComponentsTest tests=2 failures=0 errors=0 time=0.004
+ph.fdg.feis.mpreviewer.data.UpdateServiceTest tests=5 failures=0 errors=0 time=0.322
+ph.fdg.feis.mpreviewer.data.RepositoryTest tests=17 failures=0 errors=0 time=10.358
+ph.fdg.feis.mpreviewer.data.AppUpdateCheckerTest tests=5 failures=0 errors=0 time=0.117
+ph.fdg.feis.mpreviewer.library.LibraryCalcTest tests=9 failures=0 errors=0 time=0.161
+ph.fdg.feis.mpreviewer.data.PackValidatorTest tests=12 failures=0 errors=0 time=0.361
+ph.fdg.feis.mpreviewer.domain.ExamEngineTest tests=14 failures=0 errors=0 time=0.072
+ph.fdg.feis.mpreviewer.library.LibraryStorageTest tests=4 failures=0 errors=0 time=0.514

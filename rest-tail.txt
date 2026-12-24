@@ -1,0 +1,60 @@
+ExamEngineTest > displayLabelsFollowPosition PASSED
+
+ExamEngineTest > timerNeverGoesNegativeOrBelowZeroRemaining PASSED
+
+ExamEngineTest > allocationFollowsOfficialWeights PASSED
+
+ExamEngineTest > timerFallsBackToWallClockAfterReboot PASSED
+
+ExamEngineTest > scoringCountsUnansweredAsWrongAndSplitsByTopic PASSED
+
+ExamEngineTest > randomPickIsDeterministicDistinctAndWeighted PASSED
+
+ExamEngineTest > allocationRedistributesShortfallAndNeverExceedsAvailable PASSED
+
+ExamEngineTest > emptyScoreIsZeroNotNaN PASSED
+
+ExamEngineTest > noShuffleKeepsAuthoredOrder PASSED
+
+ExamEngineTest > recordedTimeUsedSurvivesARebootWithTheClockSetBack PASSED
+
+ExamEngineTest > sameSeedGivesSameFrozenOrder PASSED
+
+ExamEngineTest > timerIgnoresWallClockChangesWithinTheSameBoot PASSED
+
+ExamEngineTest > shuffledOptionsArePermutationsAndKeepTheKey PASSED
+
+ExamEngineTest > allocationCapsAtWhatExists PASSED
+
+LibraryCalcTest > aCalculatorPointsOutWrongValuesAndHoldsBackTheAnswer PASSED
+
+LibraryCalcTest > searchFindsTitlesFirstThenTheTextInside PASSED
+
+LibraryCalcTest > trackersAgreeWithHandCalculatedFigures PASSED
+
+LibraryCalcTest > everyCalculatorOpensWithAnAnswerAndNoStopWarning PASSED
+
+LibraryCalcTest > numbersAreReadStrictly PASSED
+
+LibraryCalcTest > everyBuiltInCalculatorReproducesItsSolvedCases PASSED
+
+LibraryCalcTest > sharedTextLeavesOutBlankLinesAndHiddenColumns PASSED
+
+LibraryCalcTest > spreadsheetFilesNeverContainLiveFormulas PASSED
+
+LibraryCalcTest > formulasGiveTheSameAnswersAsTheContentBuilder PASSED
+
+LibraryStorageTest > aDamagedOrOlderSavedCopyFallsBackToTheBuiltInLibrary PASSED
+
+LibraryStorageTest > aNewerLibraryIsDownloadedKeptAndUsedOffline PASSED
+
+LibraryStorageTest > projectsChecklistsAndInputsAreKept PASSED
+
+LibraryStorageTest > aBadLibraryChangesNothing PASSED
+
+ComponentsTest > powersAreShownRaisedAndOtherTextIsLeftAlone PASSED
+
+ComponentsTest > marksRevealNothingUntilTheAnswerIsChecked PASSED
+
+BUILD SUCCESSFUL in 1m 13s
+30 actionable tasks: 17 executed, 13 from cache
