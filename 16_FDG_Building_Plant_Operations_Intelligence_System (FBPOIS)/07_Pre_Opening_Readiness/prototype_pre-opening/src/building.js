@@ -23,8 +23,15 @@ window.BUILDING = (function () {
     late:     '#E8A33D',
     block:    '#F0565A',
     nodata:   '#8B97A0',
+    mute:     '#8B97A0',
     dimFloor: '#2b3a40'
   };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
 
   function gateColor(state) {
     if (state === 'Done')     return C.good;
@@ -42,17 +49,27 @@ window.BUILDING = (function () {
     const countedFloors = step.floors === 'all' ? window.PROPERTY.floors : step.floors;
     const highlightSet = new Set(opts.focusFloors || countedFloors);
 
-    // Dimensions — viewBox 400x560, scales to container
-    const W = 400, H = 560;
-    const roofH = 36;
-    const floorH = 32;        // 8 floors * 32 = 256
-    const floorsTop = roofH + 10;
+    // Dimensions — scales to container. Taller now to fit 15 floors + the
+    // roof-deck plant row above the Cooling strip.
+    const W = 400, H = 740;
+    const roofDeckH = 50;             // new: plant items + "+" tile
+    const roofStripH = 20;            // Cooling strip under the roof deck
+    const roofTop = 6;
+    const roofStripY = roofTop + roofDeckH + 2;  // Cooling strip top
+    const floorsTop = roofStripY + roofStripH + 6;
+    const floorH = 22;                // 15 floors * 22 = 330
     const floorsBottom = floorsTop + floorH * window.PROPERTY.floors.length;
-    const areaH = 44;         // public areas band
+    const areaH = 44;
     const areasTop = floorsBottom + 8;
     const groundY = areasTop + areaH + 10;
     const basementH = 90;
     const left = 48, buildingW = 280;
+
+    // Widest floor sets the window grid so columns line up.
+    const maxRooms = window.PROPERTY.floors.reduce(function (m, f) {
+      var rpf = window.PROPERTY.roomsPerFloor(f);
+      return rpf > m ? rpf : m;
+    }, 1);
 
     // Gate states (for colors)
     const gs = {};
@@ -65,43 +82,68 @@ window.BUILDING = (function () {
     // Ground line
     parts.push('<line x1="0" y1="' + groundY + '" x2="' + W + '" y2="' + groundY + '" stroke="#102028" stroke-width="2"/>');
 
-    // Roof: Cooling
-    const coolColor = gateColor(gs.cooling.state);
-    parts.push('<g data-gate="cooling" style="cursor:pointer" tabindex="0" role="button" aria-label="Cooling, ' + gs.cooling.state + ', ' + gs.cooling.x + ' of ' + gs.cooling.y + '">');
-    parts.push('<rect x="' + left + '" y="' + (roofH - 18) + '" width="' + buildingW + '" height="18" fill="#132227" stroke="' + coolColor + '" stroke-width="2"/>');
-    parts.push('<circle cx="' + (left + 26) + '" cy="' + (roofH - 9) + '" r="4" fill="' + coolColor + '"/>');
-    parts.push('<text x="' + (left + 42) + '" y="' + (roofH - 5) + '" fill="' + C.paper + '" font-size="10">Cooling ' + gs.cooling.x + '/' + gs.cooling.y + '</text>');
+    // Roof deck plant row (2026-12-24). Draws seeded plant items as chips
+    // plus a "+" tile keyed with data-add-plant for app.js to pick up.
+    const roofItems = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === 'roof-deck'; });
+    parts.push('<rect x="' + left + '" y="' + roofTop + '" width="' + buildingW + '" height="' + roofDeckH + '" fill="#0d1a1e" stroke="#1b2a30"/>');
+    parts.push('<text x="' + (left + 6) + '" y="' + (roofTop + 12) + '" fill="' + C.mute + '" font-size="9">Roof deck</text>');
+    const chipPad = 6, chipH = 26;
+    const chipCount = roofItems.length + 1; // +1 for the "+" tile
+    const chipW = (buildingW - chipPad * 2) / Math.max(chipCount, 4);
+    roofItems.forEach(function (it, i) {
+      const cx = left + chipPad + i * chipW;
+      const cy = roofTop + roofDeckH - chipH - 4;
+      parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
+      parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="#132227" stroke="' + C.lime + '"/>');
+      parts.push('<text x="' + (cx + chipW / 2).toFixed(1) + '" y="' + (cy + chipH / 2 + 4) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
+      parts.push('</g>');
+    });
+    // The "+" tile — tap to add a new roof-deck plant item.
+    const addX = left + chipPad + roofItems.length * chipW;
+    const addY = roofTop + roofDeckH - chipH - 4;
+    parts.push('<g data-add-plant="roof-deck" style="cursor:pointer" tabindex="0" role="button" aria-label="Add a roof-deck plant item">');
+    parts.push('<rect x="' + addX.toFixed(1) + '" y="' + addY + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
+    parts.push('<text x="' + (addX + chipW / 2).toFixed(1) + '" y="' + (addY + chipH / 2 + 5) + '" fill="' + C.lime + '" font-size="14" text-anchor="middle">+</text>');
     parts.push('</g>');
 
-    // Guest floors — one row per floor, floor 10 at top, 3 at bottom
+    // Roof strip: Cooling
+    const coolColor = gateColor(gs.cooling.state);
+    parts.push('<g data-gate="cooling" style="cursor:pointer" tabindex="0" role="button" aria-label="Cooling, ' + gs.cooling.state + ', ' + gs.cooling.x + ' of ' + gs.cooling.y + '">');
+    parts.push('<rect x="' + left + '" y="' + roofStripY + '" width="' + buildingW + '" height="' + roofStripH + '" fill="#132227" stroke="' + coolColor + '" stroke-width="2"/>');
+    parts.push('<circle cx="' + (left + 10) + '" cy="' + (roofStripY + roofStripH / 2) + '" r="4" fill="' + coolColor + '"/>');
+    parts.push('<text x="' + (left + 22) + '" y="' + (roofStripY + roofStripH / 2 + 4) + '" fill="' + C.paper + '" font-size="10">Cooling ' + gs.cooling.x + '/' + gs.cooling.y + '</text>');
+    parts.push('</g>');
+
+    // Guest floors — one row per floor, 19 at the top, 5 at the bottom.
+    // Columns line up on the maxRooms grid; a short floor (19's 7 rooms) is
+    // centred so it reads like a penthouse strip rather than a half-row.
     const sortedFloors = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
     sortedFloors.forEach(function (floor, i) {
       const y = floorsTop + i * floorH;
       const isCounted = (step.floors === 'all') || countedFloors.indexOf(floor) >= 0;
       const dim = !isCounted;
+      const rpf = window.PROPERTY.roomsPerFloor(floor);
 
-      // Floor number + highlight bar
       const floorColor = isCounted ? C.paper : C.dimFloor;
       if (highlightSet.has(floor) && !dim) {
-        parts.push('<rect x="' + (left - 10) + '" y="' + (y + 6) + '" width="4" height="' + (floorH - 12) + '" fill="' + C.paper + '"/>');
+        parts.push('<rect x="' + (left - 10) + '" y="' + (y + 4) + '" width="4" height="' + (floorH - 8) + '" fill="' + C.paper + '"/>');
       }
-      parts.push('<text x="' + (left - 18) + '" y="' + (y + floorH - 10) + '" fill="' + floorColor + '" font-size="12" text-anchor="end">' + floor + '</text>');
+      parts.push('<text x="' + (left - 18) + '" y="' + (y + floorH - 7) + '" fill="' + floorColor + '" font-size="10" text-anchor="end">' + floor + '</text>');
 
-      // 12 windows
-      const winW = (buildingW - 24) / 12;
-      const winH = floorH - 10;
-      for (var r = 1; r <= 12; r++) {
+      const winW = (buildingW - 12) / maxRooms;
+      const winH = floorH - 6;
+      const floorLeftPad = 6 + (maxRooms - rpf) * winW / 2;  // centre short floors
+      for (var r = 1; r <= rpf; r++) {
         const rid = 'room-' + (floor * 100 + r);
         const room = window.DB.byId(rid);
         var fill = C.dark;
         if (room && window.GATES_LOGIC.hasOpenCriticalSnagInRoom(room)) fill = C.block;
         else if (room && room.state === 'Released') fill = C.lit;
         else if (dim) fill = '#141d21';
-        const wx = left + 12 + (r - 1) * winW;
-        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 5) + '" width="' + (winW - 2).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#0a1416" />');
-        // Lime dot overlay (slice 1 uses it on Duty/Supervisor views)
+        const wx = left + floorLeftPad + (r - 1) * winW;
+        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 3) + '" width="' + (winW - 1).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#0a1416" />');
         if (opts.marked && opts.marked[rid] === 'dot') {
-          parts.push('<circle cx="' + (wx + winW / 2).toFixed(1) + '" cy="' + (y + floorH / 2) + '" r="3" fill="' + C.lime + '"/>');
+          parts.push('<circle cx="' + (wx + winW / 2).toFixed(1) + '" cy="' + (y + floorH / 2) + '" r="2.5" fill="' + C.lime + '"/>');
         }
       }
     });
@@ -202,42 +244,52 @@ window.BUILDING = (function () {
     return '<svg class="slips" viewBox="0 0 ' + W + ' ' + H + '">' + parts.join('') + '</svg>';
   }
 
-  // Technician's single room ringed
+  // Technician's single room ringed. Room numbers come in as 3-digit for
+  // floors 5-9 (e.g. room-507) and 4-digit for 10+ (room-1012, room-1907),
+  // so we split on the last two digits and treat the rest as the floor.
   function singleRoom(roomId) {
-    const m = /^room-(\d)(\d{2})$/.exec(roomId);
+    const m = /^room-(\d+?)(\d{2})$/.exec(roomId);
     const floor = m ? parseInt(m[1], 10) : 0;
     const roomNum = m ? parseInt(m[2], 10) : 0;
-    const W = 400, H = 260;
+    const W = 400, H = 340;
     const parts = ['<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + C.night + '"/>'];
-    // Build a tiny building showing just floor rows with the target room ringed
     const sortedFloors = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
-    const floorH = 24, left = 40, buildingW = 300, topY = 24;
+    const floorH = 18, left = 40, buildingW = 320, topY = 16;
+    const maxRooms = window.PROPERTY.floors.reduce(function (m, f) {
+      var rpf = window.PROPERTY.roomsPerFloor(f);
+      return rpf > m ? rpf : m;
+    }, 1);
     sortedFloors.forEach(function (fl, i) {
       const y = topY + i * floorH;
-      parts.push('<text x="' + (left - 10) + '" y="' + (y + floorH - 8) + '" fill="#4b5a60" font-size="10" text-anchor="end">' + fl + '</text>');
-      const winW = (buildingW - 10) / 12;
-      for (var r = 1; r <= 12; r++) {
-        const wx = left + (r - 1) * winW;
+      parts.push('<text x="' + (left - 10) + '" y="' + (y + floorH - 6) + '" fill="#4b5a60" font-size="9" text-anchor="end">' + fl + '</text>');
+      const rpf = window.PROPERTY.roomsPerFloor(fl);
+      const winW = (buildingW - 10) / maxRooms;
+      const floorLeftPad = (maxRooms - rpf) * winW / 2;
+      for (var r = 1; r <= rpf; r++) {
+        const wx = left + floorLeftPad + (r - 1) * winW;
         const isTarget = (fl === floor && r === roomNum);
-        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 4) + '" width="' + (winW - 2).toFixed(1) + '" height="' + (floorH - 10) + '" fill="' + (isTarget ? C.lit : '#141d21') + '"/>');
+        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 3) + '" width="' + (winW - 1).toFixed(1) + '" height="' + (floorH - 7) + '" fill="' + (isTarget ? C.lit : '#141d21') + '"/>');
         if (isTarget) {
-          parts.push('<rect x="' + (wx - 2).toFixed(1) + '" y="' + (y + 2) + '" width="' + (winW + 2).toFixed(1) + '" height="' + (floorH - 6) + '" fill="none" stroke="' + C.lime + '" stroke-width="2"/>');
+          parts.push('<rect x="' + (wx - 2).toFixed(1) + '" y="' + (y + 1) + '" width="' + (winW + 2).toFixed(1) + '" height="' + (floorH - 3) + '" fill="none" stroke="' + C.lime + '" stroke-width="2"/>');
         }
       }
     });
     return '<svg class="bldg bldg-single" viewBox="0 0 ' + W + ' ' + H + '">' + parts.join('') + '</svg>';
   }
 
-  // Slice 6 — per-floor room grid. One big row of 12 rooms coloured by
-  // state, with the room number drawn in each window. Used by the Floors
-  // detail screen so a Chief or Area Manager can see which rooms on a
-  // given floor are released, in repair, or holding a critical snag.
+  // Slice 6 — per-floor room grid. Variable width: 25 rooms for 5-18, 7
+  // for 19 (penthouse). Chief or Area Manager uses this to see which
+  // rooms on a given floor are released, in repair, or holding a
+  // critical snag. Room numbers shrink once the row gets busy so the
+  // 25-wide floors still read.
   function floorGrid(floor) {
+    const rpf = window.PROPERTY.roomsPerFloor(floor);
     const rooms = window.DB.of('room').filter(function (r) { return r.floor === floor; });
     const W = 400, rowH = 84, pad = 10;
-    const winW = (W - pad * 2) / 12;
+    const winW = (W - pad * 2) / rpf;
+    const fontSize = rpf > 15 ? 8 : 11;
     const parts = ['<rect x="0" y="0" width="' + W + '" height="' + rowH + '" fill="' + C.night + '"/>'];
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < rpf; i++) {
       const room = rooms.find(function (r) { return r.number % 100 === (i + 1); });
       if (!room) continue;
       var fill = C.dark;
@@ -247,8 +299,13 @@ window.BUILDING = (function () {
       else if (room.state === 'Repair In Progress') fill = '#3a2c10';
       const wx = pad + i * winW;
       const fg = fill === C.lit ? C.ink : C.paper;
+      // On 25-wide floors show only the last two digits (the room number
+      // within the floor); the floor is already in the section heading.
+      const label = rpf > 15
+        ? ('0' + (room.number % 100)).slice(-2)
+        : String(room.number);
       parts.push('<rect x="' + wx.toFixed(1) + '" y="' + 14 + '" width="' + (winW - 2).toFixed(1) + '" height="' + (rowH - 28) + '" fill="' + fill + '" stroke="#0a1416"/>');
-      parts.push('<text x="' + (wx + winW / 2).toFixed(1) + '" y="' + (rowH / 2 + 5) + '" fill="' + fg + '" font-size="11" text-anchor="middle">' + room.number + '</text>');
+      parts.push('<text x="' + (wx + winW / 2).toFixed(1) + '" y="' + (rowH / 2 + 5) + '" fill="' + fg + '" font-size="' + fontSize + '" text-anchor="middle">' + label + '</text>');
     }
     return '<svg class="floor-grid" viewBox="0 0 ' + W + ' ' + rowH + '" role="img" aria-label="Floor ' + floor + ' rooms">' + parts.join('') + '</svg>';
   }

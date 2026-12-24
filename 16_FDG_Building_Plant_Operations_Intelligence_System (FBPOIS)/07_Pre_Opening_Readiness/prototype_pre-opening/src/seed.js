@@ -96,8 +96,8 @@ window.SEED = (function () {
     T('water','Storm drain test',false,'Accepted',-1,'sys-water'),
     T('water','Pool system test',false,'Accepted',-1,'sys-water'),
     T('water','Water meter test',false,'Accepted',0,'sys-water'),
-    // Cooling (20 for whole hotel, 14 for 2-floors): we seed all 20 for soft-open.
-    // Air balance floors 3-10 (8 floors). Floors 5 and 6 = 2-floors; others for soft open.
+    // Cooling. Air balance runs floor-by-floor across floors 5-19 (15 tests);
+    // floors 5-6 are the 2-floors step, the rest roll to soft open.
     T('cooling','Chiller 1 test',false,'Accepted',-5,'sys-chiller'),
     T('cooling','Chiller 2 test',false,'Accepted',-5,'sys-chiller'),
     T('cooling','Chiller run test',false,'Planned',+15,'sys-chiller'),
@@ -110,14 +110,22 @@ window.SEED = (function () {
     T('cooling','Kitchen exhaust test',false,'Accepted',-1,'sys-chiller'),
     T('cooling','Toilet exhaust test',false,'Planned',+15,'sys-ac'),
     T('cooling','Room AC run test',false,'Planned',+15,'sys-ac'),
-    T('cooling','Air balance floor 3',false,'Accepted',-5,'sys-ac'),
-    T('cooling','Air balance floor 4',false,'Accepted',-5,'sys-ac'),
+    T('cooling','HZ heat pump test',false,'Planned',+15,'sys-chiller'),
     T('cooling','Air balance floor 5',false,'Accepted',-4,'sys-ac'),
     T('cooling','Air balance floor 6',false,'Accepted',-4,'sys-ac'),
     T('cooling','Air balance floor 7',false,'Accepted',-3,'sys-ac'),
     T('cooling','Air balance floor 8',false,'Accepted',-3,'sys-ac'),
     T('cooling','Air balance floor 9',false,'Planned',-3,'sys-ac'),
     T('cooling','Air balance floor 10',false,'Planned',-3,'sys-ac'),
+    T('cooling','Air balance floor 11',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 12',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 13',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 14',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 15',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 16',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 17',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 18',false,'Planned',+15,'sys-ac'),
+    T('cooling','Air balance floor 19',false,'Planned',+15,'sys-ac'),
     // Lifts (4): 3 done, Service lift critical Planned, due -2, can wait
     T('lifts','Guest lift 1 test',false,'Accepted',-5,'sys-lift'),
     T('lifts','Guest lift 2 test',false,'Accepted',-5,'sys-lift'),
@@ -132,19 +140,23 @@ window.SEED = (function () {
     if (m) t.floor = parseInt(m[1], 10);
   });
 
-  // ---- Rooms (02 section 6) ------------------------------------------------
-  // Floors 3-10, 12 rooms each. Released per floor: 3→12, 4→12, 5→9, 6→10,
-  // 7→8, 8→5, 9→2, 10→0. Release order per floor: 03,04,09,10,02,05,08,11,01,06,07,12
-  const RELEASE_ORDER = [3, 4, 9, 10, 2, 5, 8, 11, 1, 6, 7, 12];
-  const releasedCount = { 3: 12, 4: 12, 5: 9, 6: 10, 7: 8, 8: 5, 9: 2, 10: 0 };
+  // ---- Rooms --------------------------------------------------------------
+  // Floors 5-18 have 25 rooms each; floor 19 has 7 (penthouse strip).
+  // Release counts are pulled from the earlier 8-floor sample and scaled up
+  // so the "progress climbs the tower" look is preserved: 5-6 are the two
+  // floors being readied first, 7-10 are in various stages behind them, and
+  // 11-19 are not yet in play.
+  const RELEASE_ORDER = [3, 4, 9, 10, 2, 5, 8, 11, 1, 6, 7, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
+  const releasedCount = { 5: 20, 6: 22, 7: 18, 8: 10, 9: 4, 10: 0 };
   const rooms = [];
   window.PROPERTY.floors.forEach(function (floor) {
-    for (var r = 1; r <= 12; r++) {
+    var rpf = window.PROPERTY.roomsPerFloor(floor);
+    for (var r = 1; r <= rpf; r++) {
       var id = 'room-' + (floor * 100 + r);
       rooms.push({
         id: id, type: 'room', floor: floor, number: floor * 100 + r,
         state: 'Inspection Required',
-        due: D(floor === 5 || floor === 6 ? 15 : 29), // 8 Jan for 2-floors (+15), 22 Jan for others (+29)
+        due: D(floor === 5 || floor === 6 ? 15 : 29),
         history: [{ at: 'seed', move: 'Add', by: 'u-dino', state: 'Inspection Required' }]
       });
     }
@@ -260,8 +272,23 @@ window.SEED = (function () {
     if (f.state === 'Filed')                                    f.history.push({ at: 'seed', move: 'File',     by: 'u-faye', state: 'Filed' });
   });
 
+  // ---- Roof-deck plant items (2026-12-24) ---------------------------------
+  // Each seed item from PROPERTY.roofDeck becomes a plant-item record; the
+  // "+" affordance on the roof deck adds more at runtime via DB.create.
+  const plantItems = (window.PROPERTY.roofDeck || []).map(function (it, i) {
+    return {
+      id: it.id,
+      type: 'plant-item',
+      name: it.name,
+      short: it.short || it.name,
+      location: 'roof-deck',
+      state: 'Installed',
+      history: [{ at: 'seed', move: 'Add', by: 'u-ed', state: 'Installed' }]
+    };
+  });
+
   // ---- Return everything with sample:true ---------------------------------
-  const all = [].concat(snags, testsAll, rooms, areas, permits, posts, purchases, decisions, files);
+  const all = [].concat(snags, testsAll, rooms, areas, permits, posts, purchases, decisions, files, plantItems);
   all.forEach(function (r) { r.sample = true; });
   return all;
 })();

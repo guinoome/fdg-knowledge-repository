@@ -2,6 +2,12 @@
 // All dates stored as "days from today" so the sample never goes stale.
 // Clock anchor for the pack: 23 December 2026 (per 02 section 6).
 
+// Sample Hotel building model, per Francis's 2026-12-24 update:
+//   floors 5-18 have 25 rooms each
+//   floor 19 has 7 rooms (penthouse)
+//   roof deck carries the high-zone plant: potable booster pump, chilled
+//     water make-up pump, overhead tank, HZ heat pumps. A "+" affordance
+//     on the roof deck lets the user add more plant items later.
 window.PROPERTY = {
   id: 'prop-sample-hotel',
   name: 'Sample Hotel',
@@ -11,8 +17,8 @@ window.PROPERTY = {
     { id: 'floors-2',  label: '2 floors',     daysFromToday: 20, floors: [5, 6] },
     { id: 'soft-open', label: 'Soft opening', daysFromToday: 41, floors: 'all' }
   ],
-  floors: [3, 4, 5, 6, 7, 8, 9, 10],
-  roomsPerFloor: 12,
+  floors: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  roomsPerFloor: function (floor) { return floor === 19 ? 7 : 25; },
   publicAreas: [
     { id: 'area-lobby',    name: 'Lobby' },
     { id: 'area-kitchen',  name: 'Kitchen' },
@@ -22,12 +28,26 @@ window.PROPERTY = {
     { id: 'area-corridor', name: 'Stairs and corridors' }
   ],
   machines: [
-    { id: 'm-stp-blower', name: 'STP blower',  system: 'sys-water' },
-    { id: 'm-chiller-1',  name: 'Chiller 1',   system: 'sys-chiller' },
-    { id: 'm-fire-pump',  name: 'Fire pump',   system: 'sys-fire' },
-    { id: 'm-serv-lift',  name: 'Service lift', system: 'sys-lift' },
-    { id: 'm-gen-1',      name: 'Generator 1', system: 'sys-power' },
-    { id: 'm-wpump-1',    name: 'Water pump 1', system: 'sys-water' }
+    { id: 'm-stp-blower',       name: 'STP blower',              system: 'sys-water' },
+    { id: 'm-chiller-1',        name: 'Chiller 1',               system: 'sys-chiller' },
+    { id: 'm-fire-pump',        name: 'Fire pump',               system: 'sys-fire' },
+    { id: 'm-serv-lift',        name: 'Service lift',            system: 'sys-lift' },
+    { id: 'm-gen-1',            name: 'Generator 1',             system: 'sys-power' },
+    { id: 'm-wpump-1',          name: 'Water pump 1',            system: 'sys-water' },
+    // Roof-deck plant (added 2026-12-24)
+    { id: 'm-potable-booster',  name: 'Potable booster pump',    system: 'sys-water',   location: 'roof-deck' },
+    { id: 'm-chw-makeup',       name: 'Chilled water make-up pump', system: 'sys-chiller', location: 'roof-deck' },
+    { id: 'm-overhead-tank',    name: 'Overhead tank',           system: 'sys-water',   location: 'roof-deck' },
+    { id: 'm-hz-heatpumps',     name: 'HZ heat pumps (high zone)', system: 'sys-chiller', location: 'roof-deck' }
+  ],
+  // Items pre-seeded onto the roof deck. The "+" affordance adds more at
+  // runtime as plant-item records; seed items also render from this list
+  // so building.js can draw the roof deck without reading the DB first.
+  roofDeck: [
+    { id: 'm-potable-booster', name: 'Potable booster pump',          short: 'Potable' },
+    { id: 'm-chw-makeup',      name: 'Chilled water make-up pump',    short: 'CHW m/u' },
+    { id: 'm-overhead-tank',   name: 'Overhead tank',                 short: 'OH tank' },
+    { id: 'm-hz-heatpumps',    name: 'HZ heat pumps (high zone)',     short: 'HZ HP' }
   ],
   meters: [
     { id: 'meter-water',    name: 'Water meter',    due: '18:00' },
@@ -35,7 +55,7 @@ window.PROPERTY = {
   ],
   purchaseLimit: 50000,
   areas: [
-    { manager: 'u-ben', floors: [3, 4, 5, 6], systems: [], publicAreas: [] }
+    { manager: 'u-ben', floors: [5, 6, 7, 8], systems: [], publicAreas: [] }
   ]
 };
 

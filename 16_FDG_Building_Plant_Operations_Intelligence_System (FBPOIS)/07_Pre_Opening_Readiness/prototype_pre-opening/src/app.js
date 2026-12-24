@@ -68,8 +68,36 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant]');
     if (!tgt) return;
+
+    if (tgt.hasAttribute('data-add-plant')) {
+      e.preventDefault();
+      // Minimal "+": prompt for a name, add a plant-item record. Francis
+      // asked for this so he can add more roof-deck equipment later.
+      var where = tgt.dataset.addPlant || 'roof-deck';
+      var name = window.prompt('Name of plant item (' + where + ')');
+      if (!name || !name.trim()) return;
+      name = name.trim();
+      var short = name.length > 10 ? name.slice(0, 10) : name;
+      window.DB.create({
+        type: 'plant-item',
+        name: name,
+        short: short,
+        location: where,
+        state: 'Installed'
+      });
+      showToast('Added "' + name + '"');
+      return;
+    }
+
+    if (tgt.hasAttribute('data-plant')) {
+      e.preventDefault();
+      var pid = tgt.dataset.plant;
+      var item = window.DB.byId(pid);
+      if (item) showToast(item.name + ' — ' + (item.state || 'Installed'));
+      return;
+    }
 
     if (tgt.hasAttribute('data-signin')) {
       e.preventDefault();

@@ -2,7 +2,10 @@
 // Nothing deleted. Every move saves a history entry.
 
 window.DB = (function () {
-  const KEY = 'fbpois.preopen.slice1.v1';
+  // v2 bumped on 2026-12-24 for the new building model (floors 5-19, 25
+  // rooms on 5-18, 7 on 19, roof-deck plant items). Existing v1 data is
+  // ignored on load so the new seed takes effect.
+  const KEY = 'fbpois.preopen.slice1.v2';
   const state = {
     records: [],
     person: null,     // active sample person id
