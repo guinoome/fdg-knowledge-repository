@@ -1,0 +1,60 @@
+
+> Task :app:testDebugUnitTest
+
+LiveExamTest > everyTopicReadsWellOverItsWholeRange PASSED
+
+LiveExamTest > theDrawingsAgreeWithTheQuestionBank PASSED
+
+LiveExamTest > aShortExamOnOneDrawingNeverRepeatsATask PASSED
+
+LiveExamTest > numbersAreWrittenTheWayPeopleWriteThem PASSED
+
+LiveExamTest > aQuestionOpensADrawingAboutTheSameThing PASSED
+
+LiveExamTest > tasksOnTheHouseAskForPlacesThatHaveALetter FAILED
+    java.lang.AssertionError: expected:<13> but was:<9>
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.failNotEquals(Assert.java:835)
+        at org.junit.Assert.assertEquals(Assert.java:120)
+        at org.junit.Assert.assertEquals(Assert.java:146)
+        at ph.fdg.feis.mpreviewer.live.LiveExamTest.tasksOnTheHouseAskForPlacesThatHaveALetter(LiveExamTest.kt:81)
+
+LiveExamTest > wordsAreCleanAndDoNotGiveTheAnswerAway FAILED
+    java.lang.AssertionError: seed 1, name-ventTop: Tap the open end that must reach the outer air. []: clean: 
+        at ph.fdg.feis.mpreviewer.live.LiveExamTest.every(LiveExamTest.kt:47)
+        at ph.fdg.feis.mpreviewer.live.LiveExamTest.wordsAreCleanAndDoNotGiveTheAnswerAway(LiveExamTest.kt:70)
+
+        Caused by:
+        java.lang.AssertionError: clean: 
+            at org.junit.Assert.fail(Assert.java:89)
+            at org.junit.Assert.assertTrue(Assert.java:42)
+            at ph.fdg.feis.mpreviewer.live.LiveExamTest.wordsAreCleanAndDoNotGiveTheAnswerAway$lambda$7(LiveExamTest.kt:73)
+            ... 2 more
+
+LiveExamTest > lettersOnTheHouseAreFarEnoughApartToTap PASSED
+
+LiveExamTest > everyValueTaskCanBeAnsweredAndNeverStartsAnswered FAILED
+    java.lang.AssertionError: seed 4, pump-power: Turn the needle to the power the motor must give this pump. [Flow = 4 L/s, Total head = 28 m, Pump efficiency = 75%, Water = 1,000 kg/m^3, g = 9.81 m/s^2]: a wrong answer 6% away never counts
+        at ph.fdg.feis.mpreviewer.live.LiveExamTest.every(LiveExamTest.kt:47)
+        at ph.fdg.feis.mpreviewer.live.LiveExamTest.everyValueTaskCanBeAnsweredAndNeverStartsAnswered(LiveExamTest.kt:59)
+
+        Caused by:
+        java.lang.AssertionError: a wrong answer 6% away never counts
+            at org.junit.Assert.fail(Assert.java:89)
+            at org.junit.Assert.assertTrue(Assert.java:42)
+            at ph.fdg.feis.mpreviewer.live.LiveExamTest.everyValueTaskCanBeAnsweredAndNeverStartsAnswered$lambda$4(LiveExamTest.kt:67)
+            ... 2 more
+
+LiveExamTest > pointsRewardRightAnswersAndSpareTime PASSED
+
+LiveExamTest > everyValueTaskHasTheRightAnswer PASSED
+
+LiveExamTest > anExamMixesDifferentKindsAndIsNewEveryTime PASSED
+
+LiveRoundsTest > theClockMarksWhatIsSetWhenItRunsOut PASSED
+
+LiveRoundsTest > anExamIsKeptTaskByTaskAndFinishedOnce PASSED
+
+LiveRoundsTest > lettersAreTakenInOrderAndCanBeTakenBack PASSED
+
+LiveRoundsTest > anUnfinishedExamCanBeThrownAway PASSED
