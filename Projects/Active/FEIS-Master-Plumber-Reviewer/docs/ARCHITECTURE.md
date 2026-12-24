@@ -28,6 +28,17 @@ One activity, Navigation Compose, manual dependency injection through `AppContai
 | Working out | `library/LibraryCalc.kt` | Calculators, trackers, number entry and spreadsheet export, with no Android imports |
 | Records | `library/LibraryDatabase.kt` (`library.db`, Room v1) | Projects, entries, typed values and checklists. A sync never writes here. A started checklist keeps its own copy of the questions |
 
+**Live diagrams and live exams (0.3.0).** `live/` holds the content and the marking, with no Android imports except the database. `ui/live/` holds the drawings and screens.
+
+| Live part | Files | Rule |
+|---|---|---|
+| Diagrams | `live/LiveTopics.kt`, `live/House.kt` | What can be changed, the formulas, the worked steps and the source of each of the ten diagrams |
+| Exam tasks | `live/LiveExam.kt` | 14 kinds of value task and 13 kinds of house task. A seed gives the numbers. A finished task carries its own words, answer and solution, so an old exam always reads the same |
+| Records | `live/LiveRounds.kt` (`live.db`, Room v1) | One row per live exam. One answer per task. A finished exam cannot be removed. It is a third database so that `mpr.db` and `library.db` did not have to change |
+| Drawings | `ui/live/Pen.kt`, `WaterDrawings.kt`, `HouseDrawing.kt`, `ToolDrawings.kt` | Painted on a canvas from named values. The same drawing serves a diagram, an exam task and a calculator. While a task is open, a drawing shows only what is given |
+
+The diagrams, tasks and calculator pictures are part of the app, not of a content pack, so new ones arrive with a new app version. A drawing changes only the canvas while it moves, about 30 times a second, and can be paused.
+
 ## Data model (Room v1, exported schema)
 
 - **Content tables**, replaced on import: `topics`, `sources`, `questions` (with `active` and `pack_version`), `question_sets`, `content_releases` (one row per installed pack, with its SHA-256 and origin).
@@ -70,4 +81,5 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 | Unit (JVM) | `ExamEngineTest`, `PackValidatorTest` | Plan, shuffle determinism, allocation, scoring, timer across clock change and reboot; malformed, tampered and dishonest packs |
 | Database (Robolectric) | `RepositoryTest`, `UpdateServiceTest` | Upgrade keeps history and frozen keys; double submit; time-out; expiry after reboot; resume; practice progress; update download, tamper, offline and channel cases |
 | Library (JVM and Robolectric) | `LibraryCalcTest`, `LibraryStorageTest` | Same formula answers as the content builder; all solved cases; trackers against hand figures; strict number entry; safe spreadsheet export; download, tampered and wrong packs, damaged saved copy, offline; projects and checklists kept |
+| Live (JVM and Robolectric) | `LiveExamTest`, `LiveRoundsTest`, `DrawingsTest` | Every value task reworked a second way from its own words, over 1,500 seeded exams; every answer reachable; the clock, marking and storage; every drawing painted in light and dark at the ends of its range, and every handle read back |
 | UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: dashboard; a guide, a calculator, an RFI and a checklist; then study a question with feedback and source, leave and see resume, take and submit an exam, see results |

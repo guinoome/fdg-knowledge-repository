@@ -4,6 +4,8 @@
     <include domain="database" path="mpr.db-wal" />
     <include domain="database" path="library.db" />
     <include domain="database" path="library.db-wal" />
+    <include domain="database" path="live.db" />
+    <include domain="database" path="live.db-wal" />
     <include domain="sharedpref" path="." />
     <include domain="file" path="datastore/" />
 </full-backup-content>

@@ -1,16 +1,16 @@
 # Phone test checklist
 
-This is a hands-on check on a real Android phone (Android 8 or newer). It takes about 35 minutes, plus a 5-minute wait in step 6. Each step says what to do and what you should see. Note any step where you see something else, with the step number, what you saw, and a screenshot if you're willing to share it. Then send me your notes together with your phone model and Android version (Settings → About phone).
+This is a hands-on check on a real Android phone (Android 8 or newer). It takes about 45 minutes, plus a 5-minute wait in step 6. Each step says what to do and what you should see. Note any step where you see something else, with the step number, what you saw, and a screenshot if you're willing to share it. Then send me your notes together with your phone model and Android version (Settings → About phone).
 
 Nothing here uses your accounts, contacts or files. The app keeps everything on the phone. It goes online only to look for new questions, new library content and a newer app version.
 
 ## 1. Install
 
-1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.2.0**.
-2. Under **Assets**, tap `feis-mpr-0.2.0-vc3.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
+1. Open the release page on the phone: **github.com/guinoome/fdg-knowledge-repository/releases**. Then open **Master Plumber Reviewer 0.3.0**.
+2. Under **Assets**, tap `feis-mpr-0.3.0-vc4.apk`. If Chrome warns that the file may be harmful, choose **Download anyway**.
 3. Open the download. Android asks whether to let Chrome install apps: tap **Settings**, switch on **Allow from this source**, then go back.
 4. Tap **Install**. Google Play Protect may say it doesn't recognise the developer. Choose **More details → Install anyway** (or **Scan app**, then install).
-5. ✅ You should see an app called **MP Reviewer**. It shows the version on its About screen: 0.2.0. If you already had 0.1.0 or 0.1.1, it installs over it and your history is still there.
+5. ✅ You should see an app called **MP Reviewer**. It shows the version on its About screen: 0.3.0. If you already had an older version, it installs over it and your history is still there.
 
 ## 2. First start
 
@@ -18,7 +18,7 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 2. ✅ The **Dashboard** opens with two large cards: **HVAC & MEP Library** (22 titles) and **Master Plumber Reviewer** (123 questions or more). Tap **Master Plumber Reviewer**.
 3. ✅ Its home screen shows "123 practice questions · pack v2 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
 4. Scroll down. ✅ It says the app is not affiliated with the Professional Regulation Commission.
-5. ✅ The home screen lists Study by topic, Mock and random exams, and History and progress. The back arrow returns to the Dashboard, where Settings and About are. In the steps below, "home screen" means the reviewer's own.
+5. ✅ The home screen lists Live diagrams, Live exam, Study by topic, Mock and random exams, and History and progress. The back arrow returns to the Dashboard, where Settings and About are. In the steps below, "home screen" means the reviewer's own.
 
 ## 3. Study mode
 
@@ -76,7 +76,7 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 
 ## 10. Updates
 
-1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.2.0 (build 3)".
+1. In the app's **Settings**, look at **App version**. ✅ It says "Installed: 0.3.0 (build 4)".
 2. Tap **Check for updates now**. ✅ The app says it is the newest version. Before the branch is merged into `main`, it also says that no questions and no library have been published yet. After the merge, it reports that both are up to date.
 3. New **questions and library content** need nothing from you. After the merge, open the app once a day or so while online. ✅ The version numbers on the Dashboard go up by themselves. New questions usually come on Mondays.
 4. A new **app version** needs one tap from you, because Android does not let an app outside a store replace itself. When there is one, the Dashboard says so. Tap **Update in Settings → Open the download page**, then download and install it. ✅ It installs **over** the old one, and your history and bookmarks are still there.
@@ -93,6 +93,18 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 8. Open **19. Maintenance Checklists → Air handling unit** and start a check. Mark a line **Needs work** and add a note. Leave and come back. ✅ The marks and the note are kept.
 9. **Compare one calculation with your own work or with a program you trust.** This is the most useful check you can do here. Note the title, the values you typed and both answers if they differ.
 
+## 12. Live diagrams and live exam
+
+1. In the reviewer, tap **Live diagrams → Height makes pressure**. Drag the round handle up and down. ✅ The tank follows your finger, the needle turns and the jet reaches farther. The page does not scroll while you drag.
+2. Put a finger beside the handle and swipe. ✅ The page scrolls as usual.
+3. Tap **Pause**. ✅ The water stops. Tap **Play** again.
+4. Open **Why a trap needs a vent**. Choose **Blocked** and tap **Flush upstairs**. ✅ The water seal is sucked out and the text turns to a warning. **Refill the trap** puts it back.
+5. Go back to the reviewer's home screen and tap **Live exam**. Choose **5 tasks** and **1 minute each**, then **Start**. ✅ Set the value by dragging or with the slider, or tap the letters on the house. **Check answer** marks it at once and shows the solution.
+6. Press **Home** in the middle of a task, wait a minute and return. ✅ The clock waited for you.
+7. Finish the exam. ✅ The score fills a tank, and every answer can be opened with its solution. **History and progress** lists it.
+8. In **HVAC & MEP Library → Calculators**, open any calculator. ✅ It starts with a picture or a bar chart, and the sliders change the answer.
+9. **Tell me if a drawing looks wrong to you as a plumber or engineer.** That is the most useful check here.
+
 ## Result
 
 | Step | Result | Note |
@@ -108,5 +120,6 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 | 9 Look and feel | | |
 | 10 Updates | | |
 | 11 HVAC & MEP Library | | |
+| 12 Live diagrams and live exam | | |
 
 Phone model and Android version:

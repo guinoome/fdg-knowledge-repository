@@ -25,6 +25,8 @@ import ph.fdg.feis.mpreviewer.domain.TimeSource
 import ph.fdg.feis.mpreviewer.library.LibraryDatabase
 import ph.fdg.feis.mpreviewer.library.LibraryRecords
 import ph.fdg.feis.mpreviewer.library.LibraryRepository
+import ph.fdg.feis.mpreviewer.live.LiveDatabase
+import ph.fdg.feis.mpreviewer.live.LiveRounds
 import java.io.File
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
@@ -43,7 +45,7 @@ class AssetPackSource(private val context: Context) : BundledPackSource {
 }
 
 /** Manual dependency wiring: one instance per process, created by [MprApplication]. */
-class AppContainer(context: Context, db: AppDatabase? = null, fetcher: HttpFetcher = HttpsFetcher(), libraryDb: LibraryDatabase? = null) {
+class AppContainer(context: Context, db: AppDatabase? = null, fetcher: HttpFetcher = HttpsFetcher(), libraryDb: LibraryDatabase? = null, liveDb: LiveDatabase? = null) {
     private val app = context.applicationContext
     val database: AppDatabase = db ?: AppDatabase.build(app)
     val timeSource: TimeSource = AndroidTimeSource(app)
@@ -67,6 +69,9 @@ class AppContainer(context: Context, db: AppDatabase? = null, fetcher: HttpFetch
         appVersionCode = BuildConfig.VERSION_CODE,
     )
     val records = LibraryRecords((libraryDb ?: LibraryDatabase.build(app)).dao()) { System.currentTimeMillis() }
+
+    /** Live exams: those still open and those finished. */
+    val liveRounds = LiveRounds((liveDb ?: LiveDatabase.build(app)).dao()) { System.currentTimeMillis() }
 
     /** Looks for new questions, a new library and a new app version. One failing never stops the others. */
     suspend fun checkForUpdates(): String {

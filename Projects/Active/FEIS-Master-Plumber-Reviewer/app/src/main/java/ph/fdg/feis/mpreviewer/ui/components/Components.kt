@@ -56,6 +56,8 @@ import androidx.compose.ui.unit.dp
 import ph.fdg.feis.mpreviewer.R
 import ph.fdg.feis.mpreviewer.domain.ExamEngine
 import ph.fdg.feis.mpreviewer.domain.Question
+import ph.fdg.feis.mpreviewer.live.LiveTopics
+import ph.fdg.feis.mpreviewer.ui.live.SeeItLive
 import ph.fdg.feis.mpreviewer.ui.theme.LocalStatusColors
 
 /** Readable line length on tablets: content never stretches edge to edge past 720dp. */
@@ -335,6 +337,7 @@ fun ExplanationPanel(
                 }
             }
         }
+        LiveTopics.forQuestion(question)?.let { SeeItLive(it) }
         if (question.distractorNotes.isNotEmpty()) {
             InfoCard {
                 SectionTitle("Why the other choices are wrong")

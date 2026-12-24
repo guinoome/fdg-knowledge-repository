@@ -5,6 +5,8 @@
         <include domain="database" path="mpr.db-wal" />
         <include domain="database" path="library.db" />
         <include domain="database" path="library.db-wal" />
+        <include domain="database" path="live.db" />
+        <include domain="database" path="live.db-wal" />
         <include domain="file" path="datastore/" />
     </cloud-backup>
     <device-transfer>
@@ -12,6 +14,8 @@
         <include domain="database" path="mpr.db-wal" />
         <include domain="database" path="library.db" />
         <include domain="database" path="library.db-wal" />
+        <include domain="database" path="live.db" />
+        <include domain="database" path="live.db-wal" />
         <include domain="file" path="datastore/" />
     </device-transfer>
 </data-extraction-rules>

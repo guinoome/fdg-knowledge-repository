@@ -7,6 +7,10 @@ cuts the network, studies, takes an exam with instant checking, and looks at the
 usage: emulator_smoke.py NEW.apk OUTDIR API library
 On a clean install without a network: a guide, a calculator, a tracker and a checklist.
 
+usage: emulator_smoke.py NEW.apk OUTDIR API live
+On a clean install without a network: drags a live diagram, takes a timed live exam (one task by
+hand, one left until its time runs out), and shows that it is kept.
+
 usage: emulator_smoke.py NEW.apk OUTDIR API sync
 For a build whose content address has newer packs than the build contains: downloads them, then
 restarts without a network and shows that the new content is still there.
@@ -278,6 +282,107 @@ def sync():
     step(f"new library v{found['library']} and questions v{found['questions']} were downloaded and open without a network")
 
 
+def drawing():
+    """The live drawing on screen: its box and what it says to a screen reader."""
+    return see(r"^Drawing", scroll=True)
+
+
+def play_live():
+    out = adb("install", APK)
+    assert "Success" in out, out
+    go_offline()
+    dashboard()
+    shot("dashboard")
+    reviewer()
+    shot("home")
+    tap(see(r"^Live diagrams$", scroll=True))
+    see(r"^Drain slope and fall$", scroll=True)
+    shot("live-diagrams")
+    tap(see(r"^Height makes pressure$", scroll=True))
+    before = drawing()
+    assert "132 kPa" in before["desc"], before["desc"]  # 15 m of water less 1.5 m, times 9.81
+    shot("live-pressure")
+    x1, y1, x2, y2 = before["box"]
+    w, h = x2 - x1, y2 - y1
+    level = lambda m: int(y1 + h * (0.9 - m / 44 * 0.86))
+    x = int(x1 + w * 0.28)
+    adb("shell", "input", "swipe", str(x), str(level(15)), str(x), str(level(35)), "900")
+    time.sleep(1)
+    after = drawing()
+    kpa = float(re.search(r"flowing: ([\d.]+) kPa", after["desc"]).group(1))
+    assert abs(kpa - 9.81 * 33.5) < 25 and after["box"] == before["box"], (kpa, after, before)
+    shot("live-pressure-dragged")
+    step(f"a finger drags the tank up, the page stays put, and the gauge goes from 132 to {kpa:.0f} kPa")
+    first = adb("exec-out", "screencap", "-p", binary=True)
+    time.sleep(1)
+    assert adb("exec-out", "screencap", "-p", binary=True) != first, "the drawing does not move"
+    tap(see(r"^Pause$", scroll=True))
+    see(r"^Play$")
+    step("the drawing moves, and can be paused")
+    tap(see(r"^Back$"))
+    tap(see(r"^Why a trap needs a vent$", scroll=True))
+    tap(see(r"^Blocked$", scroll=True))
+    tap(see(r"^Flush upstairs$", scroll=True))
+    see(r"^The water seal is gone", scroll=True)
+    shot("live-trap")
+    step("a blocked vent costs the trap its water seal")
+    tap(see(r"^Back$"))
+    tap(see(r"^Back$"))
+
+    tap(see(r"^Live exam$", scroll=True))
+    tap(see(r"^5 tasks$", scroll=True))
+    tap(see(r"^1 minute each$", scroll=True))
+    tap(see(r"^Start$", scroll=True))
+    see(r"^Task 1 of 5$")
+    left = lambda: int(re.search(r"\d+", see(r"^Time left: ")["desc"]).group())
+    shot("live-exam")
+    # The clock waits while the app is not in front: 25 s away may not be missing from it.
+    before, since = left(), time.time()
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(25)
+    launch()
+    now, passed = left(), time.time() - since
+    assert before - now < passed - 18, f"{before} s, then {now} s after {passed:.0f} s, 25 of them away"
+    step(f"the clock waits while the app is away ({before} s, then {now} s after {passed:.0f} s)")
+    see(r"^Time is up\.", timeout=120, scroll=False)
+    see(r"^Why$", scroll=True)
+    shot("live-exam-time-up")
+    step("a task left alone is marked when its time runs out, with the explanation")
+    tap(see(r"^Next task$"))
+    right = 0
+    for n in range(2, 6):
+        see(rf"^Task {n} of 5$")
+        knob = next((m for m in nodes() if match(m, r"^(More|Less): ") and m["on"]), None)
+        if knob is None and any(match(m, r"^Drawing for this task") for m in nodes()):
+            knob = see(r"^(More|Less): ", scroll=True)
+        if knob:
+            tap(knob)
+        else:
+            for letter in [m for m in nodes() if match(m, r"^Letter [A-Z]")]:
+                tap(letter)
+                if any(match(m, r"^Check answer$") and m["on"] for m in nodes()):
+                    break
+        tap(see(r"^Check answer$"))
+        said = see(r"^(Right!|Wrong\.)")["text"]
+        right += said.startswith("Right!")
+        see(r"^Why$", scroll=True)
+        shot(f"live-task-{n}")
+        tap(see(r"^Next task$" if n < 5 else r"^See your score$"))
+    see(r"^Live exam result$")
+    see(rf"^{right} of 5 right$", scroll=True)
+    time.sleep(2)
+    shot("live-result")
+    step(f"five tasks answered on the drawings and marked at once ({right} right)")
+    adb("shell", "am", "force-stop", PKG)
+    reviewer()
+    tap(see(r"^History and progress$", scroll=True))
+    see(r"^Live exams$", scroll=True)
+    tap(see(rf"^{right} of 5 right$", scroll=True))
+    see(r"^Your answers$", scroll=True)
+    still_offline()
+    step("the live exam is in the history after a force-stop, and opens again")
+
+
 def start_exam():
     tap(see(r"^Mock and random exams$", scroll=True))
     tap(see(r"^Start random exam$", scroll=True))
@@ -296,8 +401,8 @@ net = {}
 W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 ANDROID = adb("shell", "getprop", "ro.build.version.release").strip()
 try:
-    if OLD in ("library", "sync"):
-        use_library() if OLD == "library" else sync()
+    if OLD in ("library", "live", "sync"):
+        dict(library=use_library, live=play_live, sync=sync)[OLD]()
         finish()
         sys.exit(0)
     out = adb("install", OLD)

@@ -35,6 +35,16 @@ All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light 
 - A calculator shows its main answer large and the rest as rows. It works while you type. A wrong value is explained under its own box, and the answer is hidden until it is fixed.
 - Table rows are read out as "heading: value".
 
+## Live diagrams and exams (0.3.0)
+
+- A drawing sits in a card with one round handle to drag. Only a finger that lands on the handle drags; anywhere else the page scrolls. Sliders and one-step buttons below do the same job for people who cannot drag, and for TalkBack.
+- The value being set is always written out beside its slider. Each drawing has a spoken description with its readings.
+- Colours come from the theme, so drawings follow light and dark mode. Words on a drawing sit on a plate of the background colour. Clean water is blue, waste water amber, and vents are dashed as well as teal.
+- The house has lettered buttons of 48 dp beside its parts, joined by lines, so no pipe has to be hit exactly.
+- An open exam task shows only what is given. After *Check answer* the verdict has an icon and a word, and a ring with a check mark shows the right place.
+- *I don't know* is always there. It counts as wrong and shows the solution. Leaving needs no question, because every checked task is already saved.
+- Calculator charts use one colour and one zero line, with the name and number beside each bar.
+
 ## Status is never colour alone
 
 - Answer options show an icon **and** a word: *Correct*, *Your answer, incorrect*, *Correct answer*. The TalkBack description of each option includes the verdict.
@@ -52,7 +62,8 @@ All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light 
 - Every control is at least 48 × 48 dp; answer options are at least 56 dp tall.
 - Content is limited to a 720 dp readable width on tablets and landscape.
 - Edge-to-edge with system-bar insets handled by the scaffold.
-- No decorative animation. State changes use Material defaults.
+- Movement in a drawing shows something: water runs faster when the flow is faster, a needle turns with the pressure. Two small touches are there only for life: the turning fan and the floating drop on the Dashboard.
+- Every drawing can be paused. When the phone has animations switched off, everything starts still, the score fills at once and a flush shows its result directly.
 - Text scales with the system font size times the in-app text size (0.85–1.6).
 
 ## Pending checks on a real device

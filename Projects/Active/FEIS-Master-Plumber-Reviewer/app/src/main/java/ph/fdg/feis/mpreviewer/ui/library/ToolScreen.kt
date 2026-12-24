@@ -39,11 +39,18 @@ import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.ReadableColumn
 import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
 import ph.fdg.feis.mpreviewer.ui.components.pretty
+import ph.fdg.feis.mpreviewer.ui.live.ToolGraphic
+import ph.fdg.feis.mpreviewer.ui.live.ToolPicture
+import ph.fdg.feis.mpreviewer.ui.live.ToolPictures
 
 /** Keeps what was typed (saved as it changes) and works the answer out away from the screen's thread. */
 class ToolViewModel(private val c: AppContainer, private val toolId: String) : ViewModel() {
     val raw = mutableStateMapOf<String, String>()
     var state by mutableStateOf<ToolState?>(null)
+        private set
+
+    /** The picture of the last values that could be worked out. */
+    var picture by mutableStateOf<ToolPicture?>(null)
         private set
 
     init {
@@ -53,7 +60,12 @@ class ToolViewModel(private val c: AppContainer, private val toolId: String) : V
             raw.putAll(c.records.toolInputs(toolId))
             launch { snapshotFlow { raw.toMap() }.drop(1).conflate().collect { c.records.saveToolInputs(toolId, it) } }
             snapshotFlow { raw.toMap() }.conflate().collect { typed ->
-                state = withContext(Dispatchers.Default) { LibraryCalc.evaluate(tool, typed, library.formulas) }
+                val (next, drawn) = withContext(Dispatchers.Default) {
+                    val s = LibraryCalc.evaluate(tool, typed, library.formulas)
+                    s to s.result?.let { ToolPictures.of(tool, it.all, library.formulas) }
+                }
+                if (next.result != null) picture = drawn
+                state = next
             }
         }
     }
@@ -74,6 +86,10 @@ fun ToolScreen(id: String, links: LibraryLinks) {
         ReadableColumn(Modifier.padding(padding).imePadding()) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (tool.intro.isNotBlank()) RichText(tool.intro, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ToolGraphic(
+                    tool, vm.picture, state.result != null, value = { id -> tool.inputs.first { it.id == id }.let { Values.input(it, vm.raw[id]) } },
+                    visible = state.visible, set = { id, v -> vm.raw[id] = Values.plain(v) },
+                )
                 tool.inputs.filter { it.id in state.visible }.forEach { i ->
                     val typed = vm.raw[i.id]
                     if (i.choices.isNotEmpty()) ChoiceField(i.label, i.choices, Values.input(i, typed), { v -> v?.let { vm.raw[i.id] = Values.plain(it) } }, i.help)

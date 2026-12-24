@@ -4,6 +4,17 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 
 ## [Unreleased]
 
+## App 0.3.0 (preview) — 2026-12-24
+
+### Added
+- **Live diagrams.** Ten moving drawings to drag, slide and tap: a whole house, a trap and its vent, drain slope, water pressure, a reducer, a pipe offset, a tank, a pump, a hot pipe and a roof in the rain. Each shows its numbers, formula, worked steps and source.
+- **Live exam.** Tasks answered on the drawing itself: 14 kinds that ask for a value and 13 on the house (name a part, find the fault, follow the waste water). New numbers every time, marked at once with the solution, points, runs of right answers, an optional clock and a retry of the kinds that went wrong. Finished exams are in the history.
+- **See it live.** Explanations in study, exams and reviews open the matching drawing in place.
+- **Calculator pictures.** All 24 library calculators show a moving drawing or a bar chart of the answer, with sliders for the main values.
+
+### Changed
+- The reviewer's home screen has a *Live practice* section, and the two Dashboard cards move a little. Everything stands still when the phone's animations are off.
+
 ## App 0.2.0, library pack 1 (preview) — 2026-12-24
 
 ### Added
