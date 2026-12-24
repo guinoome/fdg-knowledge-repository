@@ -1,11 +1,11 @@
 {
  "format": "fdg-mep-library",
  "format_version": 1,
- "pack_version": 1,
+ "pack_version": 2,
  "released_at": "2026-12-24",
  "min_app_version_code": 3,
- "pack_file": "library-v1.json",
- "sha256": "4ffb3d8bf01d1e3cf945d0462593633ae5dddcbcc24146b02c654bd0dec89a4a",
- "size_bytes": 240869,
+ "pack_file": "library-v2.json",
+ "sha256": "f97fffcb001a02b72339f7a00ae29466033b5455d3191bc09843e77bf7d6e099",
+ "size_bytes": 240887,
  "item_count": 22
 }

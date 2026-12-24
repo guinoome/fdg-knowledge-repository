@@ -2,11 +2,11 @@
  "format": "feis-mpr-pack",
  "format_version": 1,
  "channel": "preview",
- "pack_version": 2,
+ "pack_version": 3,
  "released_at": "2026-12-22",
  "min_app_version_code": 1,
- "pack_file": "pack-v2.json",
- "sha256": "75302ac6c54bc9b0170dc34e9f502dbe53227bbffc8aef1c3015871e4594940c",
+ "pack_file": "pack-v3.json",
+ "sha256": "9535a66a42c5f7bcc2ebbf52e42ddbbf1b81d48abee6a6bfc3e0538b3c05a7e8",
  "size_bytes": 311181,
  "question_count": 123
 }
