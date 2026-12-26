@@ -574,6 +574,7 @@
   });
 
   // ---- punchlist fail-note save (debounced on blur) --------------------
+  var skipRender = false;
   // Save the note when the inspector tabs/clicks out of the textarea, not
   // every keystroke — a re-render on every keystroke would blow focus.
   root.addEventListener('focusout', function (e) {
@@ -588,12 +589,16 @@
     var cur = results[itemKey] || {};
     if ((cur.note || '') === el.value) return;
     results[itemKey] = Object.assign({}, cur, { note: el.value });
+    // Leaving the note is often a tap on another button. Re-rendering here
+    // would swap that button out before the tap lands, so save silently.
+    skipRender = true;
     // Also push the note onto the generated snag so it carries the detail.
     if (cur.snagId) {
       var snag = window.DB.byId(cur.snagId);
       if (snag) window.DB.move(snag.id, { note: el.value }, { move: 'Note', by: (window.DB.person() || {}).id, state: snag.state });
     }
     window.DB.move(pid, { results: results }, { move: 'Note', by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
+    skipRender = false;
   });
 
   // Find the template or custom checkpoint a results key refers to.
@@ -608,7 +613,7 @@
 
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);
-  window.DB.onChange(function () { render(); });
+  window.DB.onChange(function () { if (!skipRender) render(); });
   if (!location.hash) location.hash = window.DB.isSignedIn() ? '#!building' : '#!login';
   render();
 

@@ -1,0 +1,59 @@
+{
+ "build": 1,
+ "version": "2026-12-26.3",
+ "notes": "Room lists and records are readable on phones, and there is a Comment button on every screen.",
+ "files": [
+  {
+   "path": "icons/icon-192.svg",
+   "sha256": "a96e92bd125a3bb2a0467f6079650e8d4d5a2598e64772ae85de8f46f8d22e4c"
+  },
+  {
+   "path": "index.html",
+   "sha256": "93b921cb0b6761f3d2eb724a764f59157faefb527d91ec787bbbef8515163508"
+  },
+  {
+   "path": "src/access.js",
+   "sha256": "dbde60fff5468e1adaaf10a7190e2032d4d12577f1e1049ea31fa79b27aaac7b"
+  },
+  {
+   "path": "src/app.js",
+   "sha256": "224887c681a1ec596da246fdd0f8ad8ac8701e2d299205bd033ee964d291bce2"
+  },
+  {
+   "path": "src/building.js",
+   "sha256": "ff684d58c6864fa36c59dfd164e74efcfc98c19165edd97ba947417c31ae7d23"
+  },
+  {
+   "path": "src/comments.js",
+   "sha256": "66c02af9ffac930dec00f7d1130c2c3b122b31725cba461a1db4b6dcf9c7f847"
+  },
+  {
+   "path": "src/db.js",
+   "sha256": "750a8440d48cbf0449910635b5bccb0e7dd0c5a7c011ed124f81ab9e84554f97"
+  },
+  {
+   "path": "src/gates.js",
+   "sha256": "367406fe7773daec2487a9f7d39ae7dba50ec09baf08b7540103588240556044"
+  },
+  {
+   "path": "src/moves.js",
+   "sha256": "2bf0715373126ff8301f8566f79c408b949062bec8efe442d3342e150cb02df9"
+  },
+  {
+   "path": "src/property.js",
+   "sha256": "bc9842b003ad5fdff2f4385a03f2b7dae7c15632d4b8de7442ddfe1e28c18718"
+  },
+  {
+   "path": "src/screens.js",
+   "sha256": "b089bed51c45046463ad9b15f8407badece53a03f2a195d7d98b51650f056a89"
+  },
+  {
+   "path": "src/seed.js",
+   "sha256": "fd7021b22a11c8cc336bb7162ae60e853fb22f3d3c638fb88bd3db0faa1959d5"
+  },
+  {
+   "path": "styles.css",
+   "sha256": "3328d3a83f4b5f02785295794d5c8c0d57a1c912acd33467e303f9e38c725e50"
+  }
+ ]
+}

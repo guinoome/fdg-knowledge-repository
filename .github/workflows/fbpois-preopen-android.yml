@@ -1,0 +1,76 @@
+name: FBPOIS pre-opening Android app
+
+# Builds the app with a throwaway key and uses it on an emulator, including a real update from GitHub.
+# It publishes nothing: the shipped APK is signed on the owner's PC.
+
+on:
+  push:
+    paths:
+      - '16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/prototype_android/**'
+      - '16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/prototype_pre-opening/**'
+      - '.github/workflows/fbpois-preopen-android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fbpois-preopen-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
+    env:
+      APP: 16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/prototype_android
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          mkdir -p "$RUNNER_TEMP/key" && cd "$RUNNER_TEMP/key"
+          openssl rand -hex 16 | tr -d '\n' > password.txt
+          "$JAVA_HOME/bin/keytool" -genkeypair -alias test -keyalg RSA -keysize 2048 -validity 30 -storetype PKCS12 -keystore test.p12 -storepass:file password.txt -dname "CN=test"
+          build() { python3 "$GITHUB_WORKSPACE/$APP/build_apk.py" "$RUNNER_TEMP/$1" "$RUNNER_TEMP/key/test.p12" "$RUNNER_TEMP/key/password.txt" "${@:2}"; }
+          mkdir -p "$RUNNER_TEMP"/{old,tampered,current}
+          build old --as-build 0
+          build tampered --as-build 0 --test-source http://10.0.2.2:8000/
+          build current
+      - name: Start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n phone -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_5
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          for s in window_animation_scale transition_animation_scale animator_duration_scale; do "$ANDROID_HOME/platform-tools/adb" shell settings put global $s 0; done
+          "$ANDROID_HOME/platform-tools/adb" shell input keyevent 82
+      - name: Use the app
+        run: |
+          T="$RUNNER_TEMP"
+          python3 "$APP/emulator_test.py" "$T"/old/*.apk "$T"/tampered/*.apk "$T"/current/*.apk "$T/shots"
+      # Artifacts need a GitHub sign-in to open; this puts small copies in the public annotations instead.
+      - name: Thumbnails
+        if: always() && contains(github.event.head_commit.message, '[shots]')
+        run: |
+          pip install -q pillow
+          python3 - "$RUNNER_TEMP/shots" <<'PY'
+          import base64, io, pathlib, sys
+          from PIL import Image
+          for i, p in enumerate(sorted(pathlib.Path(sys.argv[1]).glob("*.png"))[:6]):
+              im = Image.open(p).convert("RGB"); im.thumbnail((320, 720)); b = io.BytesIO(); im.save(b, "JPEG", quality=40)
+              s = base64.b64encode(b.getvalue()).decode()
+              for n, at in enumerate(range(0, len(s), 4000)):
+                  print(f"::{('notice', 'warning', 'error')[i // 2]} title=SHOT {p.stem} {n}::{s[at:at + 4000]}")
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-api${{ matrix.api }}
+          path: ${{ runner.temp }}/shots/*.png
