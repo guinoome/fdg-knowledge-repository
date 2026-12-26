@@ -74,6 +74,14 @@
     var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]');
     if (!tgt) return;
 
+    // Buttons that change a record without going through the moves table.
+    if (window.ACCESS.readOnly(window.DB.person()) &&
+        tgt.matches('[data-add-plant],[data-canwait],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]')) {
+      e.preventDefault();
+      showToast('View only');
+      return;
+    }
+
     if (tgt.hasAttribute('data-pl-start')) {
       e.preventDefault();
       // New punchlist on this room, inspector = current sample person.
@@ -242,7 +250,10 @@
 
     if (tgt.dataset.step) {
       e.preventDefault();
-      window.DB.setStep(tgt.dataset.step);
+      // The Chief's choice changes the step for everyone. The owner's only
+      // changes what the owner is looking at.
+      if (window.ACCESS.readOnly(window.DB.person())) { window.SCREENS.lookAtStep(tgt.dataset.step); render(); }
+      else window.DB.setStep(tgt.dataset.step);
       return;
     }
 
@@ -260,6 +271,8 @@
       var folder = map[gid] || 'problems';
       // Chief has no tests folder; redirect to problems.
       if (pos === 'chief-engineer' && folder === 'tests') folder = 'problems';
+      // Owner: permits have their own folder, every other gate is a line in the Summary.
+      if (window.ACCESS.readOnly(window.DB.person())) folder = gid === 'permits' ? 'permits' : 'summary';
       go({ name: 'folder', position: pos, folder: folder });
     }
   });
@@ -471,6 +484,8 @@
       // For permits the Add state is "To confirm" per 02 section 7, not in moves table — admins/area add permits to confirm
       // For memos, timestamp
       if (type === 'memo') rec.at = new Date().toISOString();
+      // Named after the real button: "not by the requester" looks for it.
+      rec.history = [{ at: new Date().toISOString(), move: entry.button, by: p.id, state: entry.to }];
       window.DB.create(rec);
       showToast(entry.button + 'ed');
     });
@@ -480,7 +495,7 @@
     var r = window.DB.byId(id);
     var p = window.DB.person();
     if (!r || !p) return;
-    if (window.CAN_WAIT_TYPES.indexOf(r.type) < 0) return;
+    if (!window.ACCESS.canDefer(p, r)) { showToast('Not allowed'); return; }
     window.DB.move(id, { canWait: !r.canWait }, { move: r.canWait ? "Can't wait" : 'Can wait', by: p.id, state: r.state });
     showToast(r.canWait ? "No longer waiting" : 'Marked can wait');
   }

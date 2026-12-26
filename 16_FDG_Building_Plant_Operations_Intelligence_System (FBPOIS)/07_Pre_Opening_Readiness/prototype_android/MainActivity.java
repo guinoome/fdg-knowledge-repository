@@ -230,6 +230,10 @@ public class MainActivity extends Activity {
             });
         }
 
+        // Told to the page directly: on Android 11 its own fetch of app-bundle.json left the version blank.
+        @JavascriptInterface public String version() { return bundle.version(); }
+        @JavascriptInterface public int build() { return bundle.build(); }
+
         @JavascriptInterface public void checkForUpdate() {
             ui.post(new Runnable() {
                 @Override public void run() { MainActivity.this.checkForUpdate(true); }

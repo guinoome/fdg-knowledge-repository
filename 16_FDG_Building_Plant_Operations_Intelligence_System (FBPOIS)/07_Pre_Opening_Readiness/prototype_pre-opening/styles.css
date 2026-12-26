@@ -29,13 +29,13 @@ button { font-family: inherit; }
 /* ----- screen frame ----- */
 .screen { max-width: 420px; margin: 0 auto; padding-bottom: 96px; position: relative; }
 @media (min-width: 900px) {
-  .screen { max-width: 900px; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: 'band band' 'pic folders' 'pic next' 'pic fab'; gap: 16px 20px; padding: 20px; }
+  .screen { max-width: 900px; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: 'band band' 'pic big' 'pic folders' 'pic next' 'pic fab'; gap: 16px 20px; padding: 20px; }
   .screen > header.band { grid-area: band; }
   .screen > .pic { grid-area: pic; position: sticky; top: 16px; }
   .screen > .folders { grid-area: folders; }
   .screen > .next { grid-area: next; }
   .screen > .report-fab { grid-area: fab; position: static; margin-top: auto; }
-  .screen > .big-stat, .screen > .big-row { grid-column: 2; }
+  .screen > .big-stat, .screen > .big-row { grid-area: big; }
 }
 
 /* ----- header band ----- */
@@ -169,6 +169,7 @@ button { font-family: inherit; }
   min-height: 56px;
 }
 .list-row { grid-template-columns: 1fr 44px; }
+.next + .pic { margin-top: 10px; }
 .next .empty, .list .empty { padding: 14px; color: var(--mute); background: #fff; border-radius: 10px; }
 .row-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--late); }
 .row-text { padding: 0 6px; }
@@ -201,6 +202,13 @@ button { font-family: inherit; }
 .list { list-style: none; padding: 10px; margin: 0; display: grid; gap: 6px; }
 .folder-screen .band + .list { margin-top: 0; }
 .summary-row { padding: 14px; background: #fff; border-radius: 10px; color: var(--mute); }
+
+/* ----- owner's plain facts on a record ----- */
+.facts { margin: 14px 0; background: #fff; border: 1px solid #e3e6dd; border-radius: 10px; }
+.facts div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #eee; }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: #55636b; font-size: 14px; }
+.facts dd { margin: 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
 
 /* ----- record ----- */
 .record-screen { background: var(--paper); color: var(--ink); min-height: 100vh; }
@@ -339,6 +347,7 @@ button { font-family: inherit; }
 
 /* ----- utility ----- */
 .folders[data-scope="chief"] { grid-template-columns: repeat(3, 1fr); }
+.folders[data-scope="owner"] { grid-template-columns: repeat(2, 1fr); }
 
 /* ----- login (slice 3) ----- */
 .login-screen { background: var(--night); color: var(--paper); min-height: 100vh; }

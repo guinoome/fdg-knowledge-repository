@@ -118,6 +118,7 @@ def network(on):
 
 
 def ok(text):
+    # GitHub shows at most 10 of these per step.
     print(f"::notice title=PASS::{text}", flush=True)
 
 
@@ -180,13 +181,12 @@ def updating_from_an_old_version():
     back()
     gone(r"\[field\]")
     see("(?i)to verify")
-    ok("The back button closes the comment panel and stays on the screen")
     network(False)
     restart()
     tap(see("^Comment ?1$"))
     see(re.escape(f"Version {RELEASE['version']} (build {RELEASE['build']})"))
     network(True)
-    ok("Restarted with no network: still the new version, comment still there")
+    ok("The back button closes only the comment panel. Restarted with no network: still the new version, comment still there")
 
 
 def using_the_phone():

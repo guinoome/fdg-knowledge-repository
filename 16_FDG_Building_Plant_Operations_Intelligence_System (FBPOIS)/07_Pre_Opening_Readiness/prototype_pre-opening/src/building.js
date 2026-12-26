@@ -104,13 +104,17 @@ window.BUILDING = (function () {
       parts.push('<text x="' + (cx + chipW / 2).toFixed(1) + '" y="' + (cy + chipH / 2 + 4) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
       parts.push('</g>');
     });
-    // The "+" tile — tap to add a new roof-deck plant item.
-    const addX = left + chipPad + roofItems.length * chipW;
-    const addY = roofTop + roofDeckH - chipH - 4;
-    parts.push('<g data-add-plant="roof-deck" style="cursor:pointer" tabindex="0" role="button" aria-label="Add a roof-deck plant item">');
-    parts.push('<rect x="' + addX.toFixed(1) + '" y="' + addY + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
-    parts.push('<text x="' + (addX + chipW / 2).toFixed(1) + '" y="' + (addY + chipH / 2 + 5) + '" fill="' + C.lime + '" font-size="14" text-anchor="middle">+</text>');
-    parts.push('</g>');
+    // The "+" tile — tap to add a new roof-deck plant item. Not drawn for a
+    // position that only looks.
+    const canAdd = !window.ACCESS.readOnly(window.DB.person());
+    if (canAdd) {
+      const addX = left + chipPad + roofItems.length * chipW;
+      const addY = roofTop + roofDeckH - chipH - 4;
+      parts.push('<g data-add-plant="roof-deck" style="cursor:pointer" tabindex="0" role="button" aria-label="Add a roof-deck plant item">');
+      parts.push('<rect x="' + addX.toFixed(1) + '" y="' + addY + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
+      parts.push('<text x="' + (addX + chipW / 2).toFixed(1) + '" y="' + (addY + chipH / 2 + 5) + '" fill="' + C.lime + '" font-size="14" text-anchor="middle">+</text>');
+      parts.push('</g>');
+    }
 
     // Roof strip: Cooling
     const coolColor = gateColor(gs.cooling.state);
@@ -191,6 +195,7 @@ window.BUILDING = (function () {
         parts.push('</g>');
       });
       // "+" tile for this podium level
+      if (!canAdd) return;
       const addCx = chipZoneX + items.length * slotW;
       const addCy = py + (podiumRowH - podiumChipH) / 2;
       parts.push('<g data-add-plant="' + esc(lvl.id) + '" style="cursor:pointer" tabindex="0" role="button" aria-label="Add an item to ' + esc(lvl.label) + '">');

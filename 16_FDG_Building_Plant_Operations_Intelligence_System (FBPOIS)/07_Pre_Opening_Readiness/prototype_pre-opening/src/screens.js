@@ -113,6 +113,7 @@ window.SCREENS = (function () {
 
   // ---- entry: Position ----------------------------------------------------
   const POSITIONS = [
+    { id: 'hotel-owner',            label: 'Hotel Owner',            sample: 'u-gina', icon: 'hotel' },
     { id: 'chief-engineer',         label: 'Chief Engineer',         sample: 'u-ana',  icon: 'star' },
     { id: 'area-manager',           label: 'Area Manager',           sample: 'u-ben',  icon: 'map' },
     { id: 'duty-engineer',          label: 'Duty Engineer',          sample: 'u-cora', icon: 'shield' },
@@ -151,6 +152,7 @@ window.SCREENS = (function () {
       gauge:'<circle cx="12" cy="12" r="10"/><path d="M12 12l5-3" stroke="currentColor" fill="none"/>',
       tool:'<path d="M3 21l6-6 3 3-6 6zM14 4l6 6-4 4-6-6z"/>',
       file:'<path d="M6 2h8l4 4v16H6z"/>',
+      hotel:'<path d="M5 22V4l7-2 7 2v18h-5v-5h-4v5z"/>',
       arrow:'<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>'
     };
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">' + (paths[name] || paths.file) + '</svg>';
@@ -170,7 +172,8 @@ window.SCREENS = (function () {
 
     // Build pic + big + folders + next per position
     var content = '';
-    if (positionId === 'chief-engineer')             content = homeChief(p);
+    if (positionId === 'hotel-owner')                content = homeOwner();
+    else if (positionId === 'chief-engineer')        content = homeChief(p);
     else if (positionId === 'area-manager')          content = homeArea(p);
     else if (positionId === 'duty-engineer' || positionId === 'service-manager') content = homeDuty(p);
     else if (positionId === 'maintenance-supervisor')content = homeMaintSup(p);
@@ -181,7 +184,7 @@ window.SCREENS = (function () {
 
     // Slice 6 — the "All floors" expand-view is offered to roles whose
     // home already shows the big building picture.
-    var hasBuildingPic = ['chief-engineer','area-manager','duty-engineer','service-manager','maintenance-supervisor'].indexOf(positionId) >= 0;
+    var hasBuildingPic = ['hotel-owner','chief-engineer','area-manager','duty-engineer','service-manager','maintenance-supervisor'].indexOf(positionId) >= 0;
     var floorsLink = hasBuildingPic ? '<button class="floors-link" data-go="floors" data-pos="' + positionId + '">All floors →</button>' : '';
     return '' +
       '<div class="screen home" data-position="' + positionId + '">' +
@@ -205,17 +208,92 @@ window.SCREENS = (function () {
     return '<div class="safety" role="alert">⚠ ' + esc(s) + '</div>';
   }
 
-  // ---- Chief Engineer ----------------------------------------------------
-  function homeChief(p) {
-    const steps = window.PROPERTY.steps;
-    const cur = window.DB.step();
-    const stepsHtml = steps.map(function (s) {
+  // ---- Hotel Owner --------------------------------------------------------
+  // Looks, never changes. The folders and the worst problems come before the
+  // picture: at 15 floors the drawing fills a whole phone screen, and an owner
+  // should see what holds up the opening without scrolling.
+  var ownerStep = null;
+  function lookAtStep(id) { ownerStep = id; }
+  function stepFor(p) {
+    return (window.ACCESS.readOnly(p) && window.PROPERTY.steps.find(function (s) { return s.id === ownerStep; })) || window.DB.step();
+  }
+  function homeOwner() {
+    const cur = stepFor(window.DB.person());
+    const problems = window.GATES_LOGIC.allBlockers().length;
+    const latePermits = window.DB.of('permit').filter(function (x) {
+      return !window.GATES_LOGIC.done(x) && window.DB.daysFromToday(x.due) < 0;
+    }).length;
+    const requested = window.DB.of('purchase').filter(function (x) { return x.state === 'Requested'; }).length;
+    return '' +
+      '  <div class="big-row chief-steps">' + stepCards(cur) + '</div>' +
+      folderTabs('owner', [
+        { id: 'problems',   label: 'Problems',   n: problems, state: problems ? 'blocker' : '' },
+        { id: 'permits',    label: 'Permits',    n: latePermits, state: latePermits ? 'blocker' : '' },
+        { id: 'purchasing', label: 'Purchasing', n: requested },
+        { id: 'summary',    label: 'Summary',    n: 0 }
+      ]) +
+      renderNext(chiefNext(cur), 'owner') +
+      '  <div class="pic">' + window.BUILDING.fullBuilding({ step: cur }) + '</div>';
+  }
+  function stepCards(cur) {
+    return window.PROPERTY.steps.map(function (s) {
       var blockers = countBlockersFor(s);
       var selected = s.id === cur.id;
-      return '<button class="big-step' + (selected ? ' selected' : '') + '" data-step="' + s.id + '">' +
+      return '<button class="big-step' + (selected ? ' selected' : '') + '" data-step="' + s.id + '" aria-pressed="' + selected + '">' +
         '<b>' + s.daysFromToday + ' days</b><span>' + esc(s.label) + '</span>' +
         '<em>' + blockers + ' blockers</em></button>';
     }).join('');
+  }
+
+  // One word for how an item stands, by the same rules as the ten gates.
+  function standing(r) {
+    var has = function (b) { return b.item.id === r.id; };
+    if (window.GATES_LOGIC.done(r)) return 'Done';
+    if (window.GATES_LOGIC.allBlockers().some(has)) return 'Blocker';
+    if (window.DB.daysFromToday(r.due) < 0 || window.GATES_LOGIC.allLate().some(has)) return 'Late';
+    return 'On time';
+  }
+  function positionLabel(id) {
+    return (POSITIONS.find(function (x) { return x.id === id; }) || {}).label || id;
+  }
+  function personLabel(id) {
+    var who = window.PEOPLE.find(function (x) { return x.id === id; });
+    return who ? who.name + ', ' + positionLabel(who.position) : '';
+  }
+  function number(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  // Plain facts for someone who does not run the work: when, what it holds up,
+  // who has it. Every line comes from the record or the moves table.
+  function ownerFacts(r) {
+    var rows = [];
+    var add = function (label, value) { if (value) rows.push('<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>'); };
+    var closed = window.GATES_LOGIC.done(r) || ['Approved', 'Refused', 'Delivered'].indexOf(r.state) >= 0;
+    var due = r.due != null ? r.due : r.neededBy;
+    var hit = window.GATES_LOGIC.allBlockers().concat(window.GATES_LOGIC.allLate()).find(function (b) { return b.item.id === r.id; });
+    add('Why', r.reason);
+    add('Office', r.office);
+    add('Cost', r.cost != null && number(r.cost));
+    add('Quantity', r.quantity || r.qty);
+    if (r.type === 'purchase') add('Asked by', personLabel(r.by));
+    if (!closed && due != null) add('When', dueText(due));
+    if (hit) add('Holds up', window.PROPERTY.steps.find(function (s) { return s.id === hit.step; }).label);
+    add('With', !window.GATES_LOGIC.done(r) && (personLabel(r.person) || window.ACCESS.waitingOn(r).map(positionLabel).join(' or ')));
+    return rows.length ? '<dl class="facts">' + rows.join('') + '</dl>' : '';
+  }
+  function ownerRow(r) {
+    var d = window.DB.daysFromToday(r.due);
+    var gated = r.type !== 'purchase';
+    var text = !gated ? 'Cost ' + number(r.cost || 0) + ' · ' + r.state :
+               r.state + (d < 0 && !window.GATES_LOGIC.done(r) ? ' · ' + (-d) + (d === -1 ? ' day late' : ' days late') : '');
+    return '<li class="list-row"><div class="row-text"><div class="row-label">' + esc(itemLabel(r)) + '</div>' +
+      '<div class="row-sub">' + (gated ? badge(standing(r)) + ' ' : '') + esc(text) + '</div></div>' +
+      '<button class="row-arrow" data-go="record" data-id="' + r.id + '" aria-label="Open ' + esc(itemLabel(r)) + '">' + iconSvg('arrow') + '</button></li>';
+  }
+
+  // ---- Chief Engineer ----------------------------------------------------
+  function homeChief(p) {
+    const cur = window.DB.step();
+    const stepsHtml = stepCards(cur);
 
     const problems = window.GATES_LOGIC.allBlockers(); // across both steps
     const decisions = window.DB.of('decision').filter(function (d) { return d.state === 'Waiting'; });
@@ -760,6 +838,7 @@ window.SCREENS = (function () {
   // ---- Folder screen ------------------------------------------------------
   function folder(positionId, folderId) {
     const p = window.DB.person();
+    if (!window.ACCESS.opens(p, folderId)) return noAccess(positionId);
     const posDef = POSITIONS.find(function (x) { return x.id === positionId; });
     const title = posDef ? (posDef.label + ' · ' + capitalize(folderId)) : folderId;
 
@@ -806,17 +885,15 @@ window.SCREENS = (function () {
   }
 
   function summaryBlock(p) {
-    // Chief's Summary — one-page figures made from records, nothing typed.
-    var stepObj = window.DB.step();
+    // Chief's and owner's Summary — one-page figures made from records, nothing typed.
+    var stepObj = stepFor(p);
     if (!stepObj || typeof stepObj === 'string') stepObj = window.PROPERTY.steps[0];
     var stepId = stepObj.id;
     var days = stepObj.daysFromToday != null ? stepObj.daysFromToday : '-';
     var gates = window.GATES.map(function (g) { return window.GATES_LOGIC.gateState(g.id, stepObj); });
     var blockers = window.GATES_LOGIC.allBlockers().length;
     var late = window.GATES_LOGIC.allLate().length;
-    var rooms = window.DB.of('room');
-    var released = rooms.filter(function (r) { return r.state === 'Released'; }).length;
-    var total = rooms.length;
+    var rooms = window.GATES_LOGIC.gateState('rooms', stepObj);  // counts follow the step (02 section 5)
     var permitsBlocked = window.DB.of('permit').filter(function (x) {
       if (x.state === 'Checked' || x.state === 'Not needed') return false;
       return x.critical || window.DB.daysFromToday(x.due) < 0;
@@ -830,11 +907,11 @@ window.SCREENS = (function () {
       '    <div class="summary-sub">to ' + (stepId === 'floors-2' ? '2 floors' : 'soft opening') + '</div>' +
       '  </div>' +
       '  <div class="summary-grid">' +
-      '    <div class="summary-cell"><div class="summary-n">' + released + '/' + total + '</div><div class="summary-l">Rooms released</div></div>' +
+      '    <div class="summary-cell"><div class="summary-n">' + rooms.x + '/' + rooms.y + '</div><div class="summary-l">Rooms released</div></div>' +
       '    <div class="summary-cell summary-cell--warn"><div class="summary-n">' + blockers + '</div><div class="summary-l">Blockers</div></div>' +
       '    <div class="summary-cell"><div class="summary-n">' + late + '</div><div class="summary-l">Late items</div></div>' +
       '    <div class="summary-cell"><div class="summary-n">' + permitsBlocked + '</div><div class="summary-l">Permits waiting</div></div>' +
-      '    <div class="summary-cell"><div class="summary-n">' + decisionsOut + '</div><div class="summary-l">Decisions out</div></div>' +
+      (window.ACCESS.readOnly(p) ? '' : '    <div class="summary-cell"><div class="summary-n">' + decisionsOut + '</div><div class="summary-l">Decisions out</div></div>') +
       '  </div>' +
       '  <h3>Ten gates</h3>' +
       '  <ul class="summary-gates">' +
@@ -929,6 +1006,7 @@ window.SCREENS = (function () {
     } else if (folderId === 'done') {
       arr = window.DB.of('snag').concat(window.DB.of('test')).filter(function (r) { return r.person === p.id && window.GATES_LOGIC.done(r); });
     }
+    if (window.ACCESS.readOnly(p)) return ownerList(p, folderId, arr);
     // Order: blockers > late > open > oldest due
     arr.sort(function (a, b) {
       if (!a.due && !b.due) return 0;
@@ -936,7 +1014,26 @@ window.SCREENS = (function () {
     });
     return arr;
   }
+  // The owner also sees what is finished, with open work first, and the
+  // problems they reported themselves.
+  function ownerList(p, folderId, arr) {
+    if (folderId === 'permits') arr = window.DB.of('permit');
+    if (folderId === 'problems') {
+      arr = arr.concat(window.DB.of('snag').filter(function (s) {
+        return s.reporter === p.id && s.state !== 'Closed' && arr.indexOf(s) < 0;
+      }));
+    }
+    var order = { 'Blocker': 0, 'Late': 1, 'On time': 2, 'Done': 3 };
+    var rank = function (r) {
+      if (r.type === 'purchase') return ['Requested', 'Returned', 'Approved', 'Ordered', 'Delivered'].indexOf(r.state);
+      return order[standing(r)];
+    };
+    return arr.map(function (r) { return { r: r, rank: rank(r) }; })
+      .sort(function (a, b) { return a.rank - b.rank || (a.r.due || 0) - (b.r.due || 0); })
+      .map(function (x) { return x.r; });
+  }
   function rowFor(r, p) {
+    if (window.ACCESS.readOnly(p)) return ownerRow(r);
     if (r._summary) return '<li class="summary-row">The Summary is made from records. Nothing is typed here.</li>';
     var label = itemLabel(r);
     var sub = r.type === 'snag'     ? snagSubline(r) :
@@ -972,19 +1069,23 @@ window.SCREENS = (function () {
     var sub = r.type === 'snag' ? (sysShort(r.system) + ' · ' + r.problem + (r.critical ? ' · Critical' : '')) :
               r.type === 'test' ? r.gate + ' · ' + (r.critical ? 'Critical' : '') :
               r.type === 'room' ? ('Floor ' + r.floor) : '';
+    var looksOnly = window.ACCESS.readOnly(p);
+    // Decisions, purchases and memos have no deadline state, only their own word.
+    var gated = ['decision', 'purchase', 'memo'].indexOf(r.type) < 0;
     return '' +
       '<div class="screen record-screen">' +
       '  <header class="band band--dark">' +
-      '    <button class="back" data-go="folder" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '" aria-label="Back">←</button>' +
+      '    <button class="back" data-go="' + (backFolder ? 'folder' : 'home') + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '" aria-label="Back">←</button>' +
       '    <h1>' + esc(itemLabel(r)) + '</h1>' +
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
       '  <div class="record-body">' +
       '    <div class="record-sub">' + esc(sub) + '</div>' +
-      '    <div class="record-state">' + badge(window.GATES_LOGIC.done(r) ? 'Done' : (r.state === 'Failed' ? 'Blocker' : 'On time')) + ' · ' + esc(r.state) + '</div>' +
-      (r.type === 'room' ? roomPunchlistBlock(r, backPos, backFolder) : '') +
+      '    <div class="record-state">' + (gated ? badge(standing(r)) + ' · ' : '') + esc(r.state) + '</div>' +
+      (looksOnly ? ownerFacts(r) : '') +
+      (r.type === 'room' && !looksOnly ? roomPunchlistBlock(r, backPos, backFolder) : '') +
       (r.photo ? '<figure class="record-photo"><img src="' + r.photo + '" alt=""/></figure>' : '') +
-      '    <div class="record-actions">' + buttons + '</div>' +
+      (looksOnly ? '' : '    <div class="record-actions">' + buttons + '</div>') +
       '    <h3>History</h3>' +
       '    <ul class="record-history">' + hist + '</ul>' +
       '  </div>' +
@@ -1037,7 +1138,7 @@ window.SCREENS = (function () {
   // ---- Punchlist form screen ---------------------------------------------
   function punchlistScreen(id, backPos, backFolder) {
     var pl = window.DB.byId(id);
-    if (!pl) return noAccess(backPos);
+    if (!pl || window.ACCESS.readOnly(window.DB.person())) return noAccess(backPos);
     var room = window.DB.byId(pl.roomId);
     var inspector = (window.PEOPLE.find(function (x) { return x.id === pl.inspector; }) || {}).name || '-';
     var c = punchlistCounts(pl);
@@ -1114,20 +1215,12 @@ window.SCREENS = (function () {
       if (window.ACCESS.can(p, r, m.button)) btns.push(btnHtml(m.button, r.id));
     });
     // Can wait toggle (02 section 5) — never history, just a flag on the record.
-    if (window.CAN_WAIT_TYPES.indexOf(r.type) >= 0 && canToggleCanWait(p, r)) {
+    if (window.ACCESS.canDefer(p, r)) {
       var label = r.canWait ? "Can't wait" : 'Can wait';
       btns.push('<button class="action-btn action-btn--soft" data-canwait="' + r.id + '">' + label + '</button>');
     }
     if (btns.length === 0) return '<p class="muted">Waiting on someone else.</p>';
     return btns.join('');
-  }
-  function canToggleCanWait(p, r) {
-    // Only roles that already have a move on this record type may flip the flag,
-    // so random walk-bys cannot defer work. The rule mirrors 02 section 5.
-    var any = (window.MOVES_BY_TYPE[r.type] || []).some(function (m) {
-      return m.who.indexOf(p.position) >= 0;
-    });
-    return any;
   }
   function btnHtml(move, id) {
     return '<button class="action-btn" data-move="' + move + '" data-id="' + id + '">' + move + '</button>';
@@ -1194,7 +1287,7 @@ window.SCREENS = (function () {
   // per-floor room grid underneath. No real hotel photo (master prompt
   // §9); the SVG is a generic placeholder footprint.
   function floors(backPos) {
-    var step = window.DB.step();
+    var step = stepFor(window.DB.person());
     var all = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
     var released = window.DB.of('room').filter(function (r) { return r.state === 'Released'; }).length;
     var total = window.DB.of('room').length;
@@ -1226,6 +1319,7 @@ window.SCREENS = (function () {
     buildingScreen: buildingScreen, positionScreen: positionScreen,
     home: home, folder: folder, record: record, report: report,
     floors: floors, punchlist: punchlistScreen,
+    lookAtStep: lookAtStep,
     POSITIONS: POSITIONS
   };
 })();

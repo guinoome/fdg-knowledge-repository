@@ -142,6 +142,7 @@ window.GATES = [
 
 // People (sample). Every tap on a Position opens as this sample person.
 window.PEOPLE = [
+  { id: 'u-gina', name: 'Gina', position: 'hotel-owner',            dept: null },
   { id: 'u-ana',  name: 'Ana',  position: 'chief-engineer',         dept: null },
   { id: 'u-ben',  name: 'Ben',  position: 'area-manager',           dept: null },
   { id: 'u-cora', name: 'Cora', position: 'duty-engineer',          dept: null },

@@ -111,10 +111,14 @@ window.COMMENTS = (function () {
   document.body.appendChild(button);
   refreshButton();
 
-  fetch('app-bundle.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (b) { release = b; })
-    .catch(function () {});
+  if (window.FBPOISNative && window.FBPOISNative.version) {
+    release = { version: window.FBPOISNative.version(), build: window.FBPOISNative.build() };
+  } else {
+    fetch('app-bundle.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (b) { release = b; })
+      .catch(function () {});
+  }
 
   return { back: back };
 })();

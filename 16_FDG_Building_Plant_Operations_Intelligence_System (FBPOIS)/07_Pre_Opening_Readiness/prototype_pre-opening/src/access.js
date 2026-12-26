@@ -22,11 +22,28 @@ window.ACCESS = (function () {
     return null;
   }
 
+  // Hotel Owner (added 2026-12-26). The pack names no owner position, so this is
+  // a sample assumption: look at everything that decides the opening, change
+  // nothing. Reporting a problem stays open, as it is for everyone.
+  // No decisions: 02 section 1 keeps those between the sender and the Chief.
+  const OWNER_FOLDERS = ['problems', 'permits', 'purchasing', 'summary'];
+  const OWNER_TYPES = ['room', 'area', 'permit', 'purchase'];
+  function readOnly(person) { return !!person && person.position === 'hotel-owner'; }
+  function opens(person, folderId) {
+    return !readOnly(person) || OWNER_FOLDERS.indexOf(folderId) >= 0;
+  }
+
   function sees(person, record) {
     if (!person || !record) return false;
     // 1. safety notice: every person sees it (not a record here, handled in app).
     // 2. reported/asked: you see its state.
     if (record.reporter === person.id || record.by === person.id) return true;
+    // Owner: the types above, plus anything that blocks or is late.
+    if (readOnly(person)) {
+      return OWNER_TYPES.indexOf(record.type) >= 0 ||
+        window.GATES_LOGIC.allBlockers().concat(window.GATES_LOGIC.allLate())
+          .some(function (b) { return b.item.id === record.id; });
+    }
     // 3. technician: only records assigned to you.
     if (person.position === 'technician') return record.person === person.id;
     // 4. chief: everything. Screens show only blockers/late/decisions.
@@ -64,6 +81,7 @@ window.ACCESS = (function () {
   // The only place that decides whether a button can fire (02 section 3).
   function can(person, record, button) {
     if (!person || !record) return false;
+    if (readOnly(person) && button !== 'Report') return false;
     var p = person.position;
     var hist = record.history || [];
     var entries = (window.MOVES_BY_TYPE[record.type] || []).filter(function (m) { return m.button === button; });
@@ -90,7 +108,28 @@ window.ACCESS = (function () {
     return false;
   }
 
-  function deptHome(record) { return deptOf(record); }
+  // Can wait moves an item to a later step. Only a position that already has a
+  // move on this kind of record may do it (02 section 5).
+  function canDefer(person, record) {
+    if (!person || !record || readOnly(person)) return false;
+    return window.CAN_WAIT_TYPES.indexOf(record.type) >= 0 &&
+      (window.MOVES_BY_TYPE[record.type] || []).some(function (m) { return m.who.indexOf(person.position) >= 0; });
+  }
 
-  return { sees: sees, can: can, deptOf: deptOf };
+  // Which positions can make the next move, read from the moves table.
+  function waitingOn(record) {
+    var out = [];
+    (window.MOVES_BY_TYPE[record.type] || []).forEach(function (m) {
+      if (!m.from || m.from.indexOf(record.state) < 0) return;
+      m.who.forEach(function (w) {
+        if (w === 'assigned' || w === '*' || out.indexOf(w) >= 0) return;
+        if (w === 'maintenance-supervisor' && deptOf(record) === 'operations') return;
+        if (w === 'plant-supervisor' && deptOf(record) === 'maintenance') return;
+        out.push(w);
+      });
+    });
+    return out;
+  }
+
+  return { sees: sees, can: can, deptOf: deptOf, readOnly: readOnly, opens: opens, canDefer: canDefer, waitingOn: waitingOn };
 })();

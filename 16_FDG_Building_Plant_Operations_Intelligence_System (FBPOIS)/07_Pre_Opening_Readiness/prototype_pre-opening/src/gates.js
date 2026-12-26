@@ -19,6 +19,7 @@ window.GATES_LOGIC = (function () {
   }
   function isFailedOrRefused(rec) {
     if (rec.type === 'test') return rec.state === 'Failed';
+    if (rec.type === 'permit') return rec.state === 'Refused';
     return false;
   }
   function roomsForStep(step) {
