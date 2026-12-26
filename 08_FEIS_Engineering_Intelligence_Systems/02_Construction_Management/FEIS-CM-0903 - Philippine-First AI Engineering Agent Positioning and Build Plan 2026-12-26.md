@@ -1,7 +1,8 @@
 ---
 title: "FEIS-CM-0903 — Philippine-First AI Engineering Agent, Positioning and Build Plan"
 document_id: FEIS-CM-0903
-version: 1.0
+version: 1.1
+corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed
 status: Draft (Founder-requested)
@@ -9,17 +10,19 @@ approval: Pending founder decisions in §16
 pinned_commit: 5270073
 ---
 
-> **Purpose.** Design an FDG AI engineering agent for the Philippine market that enhances the Nova Flex pattern ([[FEIS-CM-RSCH-0003 - Nova Flex Full-Stack Engineering Agent Public-Information Analysis and FDG Positioning 2026-12-26|FEIS-CM-RSCH-0003]]) where that pattern does not reach. Nova Flex is a horizontal AI drafting-and-design product for US and Dubai markets at USD prices on Windows. FDG's PH product is a vertical slice first — mobile, bilingual, PHP-priced, built on Philippine codes and authorities — then widens.
+> **Purpose.** Design an FDG AI engineering agent for the Philippine market that enhances the Nova Flex pattern ([[FEIS-CM-RSCH-0003 - Nova Flex Full-Stack Engineering Agent Public-Information Analysis and FDG Positioning 2026-12-26|FEIS-CM-RSCH-0003]]) where that pattern does not reach. Nova Flex is a horizontal AI drafting and design product that says it covers all countries and shows a Dubai example. FDG's PH product is a vertical slice first — mobile, bilingual, PHP-priced, built on Philippine codes and authorities — then widens.
 
 > **Relationship to the FDG stack.** This design builds on the long-standing FDG architecture ([[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]], [[../../11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-003_FDG_First_Payout_Commercial_Validation_Portfolio|FBIS-BP-003]], [[../../16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/00_Architecture/FBPOIS-E2C-0001 - Engineering Evidence-to-Clearance Product Definition and UX Contract|FBPOIS-E2C-0001]]) and the discipline kernels (FEIS Solar, FEIS QTO, FEIS MEP, FEIS Construction Management, FMIS, FWIS, FBPOIS).
 
 > **Legal-line discipline.** PH professional-review workflow must be designed in from the start, not bolted on. Every drafted deliverable passes through a PRC-licensed professional before it is used for a permit or construction. FDG never lets an AI output present itself as professional work. Red lines in [[../../13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] and release gate in [[../../13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]].
 
+> **Not verified.** Code citations, authority and form names, and market conditions in this draft were written from general knowledge and have not been checked against current official texts. A PRC-licensed reviewer must confirm them before anyone relies on them.
+
 ## 1. Executive summary
 
 **What FDG builds in V1.** An AI design assistant for the first FDG paying customer in the Philippines, focused on one building type and one authority package per release, delivered as a mobile-first Android app with an optional Windows desktop viewer. It takes a brief or an architect's drawing (DWG/PDF or photo), produces the MEP drawings, the calculation books, the schedules and the Philippine authority forms ready for a licensed engineer to review, sign and submit.
 
-**Why PH-first, not US-first.** Nova Flex occupies the US/Dubai AEC market at USD $20–$99/mo on Windows only, in 18 locales none of which is Filipino. The Philippine market is not addressable from that product today for structural reasons: no PH codes, no PH authorities, no GCash, no mobile, no Filipino or Cebuano. FDG already has operating Android apps (FEIS Master Plumber and the FBPOIS pre-opening app), a Cebuano and Tagalog capability, and a Southern Leyte and Eastern Visayas go-to-market already discussed in the solar kernel ([[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0009 - SurgePV Gap Analysis and FDG Solar Update Roadmap|FEIS-SOLAR-0009]]). The PH opportunity is defensible before any US entrant takes it.
+**Why Philippines first.** Nova Flex says it covers projects in all countries and drafts to "all local codes", and it charges in US dollars (rupees for India). Its public pages, as viewed on 2026-12-26, name no Philippine code, offer no Filipino and disclose no mobile app. FDG has not tested how it handles a Philippine project, so FDG must not assume it cannot. FDG's bet is depth: Philippine codes and authority forms, Filipino and Cebuano, Android and offline field use, local payment and local reviewers, building on the Southern Leyte and Eastern Visayas ground in [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0009 - SurgePV Gap Analysis and FDG Solar Update Roadmap|FEIS-SOLAR-0009]]. Test the bet with customers first.
 
 **First paying customer target.** A small design practice or Class-C PCAB contractor in Southern Leyte or Cebu Metro, delivering one complete MEP permit package for a 150-250 m² residential building in under one week, for a project of PHP 2-6 million total cost, with the engineer's PRC seal applied after their review.
 
@@ -27,20 +30,20 @@ pinned_commit: 5270073
 
 ## 2. The opportunity Nova Flex leaves open
 
-| Where Nova Flex stops | Where FDG starts |
+| What Nova Flex's public pages show | What FDG would do |
 |---|---|
-| USD pricing only via Stripe | **PHP via GCash, Maya, InstaPay, PESONet**; Stripe USD only for export customers |
-| Windows + Microsoft Store only | **Android first** (field use); Windows as a reviewer station; a WebGPU browser model viewer for anyone |
+| US dollars through Stripe; rupee prices for India | **PHP via GCash, Maya, InstaPay, PESONet**; Stripe USD only for export customers |
+| Windows app (not yet listed) and a web application | **Android first** (field use); Windows as a reviewer station; a WebGPU browser model viewer for anyone |
 | English + 17 other locales, **no Filipino** | **Filipino + English** in V1; Cebuano in V2 for Visayas/Mindanao; Ilocano, Hiligaynon and Waray later |
-| US codes, Saudi Building Code, UK drainage | **PH codes first** (NSCP, PEC, PPC, RA 9514, PD 1096, BP 220, Philippine Green Building Code); US and Saudi as later options |
+| US, Saudi and UK codes named; says it covers all local codes | **PH codes first** (NSCP, PEC, PPC, RA 9514, PD 1096, BP 220, Philippine Green Building Code); US and Saudi as later options |
 | DEWA / Dubai Municipality / Dubai Civil Defence forms | **LGU building permit, BFP FSEC/FSIC, DOE, ERC net-metering, LWUA/local water district, DENR ECC, DHSUD, barangay clearance, DPWH right-of-way** — with LGU-specific variants, because PH LGUs each have their own forms |
 | US LLC with Stripe as MoR | **Philippine entity** (sole proprietorship, OPC or small corporation) + BIR-compliant invoicing, VAT-exempt where applicable, withholding handled |
-| US-licensed engineer or architect signs | **PRC-licensed professional** signs; PCAB-registered contractor executes; all PRC numbers recorded on every deliverable |
-| Desktop app, no field work | **Field inspections, work orders, punchlists, QA/QC** already in FBPOIS and FWIS; this product plugs into them |
+| A licensed engineer or architect signs | **PRC-licensed professional** signs; PCAB-registered contractor executes; all PRC numbers recorded on every deliverable |
+| No field features disclosed | **Field inspections, work orders, punchlists, QA/QC** designed or prototyped in FBPOIS and FWIS; this product plugs into them |
 | One Dubai villa sample | Multiple PH worked examples per archetype (single detached, duplex, townhouse row, small commercial, barangay health station, pump house) |
-| Pre-launch on Microsoft Store (Dec 2026) | FDG has running apps shipped to Philippine users today |
+| Windows app not yet listed in the Microsoft Store (2026-12-26) | Android first; FDG's own product does not exist yet |
 
-None of this requires copying Nova Flex. The architectural ideas we adopt (agents layer, skills, rules, plugins, connections, BYO AI, open file formats, "assumptions shown, unchecked never passed") are common to the Claude Agent SDK pattern and are already present in the FDG multi-collaborator intelligence system ([[../../21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-INST-001 - Collaborator Operating Instructions by Surface (Claude Chat, Claude Code Cloud, Claude Code Local)|FMCIS-INST-001]]).
+None of this requires copying Nova Flex. The architectural ideas we adopt (agents layer, skills, rules, plugins, connections, BYO AI, open file formats, "assumptions shown, unchecked never passed") are a common agent pattern and are already present in the FDG multi-collaborator intelligence system ([[../../21_FDG_Multi_Collaborator_Intelligence_System/01_Architecture/FMCIS-INST-001 - Collaborator Operating Instructions by Surface (Claude Chat, Claude Code Cloud, Claude Code Local)|FMCIS-INST-001]]).
 
 ## 3. Target segments (who it is for)
 
@@ -48,14 +51,14 @@ Ordered by likelihood of becoming the first paying customer.
 
 | # | Segment | PH scale | Pain FDG solves | Why they buy |
 |---|---|---:|---|---|
-| S1 | **Solo PRC-registered engineer / architect in private practice** (civil, sanitary, mechanical, electrical, master plumber) | ~250,000 PRC professionals | Spending 60-80% of their hours on routine drafting for LGU permits | At PHP 499-999/mo, breaks even after one permit. Keeps full fee, loses the draftsman bill. |
-| S2 | **Class C / Class B PCAB-registered small contractor** (projects under PHP 15M) | ~15,000 Class B and C | Design-and-build proposals need MEP packages; outsourcing is costly | Internal MEP package production for bidding and permit, under their engineer's seal. |
-| S3 | **LGU building and engineering office** | 1,489 cities/municipalities | Reviewing packages, re-drafting as-builts, checklist completeness | FDG produces a checklist-aligned submittal, their engineers approve. |
+| S1 | **Solo PRC-registered engineer or architect in private practice** (civil, sanitary, mechanical, electrical, master plumber) | Not measured | Time spent on routine drafting for LGU permits | A low monthly price against the cost of outsourced drafting; test in interviews |
+| S2 | **Class C / Class B PCAB-registered small contractor** | Not measured | Design-and-build proposals need MEP packages; outsourcing is costly | Internal MEP package production for bidding and permit, under their engineer's seal. |
+| S3 | **LGU building and engineering office** | Every city and municipality | Reviewing packages, re-drafting as-builts, checklist completeness | FDG produces a checklist-aligned submittal, their engineers approve. |
 | S4 | **Government consultant** (DPWH, DepEd school building program, BFP review) | Thousands of engagements | Repetitive compliance work on standardized building types | Templates for DepEd standard school, barangay health station, PNP station. |
-| S5 | **Electrical cooperative / local water district engineering team** | ~121 ECs + hundreds of LWDs | Connection applications, service drops, tank design | Pre-filled forms with calculation back-up. |
-| S6 | **Design firm in Metro Manila / Cebu Metro** (10-50 engineers) | ~2,000 firms | Non-standard projects require more model-level work; team collaboration | Pro tier with shared standards, title blocks, PRC-number library. |
+| S5 | **Electrical cooperative / local water district engineering team** | Electric cooperatives and water districts | Connection applications, service drops, tank design | Pre-filled forms with calculation back-up. |
+| S6 | **Design firm in Metro Manila / Cebu Metro** (10-50 engineers) | Not measured | Non-standard projects require more model-level work; team collaboration | Pro tier with shared standards, title blocks, PRC-number library. |
 
-The first FDG paying customer is a composite of S1 and S2: a Master Plumber or Sanitary Engineer in Southern Leyte / Leyte / Cebu Metro, with a few PCAB-C contractor clients, moving from PHP 25,000 per permit MEP outsourcing to doing it in-house on FDG. See [[../../11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-003_FDG_First_Payout_Commercial_Validation_Portfolio|FBIS-BP-003]] for commercial validation portfolio steps.
+The first FDG paying customer is a composite of S1 and S2: a Master Plumber or Sanitary Engineer in Southern Leyte / Leyte / Cebu Metro, with a few PCAB-C contractor clients, moving from outsourced MEP drafting (its cost to be learned in interviews) to doing it in-house on FDG. See [[../../11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-003_FDG_First_Payout_Commercial_Validation_Portfolio|FBIS-BP-003]] for commercial validation portfolio steps.
 
 ## 4. Philippine authorities and codes
 
@@ -63,18 +66,18 @@ The first FDG paying customer is a composite of S1 and S2: a Master Plumber or S
 
 | Phase | Authority | Deliverable |
 |---|---|---|
-| V1a | **LGU Building Official** (per PD 1096 IRR; 1,489 LGUs each with their own forms) | Building permit application forms, Line and Grade, zoning compliance, plans and specifications, structural analysis, MEP, electrical, mechanical, sanitary, locational clearance |
+| V1a | **LGU Building Official** (per PD 1096 IRR; each LGU has its own forms) | Building permit application forms, Line and Grade, zoning compliance, plans and specifications, structural analysis, MEP, electrical, mechanical, sanitary, locational clearance |
 | V1a | **Barangay** | Barangay clearance (simple form) |
 | V1b | **BFP (Bureau of Fire Protection)** | FSEC (Fire Safety Evaluation Clearance, pre-construction) and FSIC (Fire Safety Inspection Certificate, pre-occupancy); includes fire alarm/sprinkler/egress plans and calculation books |
 | V1c | **Local Water District / LWUA / private utility** | Water service application, demand calculation, meter sizing, tank/booster sizing |
 | V2a | **Electric Cooperative / DU** (Meralco, Visayan Electric, Davao Light, Panay Electric, CEBECO-III etc.) | Service connection application, load letter, panel schedules, SLD |
-| V2b | **DOE / ERC** (for solar grid-tie customers) | Net-metering application, Certificate of Commerciality (COC) where ≥ 1 MW, solar PV system drawings |
+| V2b | **DOE / ERC** (for solar grid-tie customers) | Net-metering application, any ERC or DOE certificate the current rules require (confirm the rule), solar PV system drawings |
 | V2c | **DENR** | ECC or CNC for environmentally critical projects |
 | V3  | **DHSUD** (formerly HLURB) | Subdivision and condominium project approvals (BP 220, PD 957) |
 | V3  | **DPWH** | Right-of-way / drainage-into-national-road permits |
 | V3  | **NTC** | For smart-building / telecom structured cabling |
 
-An LGU's building-permit forms vary; the agent must support a templating system where each LGU is a profile. Start with **Southern Leyte**, **Cebu City**, **Cebu Province** (for Mandaue, Lapu-Lapu, Talisay, Danao, Toledo, Carcar, Naga, Dalaguete), **Quezon City** (for national comparator) as the first four profiles.
+An LGU's building-permit forms vary; the agent must support a templating system where each LGU is a profile. Start with **Southern Leyte**, **Cebu City**, **other Metro Cebu and Cebu Province cities** (for example Mandaue, Lapu-Lapu, Talisay) and **Quezon City** as a national comparator.
 
 ### 4.2 Codes V1 must apply
 
@@ -83,14 +86,13 @@ An LGU's building-permit forms vary; the agent must support a templating system 
 | **PD 1096** — National Building Code of the Philippines (NBCP), 1977; IRR 2004 | DPWH, LGUs | V1 |
 | **NSCP 2015** — National Structural Code of the Philippines (ASEP) | For structural analysis | V1b |
 | **PEC 2017** — Philippine Electrical Code | PRC Electrical Engineer | V2a |
-| **Philippine Plumbing Code 1999 (revised)** — Philippine Plumbing Code | PRC Sanitary Engineer / Master Plumber | **V1a** (first discipline) |
+| **Revised National Plumbing Code of the Philippines (1999)** | PRC Sanitary Engineer / Master Plumber | **V1a** (first discipline) |
 | **RA 9514** — Fire Code of the Philippines 2008, IRR 2019 | BFP | V1b |
 | **BP 220** — Rules and Standards for Socialized and Economic Housing | DHSUD | V3 |
 | **Philippine Green Building Code 2015** | DPWH | V2 (optional) |
 | **BERDE** — green building rating (local) | PhilGBC | Optional add-on |
-| **PAGASA / NSCP wind zones** — Zone I/II/III, up to 250 kph | For structural | V1b |
-| **ASEP seismic zones** — Zone 2 (Palawan) and Zone 4 (rest) | For structural | V1b |
-| **RA 10742** — National Building Code (termite and pest control sections apply via IRR) | LGUs | Advisory in V1 |
+| **NSCP wind maps** — design wind speed by location and occupancy | For structural | V1b |
+| **NSCP seismic zones** — Zone 4 for most of the country, Zone 2 in a few areas (confirm per site) | For structural | V1b |
 
 ### 4.3 Specific calculation and sizing kernels for PH-first (ordered by first release)
 
@@ -102,7 +104,7 @@ An LGU's building-permit forms vary; the agent must support a templating system 
 6. **Means of egress** — NBCP + RA 9514; occupant load; corridor and exit widths; travel distance.
 7. **Residential and small-commercial HVAC load** — split system defaults; ventilation rates per NBCP and fire code; psychrometric.
 8. **Reinforced concrete small-member sizing** — ACI 318 adopted via NSCP 2015 Chapter 4; wall footings, beams, slabs for one-storey and two-storey.
-9. **Typhoon wind loads** — NSCP 2015 wind zones; purlin and fastener spacing; roof pullout; door and window wind loads.
+9. **Typhoon wind loads** — NSCP 2015 wind maps; purlin and fastener spacing; roof pullout; door and window wind loads.
 10. **Seismic lateral loads** — NSCP 2015 ELFP for simple regular structures.
 
 Each kernel has a single implementation that every downstream renderer draws from. This follows the **one calculation authority** principle recorded in the FEIS solar and QTO benchmarks ([[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0008 - SurgePV Benchmark and Evidence Register|FEIS-SOLAR-0008]] §4, [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0009 - SurgePV Gap Analysis and FDG Solar Update Roadmap|FEIS-SOLAR-0009]] §5).
@@ -111,20 +113,20 @@ Each kernel has a single implementation that every downstream renderer draws fro
 
 Design constraints that any PH-first MEP agent must handle from day one:
 
-- **Typhoons.** Zone I (parts of Luzon) up to 250 kph; Zone II Visayas and Mindanao up to 200 kph; Zone III Palawan and parts of Mindanao up to 125 kph. Roof uplift and fastener spacing are life-safety decisions.
-- **Seismic.** Most of the country is ASEP Zone 4. Palawan is Zone 2. Design-base shear and detailing follow NSCP 2015 regardless of building size.
+- **Typhoons.** Design wind speed depends on location and occupancy category; take it from the current NSCP wind maps for each site. Roof uplift and fastener spacing are life-safety decisions.
+- **Seismic.** NSCP puts most of the country in seismic Zone 4, with Zone 2 for a few areas including Palawan; confirm for each site. Design base shear and detailing follow the current NSCP regardless of building size.
 - **Flood zones.** PAGASA, DPWH, Project NOAH. Finished floor level above design flood level; backflow preventers on drainage lines.
-- **Power outages.** 6-12 outage hours/month is common outside Metro Manila. Ground-tank + booster + roof-tank + generator + solar backup is the normal PH residential water-and-power pattern.
-- **Water pressure.** Local water districts deliver 0.5-1.5 bar; residential fittings assume 2-4 bar. Pump sizing is non-optional.
+- **Power outages** are common in many areas. Ground tank, booster, roof tank, generator and solar backup is a usual residential water and power pattern.
+- **Water pressure** from local water systems is often low or unreliable. Size pumps from the measured or utility-stated pressure.
 - **Sewage.** Most LGUs have no sewer network. Septic tank + leaching field or STP is standard. Design cannot assume municipal sewer.
-- **High humidity.** 70-90% RH year-round. Mold, corrosion and ventilation are first-order design decisions, not refinements.
+- **High humidity** all year. Mold, corrosion and ventilation are first-order design decisions, not refinements.
 - **Volcanic-ash and tephra risk.** Luzon especially. Roof load capacity and air intake filtration.
-- **Termites and pest.** Tropical zone. RA 10742 soil treatment and timber treatment requirements apply.
+- **Termites and pest.** Tropical zone. Soil and timber treatment requirements apply (confirm the governing rule with the reviewing engineer).
 - **Barangay-level work.** The informal first review is the barangay clearance; the agent must produce one.
 - **LGU form variance.** No single national permit form; every LGU rebrands the DPWH template and adds its own checklists and requirements.
 - **Language.** Clients, barangay officials and LGU inspectors read Filipino and local dialects; permit templates are English but conversation is Filipino/Cebuano.
 
-Nova Flex's Dubai-first position does not meet any of these on 2026-12-26.
+Nova Flex's public pages, as viewed on 2026-12-26, do not discuss these Philippine conditions.
 
 ## 6. Platform and client choices
 
@@ -132,7 +134,7 @@ Nova Flex's Dubai-first position does not meet any of these on 2026-12-26.
 
 - **Android phone / tablet app** (primary surface, aligns with the existing FEIS Master Plumber Android app and the FBPOIS pre-opening Android app): capture brief by typing, voice (Filipino + English), photo of lot and architect's hard copy; local sketch; render drawings offline; sync when online; upload to the review workspace. Target devices: Android 11+, 4 GB RAM, no graphics card required for 2D.
 - **Progressive Web App** at an FDG Projects host (not `main` branch; a branch-only or private repository is fine): reviewer station for engineers; model viewer with WebGPU where the device supports it.
-- **Windows desktop app** — V2 only, and only if a signed first paying customer needs it. Nova Flex's Windows-only posture is the thing we are not copying.
+- **Windows desktop app** — V2 only, and only if a signed first paying customer needs it. A desktop-first posture is the thing we are not copying.
 
 ### 6.2 File formats
 - Produce: PDF (sealed by engineer), DWG, DXF, IFC. 
@@ -149,7 +151,7 @@ Pattern reference: the FBPOIS pre-opening Android app for the offline-first and 
 
 ## 7. Agent architecture
 
-FDG adopts the Claude Agent SDK pattern that Nova Flex uses, but applied to PH context from the first commit.
+FDG uses a project-lead and discipline-specialist agent pattern, which Nova Flex's documentation also describes, applied to the Philippine context from the first commit.
 
 ### 7.1 Roles
 
@@ -172,7 +174,7 @@ FDG adopts the Claude Agent SDK pattern that Nova Flex uses, but applied to PH c
 - An assumption that the AI made is always listed on the title block in plain Filipino and English.
 - A check that the AI did not actually run is never marked as passed.
 - The PRC number and seal apply only after the reviewer explicitly accepts and signs.
-- Nova Flex's AUP clauses on seals, stamps and life-safety defeats are adopted verbatim in spirit and codified in the FDG AUP ([[../../13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]]).
+- FDG writes its own acceptable-use rules against forged seals and stamps and against defeating life safety, and codifies them before release ([[../../13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]]).
 
 ### 7.4 Model routing and BYO AI
 
@@ -195,11 +197,11 @@ All prices are preliminary and subject to the founder decision in §16.
 
 Payment:
 
-- **GCash** and **Maya** first (both standard wallets in PH, 80%+ adoption).
+- **GCash** and **Maya** first (widely used in the Philippines; adoption not checked).
 - **InstaPay** and **PESONet** for direct-bank users.
 - **BPI / BDO / Metrobank cards** second.
 - **Stripe** (USD) for export customers who want to invoice from a US entity; or when FDG wants to sell outside PH.
-- **BIR-compliant invoices** (OR, VAT-exempt where applicable; 8% income tax election for small self-employed professionals; withholding handled where the client is a withholding agent).
+- **BIR-compliant invoices.** Under the Ease of Paying Taxes Act (RA 11976) the invoice is the main sales document; an accountant confirms VAT status and withholding.
 
 ## 9. Language
 
@@ -248,7 +250,7 @@ This mirrors Nova Flex's "Issued for the engineer's review" posture but adds the
 Scope that FDG can reasonably ship first:
 
 - One discipline (**Plumbing**), one archetype (**single detached residential, 1-2 storeys, up to 250 m²**), one LGU profile (**Southern Leyte, Maasin City** or a neighbouring municipality in agreement with the first customer), Filipino + English, GCash payment, Android app with a PWA reviewer surface.
-- Drawings: P-001 General notes, P-101 Ground floor water supply, P-102 First floor water supply, P-201 Ground floor drainage, P-202 First floor drainage, P-301 Water supply riser, P-302 Drainage and vent riser, P-401 Water tank and pump room, P-402 How drains join at each manhole, P-501 Plumbing schedules. (10 sheets, close to the Nova Flex Dubai pattern.)
+- Drawings: P-001 General notes, P-101 Ground floor water supply, P-102 First floor water supply, P-201 Ground floor drainage, P-202 First floor drainage, P-301 Water supply riser, P-302 Drainage and vent riser, P-401 Water tank and pump room, P-402 Drain connections at manholes, P-501 Plumbing schedules. (10 sheets, a usual plumbing set.)
 - Calculation book: cold-water demand, hot-water demand, tank sizing, pump sizing, septic sizing, drainage and vent sizing, stormwater.
 - Form: the Maasin (or chosen LGU) building-permit sanitary section, filled in.
 - Seal and submit workflow with at least one PRC-licensed Master Plumber or Sanitary Engineer on the review panel.
@@ -259,24 +261,24 @@ This is the FBIS-BP-003 first-payout candidate. If it works, V1b adds Fire and V
 ## 13. What V1 does not try to match
 
 - Nova Flex's 38 free calculators — V1 is not a calculator SEO play. FDG already has calculators in FEIS and in the solar kernel; a consolidated calculator surface can come later as an FDG Projects page.
-- Nova Flex's 22-section CAD block library — V1 ships with a small PH-appropriate CAD block starter (barangay-standard title block, local-manufacturer fittings, PEC-standard panel symbols) and grows by user contribution.
+- Nova Flex's 24-category CAD block library — V1 ships with a small PH-appropriate CAD block starter (barangay-standard title block, local-manufacturer fittings, PEC-standard panel symbols) and grows by user contribution.
 - Full IFC model generation of the whole building in V1. FDG V1 produces 2D DWG plus a minimal IFC for the plumbing network. Full-building IFC is a V2 target and only after a PRC architect joins the review panel.
 - 18 locales. English + Filipino is enough to reach the PH first paying customer.
 - Microsoft Store distribution. Android plus a browser-accessible PWA covers the first customer.
 
 ## 14. Business and legal posture
 
-- **Entity.** A Philippine entity (OPC or small corporation) issues BIR-compliant ORs. For export, an FDG US or Singapore entity may be added later. Not a Mohammed-Zaki-Uddin-LLC-style single-member filing without a PH operating entity, because PH BIR invoicing and the professional-review chain all live in PH.
+- **Entity.** A Philippine entity (OPC or small corporation) issues BIR-compliant invoices. For export, an FDG entity abroad may be added later. A foreign-only company would not fit, because BIR invoicing and the professional-review chain are in the Philippines.
 - **Professional liability.** The AI output is a draft. The licensed professional's own insurance covers their work. FDG carries product liability for software defects; the reviewer carries professional liability for the design.
 - **Data residency.** Store personal data of PH data subjects where the Data Privacy Act (RA 10173) and the NPC's rules allow. See [[../../12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0803 - Agent Generated App Security Verification and Acceptance Pack|FSIS-0803]] and the subprocessor list we eventually publish.
-- **Terms of service.** Adopt the structure Nova Flex uses: Terms, Privacy, Cookie Policy, Acceptable Use, Refund, Subprocessors, DPA, Data Requests, Third-party notices. Adapt to PH law and the NPC's requirements. FLIS-0602 is the release gate.
-- **AUP.** Copy Nova Flex's spirit: no seal/stamp forgery, no life-safety defeats, no reselling credits. Add PH-specific: no uploading another engineer's PRC seal; no using FDG to issue work that falsely claims PRC approval.
+- **Terms of service.** Use the usual document set: Terms, Privacy, Cookie Policy, Acceptable Use, Refund, Subprocessors, DPA, Data Requests, Third-party notices. Adapt to PH law and the NPC's requirements. FLIS-0602 is the release gate.
+- **AUP.** Write FDG's own: no seal or stamp forgery, no defeating life safety, no reselling credits. Add PH-specific: no uploading another engineer's PRC seal; no using FDG to issue work that falsely claims PRC approval.
 - **Pricing transparency.** VAT-exempt where applicable; show the PHP price with any tax line.
 - **Refund policy.** 14 days unused, GCash reversal path, EU/UK not applicable yet (we are not selling there until an export tier opens).
 
 ## 15. Phasing and dates
 
-Preliminary; each date is subject to founder approval and to the FDG P0 installation gate ([[../../20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/19_Critical_Runtime_Patching_and_Graceful_Continuity_Handover_2026-10-24|FPJIS-CONT-3519]]).
+Preliminary; each date is subject to founder approval and to the FDG P0 installation gate ([[../../03_Agentic Framework/FDG_PROJECT_START_SKILLS_SECURITY_GATE_2026-10-25|FDG-P0-SKILLS]]).
 
 | Phase | Target month | Milestone |
 |---|---|---|
@@ -310,11 +312,11 @@ The founder's call on each is needed before V0:
 
 - **R1 (method and terms).** FDG's capture of novaflex.tech was within their explicit robots.txt and agent instructions; no Service use.
 - **R3 (personal data).** No PH client data is in this blueprint; the single external professional named (Mohammed Zaki Uddin) is public from the vendor's own legal filings.
-- **R4 (copying).** No Nova Flex copy is reproduced. The agent-architecture pattern (project lead + discipline specialists, skills/rules/plugins/connections, BYO AI, open file formats) is not proprietary — it is the Claude Agent SDK pattern applied to AEC, and FDG has been using the same pattern in FMCIS, FBPOIS and FWIS for months.
+- **R4 (copying).** No Nova Flex copy is reproduced. The agent pattern (project lead and discipline specialists, skills, rules, plugins, connections, bring-your-own AI, open file formats) is a common one.
 - **R5 (public statements about third parties).** This blueprint says nothing about Nova Flex that is not already published on novaflex.tech. "What Nova Flex does not do" is framed as "the vendor does not disclose X on 2026-12-26", never as a defect.
-- **R7 (payments and money handling).** FDG does not hold client money. GCash and Maya are consumer-mandated channels; plan payments are through an authorised merchant gateway. VAT and withholding are handled per PH tax law.
-- **R8 (contract and terms).** FDG is not a Nova Flex customer and does not use the Service; the AUP does not apply to FDG as a competitor.
-- **FDG internal.** This blueprint is Draft (founder-requested). It is not an authorization to spend or to begin coding. V0 cannot start until the founder answers §16 and the P0 installation gate is VERIFIED ([[../../20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/19_Critical_Runtime_Patching_and_Graceful_Continuity_Handover_2026-10-24|FPJIS-CONT-3519]]; the FDG P0-SKILLS handover is at `.claude/FDG_CLAUDE_CODE_PREBUILD_INSTALL_HANDOVER_2026-10-22.md`).
+- **R7 (payments and money handling).** FDG does not hold client money; plan payments go through an authorised merchant gateway. VAT and withholding follow Philippine tax law.
+- **R8 (contract and terms).** Nova Flex's Terms treat its website as part of its Service and forbid reverse engineering its instructions, skills, calculators or models. FDG designs from Philippine codes and its own requirements and never builds from Nova Flex's code or content.
+- **FDG internal.** This blueprint is Draft (founder-requested). It is not an authorization to spend or to begin coding. V0 cannot start until the founder answers §16 and the P0 installation gate is VERIFIED ([[../../03_Agentic Framework/FDG_PROJECT_START_SKILLS_SECURITY_GATE_2026-10-25|FDG-P0-SKILLS]]).
 
 ## 18. Related FDG records
 
@@ -325,3 +327,7 @@ The founder's call on each is needed before V0:
 - [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]] and [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003]] — drawing kernels that will feed the agent.
 - [[../../11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-003_FDG_First_Payout_Commercial_Validation_Portfolio|FBIS-BP-003]] — first-payout commercial path.
 - [[../../16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/00_Architecture/FBPOIS-E2C-0001 - Engineering Evidence-to-Clearance Product Definition and UX Contract|FBPOIS-E2C-0001]] — field evidence to clearance.
+
+## 19. Corrections — 2026-12-26
+
+Version 1.1 removes a wrong law citation, figures that had not been measured or checked, statements about Nova Flex that its pages do not support, and a wrong reference for the P0 gate. It also replaces unchecked wind and climate figures with "confirm" notes. The earlier text remains in git history.

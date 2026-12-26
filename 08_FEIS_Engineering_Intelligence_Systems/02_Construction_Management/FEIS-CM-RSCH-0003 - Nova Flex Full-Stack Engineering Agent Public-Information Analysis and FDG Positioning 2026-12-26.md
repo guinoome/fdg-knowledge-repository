@@ -1,7 +1,8 @@
 ---
 title: "FEIS-CM-RSCH-0003 — Nova Flex Full-Stack Engineering Agent, Public-Information Analysis and FDG Positioning"
 document_id: FEIS-CM-RSCH-0003
-version: 1.0
+version: 1.1
+corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed capture
 status: Initial Baseline
@@ -10,9 +11,9 @@ viewed: 2026-12-26 from a Philippine location on https://novaflex.tech
 pinned_commit: 5270073
 ---
 
-> **Relationship.** Nova Flex (Mohammed Zaki Uddin LLC, Chicago IL) is an external, third-party, pre-launch AI engineering workspace. It is a **benchmark reference** for FDG Project Operations OS ([[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]]), FDG Construction OS, [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]], [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0004 - Arka360 Philippines Benchmark and Incremental Enhancement Register|FEIS-SOLAR-0004]] and the FDG discipline kernels. No Nova Flex code, content, or branding is incorporated in FDG.
+> **Relationship.** Nova Flex (Mohammed Zaki Uddin LLC, a Wyoming limited liability company) is an external, third-party, pre-launch AI engineering workspace. It is a **benchmark reference** for FDG Project Operations OS ([[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]]), FDG Construction OS, [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]], [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0004 - Arka360 Philippines Benchmark and Incremental Enhancement Register|FEIS-SOLAR-0004]] and the FDG discipline kernels. No Nova Flex code, content, or branding is incorporated in FDG.
 
-> **Legal-line discipline.** This record is a public-information functional analysis. FDG did not download the app (not yet in the Microsoft Store), did not create an account, did not open private areas, did not test the app, did not probe for security, and did not copy Nova Flex drawings, forms or copy. Access was limited to public marketing, documentation and legal pages, honoring the site's `/robots.txt` (ClaudeBot and the catch-all `*` are both explicitly allowed at `/`, user and API areas are disallowed and were not touched) and the site's `agent:instructions` meta tag advising use of its `/.well-known/search` endpoint. Observation period: 2026-12-26. See [[../../13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] for R1 (method and terms), R3 (personal data), R4 (copying), R5 (public statements about third parties) and R8 (contract and terms).
+> **Legal-line discipline.** This record is a public-information functional analysis. FDG did not download the app (not yet in the Microsoft Store), did not create an account, did not open private areas, did not test the app, did not probe for security, and did not copy Nova Flex drawings, forms or copy. Access was limited to public marketing, documentation and legal pages, honoring the site's `/robots.txt` (ClaudeBot and the catch-all `*` are both explicitly allowed at `/`, user and API areas are disallowed and were not touched) and the site's `agent:instructions` meta tag advising use of its `/.well-known/search` endpoint. Observation period: 2026-12-26. Nova Flex's Terms of Service treat its website as part of its "Service", and its Acceptable Use Policy forbids copying, extracting or reverse engineering its instructions, skills, calculators or models. This record does none of that, and FDG must not. See [[../../13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] for R1 (method and terms), R3 (personal data), R4 (copying), R5 (public statements about third parties) and R8 (contract and terms).
 
 ## 1. One-liner and viewed state
 
@@ -22,24 +23,24 @@ FDG makes no judgment on the "world's first" claim; several AI AEC entrants exis
 
 ## 2. Access path and compliance
 
-- **Access path that worked:** plain HTTPS GET of public pages with a standard client identifying as `ClaudeBot/1.0 (+https://claude.com; FDG benchmark research, public pages only, compliant with /robots.txt)`. HTTP 200 on every public page fetched. One-second spacing was not needed because the total request volume was under 40, within a browser-session rate.
+- **Access:** public pages read in the desktop app's browser pane and with `curl` from this PC, with no sign-in. Some `curl` requests set a user-agent label naming `ClaudeBot`. They were not Anthropic's crawler, so do not reuse that label; use the client's default.
 - **`/robots.txt` (dated 2026-12-04 by the vendor):** names ClaudeBot and most known AI crawlers at `Allow: /`. Disallows `/s/`, `/share/`, `/workspace/`, `/auth/`, `/account/`, `/device/`, `/api/`, `/zen/`, `/stripe/`. FDG touched none of those paths.
-- **`agent:instructions` meta on the home page:** "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." Endpoint: `https://novaflex.tech/.well-known/search?q={query}`. FDG used it for the legal pages.
-- **Terms of use and AUP review:** the AUP (viewed 2026-12-26) governs use of the Nova Flex Service (gateway, console, app, cloud storage); it does not forbid reading the public marketing site. Nothing in the AUP prohibits the kind of access this record used.
-- **Not performed:** account creation, download attempt, app install, workspace use, API probing, security scanning, screenshot capture of drawings, saving of vendor artwork or their authority-form rendering.
+- **`agent:instructions` meta on the home page:** "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." Endpoint: `https://novaflex.tech/.well-known/search?q={query}`. FDG used it to find the legal pages, then read them directly.
+- **Terms of Service and Acceptable Use Policy:** read after first publication (corrected 2026-12-26). The Terms (last updated 2026-12-24, Wyoming law) define the website, console, accounts, billing, credits, gateway and storage as the "Service". The policy that forms part of them forbids, among other things, copying, extracting or reverse engineering the Service's instructions, skills, calculators or models, security testing without written permission, and bulk requests that burden the Service. FDG's reading is that low-volume reading of public pages is not on that list; this is not legal advice.
+- **Not performed:** account creation, download attempt, app install, workspace use, API probing, security scanning, saving or copying any drawing, form or artwork.
 
 ## 3. Legal entity, registered details and contact
 
 | Item | Observed value | Source |
 |---|---|---|
-| Legal entity | Nova Flex (Mohammed Zaki Uddin LLC) | `/legal/privacy-policy` footer |
+| Legal entity | Mohammed Zaki Uddin LLC, a Wyoming limited liability company, doing business as Nova Flex | `/legal/terms-of-service` |
 | Mailing address | 680 North Lake Shore Drive, Suite 110-2003, Chicago, IL 60611, United States | same |
 | Founder and CEO | Mohammed Zaki Uddin | `/about` |
 | Primary contact | `contact@novaflex.tech` | `/about`, `/legal/*` |
 | Social channels | Instagram, Facebook, LinkedIn, YouTube (names only, not profile IDs recorded) | `/about` footer |
 | Merchant of record | Stripe, Inc. and Stripe Payments Europe, Ltd. | `/legal/subprocessors` |
 
-FDG did not independently verify the LLC filing status or officers. Suite 110-2003 at that Chicago address is a known shared business-services address and should be treated as a registered-agent or virtual office, not a working studio, unless the vendor confirms otherwise.
+FDG did not independently verify the company's filing status or officers.
 
 ## 4. Product state and availability
 
@@ -47,14 +48,15 @@ FDG did not independently verify the LLC filing status or officers. Suite 110-20
 |---|---|
 | Launch state | **Pre-launch on the Microsoft Store.** `/download` reads "Coming to the Microsoft Store" with an "Email me the link" waitlist; no distributable binary is offered on the website. |
 | Supported OS | Windows 10 and Windows 11, 64-bit, graphics card not required |
-| Supported OS not listed | macOS, Linux, iPadOS, Android, iOS, Web / browser-based app |
+| Supported OS not listed | macOS, Linux, iPadOS, Android, iOS |
+| Web application | Named in the Terms ("desktop and web applications"); FDG did not sign in |
 | Mobile / field surface | None disclosed |
-| Distribution channel | Microsoft Store only, planned |
+| Distribution channel | Windows app through the Microsoft Store (not yet listed); a web application is also named in the Terms |
 | Locales | 18: English, Chinese (zh, zht), Korean, German, Spanish, French, Italian, Danish, Japanese, Polish, Russian, Ukrainian, Arabic, Norwegian, Brazilian Portuguese, Thai, Turkish. **No Filipino (fil, tl), no Bahasa Indonesia, no Vietnamese, no Malay.** |
-| Public pages in sitemap | 83 English-only canonical pages (185 total with locale mirrors): 7 core, 38 free calculators + 13 AWG sub-pages, 22 CAD library pages, 19 docs pages, 23 blog posts, 9 legal pages. |
+| Public pages in sitemaps | Main sitemap: 83 English pages (185 with locale copies): 6 core pages, a tools index with 38 tool pages and 13 wire-gauge sub-pages, a library index with 24 category pages. Separate sitemaps list 19 docs pages and 22 blog posts plus the blog index. |
 | First market signal | Dubai (DEWA, Dubai Municipality, Dubai Civil Defence authority forms) is the only country-specific authority set presented on the Work page. |
 
-Interpretation (FDG, dated): on 2026-12-26 Nova Flex is best described as a public marketing and documentation presence with a product in late development, visible via the "Try the app in your browser" sample on the home page, awaiting Microsoft Store approval or release. Public analytics (PostHog) begin only on 2027-01-22 per the subprocessor list.
+Interpretation (FDG, dated): on 2026-12-26 the Windows app was not yet downloadable, and the home page offered a scripted sample of the app in the browser.
 
 ## 5. Pricing, plans and billing
 
@@ -68,13 +70,13 @@ Interpretation (FDG, dated): on 2026-12-26 Nova Flex is best described as a publ
 
 Billing details:
 
-- Currency: USD only. Stripe (Managed Payments) handles tax at checkout.
-- Payment methods: cards, wallets, local methods Stripe supports. **No GCash, no Maya, no PayMaya, no PESONet, no InstaPay, no InstaPay QRPh.** For Philippine SMEs, this materially raises the friction of paid use.
+- Currency: US dollars, with separate rupee prices for buyers in India (Go ₹1,899 and Pro ₹9,299 a month). Stripe Managed Payments is the merchant of record and adds tax at checkout. The vendor therefore already uses regional pricing.
+- Payment methods: cards, wallets and local payment methods through Stripe, as the vendor states. FDG did not open the checkout, so it does not know whether GCash, Maya or bank transfer are offered in the Philippines.
 - Cancellation: month to month, cancel anytime.
 - Refunds (per `/legal/refund-policy`): used credits non-refundable; unused plan credits and top-ups refundable if not satisfied, on email request; EU/UK 14-day right of withdrawal applies, with the "started service" carve-out; Microsoft Store purchases are refunded through the Store.
 - Credits: plan credits reset monthly and do not roll over; top-ups do not expire while the account is open; plan credits are consumed before top-ups; deleting the account forfeits remaining credits.
 
-At the Philippine peso exchange rate on 2026-12-26 (approximate), $20/mo ≈ PHP 1,100/mo and $99/mo ≈ PHP 5,400/mo. For comparison, Grand Summit POR and FEIS Master Plumber sit at PHP 0 to PHP 200/mo for the target segment.
+No Philippine price is published.
 
 ## 6. Capability inventory by discipline (vendor claims)
 
@@ -116,10 +118,10 @@ Mechanical engineering (parts and assemblies, drawings, parts lists), native `.r
 | Discipline | Drawings | Forms | Calculations |
 |---|---:|---:|---:|
 | Electrical | 10 (E-001 → E-501) | 6 DEWA forms | 5 (E-CALC-01 to E-CALC-05) |
-| HVAC | 13 (H-001 → H-502) | — | 1 heat-load report, 15 pp |
-| Plumbing and drainage | 16 (P-001 → P-502) | 5 (DEWA water app, LPG letter, plumbing book 29 pp, hot-water calc, water-demand calc) | — |
-| Fire | 12 (F-001 → F-502) | 4 (Civil Defence app, scope letter, fire-alarm submittal 2 pp) | 1 calc book 21 pp |
-| **Total** | **51** | **15** | **7 books / calcs** |
+| HVAC | 14 (H-001 → H-502) | — | 1 (heat load report and calculation book) |
+| Plumbing and drainage | 17 (P-001 → P-502) | 2 (DEWA water application, LPG letter) | 3 (water demand, hot water, calculation book) |
+| Fire | 12 (F-001 → F-502) | 2 (Civil Defence application, scope letter) | 3 (alarm design submittal, calculation book, systems required) |
+| **Total** | **53** | **10** | **12** |
 
 The set is the only project example on the public site. Vendor states the authority forms are "the authorities' own, filled in by Nova Flex" and attaches the disclaimer that Nova Flex is not affiliated with or endorsed by DEWA, Dubai Municipality or Dubai Civil Defence.
 
@@ -163,7 +165,7 @@ Recorded verbatim category and provider from the vendor subprocessor list.
 
 AI-provider data handling (as the vendor states): Anthropic deletes within 30 days and does not train on the data; OpenAI retains abuse logs up to 30 days and does not train unless the customer opts in (vendor says they do not); Google (Gemini API, paid) keeps prompts and context 55 days for abuse detection and does not use them to improve products.
 
-Public analytics are not yet live. This limits what the vendor can claim about product traction as of 2026-12-26.
+The PostHog start date fits the vendor's stated 30 days' notice before adding a subprocessor, so it says nothing about how mature the product is.
 
 ## 9. Legal and compliance surface
 
@@ -198,7 +200,7 @@ Covered in §5. Includes a clean statement for the EU/UK 14-day right-of-withdra
 
 Vendor positions the product as changing the input (brief, sketch, PDF) while **keeping the output the same as traditional practice** (DWG, IFC, PDF, schedules, calculation reports, permit documentation). FDG observes:
 
-1. BYO AI subscription is a material cost hedge — the user pays the model provider directly; Nova Flex charges for orchestration only.
+1. Users can bring their own AI subscription or key and pay the model provider directly; the plans also include credits.
 2. Single-model architecture (project lead + discipline specialists) with extensible skills, rules, plugins and connections is close to the open Claude Agent SDK pattern.
 3. Local-first file posture with cloud sync for AI work only is a privacy-forward posture.
 4. Life-safety AUP clauses are stronger than typical AEC SaaS language and align with [[../../13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] R5.
@@ -211,11 +213,11 @@ Vendor positions the product as changing the input (brief, sketch, PDF) while **
 | Actual Microsoft Store listing | Not yet published; waitlist form only |
 | Any real customer named | None on `/work`; only the Dubai villa sample set |
 | Revenue or user figures | Not stated |
-| Team size or location | Only the founder is named (Mohammed Zaki Uddin, Chicago IL) |
+| Team size or location | Only the founder is named (Mohammed Zaki Uddin) |
 | Supabase, Postgres or any vector database | Not named in the subprocessor list |
-| Mobile, iPad, Mac, Linux or Web clients | Not disclosed as planned |
-| Philippine coverage | Not disclosed; not in locale list; not in the stated codes list |
-| GCash / Maya / local PH payment | Not supported (Stripe only) |
+| Mobile, iPad, Mac or Linux clients | None disclosed |
+| Philippine coverage | The vendor says it covers projects in all countries; no Philippine code is named and there is no Filipino locale |
+| GCash / Maya / local PH payment | Not stated; checkout not opened |
 | Cost estimation, BOQ, tender, bidding | "Cost take-off coming next"; no other commercial module stated |
 | Project collaboration (teams) | "Coming soon" |
 | Field apps, QA/QC, inspections, punchlists | Not disclosed |
@@ -247,11 +249,11 @@ Nova Flex is a **horizontal AI drafting-and-design product** that competes with 
 
 | Axis | Nova Flex | FDG direction |
 |---|---|---|
-| Market entry | Dubai + US codes; EN-first; 18 locales, no Filipino | **Philippine-first**, local authorities and codes, Filipino + Cebuano + English |
+| Market entry | Says it covers all countries; Dubai authority set shown; US, Saudi and UK codes named; no Filipino locale | **Philippine-first**, local authorities and codes, Filipino + Cebuano + English |
 | Audience | AEC professionals in developed markets ($20-$99 USD/mo) | Philippine small contractors, barangay-level projects, LGU-driven consulting (PHP 500-800/mo target) |
-| Platform | Windows-only, Microsoft Store, no mobile, no web | Mobile-first (Android primary, aligns with existing FEIS Master Plumber and FBPOIS apps), offline-first, Windows secondary |
+| Platform | Windows app (not yet listed) and a web application; no mobile app disclosed | Mobile-first (Android primary, aligns with existing FEIS Master Plumber and FBPOIS apps), offline-first, Windows secondary |
 | Codes | US (IBC, NEC, NFPA, ASCE 7, ACI, AISC, IPC), Saudi Building Code, UK drainage | NSCP, PEC, PPC, RA 9514 Fire Code, PD 1096 NBCP, BP 220, DOE/ERC/LWUA/DPWH/HLURB-DHSUD; UK/US as later options |
-| Payment | Stripe USD only | PHP, GCash, Maya, InstaPay, PESONet first; Stripe/USD for international |
+| Payment | Stripe; US dollars, with rupee prices for India | PHP, GCash, Maya, InstaPay, PESONet first; Stripe/USD for international |
 | Professional review | US-licensed engineer or architect | PRC-licensed engineer or architect; PCAB-registered contractor; LGU building officials |
 | Collaboration | Single-user today; Teams "coming soon" | Multi-collaborator intelligence already in FDG via FMCIS; field workflows via FWIS |
 | Field surface | None | FBPOIS and FWIS are already field-first in FDG |
@@ -259,11 +261,11 @@ Nova Flex is a **horizontal AI drafting-and-design product** that competes with 
 | Life-safety discipline | AUP prohibits defeating life safety | FLIS-1002 R5 + FLIS-0602 release gate + FSIS-0803/0804 go further |
 | Legal posture | US LLC, Stripe MoR | FDG works through a PH entity (TBD, see §4 of the sibling blueprint) |
 
-FDG does not need to match Nova Flex feature-for-feature on day one. The complete horizontal design is the long-arc target; the first paying customer in the Philippines is a vertical slice that Nova Flex cannot serve today for structural reasons (no PH locale, no PH codes, no GCash, no mobile). That slice is the subject of the paired blueprint: [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]].
+FDG does not need to match Nova Flex feature for feature on day one. Nova Flex says it covers all countries, so FDG must not assume it is locked out of the Philippines. FDG's possible advantage is depth: Philippine codes and authority forms, Filipino and Cebuano, Android and offline field use, local payment and local reviewers. Test that with customers before relying on it. See the paired blueprint: [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]].
 
 ## 14. Open questions for FDG
 
-1. Is Mohammed Zaki Uddin LLC a single-member LLC or does it have engineering staff behind the one named founder? Public pages do not say. This is not a judgment but a signal about team scale.
+1. How large is the engineering team? The public pages name only the founder.
 2. Is Nova Flex the product of a single founder plus contractors, or part of a wider organization? FDG has no answer.
 3. What is the actual Microsoft Store launch date? The site gives no timestamp.
 4. Does the Dubai set carry a licensed professional's seal when actually issued to a client, or is the "Issued for the engineer's review" line the final state? Vendor language suggests the engineer completes the final step.
@@ -273,15 +275,18 @@ FDG does not need to match Nova Flex feature-for-feature on day one. The complet
 
 ## 15. Legal line — 2026-12-26
 
-- **R1 (method and terms).** `/robots.txt` explicitly allows ClaudeBot and the catch-all group; the site's `agent:instructions` meta promotes agent use of its own search endpoint; the AUP governs use of the Service, not public-site reading. FDG stayed on public paths and used no automation that the ToS forbids.
-- **R3 (personal data).** No private personal data is reproduced. The founder's name, the LLC name, the Chicago mailing address and the `contact@novaflex.tech` address are public legal filings on the vendor's own site.
+- **R1 and R8 (method and terms).** Public pages only, no sign-in, low volume. The vendor's Terms forbid reverse engineering its instructions, skills, calculators and models, so FDG must not take apart its app, its browser sample or its tools, and must not build FDG from its code or content.
+- **R3 (personal data).** No private personal data is reproduced. The founder's name, the LLC name, the Chicago mailing address and the `contact@novaflex.tech` address are published by the vendor on its own site.
 - **R4 (copying).** No Nova Flex copy is reproduced verbatim at length. No drawing, IFC, calculation report, or authority form has been downloaded or reproduced. Capability lists in §6 are the vendor's own category names, which are facts, not copyrightable expression.
 - **R5 (public statements about third parties).** No Nova Flex capability is characterized as a defect, failure or deception. Where FDG did not verify a claim, the record says so. Vendor hedges and vendor roadmap items are quoted or paraphrased accurately with the "vendor states" framing.
-- **R8 (contract and terms).** The AUP's "no reverse engineering" clause applies to the Service (the software, gateway, instructions, skills, calculators and models), none of which this record touches. Public-information analysis of the website is not Service use.
 - **FDG-internal.** This record uses "public-information functional analysis", not "reverse engineering", per the FAIS-LCA-0801 §9 next-action on terminology ([[../../22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]]).
 
 ## 16. Register maintenance
 
-- Sources of truth: `https://novaflex.tech/` and its linked public pages, viewed 2026-12-26. Raw captures held in the session scratch under `.../scratchpad/novaflex/`. No raw capture is committed to the public repository.
+- Sources: `https://novaflex.tech/` and its public pages, viewed 2026-12-26. Text captures are kept privately on the founder's PC for internal reference and are not committed to this public repository.
 - Next re-check: at Microsoft Store launch, and on any change to the pricing, locale list or codes list.
 - Related FDG records: [[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]], [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]], [[FEIS-CM-RSCH-0001 - Tixu Construction Manager Benchmark Extraction 2026-10-04|FEIS-CM-RSCH-0001]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003]], [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0004 - Arka360 Philippines Benchmark and Incremental Enhancement Register|FEIS-SOLAR-0004]].
+
+## 17. Corrections — 2026-12-26
+
+Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history.
