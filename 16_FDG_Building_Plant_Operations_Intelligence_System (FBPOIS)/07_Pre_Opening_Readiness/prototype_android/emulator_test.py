@@ -21,6 +21,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 WEB = HERE.parent / "prototype_pre-opening"
 RELEASE = json.loads((WEB / "app-bundle.json").read_text("utf-8"))
 PKG = "ph.fdg.fbpois.preopen"
+# Exact, because the faded "Comment saved" message stays readable to uiautomator.
+COMMENT_BUTTON = r"^Comment( ?\d+)?$"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -156,21 +158,21 @@ def updating_from_an_old_version():
     gone("^Update available")
     tap(see("^Cora"))
     see("(?i)to verify")
-    tap(see("^Comment"))
+    tap(see(COMMENT_BUTTON))
     tap(see(r"\[field\]"))
     adb("shell", "input", "text", "Bigger%sroom%snumbers")
     time.sleep(1)
     tap(see("^Save comment"))
     see("^Comment ?1$")
     ok("'Later' closes the pop-up, sign-in works, and a comment can be saved")
-    tap(see("^Comment"))
+    tap(see(COMMENT_BUTTON))
     see("test-0")
     tap(see("^Check for update"))
     tap(see("(?i)^update now$"))
     gone("^Update available")
     time.sleep(8)
     see("^Comment ?1$", 60)
-    tap(see("^Comment"))
+    tap(see(COMMENT_BUTTON))
     see(re.escape(f"Version {RELEASE['version']} (build {RELEASE['build']})"))
     see("Bigger room numbers")
     shot("2-after-update")
@@ -212,9 +214,10 @@ def using_the_phone():
     ok("The photo field opens the phone's own picker")
     back()
     see("(?i)to verify")
-    tap(see("^Comment"))
+    tap(see(COMMENT_BUTTON))
     tap(see(r"\[field\]"))
     adb("shell", "input", "text", "Hello")
+    time.sleep(1)
     tap(see("^Save comment"))
     tap(see("^Comment ?1$"))
     tap(see("^Send all comments"))
@@ -232,7 +235,7 @@ def refusing_a_tampered_update():
     tap(see("(?i)^update now$"))
     time.sleep(8)
     see("^Cora")
-    tap(see("^Comment"))
+    tap(see(COMMENT_BUTTON))
     see("test-0")
     ok("An update whose files do not match their checksums is refused and the old version keeps working")
 
