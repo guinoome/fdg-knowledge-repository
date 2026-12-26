@@ -144,14 +144,22 @@ def serve_tampered():
         target.write_bytes((WEB / f["path"]).read_bytes())
     (folder / "src/app.js").write_text("document.title='tampered'", "utf-8")
     (folder / "app-bundle.json").write_text(json.dumps(dict(RELEASE, version="tampered")), "utf-8")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(folder))
+    asked_for = []
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            asked_for.append(self.path)
+
+    handler = functools.partial(Handler, directory=str(folder))
     threading.Thread(target=http.server.ThreadingHTTPServer(("0.0.0.0", 8000), handler).serve_forever, daemon=True).start()
+    return asked_for
 
 
 def updating_from_an_old_version():
     install(OLD)
     launch()
-    see("^Update available", 120)
+    # The pop-up waits until every file is in, and GitHub can serve old ones for 5 minutes after a push.
+    see("^Update available", 480)
     see(re.escape(RELEASE["version"]))
     shot("1-update-popup")
     ok("An old install shows the 'Update available' pop-up, offered by the live GitHub source")
@@ -228,16 +236,20 @@ def using_the_phone():
 
 
 def refusing_a_tampered_update():
-    serve_tampered()
+    asked_for = serve_tampered()
     install(TAMPERED)
     launch()
-    see("^Update available", 90)
-    tap(see("(?i)^update now$"))
-    time.sleep(8)
-    see("^Cora")
+    see("^Cora", 90)
+    for _ in range(90):
+        if "/src/app.js" in asked_for:
+            break
+        time.sleep(1)
+    assert "/src/app.js" in asked_for, f"the app never fetched the changed file: {asked_for}"
+    time.sleep(5)
+    assert not find("^Update available"), "a tampered update must never be offered"
     tap(see(COMMENT_BUTTON))
     see("test-0")
-    ok("An update whose files do not match their checksums is refused and the old version keeps working")
+    ok("An update whose files do not match their checksums is never offered, and the old version keeps working")
 
 
 def main():
@@ -252,7 +264,8 @@ def main():
         ok("No crash in the whole run")
     except Exception as e:
         shot("failure")
-        print("::error title=FAIL::" + f"{type(e).__name__}: {e}".replace("%", "%25").replace("\n", "%0A")[:3500], flush=True)
+        app_log = adb("logcat", "-d", "-t", "20", "-s", "FBPOIS")
+        print("::error title=FAIL::" + f"{type(e).__name__}: {e}\napp log: {app_log}".replace("%", "%25").replace("\n", "%0A")[:3500], flush=True)
         print(adb("logcat", "-d", "-t", "300"))
         raise
 

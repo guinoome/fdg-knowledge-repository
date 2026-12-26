@@ -47,6 +47,7 @@ final class WebBundle {
     private final Context context;
     private volatile Release active;
     private volatile File folder; // null while the copy inside the APK is in use
+    private Release prepared; // downloaded and checked, waiting for "Update now"; only the worker thread touches it
 
     WebBundle(Context context) throws IOException {
         this.context = context.getApplicationContext();
@@ -97,7 +98,7 @@ final class WebBundle {
         Release best = null;
         for (String source : context.getResources().getStringArray(R.array.update_sources)) {
             try {
-                Release r = new Release(new String(download(source + MANIFEST + "?t=" + System.currentTimeMillis()), "UTF-8"), source);
+                Release r = new Release(new String(download(source + MANIFEST), "UTF-8"), source);
                 if (best == null || r.build > best.build) best = r;
             } catch (IOException | JSONException e) {
                 // One source missing is normal: a branch disappears once it is merged.
@@ -106,25 +107,35 @@ final class WebBundle {
         return best;
     }
 
-    void install(Release r) throws IOException, JSONException {
+    /** Downloads a release beside the running one and checks every file. Nothing on screen changes until {@link #activate}. */
+    void prepare(Release r) throws IOException, JSONException {
+        if (prepared != null && prepared.build == r.build && prepared.files.toString().equals(r.files.toString())) return;
         if (r.files.length() > MAX_FILES) throw new IOException("too many files");
-        File part = new File(context.getFilesDir(), "www-" + r.build + ".part");
+        prepared = null;
+        File part = partOf(r);
         delete(part);
         JSONArray files = r.files;
         for (int i = 0; i < files.length(); i++) {
             JSONObject f = files.getJSONObject(i);
             String path = f.getString("path"), sha = f.getString("sha256");
             if (!SAFE_PATH.matcher(path).matches()) throw new IOException("bad file name");
-            byte[] body = download(r.source + path + "?v=" + sha.substring(0, 12));
-            if (!sha.equals(sha256(body))) throw new IOException("files are still being published, try again in a few minutes");
+            byte[] body = download(r.source + path);
+            // GitHub can serve a file up to 5 minutes old, whatever the address says, so this is normal right after a push.
+            if (!sha.equals(sha256(body))) throw new IOException(path + " does not match its checksum");
             write(new File(part, path), body);
         }
         JSONObject manifest = new JSONObject().put("build", r.build).put("version", r.version).put("notes", r.notes).put("files", files);
         write(new File(part, MANIFEST), manifest.toString().getBytes("UTF-8"));
+        prepared = r;
+    }
 
+    private File partOf(Release r) { return new File(context.getFilesDir(), "www-" + r.build + ".part"); }
+
+    /** Switches to a prepared release. */
+    void activate(Release r) throws IOException {
         File ready = new File(context.getFilesDir(), "www-" + r.build);
         delete(ready);
-        if (!part.renameTo(ready)) throw new IOException("could not save the update");
+        if (!partOf(r).renameTo(ready)) throw new IOException("could not save the update");
         File old = folder;
         folder = ready;
         active = r;

@@ -1,6 +1,6 @@
 {
- "build": 3,
- "version": "2026-12-26.5",
+ "build": 4,
+ "version": "2026-12-26.6",
  "notes": "New Hotel Owner sign-in (Gina): see what holds up the opening and who has it. Look only, but problems can be reported.",
  "files": [
   {
@@ -25,7 +25,7 @@
   },
   {
    "path": "src/comments.js",
-   "sha256": "996c4ad781465d28b82e0589c5eb3e50cc84917c726388a0d22f5bed1b60c4a1"
+   "sha256": "adc97fe194af2d9ab73fc12e0931d7d7dcd69b04fae3d303bc203910455518af"
   },
   {
    "path": "src/db.js",
@@ -53,7 +53,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "da215ee716408971f5bd4d693ea26c28d208bba23f3d20a4631084634dc620ab"
+   "sha256": "39bbe0af1f1f1f5c2bf8bb194eac8cb649526517024e5509f0a101310163ae70"
   }
  ]
 }

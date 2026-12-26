@@ -5,7 +5,8 @@
     <string name="update_message">Version %1$s\n\n%2$s\n\nNo reinstall needed. Your entries and comments stay on the phone.</string>
     <string name="update_now">Update now</string>
     <string name="update_later">Later</string>
-    <string name="updating">Downloading the update…</string>
+    <string name="checking">Checking for an update…</string>
+    <string name="not_ready">A new version is not complete on the server yet. The app keeps trying</string>
     <string name="updated">Updated to %1$s</string>
     <string name="up_to_date">You have the latest version, %1$s</string>
     <string name="no_connection">Could not reach the update server. Check the connection</string>

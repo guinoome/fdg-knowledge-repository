@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -27,6 +28,8 @@ import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.Toast;
+
+import org.json.JSONException;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -46,7 +49,7 @@ public class MainActivity extends Activity {
             + "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
     private static final int PICK_PHOTO = 1;
     private static final long CHECK_EVERY_MS = 5 * 60 * 1000;
-    private static final long RETRY_OFFLINE_MS = 30 * 1000;
+    private static final long RETRY_MS = 30 * 1000;
     private static final long REMIND_AFTER_MS = 60 * 60 * 1000;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -54,7 +57,6 @@ public class MainActivity extends Activity {
     private WebView web;
     private WebBundle bundle;
     private AlertDialog updateDialog;
-    private boolean updating;
     private boolean visible;
     private int postponedBuild;
     private long postponedAt;
@@ -144,24 +146,38 @@ public class MainActivity extends Activity {
     // ---- updates ---------------------------------------------------------
 
     private void checkForUpdate(final boolean asked) {
-        if (updating || worker.isShutdown()) return;
+        if (worker.isShutdown()) return;
+        if (asked) toast(getString(R.string.checking));
         worker.execute(new Runnable() {
             @Override public void run() {
                 final WebBundle.Release found = bundle.newest();
+                final int problem = found == null ? R.string.no_connection : prepare(found) ? 0 : R.string.not_ready;
                 ui.post(new Runnable() {
-                    @Override public void run() { showCheckResult(found, asked); }
+                    @Override public void run() { showCheckResult(found, problem, asked); }
                 });
             }
         });
     }
 
-    private void showCheckResult(WebBundle.Release found, boolean asked) {
-        if (isFinishing() || isDestroyed() || updating) return;
-        if (found == null) {
-            if (asked) toast(getString(R.string.no_connection));
+    /** Has the whole update on the phone before anyone is asked, so "Update now" cannot fail halfway. */
+    private boolean prepare(WebBundle.Release found) {
+        if (found.build <= bundle.build()) return true;
+        try {
+            bundle.prepare(found);
+            return true;
+        } catch (IOException | JSONException e) {
+            Log.w("FBPOIS", "Build " + found.build + " is not ready: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void showCheckResult(WebBundle.Release found, int problem, boolean asked) {
+        if (isFinishing() || isDestroyed()) return;
+        if (problem != 0) {
+            if (asked) toast(getString(problem));
             if (visible) {
                 ui.removeCallbacks(periodicCheck);
-                ui.postDelayed(periodicCheck, RETRY_OFFLINE_MS);
+                ui.postDelayed(periodicCheck, RETRY_MS);
             }
             return;
         }
@@ -192,26 +208,16 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    private void install(final WebBundle.Release release) {
-        updating = true;
-        toast(getString(R.string.updating));
-        worker.execute(new Runnable() {
-            @Override public void run() {
-                String problem = null;
-                try { bundle.install(release); } catch (Exception e) { problem = e.getMessage(); }
-                final String failed = problem;
-                ui.post(new Runnable() {
-                    @Override public void run() {
-                        updating = false;
-                        if (isFinishing() || isDestroyed()) return;
-                        if (failed != null) { toast(getString(R.string.update_failed, failed)); return; }
-                        web.clearCache(true);
-                        web.reload();
-                        toast(getString(R.string.updated, release.version));
-                    }
-                });
-            }
-        });
+    private void install(WebBundle.Release release) {
+        try {
+            bundle.activate(release);
+        } catch (IOException e) {
+            toast(getString(R.string.update_failed, e.getMessage()));
+            return;
+        }
+        web.clearCache(true);
+        web.reload();
+        toast(getString(R.string.updated, release.version));
     }
 
     private void toast(String text) { Toast.makeText(this, text, Toast.LENGTH_LONG).show(); }
@@ -229,10 +235,6 @@ public class MainActivity extends Activity {
                 }
             });
         }
-
-        // Told to the page directly: on Android 11 its own fetch of app-bundle.json left the version blank.
-        @JavascriptInterface public String version() { return bundle.version(); }
-        @JavascriptInterface public int build() { return bundle.build(); }
 
         @JavascriptInterface public void checkForUpdate() {
             ui.post(new Runnable() {

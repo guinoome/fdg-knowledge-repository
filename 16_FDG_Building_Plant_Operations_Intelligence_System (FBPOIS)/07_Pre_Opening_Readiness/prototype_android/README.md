@@ -18,7 +18,7 @@ Tap **Comment** on any screen, type, and save. **Send all comments** opens the p
 2. Run `python make_bundle.py "<version>" "<what changed>"`. If Windows blocks the write, the script prints the file to save.
 3. Commit and push.
 
-Installed apps look for a new build when opened and every 5 minutes while open, then show **Update available** with **Update now** and **Later**. GitHub can take about 5 minutes to serve a new push. The app reads `main` and `claude/project-thread-e3769a` and takes the higher build number, so merging the branch does not stop updates.
+Installed apps look for a new build when opened and every 5 minutes while open. They download and check it quietly, then show **Update available** with **Update now** and **Later**. GitHub can take about 5 minutes to serve every file of a new push; until then the app keeps the old screens and tries again every 30 seconds. The app reads `main` and `claude/project-thread-e3769a` and takes the higher build number, so merging the branch does not stop updates.
 
 Each file is checked against the checksum in `app-bundle.json` before it replaces the old copy. Anyone who can push to those two branches can change what the app shows.
 

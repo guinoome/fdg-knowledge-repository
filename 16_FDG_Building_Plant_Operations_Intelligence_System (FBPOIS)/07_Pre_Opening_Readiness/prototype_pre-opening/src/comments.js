@@ -66,7 +66,7 @@ window.COMMENTS = (function () {
             }).join('') + '</ul><button class="needs-ok" data-cm="send">Send all comments</button>'
           : '') +
         '<div class="cm-foot"><span>' + esc(versionLine()) + '</span>' +
-          (window.FBPOISNative ? '<button data-cm="check">Check for update</button>' : '') + '</div>' +
+          (window.FBPOISNative ? '<button data-cm="check" aria-label="Check for update. ' + esc(versionLine()) + '">Check for update</button>' : '') + '</div>' +
       '</div>';
     document.body.appendChild(panel);
     var box = panel.querySelector('.cm-text');
@@ -111,14 +111,10 @@ window.COMMENTS = (function () {
   document.body.appendChild(button);
   refreshButton();
 
-  if (window.FBPOISNative && window.FBPOISNative.version) {
-    release = { version: window.FBPOISNative.version(), build: window.FBPOISNative.build() };
-  } else {
-    fetch('app-bundle.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (b) { release = b; })
-      .catch(function () {});
-  }
+  fetch('app-bundle.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (b) { release = b; })
+    .catch(function () {});
 
   return { back: back };
 })();
