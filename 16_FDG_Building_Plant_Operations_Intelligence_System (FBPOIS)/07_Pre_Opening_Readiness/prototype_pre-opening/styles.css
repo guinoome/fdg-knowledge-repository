@@ -390,6 +390,32 @@ button { font-family: inherit; }
 }
 .floors-link:hover, .floors-link:focus-visible { background: rgba(174,246,143,0.1); outline: none; }
 
+/* ----- "new version available" toast (PWA update) ----- */
+.app-update-toast {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--ink); color: var(--paper);
+  border: 1px solid var(--lime); border-radius: 14px;
+  padding: 12px 14px; display: flex; gap: 10px; align-items: center;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  transform: translateY(160%); opacity: 0;
+  transition: transform .32s ease-out, opacity .32s ease-out;
+  z-index: 10000;
+  max-width: 560px; margin-left: auto; margin-right: auto;
+}
+.app-update-toast.show { transform: translateY(0); opacity: 1; }
+.app-update-toast span { flex: 1; font-size: 14px; line-height: 1.3; }
+.app-update-toast small { color: var(--mute); font-size: 12px; }
+.app-update-toast button {
+  background: transparent; color: var(--paper);
+  border: 1px solid #2a3a40; border-radius: 999px;
+  padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  flex-shrink: 0;
+}
+.app-update-toast .app-update-now {
+  background: var(--lime); color: var(--ink); border-color: var(--lime);
+}
+.app-update-toast .app-update-now:hover { background: #99e07a; }
+
 /* ----- pre-opening punchlist ----- */
 .pl-block { margin: 8px 0 4px; padding: 10px 12px; background: var(--paper); border-radius: 10px; border: 1px solid #d4d8c9; }
 .pl-head { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
