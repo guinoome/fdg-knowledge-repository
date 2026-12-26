@@ -21,13 +21,13 @@ Admin folders: Permits, Purchasing, People, Memos, Files, each with its Add FAB.
 `#!floors/<position>` on the five roles that see the full building. Shows every floor's room grid under a full-width Sample Hotel SVG. "All floors →" link on Chief / Area / Duty / Service / Maintenance homes.
 
 ### Hotel Owner — sample account (founder request, 2026-12-26)
-Sample person Gina, first in the sign-in list. The build pack has no owner position, so everything below is an assumption awaiting the founder's comments:
+Sample person Gina, first in the sign-in list. The build pack has no owner position, so everything below is an assumption awaiting the founder's comments, except where a founder decision is noted:
 - **Looks, never changes.** No move, "Can wait", "+", punchlist or shared-step change is allowed (`ACCESS.readOnly`). The owner can still report a problem, like everyone else.
 - **Sees** rooms, areas, permits, purchases, every blocker and late item, and what they reported. Everything else answers "No access".
-- **Does not see decisions.** The pack keeps a decision between its sender and the Chief Engineer (02 section 1). Opening them to the owner needs the founder's word.
+- **Does not see decisions.** The pack keeps a decision between its sender and the Chief Engineer (02 section 1). **Founder decision, 2026-12-26: keep them private.**
 - **Home:** days and blockers for each opening step, then Problems, Permits, Purchasing and Summary, then the three worst problems, then the building.
 - **Each card says** when, what it holds up and who has it. "Who" is the named person, or the positions that can make the next move in the moves table.
-- **No approval rights.** Whether the owner approves some decisions or purchases is open with the founder.
+- **No approval rights.** Whether the owner approves some purchases is open with the founder.
 - **Purchase cost** is shown as recorded, with no currency and no total: the form asks for the cost of one unit, but the sample records do not say whether theirs is per unit or for the lot.
 
 Fixed at the same time, for every position:
