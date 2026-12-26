@@ -1,7 +1,7 @@
 ---
 title: "FEIS-CM-0903 — Philippine-First AI Engineering Agent, Positioning and Build Plan"
 document_id: FEIS-CM-0903
-version: 1.2
+version: 1.3
 corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed
@@ -346,8 +346,35 @@ Source: [[FEIS-CM-RSCH-0003 - Nova Flex Full-Stack Engineering Agent Public-Info
 | Revision and check state on each file | Same, recording the reviewer's name, PRC number and date | V1a |
 | Authority application as values to type | Fill the LGU's own form where it is published and its use is allowed; otherwise a value sheet with sources | V1a |
 | A source and a limit on calculation lines | Same in metric, with Philippine code clauses checked against the current edition | V1a |
+| Prepared-by and checked-by lines on every calculation page | Same, with the reviewer's PRC number and date filled only when they sign | V1a |
+| A "moved in revision" column after a change | Same on every schedule and calculation that a change touches | V1b |
+| Calculators that state what they leave out | Every FDG calculator states its limits and the code edition it follows | V1b |
 | Whole-project backup | Same, plus offline capture and sync on Android | V1b |
 | Free calculators | A few built from Philippine rules: water demand and tank size, water pipe size, septic tank size, drain and vent size | V1b |
 | Clash check with BCF | After two or more disciplines exist | V2 |
 | Free CAD library | Only if wanted: take from the original open libraries, check each licence at its source and give credit | Later |
 | How-to posts | Filipino, Cebuano and English posts on permit and plumbing questions | From V1a |
+
+## 21. Open-source parts to test before writing our own (added 2026-12-26)
+
+Nova Flex's published third-party notices name the open-source programs and libraries its product ships ([[FEIS-CM-RSCH-0003 - Nova Flex Full-Stack Engineering Agent Public-Information Analysis and FDG Positioning 2026-12-26|FEIS-CM-RSCH-0003]] §8.1). FDG can take the same parts from their original sources under their own licences. Proposed; not yet approved by the founder. Nothing here has been installed, run or reviewed.
+
+| Need | Candidates | Licence |
+|---|---|---|
+| Agent harness | OpenCode, compared with the harnesses FDG already uses | MIT |
+| DXF and PDF sheets from a server | ezdxf, reportlab | MIT, BSD |
+| DWG read and write | acadrust | MPL-2.0 |
+| 2D drafting program for the reviewer | CADCraft | Apache-2.0 |
+| IFC models, checks and clash | IfcOpenShell, IFC-Lite, BIMCraft | LGPL-3.0, MPL-2.0, Apache-2.0 |
+| Steel, rebar and site design (later) | DetailCraft, CivilCraft | Apache-2.0 |
+| Water supply and drainage analysis | WNTR, pandapipes, PySWMM | BSD family |
+| Electrical network analysis (later) | pandapower | BSD |
+| Drainage sizing code to study | openBIMstudio | MIT |
+
+Before any of them goes into an FDG product:
+
+1. Take it from its own repository, pin a version and keep its licence and notices.
+2. Meet the licence duties. LGPL parts must stay replaceable with their source offered; changes to MPL files are shared; some names are trademarks a fork may not use.
+3. Review its security and origin, more closely for projects only months old (all the "Craft" programs).
+4. Check which code it follows. FDG's sizing must follow the Philippine codes in §4, whatever the library assumes.
+5. Plan where it runs. These are desktop programs and server libraries, so the Android app (§6) would call them on a server, or work from cached results offline.

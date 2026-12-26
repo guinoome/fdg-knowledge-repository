@@ -1,7 +1,7 @@
 ---
 title: "FEIS-CM-RSCH-0003 — Nova Flex Full-Stack Engineering Agent, Public-Information Analysis and FDG Positioning"
 document_id: FEIS-CM-RSCH-0003
-version: 1.2
+version: 1.3
 corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed capture
@@ -25,7 +25,7 @@ FDG makes no judgment on the "world's first" claim; several AI AEC entrants exis
 
 - **Access:** public pages read in the desktop app's browser pane and with `curl` from this PC, with no sign-in. Some `curl` requests set a user-agent label naming `ClaudeBot`. They were not Anthropic's crawler, so do not reuse that label; use the client's default.
 - **`/robots.txt` (dated 2026-12-04 by the vendor):** names ClaudeBot and most known AI crawlers at `Allow: /`. Disallows `/s/`, `/share/`, `/workspace/`, `/auth/`, `/account/`, `/device/`, `/api/`, `/zen/`, `/stripe/`. FDG touched none of those paths.
-- **`agent:instructions` meta on the home page:** "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." Endpoint: `https://novaflex.tech/.well-known/search?q={query}`. FDG used it to find the legal pages, then read them directly.
+- **`agent:instructions` meta on the home page:** "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." Endpoint: `https://novaflex.tech/.well-known/search?q={query}`. FDG used it to find the legal pages, then read them directly. A later pass the same day fetched 88 calculator, library and blog pages at a low rate and found the same tags on every one; it did not use the search address.
 - **Terms of Service and Acceptable Use Policy:** read after first publication (corrected 2026-12-26). The Terms (last updated 2026-12-24, Wyoming law) define the website, console, accounts, billing, credits, gateway and storage as the "Service". The policy that forms part of them forbids, among other things, copying, extracting or reverse engineering the Service's instructions, skills, calculators or models, security testing without written permission, and bulk requests that burden the Service. FDG's reading is that low-volume reading of public pages is not on that list; this is not legal advice.
 - **Not performed:** account creation, file download, app install, workspace use, API probing, security scanning, or copying any drawing, form or artwork into this repository or an FDG product.
 
@@ -53,7 +53,7 @@ FDG did not independently verify the company's filing status or officers.
 | Mobile / field surface | None disclosed |
 | Distribution channel | Windows app through the Microsoft Store (not yet listed); a web application is also named in the Terms |
 | Locales | 18: English, Chinese (zh, zht), Korean, German, Spanish, French, Italian, Danish, Japanese, Polish, Russian, Ukrainian, Arabic, Norwegian, Brazilian Portuguese, Thai, Turkish. **No Filipino (fil, tl), no Bahasa Indonesia, no Vietnamese, no Malay.** |
-| Public pages in sitemaps | Main sitemap: 83 English pages (185 with locale copies): 6 core pages, a tools index with 38 tool pages and 13 wire-gauge sub-pages, a library index with 24 category pages. Separate sitemaps list 19 docs pages and 22 blog posts plus the blog index. |
+| Public pages in sitemaps | Main sitemap: 83 English pages (185 with locale copies): 6 core pages, a tools index with 38 tool pages and 13 wire-gauge sub-pages, a library index with 24 category pages. Separate sitemaps list 19 docs pages, 22 blog posts plus the blog index, and 50 steel-shape pages under the steel beam sizes tool. |
 | First market signal | Dubai (DEWA, Dubai Municipality, Dubai Civil Defence authority forms) is the only country-specific authority set presented on the Work page. |
 
 Interpretation (FDG, dated): on 2026-12-26 the Windows app was not yet downloadable, and the site offered a sample project in the browser (described in §18).
@@ -167,6 +167,29 @@ AI-provider data handling (as the vendor states): Anthropic deletes within 30 da
 
 The PostHog start date fits the vendor's stated 30 days' notice before adding a subprocessor, so it says nothing about how mature the product is.
 
+### 8.1 What the product is built from (their third-party notices)
+
+Source: `/legal/third-party-notices` and the notice file it links, viewed 2026-12-26. The vendor publishes it to meet the licences of the software it ships. It lists OpenCode under "open-source projects Nova Flex is built on", then about 1,900 components by the counts in its own section headings (the largest: 766 JavaScript, 446 in CAD Flex, 267 Rust, 203 Python, 198 in BIM Flex). FDG read the engineering-relevant entries, not every one.
+
+| Part in Nova Flex | Original project (public repository) | Licence | Repository created |
+|---|---|---|---|
+| Agent harness | OpenCode (`sst/opencode`; repository address from GitHub, not from the notices) | MIT | 2025-04 |
+| CAD Flex (2D drafting) | CADCraft (`storytold/cadcraft`, libraries in `storytold/craft-libs`) | Apache-2.0 | 2026-10 |
+| BIM Flex (BIM authoring, Revit file reading) | BIMCraft (`IPedrax/BIMCraft`) | Apache-2.0 | 2026-10 |
+| Civil Flex | CivilCraft (`getcadcraft/civilcraft`, tool server `getcadcraft/mcp`) | Apache-2.0 | 2026-10 and 2026-11 |
+| Detail Flex (steel and rebar) | DetailCraft (`getcadcraft/detailcraft`) | Apache-2.0 | 2026-10 |
+| IFC viewing and editing | IFC-Lite (`LTplus-AG/ifc-lite`) | MPL-2.0 | 2026-01 |
+| IFC engine, model checks, clash | IfcOpenShell (`IfcOpenShell/IfcOpenShell`) | LGPL-3.0 | 2015 |
+| 3D geometry | Open CASCADE (`Open-Cascade-SAS/OCCT`) | LGPL-2.1 | 2020 |
+| Energy simulation | EnergyPlus and OpenStudio | BSD-style with naming clauses | |
+| Air flow between rooms | CONTAM (NIST) | public domain | |
+| Office documents | BetterOffice (`openooxml/betteroffice`), eigenpal docx editor (`eigenpal/docx-editor`) | Apache-2.0 per the notices; GitHub cannot classify the second | 2026-07 |
+
+- Engineering libraries listed include WNTR, pandapipes and PySWMM (water and storm networks), pandapower (electrical networks), fluids, CoolProp and PsychroLib, PyNite and Kratos (structure and soil), ezdxf and acadrust (DXF and DWG), and PROJ (map coordinates).
+- Code ported into their free calculators: drainage sizing from `amdghedy/openBIMstudio`; joist span, header span and psychrometrics from `vul-os/kerf`. Both are MIT.
+- **Checked by FDG on 2026-12-26:** each repository named with a path above, and the two calculator sources, is public. GitHub reports the licence shown, except for EnergyPlus and the eigenpal editor, which it cannot classify. OpenStudio and CONTAM were not checked. FDG has not reviewed or run any of the code. The "Craft" repositories describe themselves as clean-room work; that is their claim.
+- **For FDG:** the same parts can be taken from their original sources under their own licences, which is not copying Nova Flex. The "Craft" programs are under three months old on GitHub. Licence duties (LGPL, MPL, naming and trademark clauses) need a check before any use; see [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]] §21.
+
 ## 9. Legal and compliance surface
 
 ### 9.1 Mandatory site-wide disclaimer
@@ -201,7 +224,7 @@ Covered in §5. Includes a clean statement for the EU/UK 14-day right-of-withdra
 Vendor positions the product as changing the input (brief, sketch, PDF) while **keeping the output the same as traditional practice** (DWG, IFC, PDF, schedules, calculation reports, permit documentation). FDG observes:
 
 1. Users can bring their own AI subscription or key and pay the model provider directly; the plans also include credits.
-2. Single-model architecture (project lead + discipline specialists) with extensible skills, rules, plugins and connections is close to the open Claude Agent SDK pattern.
+2. A project lead with discipline specialists, extended by skills, rules, plugins and connections. Their notices name OpenCode, an open-source agent harness, as what the product is built on (§8.1).
 3. Local-first file posture with cloud sync for AI work only is a privacy-forward posture.
 4. Life-safety AUP clauses are stronger than typical AEC SaaS language and align with [[../../13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] R5.
 5. The `agent:instructions` meta tag and the markdown search endpoint are designed for agent clients, not web visitors; this is forward-looking SEO and explains why a lot of ranked content exists on the public site.
@@ -269,7 +292,7 @@ FDG does not need to match Nova Flex feature for feature on day one. Nova Flex s
 3. What is the actual Microsoft Store launch date? The site gives no timestamp.
 4. Who seals a set when it is issued to a client? The sample sheets and calculations leave the checked-by lines blank and mark values as not yet confirmed, so sealing appears to be left to the engineer.
 5. What are Nova Flex's rate limits per plan? Not disclosed.
-6. Do Nova Flex's "skills" and "rules" ship as open specifications or proprietary? The docs page uses the terms without a schema reference.
+6. Do Nova Flex's "skills" and "rules" ship as open specifications or proprietary? The docs page uses the terms without a schema reference. Their notices name OpenCode (§8.1); whether they keep its formats is not stated.
 7. Will Nova Flex enter Southeast Asia? Thai is in the locale list but Filipino and Bahasa Indonesia are not.
 
 ## 15. Legal line — 2026-12-26
@@ -282,17 +305,17 @@ FDG does not need to match Nova Flex feature for feature on day one. Nova Flex s
 
 ## 16. Register maintenance
 
-- Sources: `https://novaflex.tech/` and its public pages, viewed 2026-12-26, including `/work`, `/demo/`, `/tools`, `/library` and `/blog`. Text captures of the first set of pages are kept privately on the founder's PC and are not committed to this public repository.
+- Sources: `https://novaflex.tech/` and its public pages, viewed 2026-12-26, including `/work`, `/demo/`, `/tools`, `/library` and `/blog`. Text captures of the first set of pages and a detailed catalog (every sample document title, what each calculator asks for, library counts) are kept privately on the founder's PC and are not committed to this public repository.
 - Next re-check: at Microsoft Store launch, and on any change to the pricing, locale list or codes list.
 - Related FDG records: [[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]], [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]], [[FEIS-CM-RSCH-0001 - Tixu Construction Manager Benchmark Extraction 2026-10-04|FEIS-CM-RSCH-0001]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003]], [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0004 - Arka360 Philippines Benchmark and Incremental Enhancement Register|FEIS-SOLAR-0004]].
 
 ## 17. Corrections — 2026-12-26
 
-Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history. Version 1.2 (same day) adds §18 and brings §2, §4 and §11 to §16 in line with it.
+Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history. Version 1.2 (same day) adds §18 and brings §2, §4 and §11 to §16 in line with it. Version 1.3 (same day) adds §8.1 from their third-party notices, which the earlier versions had missed, and widens §18 after 52 of the 75 sample documents were opened.
 
 ## 18. What the public sample, sheets, tools and library show (added 2026-12-26)
 
-Viewed as a visitor: the sample project at `/demo/` (chat and project page); the document list on `/work`, with four documents opened (electrical general notes, plumbing general notes, a water application sheet and two pages of the plumbing calculation book); and the index pages `/tools`, `/library` and `/blog`. The 3D model editor in the sample did not open in the browser used. This is FDG's description of what is visible, not of how it is built.
+Viewed as a visitor: the sample project at `/demo/` (chat and project page); the documents on `/work` (52 of the 75 opened; the other 23 are mostly further floors and distribution boards of sheets already opened); the index pages `/tools`, `/library` and `/blog`; and the calculator, library category and blog pages. The 3D model editor in the sample did not open in the browser used. This is FDG's description of what is visible, not of how it is built.
 
 ### 18.1 Workflow in the browser sample (a five-storey office)
 
@@ -313,9 +336,11 @@ Viewed as a visitor: the sample project at `/demo/` (chat and project page); the
 ### 18.3 Documents in the Dubai villa sample
 
 - 75 documents: 53 drawings (electrical 10, HVAC 14, plumbing 17, fire 12), 10 authority forms and letters, 12 calculations and reports.
-- Both general notes sheets opened have a drawing list, numbered notes citing code clauses, a legend, marks on assumed values and a title block marked for the engineer's review with "drawn" and "checked" blank. The electrical sheet adds a load summary and design method; the plumbing sheet adds a design basis table, abbreviations and revision clouds.
-- The water application is a sheet of values to type into the authority's system: each line has a field, value, unit and source. Owner and consultant details are left for the user. It states that it uses its own format because no official template was found.
-- The calculation pages give a source for inputs and steps, and a limit and check mark for results. Pages are headed as proposed and not yet confirmed by the engineer, with blank prepared-by and checked-by lines.
+- Each discipline opens with a general notes sheet carrying a drawing list and its design basis or method. The sheets use numbered notes with code references, legends, marks on assumed values and revision clouds. The electrical and plumbing general notes have a title block marked for the engineer's review with "drawn" and "checked" blank.
+- The `/work` page says the authority forms shown are the authorities' own, filled in by Nova Flex. The electrical forms are on DEWA's layout. The water and Civil Defence applications are sheets of values to type, in their own format because, they say, no official template was found.
+- Schedules and calculations also show: listed against required electrical load where they differ, notes to the designers of other disciplines, a column marking what moved in a revision, and pass or fail per room for alarm sound.
+- The calculation books are 15 (HVAC), 29 (plumbing) and 21 (fire) pages, of which the site shows the first six each. The pages give a source for inputs and steps, and a limit and check mark for results. Pages are headed as proposed and not yet confirmed by the engineer, with blank prepared-by and checked-by lines.
+- The two letters are drafts for the consultant's letterhead, with blank signature and stamp.
 
 ### 18.4 Free tools (38, no sign-in)
 
@@ -330,7 +355,7 @@ Viewed as a visitor: the sample project at `/demo/` (chat and project page); the
 | Civil (2) | rainfall intensity curves, rational method runoff |
 | BIM (1) | IFC viewer |
 
-The index says each calculator shows its formula, a worked example and the standard it follows, mostly US with some British and European. Listed as coming next: drainage pipe sizing, snow and wind load, and short-circuit current.
+The index says each calculator shows its formula, a worked example and the standard it follows, mostly US with some British and European. None of the 38 tool pages names a Philippine code. Several state what they leave out (for example, the pipe sizing tool omits fixture-unit demand and drains). Listed as coming next: drainage pipe sizing, snow and wind load, and short-circuit current.
 
 ### 18.5 Library and blog
 
