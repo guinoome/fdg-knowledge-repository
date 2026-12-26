@@ -140,9 +140,10 @@ window.GATES = [
   { id: 'handover', name: 'Handover', place: 'slip' }
 ];
 
-// People (sample). Every tap on a Position opens as this sample person.
+// People (sample). Every tap on a Position opens as this sample person. The App
+// Owner can add, move and close accounts; db.js lays those changes over this list.
 window.PEOPLE = [
-  { id: 'u-gina', name: 'Gina', position: 'hotel-owner',            dept: null },
+  { id: 'u-owner', name: 'Owner', position: 'app-owner',            dept: null },
   { id: 'u-ana',  name: 'Ana',  position: 'chief-engineer',         dept: null },
   { id: 'u-ben',  name: 'Ben',  position: 'area-manager',           dept: null },
   { id: 'u-cora', name: 'Cora', position: 'duty-engineer',          dept: null },

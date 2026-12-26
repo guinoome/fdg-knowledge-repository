@@ -1,7 +1,7 @@
 {
- "build": 4,
- "version": "2026-12-26.6",
- "notes": "New Hotel Owner sign-in (Gina): see what holds up the opening and who has it. Look only, but problems can be reported.",
+ "build": 5,
+ "version": "2026-12-26.7",
+ "notes": "New App Owner account: hotel settings, people, view as any position, comments and changes. It replaces the Hotel Owner sign-in.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -9,27 +9,27 @@
   },
   {
    "path": "index.html",
-   "sha256": "93b921cb0b6761f3d2eb724a764f59157faefb527d91ec787bbbef8515163508"
+   "sha256": "00153b96c87d087c73c131203638b0d94530f809bc9a94d07e6fd16311a5326a"
   },
   {
    "path": "src/access.js",
-   "sha256": "bb391a0a07085dd0f549bf58d922170664e090782d8deb4e95866e213b584949"
+   "sha256": "92b97be9909c4a44e2e06e2e334b3691e649858d77acebb16923ef571d1b19bb"
   },
   {
    "path": "src/app.js",
-   "sha256": "11106fff97d468ff088ce2126c99966af20a64dbfcf48fe73ec4811806bedca9"
+   "sha256": "39a73cc48f78a128549b92f55bc0a19e4c14a7b23f52309c2f79a2b89ae91748"
   },
   {
    "path": "src/building.js",
-   "sha256": "3c6246d62945b414e3af5075c619a4339100473e8aee74aa22f6f0a50fe0e748"
+   "sha256": "c08ea13a8f3ff4cedc0452ccd8f4484c8674d8f9a8f96702a7ebb8953519a33e"
   },
   {
    "path": "src/comments.js",
-   "sha256": "adc97fe194af2d9ab73fc12e0931d7d7dcd69b04fae3d303bc203910455518af"
+   "sha256": "662aa40d108faccc05668f1bc7f7d5f1b013c61e130ded53742c533a444db916"
   },
   {
    "path": "src/db.js",
-   "sha256": "750a8440d48cbf0449910635b5bccb0e7dd0c5a7c011ed124f81ab9e84554f97"
+   "sha256": "528437a72c94c6c1ad2833de20991b3cc3a8b8a844e4eeb91651f9220f412075"
   },
   {
    "path": "src/gates.js",
@@ -40,12 +40,16 @@
    "sha256": "2bf0715373126ff8301f8566f79c408b949062bec8efe442d3342e150cb02df9"
   },
   {
+   "path": "src/owner.js",
+   "sha256": "0cb4c65fa42383be005a12f0a72d14424d06295049724276d0202b151d830b4c"
+  },
+  {
    "path": "src/property.js",
-   "sha256": "a6f2223e383a351ad329198a1541c91c5964542a7327f4cc7e2c46bc50d992b2"
+   "sha256": "a9b26908e4305305e7772444d85abdab8560cf9223846bbea5483db13b2697a2"
   },
   {
    "path": "src/screens.js",
-   "sha256": "ceedc98fbcb14ab2bfb7638decf3fab78f7bddb73ae0fe4da69e069491a88602"
+   "sha256": "9fd038e54c8fc085bb680ef7b57ef75f7de4136411962e7a163c7d4bba0bd526"
   },
   {
    "path": "src/seed.js",
@@ -53,7 +57,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "39bbe0af1f1f1f5c2bf8bb194eac8cb649526517024e5509f0a101310163ae70"
+   "sha256": "df48f7eb6a6c3757757b947d6ebb6e4caf7105ff1bc91e8710639a9097297cc5"
   }
  ]
 }

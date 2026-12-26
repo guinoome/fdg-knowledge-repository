@@ -20,7 +20,7 @@ window.COMMENTS = (function () {
   }
   function screenName() {
     var h = document.querySelector('#app h1');
-    return h ? h.textContent.trim() : 'Screen';
+    return h ? h.dataset.screen || h.textContent.trim() : 'Screen';
   }
   function versionLine() {
     return release ? 'Version ' + release.version + ' (build ' + release.build + ')' : '';
@@ -47,7 +47,11 @@ window.COMMENTS = (function () {
   function refreshButton() {
     var n = load().length;
     button.innerHTML = 'Comment' + (n ? '<b>' + n + '</b>' : '');
+    redraw('[data-comments]');
   }
+  // Only a screen that shows comments or the version is drawn again, so a
+  // half-filled form anywhere else is never wiped.
+  function redraw(sel) { if (window.APP && document.querySelector('#app ' + sel)) window.APP.render(); }
 
   function open(draft) {
     close();
@@ -113,8 +117,8 @@ window.COMMENTS = (function () {
 
   fetch('app-bundle.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(function (b) { release = b; })
+    .then(function (b) { release = b; redraw('[data-release]'); })
     .catch(function () {});
 
-  return { back: back };
+  return { back: back, list: load, send: send, release: function () { return release; } };
 })();

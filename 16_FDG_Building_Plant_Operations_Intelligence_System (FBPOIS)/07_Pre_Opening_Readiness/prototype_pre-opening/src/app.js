@@ -14,6 +14,7 @@
     if (parts[0] === 'building' || parts[0] === '') return { name: 'building' };
     if (parts[0] === 'position') return { name: 'position' };
     if (parts[0] === 'home')     return { name: 'home', position: parts[1] };
+    if (parts[0] === 'person')   return { name: 'person', position: 'app-owner', id: parts[1] };
     if (parts[0] === 'folder')   return { name: 'folder', position: parts[1], folder: parts[2] };
     if (parts[0] === 'record')   return { name: 'record', id: parts[1], position: parts[2], folder: parts[3] };
     if (parts[0] === 'report')   return { name: 'report', position: parts[1] };
@@ -28,12 +29,24 @@
     else if (route.name === 'building') h += 'building';
     else if (route.name === 'position') h += 'position';
     else if (route.name === 'home') h += 'home/' + route.position;
+    else if (route.name === 'person') h += 'person/' + route.id;
     else if (route.name === 'folder') h += 'folder/' + route.position + '/' + route.folder;
     else if (route.name === 'record') h += 'record/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     else if (route.name === 'report') h += 'report/' + (route.position || '');
     else if (route.name === 'floors') h += 'floors/' + (route.position || '');
     else if (route.name === 'punchlist') h += 'punchlist/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     if (location.hash !== h) location.hash = h; else render();
+  }
+
+  // The App Owner can walk through anyone's screens. The address decides whose:
+  // a position's screen opens as someone in that position, the rest as the owner.
+  function lookAs(route) {
+    var me = window.DB.account();
+    if (route.name === 'login' || !window.ACCESS.runsApp(me)) return;
+    var want = route.position || 'app-owner';
+    if (window.DB.person().position === want) return;
+    var who = window.SCREENS.personIn(want) || me;
+    if (who.id !== window.DB.person().id) window.DB.setPerson(who.id);
   }
 
   function render() {
@@ -44,12 +57,14 @@
     if (!window.DB.isSignedIn() && currentRoute.name !== 'login') {
       currentRoute = { name: 'login' };
     }
+    lookAs(currentRoute);
     var html = '';
     switch (currentRoute.name) {
       case 'login':    html = window.SCREENS.loginScreen(); break;
       case 'building': html = window.SCREENS.buildingScreen(); break;
       case 'position': html = window.SCREENS.positionScreen(); break;
       case 'home':     html = window.SCREENS.home(currentRoute.position); break;
+      case 'person':   html = window.OWNER.person(currentRoute.id); break;
       case 'folder':   html = window.SCREENS.folder(currentRoute.position, currentRoute.folder); break;
       case 'record':   html = window.SCREENS.record(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       case 'report':   html = window.SCREENS.report(currentRoute.position); break;
@@ -57,7 +72,9 @@
       case 'punchlist':html = window.SCREENS.punchlist(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       default: html = window.SCREENS.buildingScreen();
     }
-    root.innerHTML = html;
+    var viewing = currentRoute.name !== 'login' && window.DB.viewer();
+    root.innerHTML = (viewing ? '<div class="view-bar"><span>Viewing as ' + escHtml(window.DB.person().name) + '</span><button data-owner="exit">Exit</button></div>' : '') + html;
+    document.body.classList.toggle('viewing', !!viewing);
     document.body.classList.toggle('dark', ['building','position','home'].indexOf(currentRoute.name) >= 0 || !!document.querySelector('.band--dark'));
   }
 
@@ -73,14 +90,6 @@
   root.addEventListener('click', function (e) {
     var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]');
     if (!tgt) return;
-
-    // Buttons that change a record without going through the moves table.
-    if (window.ACCESS.readOnly(window.DB.person()) &&
-        tgt.matches('[data-add-plant],[data-canwait],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]')) {
-      e.preventDefault();
-      showToast('View only');
-      return;
-    }
 
     if (tgt.hasAttribute('data-pl-start')) {
       e.preventDefault();
@@ -250,10 +259,7 @@
 
     if (tgt.dataset.step) {
       e.preventDefault();
-      // The Chief's choice changes the step for everyone. The owner's only
-      // changes what the owner is looking at.
-      if (window.ACCESS.readOnly(window.DB.person())) { window.SCREENS.lookAtStep(tgt.dataset.step); render(); }
-      else window.DB.setStep(tgt.dataset.step);
+      window.DB.setStep(tgt.dataset.step);
       return;
     }
 
@@ -264,6 +270,12 @@
     }
 
     if (tgt.dataset.gate) {
+      // The App Owner has no work folders, so the gate just says how it stands.
+      if (window.ACCESS.runsApp(window.DB.person())) {
+        var says = tgt.getAttribute('aria-label');
+        showToast(says[0].toUpperCase() + says.slice(1));
+        return;
+      }
       // Build a quick folder navigation from a tapped gate
       var gid = tgt.dataset.gate;
       var pos = currentRoute.position || 'chief-engineer';
@@ -271,8 +283,6 @@
       var folder = map[gid] || 'problems';
       // Chief has no tests folder; redirect to problems.
       if (pos === 'chief-engineer' && folder === 'tests') folder = 'problems';
-      // Owner: permits have their own folder, every other gate is a line in the Summary.
-      if (window.ACCESS.readOnly(window.DB.person())) folder = gid === 'permits' ? 'permits' : 'summary';
       go({ name: 'folder', position: pos, folder: folder });
     }
   });
@@ -295,7 +305,7 @@
     // If multiple sample people on this position, cycle them.
     var cur = window.DB.person();
     if (!cur) return;
-    var sameRole = window.PEOPLE.filter(function (p) { return p.position === cur.position; });
+    var sameRole = window.PEOPLE.filter(function (p) { return p.position === cur.position && !p.closed; });
     if (sameRole.length <= 1) return;
     var idx = sameRole.findIndex(function (p) { return p.id === cur.id; });
     var nextPerson = sameRole[(idx + 1) % sameRole.length];
@@ -383,7 +393,7 @@
     if (n.kind === 'photo') { promptPhoto(function (v) { done(v || 'stub.png'); }); return; }
     if (n.kind === 'tech-of-dept') {
       var dept = window.ACCESS.deptOf(record);
-      var techs = window.PEOPLE.filter(function (x) { return x.position === 'technician' && x.dept === dept; });
+      var techs = window.PEOPLE.filter(function (x) { return x.position === 'technician' && x.dept === dept && !x.closed; });
       if (!techs.length) { showToast('No technician in this dept'); return done(null); }
       openPanel(n.label, techs.map(function (t) { return { value: t.id, label: t.name }; }), done);
       return;
@@ -475,12 +485,14 @@
     if (entry.who.indexOf(p.position) < 0 && entry.who.indexOf('*') < 0) { showToast('Not allowed'); return; }
     collectNeeds(entry.needs || [], { type: type }, function (values) {
       if (!values) return;
-      var rec = Object.assign({ type: type, state: entry.to, by: p.id, due: typeof values.due === 'number' ? values.due : 0 }, values);
+      var rec = Object.assign({ type: type, state: entry.to, by: p.id, due: typeof values.due === 'number' ? values.due : values.startDate || 0 }, values);
       // For purchases the Approve guard needs the cost as a number
       if (type === 'purchase') {
         rec.cost = parseFloat(values.cost) || 0;
         rec.quantity = parseFloat(values.quantity) || 1;
       }
+      // A file belongs to its system's department, so it shows in that folder.
+      if (type === 'file') rec.dept = (window.SYSTEMS[values.system] || {}).dept;
       // For permits the Add state is "To confirm" per 02 section 7, not in moves table — admins/area add permits to confirm
       // For memos, timestamp
       if (type === 'memo') rec.at = new Date().toISOString();
@@ -629,9 +641,9 @@
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);
   window.DB.onChange(function () { if (!skipRender) render(); });
-  if (!location.hash) location.hash = window.DB.isSignedIn() ? '#!building' : '#!login';
+  if (!location.hash) location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
   render();
 
-  // Expose for debugging & smoke tests
-  window.APP = { go: go, render: render, showToast: showToast };
+  // For owner.js, comments.js and smoke tests
+  window.APP = { go: go, render: render, showToast: showToast, openPanel: openPanel, openInput: openInput };
 })();

@@ -164,7 +164,7 @@ button { font-family: inherit; }
 /* ----- next ----- */
 .next { list-style: none; padding: 0 10px; margin: 10px 0 0; display: grid; gap: 6px; }
 .next-row, .list-row {
-  display: grid; grid-template-columns: 10px 1fr 44px; align-items: center;
+  display: grid; grid-template-columns: 10px 1fr auto; align-items: center;
   padding: 10px 10px; background: #fff; border: 1px solid #e3e6dd; border-radius: 10px;
   min-height: 56px;
 }
@@ -203,7 +203,7 @@ button { font-family: inherit; }
 .folder-screen .band + .list { margin-top: 0; }
 .summary-row { padding: 14px; background: #fff; border-radius: 10px; color: var(--mute); }
 
-/* ----- owner's plain facts on a record ----- */
+/* ----- plain facts about a person or the app ----- */
 .facts { margin: 14px 0; background: #fff; border: 1px solid #e3e6dd; border-radius: 10px; }
 .facts div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #eee; }
 .facts div:last-child { border-bottom: 0; }
@@ -348,7 +348,31 @@ button { font-family: inherit; }
 
 /* ----- utility ----- */
 .folders[data-scope="chief"] { grid-template-columns: repeat(3, 1fr); }
-.folders[data-scope="owner"] { grid-template-columns: repeat(2, 1fr); }
+.folders[data-scope="owner"] { grid-template-columns: repeat(3, 1fr); }
+
+/* ----- App Owner ----- */
+.owner-screen { background: var(--paper); color: var(--ink); min-height: 100vh; }
+@media (min-width: 900px) {
+  .owner-screen, .home[data-position="app-owner"] { display: block; max-width: 640px; }
+  .screen > .floors-link { justify-self: start; align-self: start; }
+}
+.owner-screen .add-fab { bottom: 16px; }
+.owner-foot { padding: 0 10px; }
+.owner-note { margin: 4px 2px; color: #55636b; font-size: 14px; }
+.owner-head { margin: 20px 0 0; font-size: 16px; }
+.owner-screen .row-label { overflow-wrap: anywhere; }
+.owner-screen .row-sub, .owner-screen .tap > span { color: #55636b; font-size: 13px; }
+.field { width: 100%; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; }
+.floor-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; margin-top: 6px; }
+.form-error { margin: 0; color: #a3161c; font-weight: 600; }
+.form-error:empty { display: none; }
+.view-bar {
+  position: sticky; top: 0; z-index: 11; min-height: 48px; padding: 0 6px 0 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--lime); color: var(--ink); font-weight: 600; font-size: 15px;
+}
+.view-bar button { min-width: 64px; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+body.viewing .band { top: 48px; }
 
 /* ----- login (slice 3) ----- */
 .login-screen { background: var(--night); color: var(--paper); min-height: 100vh; }
@@ -373,7 +397,7 @@ button { font-family: inherit; }
 .band .signout {
   background: transparent; color: var(--paper);
   border: 1px solid #2a3a40; border-radius: 999px;
-  padding: 6px 12px; font-size: 12px; cursor: pointer;
+  padding: 6px 12px; min-height: 44px; font-size: 12px; cursor: pointer;
   margin-left: 4px;
 }
 .band .signout:hover, .band .signout:focus-visible { border-color: var(--lime); outline: none; }
@@ -397,7 +421,7 @@ button { font-family: inherit; }
   display: inline-block; margin: 8px 12px 0;
   background: transparent; color: var(--lime);
   border: 1px solid var(--lime); border-radius: 999px;
-  padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 6px 16px; min-height: 44px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .floors-link:hover, .floors-link:focus-visible { background: rgba(174,246,143,0.1); outline: none; }
 

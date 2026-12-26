@@ -212,14 +212,13 @@ def using_the_phone():
     see("Name of plant item")
     tap(see("(?i)^cancel$"))
     see("(?i)to verify")
-    ok("The + tile asks for a name in a phone dialog")
     tap(see("Report"))
     tap(see("(?i)choose file|no file chosen|tap to take"))
     see_phone_sheet()
     shot("4-photo-picker")
     back()
     see("(?i)tap to take")
-    ok("The photo field opens the phone's own picker")
+    ok("The + tile asks for a name in a phone dialog, and the photo field opens the phone's own picker")
     back()
     see("(?i)to verify")
     tap(see(COMMENT_BUTTON))
@@ -233,6 +232,30 @@ def using_the_phone():
     shot("5-share")
     ok("'Send all comments' opens the phone's share sheet")
     back()
+    back()
+    gone(r"\[field\]")
+
+
+def being_the_app_owner():
+    tap(see("^Sign out$"))
+    tap(see("^Owner"))
+    see("^View as$")
+    shot("6-owner-home")
+    tap(see("^Hotel$"))
+    see("Floors that open first")
+    shot("7-owner-hotel")
+    tap(see(r"\b20\d\d\b"))
+    see("(?i)^set$")
+    tap(see("(?i)^cancel$"))
+    back()
+    tap(see("^View as$"))
+    tap(see("^Chief Engineer$"))
+    see("^Viewing as Ana")
+    shot("8-viewing-as")
+    tap(see("^Exit$"))
+    see("^View as$")
+    gone("^Viewing as")
+    ok("The App Owner signs in, gets the phone's date picker for the last days, views as the Chief Engineer and comes back")
 
 
 def refusing_a_tampered_update():
@@ -258,6 +281,7 @@ def main():
     try:
         updating_from_an_old_version()
         using_the_phone()
+        being_the_app_owner()
         refusing_a_tampered_update()
         crashes = adb("logcat", "-b", "crash", "-d")
         assert PKG not in crashes, crashes[-3000:]

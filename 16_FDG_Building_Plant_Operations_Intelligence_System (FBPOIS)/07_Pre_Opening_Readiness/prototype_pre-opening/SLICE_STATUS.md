@@ -20,15 +20,24 @@ Admin folders: Permits, Purchasing, People, Memos, Files, each with its Add FAB.
 ### Slice 6 (partial) — all floors detail view
 `#!floors/<position>` on the five roles that see the full building. Shows every floor's room grid under a full-width Sample Hotel SVG. "All floors →" link on Chief / Area / Duty / Service / Maintenance homes.
 
-### Hotel Owner — sample account (founder request, 2026-12-26)
-Sample person Gina, first in the sign-in list. The build pack has no owner position, so everything below is an assumption awaiting the founder's comments, except where a founder decision is noted:
-- **Looks, never changes.** No move, "Can wait", "+", punchlist or shared-step change is allowed (`ACCESS.readOnly`). The owner can still report a problem, like everyone else.
-- **Sees** rooms, areas, permits, purchases, every blocker and late item, and what they reported. Everything else answers "No access".
-- **Does not see decisions.** The pack keeps a decision between its sender and the Chief Engineer (02 section 1). **Founder decision, 2026-12-26: keep them private.**
-- **Home:** days and blockers for each opening step, then Problems, Permits, Purchasing and Summary, then the three worst problems, then the building.
-- **Each card says** when, what it holds up and who has it. "Who" is the named person, or the positions that can make the next move in the moves table.
-- **No approval rights.** Whether the owner approves some purchases is open with the founder.
-- **Purchase cost** is shown as recorded, with no currency and no total: the form asks for the cost of one unit, but the sample records do not say whether theirs is per unit or for the lot.
+### App Owner — the founder's own account (founder request, 2026-12-26)
+The founder asked for an "owner account" and then made clear it means the owner of the app, not of the hotel. The Hotel Owner sample (Gina) built first was a misreading and is gone; it is in git history up to `8a665de`.
+
+The build pack names no position for the person who runs the app, so apart from what it does say (cited below) this is an assumption awaiting the founder's comments. `App Owner` is first in the sign-in list, with no real name.
+
+- **Hotel** is the pack's "Edit" (BUILDING.md, T22): name, floors that open first, last day of each step. Saved on that phone only, counted from the phone's real date, in no file. It also restores the sample: records only, or records, hotel and people.
+- **People** adds a person, changes a position or team, closes and reopens an account. Per master prompt section 7: nobody changes their own position, every change is recorded, a closed account stops at once, no password is ever set or seen. Closing says how many open tasks are left behind, and the home keeps showing them. The last Chief Engineer cannot be closed or moved. The pack lets a Chief Engineer create everyone below but does not say who creates the Chief Engineer; here it is the App Owner.
+- **View as** opens any position's screens, with a bar at the top to come back. A move made this way is recorded under the sample person and marked "(App Owner)".
+- **Comments** lists every saved comment, opens the screen it was written on, and sends them all.
+- **Changes** is the record of every account and settings change. It survives a restore.
+- **App** shows the version and what is new, and checks for an update.
+- **No engineering approval and no hotel records.** As itself, the account can only report a problem and follow it. `sees()` and `can()` refuse the rest.
+
+**Decisions stay private (founder decision, 2026-12-26).** They remain between the sender and the Chief Engineer. "View as" can show the sample ones, as the Position screen always could. A real build must not carry "View as" over to a real hotel's records without the hotel's agreement and FSIS-0804; that is undecided.
+
+People must stay sample names until slice 4. The pack allows only the hotel's name, floors and dates to be real, and only on the phone.
+
+Not built, because it needs a server: the invitation link, and refusing a closed account on another device.
 
 Fixed at the same time, for every position:
 - A person could approve a purchase or decision they had asked for themselves.
@@ -37,10 +46,14 @@ Fixed at the same time, for every position:
 - A refused critical permit did not count as a blocker.
 - Back from a card opened on a home led to an empty folder.
 - The Summary counted every room in the hotel instead of the rooms in the chosen step.
+- Supervisors could not open the files and posts of their own department, and saw the other department's posts.
+- A file added by hand had a blank row and landed in no department. A post added by hand ignored its start date.
+- Files, Team and People lists were cut short before sorting, so a new item could be missing.
+- A punchlist could be opened by its address without access to the room.
 
 Still open:
-- The "+" tiles and the punchlist buttons are blocked for the owner but do not check the other positions.
-- T04 (40 words or fewer on a home) fails on the six homes with the full building, at 50 to 57 words. The drawing alone has 23, from the roof plant and floor labels added on request.
+- The "+" tiles do not check the position.
+- T04 (40 words or fewer on a home) fails on the five homes with the full building, at 52 to 58 words, and just fails on the Plant Supervisor's at 41. The drawing alone has 23, from the roof plant and floor labels added on request. The App Owner's home has 24 to 26.
 
 ## Blocked
 
