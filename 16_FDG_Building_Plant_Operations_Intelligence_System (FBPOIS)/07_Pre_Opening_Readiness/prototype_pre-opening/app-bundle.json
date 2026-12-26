@@ -1,0 +1,63 @@
+{
+ "build": 5,
+ "version": "2026-12-26.7",
+ "notes": "New App Owner account: hotel settings, people, view as any position, comments and changes. It replaces the Hotel Owner sign-in.",
+ "files": [
+  {
+   "path": "icons/icon-192.svg",
+   "sha256": "a96e92bd125a3bb2a0467f6079650e8d4d5a2598e64772ae85de8f46f8d22e4c"
+  },
+  {
+   "path": "index.html",
+   "sha256": "00153b96c87d087c73c131203638b0d94530f809bc9a94d07e6fd16311a5326a"
+  },
+  {
+   "path": "src/access.js",
+   "sha256": "92b97be9909c4a44e2e06e2e334b3691e649858d77acebb16923ef571d1b19bb"
+  },
+  {
+   "path": "src/app.js",
+   "sha256": "39a73cc48f78a128549b92f55bc0a19e4c14a7b23f52309c2f79a2b89ae91748"
+  },
+  {
+   "path": "src/building.js",
+   "sha256": "c08ea13a8f3ff4cedc0452ccd8f4484c8674d8f9a8f96702a7ebb8953519a33e"
+  },
+  {
+   "path": "src/comments.js",
+   "sha256": "662aa40d108faccc05668f1bc7f7d5f1b013c61e130ded53742c533a444db916"
+  },
+  {
+   "path": "src/db.js",
+   "sha256": "528437a72c94c6c1ad2833de20991b3cc3a8b8a844e4eeb91651f9220f412075"
+  },
+  {
+   "path": "src/gates.js",
+   "sha256": "ce03a539c42bb563fcea507055af48c5c58a0bf70e32988c5400d625a49b1e8c"
+  },
+  {
+   "path": "src/moves.js",
+   "sha256": "2bf0715373126ff8301f8566f79c408b949062bec8efe442d3342e150cb02df9"
+  },
+  {
+   "path": "src/owner.js",
+   "sha256": "0cb4c65fa42383be005a12f0a72d14424d06295049724276d0202b151d830b4c"
+  },
+  {
+   "path": "src/property.js",
+   "sha256": "a9b26908e4305305e7772444d85abdab8560cf9223846bbea5483db13b2697a2"
+  },
+  {
+   "path": "src/screens.js",
+   "sha256": "9fd038e54c8fc085bb680ef7b57ef75f7de4136411962e7a163c7d4bba0bd526"
+  },
+  {
+   "path": "src/seed.js",
+   "sha256": "fd7021b22a11c8cc336bb7162ae60e853fb22f3d3c638fb88bd3db0faa1959d5"
+  },
+  {
+   "path": "styles.css",
+   "sha256": "df48f7eb6a6c3757757b947d6ebb6e4caf7105ff1bc91e8710639a9097297cc5"
+  }
+ ]
+}

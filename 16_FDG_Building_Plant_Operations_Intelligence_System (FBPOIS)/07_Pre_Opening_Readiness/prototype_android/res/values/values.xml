@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FBPOIS</string>
+    <string name="update_title">Update available</string>
+    <string name="update_message">Version %1$s\n\n%2$s\n\nNo reinstall needed. Your entries and comments stay on the phone.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="checking">Checking for an update…</string>
+    <string name="not_ready">A new version is not complete on the server yet. The app keeps trying</string>
+    <string name="updated">Updated to %1$s</string>
+    <string name="up_to_date">You have the latest version, %1$s</string>
+    <string name="no_connection">Could not reach the update server. Check the connection</string>
+    <string name="update_failed">Update not installed: %1$s</string>
+    <string name="share_title">Send comments</string>
+    <string name="share_subject">FBPOIS prototype comments</string>
+    <string name="photo_title">Add a photo</string>
+
+    <!-- The newest build in any of these folders wins, so the app keeps updating after the branch is merged. -->
+    <string-array name="update_sources" translatable="false">
+        <item>https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/main/16_FDG_Building_Plant_Operations_Intelligence_System%20(FBPOIS)/07_Pre_Opening_Readiness/prototype_pre-opening/</item>
+        <item>https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/claude/project-thread-e3769a/16_FDG_Building_Plant_Operations_Intelligence_System%20(FBPOIS)/07_Pre_Opening_Readiness/prototype_pre-opening/</item>
+    </string-array>
+
+    <color name="night">#07151A</color>
+    <color name="lime">#AEF68F</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:colorAccent">@color/lime</item>
+    </style>
+</resources>

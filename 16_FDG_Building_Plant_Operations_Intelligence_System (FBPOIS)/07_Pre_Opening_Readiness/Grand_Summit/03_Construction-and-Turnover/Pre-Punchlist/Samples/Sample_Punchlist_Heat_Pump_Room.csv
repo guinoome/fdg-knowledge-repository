@@ -1,0 +1,17 @@
+sample_id,location_detail,discipline,check_ref,description,category,responsible_trade,status
+SAMPLE-HPR-01,Storage tank HWT-01 (example tag),MECH,PPC-HPR-014,Temperature-and-pressure relief valve discharge ends in open air at head height; not piped to a visible safe drain,A – Safety/Critical,Plumbing,Open
+SAMPLE-HPR-02,Control panel HP-CP-01,ELEC,PPC-HPR-024,Flow switch interlock for HP-01 bridged with a temporary jumper; unit can run with no water flow,A – Safety/Critical,Controls,Open
+SAMPLE-HPR-03,HP-02,ELEC,PPC-HPR-022,"Local isolator not lockable (no padlock facility), so the unit cannot be locked off for maintenance",A – Safety/Critical,Electrical,Open
+SAMPLE-HPR-04,Room entrance,MECH,PPC-HPR-007,Refrigerant leak detector installed but alarm and ventilation start not tested; no test record,A – Safety/Critical,Mechanical,Open
+SAMPLE-HPR-05,Primary pump P-02,HSE,PPC-HPR-033,Coupling guard missing on the standby primary pump,A – Safety/Critical,Mechanical,Open
+SAMPLE-HPR-06,HP-03,MECH,PPC-HPR-009,Defrost condensate drain discharges onto the floor with no trap; water ponds near the unit plinth,B – Functional,Plumbing,Open
+SAMPLE-HPR-07,Primary pumps P-01/P-02,MECH,PPC-HPR-018,Duty/standby changeover does not happen when P-01 is tripped; standby pump stays off,B – Functional,Controls,Open
+SAMPLE-HPR-08,Expansion vessel EV-01,MECH,PPC-HPR-013,Pre-charge pressure not recorded on the vessel tag; no record available,B – Functional,Mechanical,Open
+SAMPLE-HPR-09,HP-02 primary inlet,MECH,PPC-HPR-010,Strainer not cleaned after flushing; high pressure drop across strainer on gauge,B – Functional,Mechanical,Open
+SAMPLE-HPR-10,Primary loop high point,MECH,PPC-HPR-012,Automatic air vent weeping; water staining on insulation below,B – Functional,Mechanical,Open
+SAMPLE-HPR-11,BMS,ELV,PPC-HPR-029,Tank temperature sensor shows open-circuit fault on the BMS graphic,B – Functional,BMS,Open
+SAMPLE-HPR-12,Hot primary valves,MECH,PPC-HPR-019,"Insulation missing at isolation valve bodies on the hot primary (heat loss, burn risk on touch)",B – Functional,Insulation,Open
+SAMPLE-HPR-13,Valves V-01 to V-06,MECH,PPC-HPR-020,Valve tags missing on six valves; valve chart not yet displayed,C – Cosmetic/Finishing,Mechanical,Open
+SAMPLE-HPR-14,Tank HWT-01 connections,ARCH,PPC-HPR-019,Aluminium cladding dented at the tank outlet connection,C – Cosmetic/Finishing,Insulation,Open
+SAMPLE-HPR-15,HP-01,MECH,PPC-HPR-021,Paint overspray on the unit nameplate; nameplate data partly unreadable,C – Cosmetic/Finishing,Painting,Open
+SAMPLE-HPR-16,Behind tank HWT-02,HSE,PPC-GEN-006,Packaging and insulation offcuts left behind the tank,C – Cosmetic/Finishing,General,Open
