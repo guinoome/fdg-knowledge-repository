@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
             + "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
     private static final int PICK_PHOTO = 1;
     private static final long CHECK_EVERY_MS = 5 * 60 * 1000;
+    private static final long RETRY_OFFLINE_MS = 30 * 1000;
     private static final long REMIND_AFTER_MS = 60 * 60 * 1000;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -54,6 +55,7 @@ public class MainActivity extends Activity {
     private WebBundle bundle;
     private AlertDialog updateDialog;
     private boolean updating;
+    private boolean visible;
     private int postponedBuild;
     private long postponedAt;
     private ValueCallback<Uri[]> photoCallback;
@@ -107,10 +109,12 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         web.onResume();
+        visible = true;
         ui.post(periodicCheck);
     }
 
     @Override protected void onPause() {
+        visible = false;
         ui.removeCallbacks(periodicCheck);
         web.onPause();
         super.onPause();
@@ -155,6 +159,10 @@ public class MainActivity extends Activity {
         if (isFinishing() || isDestroyed() || updating) return;
         if (found == null) {
             if (asked) toast(getString(R.string.no_connection));
+            if (visible) {
+                ui.removeCallbacks(periodicCheck);
+                ui.postDelayed(periodicCheck, RETRY_OFFLINE_MS);
+            }
             return;
         }
         if (found.build <= bundle.build()) {

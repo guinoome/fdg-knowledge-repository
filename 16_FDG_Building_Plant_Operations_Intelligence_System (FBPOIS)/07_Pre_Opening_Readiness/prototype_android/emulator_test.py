@@ -37,9 +37,10 @@ def nodes():
         found = []
         for n in ET.fromstring(raw[raw.index("<"):raw.index("</hierarchy>") + 12]).iter("node"):
             x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", n.get("bounds")))
-            label = " ".join(t for t in (n.get("text"), n.get("content-desc"), n.get("hint")) if t)
+            field = "[field]" if "EditText" in (n.get("class") or "") else ""
+            label = " ".join(t for t in (field, n.get("text"), n.get("content-desc")) if t)
             if label and x2 > x1 and y2 > y1:
-                found.append((label, (x1 + x2) // 2, (y1 + y2) // 2))
+                found.append((label, (x1 + x2) // 2, (y1 + y2) // 2, (x1, y1, x2 - x1)))
         if any("isn't responding" in n[0] for n in found):
             tap(next(n for n in found if n[0] == "Wait"))
             continue
@@ -73,6 +74,15 @@ def gone(pattern, timeout=20):
             return
         time.sleep(1)
     raise AssertionError(f"still on screen: {pattern}")
+
+
+def see_phone_sheet():
+    for _ in range(20):
+        if re.search(r"(?i)resumedactivity.*(chooser|resolver)", adb("shell", "dumpsys", "activity", "activities")):
+            time.sleep(2)
+            return
+        time.sleep(1)
+    raise AssertionError("the phone's own picker did not open")
 
 
 def shot(name):
@@ -147,7 +157,7 @@ def updating_from_an_old_version():
     tap(see("^Cora"))
     see("(?i)to verify")
     tap(see("^Comment"))
-    tap(see("What should change here"))
+    tap(see(r"\[field\]"))
     adb("shell", "input", "text", "Bigger%sroom%snumbers")
     time.sleep(1)
     tap(see("^Save comment"))
@@ -166,7 +176,7 @@ def updating_from_an_old_version():
     shot("2-after-update")
     ok("'Update now' switched to the new version without a reinstall and kept the sign-in and the comment")
     back()
-    gone("What should change here")
+    gone(r"\[field\]")
     see("(?i)to verify")
     ok("The back button closes the comment panel and stays on the screen")
     network(False)
@@ -186,28 +196,29 @@ def using_the_phone():
     assert not find("^Update available"), "the current version must not offer itself an update"
     shot("3-home")
     ok("The shipped APK opens on its own screens and does not offer an update it already has")
-    tap(see(r"^\+"))
-    tap(see("Name of plant item") and see("(?i)^cancel$"))
+    # The building is one picture to Android, so the roof deck "+" is found by its place in the drawing.
+    x, y, width = see("progress picture")[3]
+    tap(("+", round(x + 0.7355 * width), round(y + 0.0975 * width)))
+    see("Name of plant item")
+    tap(see("(?i)^cancel$"))
     see("(?i)to verify")
     ok("The + tile asks for a name in a phone dialog")
     tap(see("Report"))
-    see("Report a snag")
     tap(see("(?i)choose file|no file chosen|tap to take"))
-    see("Add a photo", 30)
+    see_phone_sheet()
     shot("4-photo-picker")
     back()
-    see("Report a snag")
-    ok("The photo field opens the phone's camera and gallery picker")
+    see("(?i)tap to take")
+    ok("The photo field opens the phone's own picker")
     back()
     see("(?i)to verify")
     tap(see("^Comment"))
-    tap(see("What should change here"))
+    tap(see(r"\[field\]"))
     adb("shell", "input", "text", "Hello")
     tap(see("^Save comment"))
     tap(see("^Comment ?1$"))
     tap(see("^Send all comments"))
-    top = adb("shell", "dumpsys", "activity", "activities")
-    assert re.search(r"(Chooser|Resolver)Activity", top), "no share sheet"
+    see_phone_sheet()
     shot("5-share")
     ok("'Send all comments' opens the phone's share sheet")
     back()

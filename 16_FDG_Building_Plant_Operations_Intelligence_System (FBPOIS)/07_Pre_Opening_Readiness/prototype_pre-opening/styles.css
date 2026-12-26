@@ -238,7 +238,7 @@ button { font-family: inherit; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; background: #f7f5e8; color: var(--ink); border-radius: 999px; font-size: 14px; cursor: pointer; min-height: 44px; }
 
 /* Slide-up panel for collecting needs on a move (Who tests, Reading, Why…). */
-.needs-panel { position: fixed; inset: 0; background: rgba(7,21,26,0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
+.needs-panel { position: fixed; top: 0; right: 0; bottom: 0; left: 0;background: rgba(7,21,26,0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
 .needs-card { width: min(420px, 94vw); background: var(--paper); color: var(--ink); border-radius: 16px 16px 0 0; padding: 20px; display: flex; flex-direction: column; gap: 10px; max-height: 80vh; overflow-y: auto; }
 .needs-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--ink); }
 .needs-opt, .needs-ok, .needs-cancel { min-height: 44px; border-radius: 999px; border: 0; font-size: 15px; cursor: pointer; padding: 0 16px; font-weight: 600; }

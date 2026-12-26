@@ -1,6 +1,6 @@
 {
- "build": 1,
- "version": "2026-12-26.3",
+ "build": 2,
+ "version": "2026-12-26.4",
  "notes": "Room lists and records are readable on phones, and there is a Comment button on every screen.",
  "files": [
   {
@@ -53,7 +53,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "3328d3a83f4b5f02785295794d5c8c0d57a1c912acd33467e303f9e38c725e50"
+   "sha256": "6b85a0425d6bbda0fee5aa4d12c0e7115c097a17343278aedf3e4ef7f65001f8"
   }
  ]
 }

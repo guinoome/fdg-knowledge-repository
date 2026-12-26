@@ -67,7 +67,7 @@ jobs:
           import base64, io, pathlib, sys
           from PIL import Image
           for i, p in enumerate(sorted(pathlib.Path(sys.argv[1]).glob("*.png"))[:6]):
-              im = Image.open(p).convert("RGB"); im.thumbnail((320, 720)); b = io.BytesIO(); im.save(b, "JPEG", quality=40)
+              im = Image.open(p).convert("RGB"); im.thumbnail((280, 640)); b = io.BytesIO(); im.save(b, "JPEG", quality=35)
               s = base64.b64encode(b.getvalue()).decode()
               for n, at in enumerate(range(0, len(s), 4000)):
                   print(f"::{('notice', 'warning', 'error')[i // 2]} title=SHOT {p.stem} {n}::{s[at:at + 4000]}")
