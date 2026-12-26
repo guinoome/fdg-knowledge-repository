@@ -1,7 +1,7 @@
 ---
 title: "FEIS-CM-0903 — Philippine-First AI Engineering Agent, Positioning and Build Plan"
 document_id: FEIS-CM-0903
-version: 1.1
+version: 1.2
 corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed
@@ -331,3 +331,23 @@ The founder's call on each is needed before V0:
 ## 19. Corrections — 2026-12-26
 
 Version 1.1 removes a wrong law citation, figures that had not been measured or checked, statements about Nova Flex that its pages do not support, and a wrong reference for the P0 gate. It also replaces unchecked wind and climate figures with "confirm" notes. The earlier text remains in git history.
+
+
+## 20. Features to take from the public sample, and how FDG improves them (added 2026-12-26)
+
+Source: [[FEIS-CM-RSCH-0003 - Nova Flex Full-Stack Engineering Agent Public-Information Analysis and FDG Positioning 2026-12-26|FEIS-CM-RSCH-0003]] §18. These are general engineering and software practices. FDG writes its own design, wording, symbols and formulas from Philippine codes and its own requirements, never from Nova Flex's pages, sheets or software. Proposed; not yet approved by the founder.
+
+| Seen in the sample | FDG's Philippine version | When |
+|---|---|---|
+| A plan approved before work starts | Same, with a Filipino or Cebuano summary and approval on a phone | V1a |
+| An assumption list while work carries on | Same list, but a safety-critical assumption blocks issue until the licensed reviewer confirms it | V1a |
+| Design basis split into given, derived and assumed | Same, each with the code clause or the person that supplied it | V1a |
+| Failed and skipped checks stated openly | Same; nothing is labelled for permit without a named PRC-licensed reviewer | V1a |
+| Revision and check state on each file | Same, recording the reviewer's name, PRC number and date | V1a |
+| Authority application as values to type | Fill the LGU's own form where it is published and its use is allowed; otherwise a value sheet with sources | V1a |
+| A source and a limit on calculation lines | Same in metric, with Philippine code clauses checked against the current edition | V1a |
+| Whole-project backup | Same, plus offline capture and sync on Android | V1b |
+| Free calculators | A few built from Philippine rules: water demand and tank size, water pipe size, septic tank size, drain and vent size | V1b |
+| Clash check with BCF | After two or more disciplines exist | V2 |
+| Free CAD library | Only if wanted: take from the original open libraries, check each licence at its source and give credit | Later |
+| How-to posts | Filipino, Cebuano and English posts on permit and plumbing questions | From V1a |

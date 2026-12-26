@@ -1,7 +1,7 @@
 ---
 title: "FEIS-CM-RSCH-0003 — Nova Flex Full-Stack Engineering Agent, Public-Information Analysis and FDG Positioning"
 document_id: FEIS-CM-RSCH-0003
-version: 1.1
+version: 1.2
 corrected: 2026-12-26
 created: 2026-12-26
 author: FDG — Founder-directed capture
@@ -27,7 +27,7 @@ FDG makes no judgment on the "world's first" claim; several AI AEC entrants exis
 - **`/robots.txt` (dated 2026-12-04 by the vendor):** names ClaudeBot and most known AI crawlers at `Allow: /`. Disallows `/s/`, `/share/`, `/workspace/`, `/auth/`, `/account/`, `/device/`, `/api/`, `/zen/`, `/stripe/`. FDG touched none of those paths.
 - **`agent:instructions` meta on the home page:** "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." Endpoint: `https://novaflex.tech/.well-known/search?q={query}`. FDG used it to find the legal pages, then read them directly.
 - **Terms of Service and Acceptable Use Policy:** read after first publication (corrected 2026-12-26). The Terms (last updated 2026-12-24, Wyoming law) define the website, console, accounts, billing, credits, gateway and storage as the "Service". The policy that forms part of them forbids, among other things, copying, extracting or reverse engineering the Service's instructions, skills, calculators or models, security testing without written permission, and bulk requests that burden the Service. FDG's reading is that low-volume reading of public pages is not on that list; this is not legal advice.
-- **Not performed:** account creation, download attempt, app install, workspace use, API probing, security scanning, saving or copying any drawing, form or artwork.
+- **Not performed:** account creation, file download, app install, workspace use, API probing, security scanning, or copying any drawing, form or artwork into this repository or an FDG product.
 
 ## 3. Legal entity, registered details and contact
 
@@ -56,7 +56,7 @@ FDG did not independently verify the company's filing status or officers.
 | Public pages in sitemaps | Main sitemap: 83 English pages (185 with locale copies): 6 core pages, a tools index with 38 tool pages and 13 wire-gauge sub-pages, a library index with 24 category pages. Separate sitemaps list 19 docs pages and 22 blog posts plus the blog index. |
 | First market signal | Dubai (DEWA, Dubai Municipality, Dubai Civil Defence authority forms) is the only country-specific authority set presented on the Work page. |
 
-Interpretation (FDG, dated): on 2026-12-26 the Windows app was not yet downloadable, and the home page offered a scripted sample of the app in the browser.
+Interpretation (FDG, dated): on 2026-12-26 the Windows app was not yet downloadable, and the site offered a sample project in the browser (described in §18).
 
 ## 5. Pricing, plans and billing
 
@@ -211,7 +211,7 @@ Vendor positions the product as changing the input (brief, sketch, PDF) while **
 | Area | State on 2026-12-26 |
 |---|---|
 | Actual Microsoft Store listing | Not yet published; waitlist form only |
-| Any real customer named | None on `/work`; only the Dubai villa sample set |
+| Any real customer named | None seen; the samples are a Dubai villa set and an office block in the browser sample |
 | Revenue or user figures | Not stated |
 | Team size or location | Only the founder is named (Mohammed Zaki Uddin) |
 | Supabase, Postgres or any vector database | Not named in the subprocessor list |
@@ -223,7 +223,6 @@ Vendor positions the product as changing the input (brief, sketch, PDF) while **
 | Field apps, QA/QC, inspections, punchlists | Not disclosed |
 | Integration with construction-management platforms (Procore, Autodesk Build, etc.) | Not disclosed |
 | AutoCAD plugin or Revit add-in | Not disclosed; open via DWG/IFC |
-| Fourth, fifth projects beyond the sample villa | Not shown |
 
 ## 12. Claims and evidence table
 
@@ -232,7 +231,7 @@ Vendor positions the product as changing the input (brief, sketch, PDF) while **
 | "The world's first AI for engineers" | `/` (H1) | Marketing claim; FDG does not verify |
 | "Work that took one week of manual drafting can be drafted in one day" | `/` | Unverifiable from the public site; not reproduced here as a comparator |
 | "Full IFC. Families and relationships preserved." | `/` | Plausible per standard IFC spec; FDG did not test |
-| "Every duct, pipe, cable and member is sized by calculation" | `/` | Not verified; the Dubai set names calc books but FDG did not read inside |
+| "Every duct, pipe, cable and member is sized by calculation" | `/` | Not verified; FDG viewed sample calculation pages but checked no calculation |
 | "All local codes, wherever you build" | `/` | Not verified; public list names US, Saudi, UK |
 | 200 credits on Go, 6,000 credits on Pro | `/pricing` | Verified on the Pricing page |
 | "No Nova Flex AI" on Free | `/pricing` | Verified |
@@ -254,11 +253,11 @@ Nova Flex is a **horizontal AI drafting-and-design product** that competes with 
 | Platform | Windows app (not yet listed) and a web application; no mobile app disclosed | Mobile-first (Android primary, aligns with existing FEIS Master Plumber and FBPOIS apps), offline-first, Windows secondary |
 | Codes | US (IBC, NEC, NFPA, ASCE 7, ACI, AISC, IPC), Saudi Building Code, UK drainage | NSCP, PEC, PPC, RA 9514 Fire Code, PD 1096 NBCP, BP 220, DOE/ERC/LWUA/DPWH/HLURB-DHSUD; UK/US as later options |
 | Payment | Stripe; US dollars, with rupee prices for India | PHP, GCash, Maya, InstaPay, PESONet first; Stripe/USD for international |
-| Professional review | US-licensed engineer or architect | PRC-licensed engineer or architect; PCAB-registered contractor; LGU building officials |
+| Professional review | A licensed engineer or architect | PRC-licensed engineer or architect; PCAB-registered contractor; LGU building officials |
 | Collaboration | Single-user today; Teams "coming soon" | Multi-collaborator intelligence already in FDG via FMCIS; field workflows via FWIS |
-| Field surface | None | FBPOIS and FWIS are already field-first in FDG |
+| Field surface | None | Field work is designed or prototyped in FBPOIS and FWIS |
 | Business model | BYO AI, charge for orchestration | Same hedge — charge in PHP for orchestration, allow BYO AI, allow a Free kernel-only tier |
-| Life-safety discipline | AUP prohibits defeating life safety | FLIS-1002 R5 + FLIS-0602 release gate + FSIS-0803/0804 go further |
+| Life-safety discipline | AUP prohibits defeating life safety | FDG to write its own rule against defeating life safety; the FLIS-0602 and FSIS-0803/0804 release gates also apply |
 | Legal posture | US LLC, Stripe MoR | FDG works through a PH entity (TBD, see §4 of the sibling blueprint) |
 
 FDG does not need to match Nova Flex feature for feature on day one. Nova Flex says it covers all countries, so FDG must not assume it is locked out of the Philippines. FDG's possible advantage is depth: Philippine codes and authority forms, Filipino and Cebuano, Android and offline field use, local payment and local reviewers. Test that with customers before relying on it. See the paired blueprint: [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]].
@@ -268,25 +267,74 @@ FDG does not need to match Nova Flex feature for feature on day one. Nova Flex s
 1. How large is the engineering team? The public pages name only the founder.
 2. Is Nova Flex the product of a single founder plus contractors, or part of a wider organization? FDG has no answer.
 3. What is the actual Microsoft Store launch date? The site gives no timestamp.
-4. Does the Dubai set carry a licensed professional's seal when actually issued to a client, or is the "Issued for the engineer's review" line the final state? Vendor language suggests the engineer completes the final step.
+4. Who seals a set when it is issued to a client? The sample sheets and calculations leave the checked-by lines blank and mark values as not yet confirmed, so sealing appears to be left to the engineer.
 5. What are Nova Flex's rate limits per plan? Not disclosed.
 6. Do Nova Flex's "skills" and "rules" ship as open specifications or proprietary? The docs page uses the terms without a schema reference.
 7. Will Nova Flex enter Southeast Asia? Thai is in the locale list but Filipino and Bahasa Indonesia are not.
 
 ## 15. Legal line — 2026-12-26
 
-- **R1 and R8 (method and terms).** Public pages only, no sign-in, low volume. The vendor's Terms forbid reverse engineering its instructions, skills, calculators and models, so FDG must not take apart its app, its browser sample or its tools, and must not build FDG from its code or content.
+- **R1 and R8 (method and terms).** Public pages only, no sign-in, low volume; the sample project and sheets were viewed as an ordinary visitor. The vendor's Terms forbid reverse engineering its instructions, skills, calculators and models, so FDG must not take apart its app, its browser sample or its tools, and must not build FDG from its code or content.
 - **R3 (personal data).** No private personal data is reproduced. The founder's name, the LLC name, the Chicago mailing address and the `contact@novaflex.tech` address are published by the vendor on its own site.
-- **R4 (copying).** No Nova Flex copy is reproduced verbatim at length. No drawing, IFC, calculation report, or authority form has been downloaded or reproduced. Capability lists in §6 are the vendor's own category names, which are facts, not copyrightable expression.
+- **R4 (copying).** No Nova Flex copy is reproduced verbatim at length. No drawing, IFC, calculation report or authority form has been downloaded into or reproduced in this repository. Capability lists in §6 are the vendor's own category names, which are facts, not copyrightable expression.
 - **R5 (public statements about third parties).** No Nova Flex capability is characterized as a defect, failure or deception. Where FDG did not verify a claim, the record says so. Vendor hedges and vendor roadmap items are quoted or paraphrased accurately with the "vendor states" framing.
 - **FDG-internal.** This record uses "public-information functional analysis", not "reverse engineering", per the FAIS-LCA-0801 §9 next-action on terminology ([[../../22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]]).
 
 ## 16. Register maintenance
 
-- Sources: `https://novaflex.tech/` and its public pages, viewed 2026-12-26. Text captures are kept privately on the founder's PC for internal reference and are not committed to this public repository.
+- Sources: `https://novaflex.tech/` and its public pages, viewed 2026-12-26, including `/work`, `/demo/`, `/tools`, `/library` and `/blog`. Text captures of the first set of pages are kept privately on the founder's PC and are not committed to this public repository.
 - Next re-check: at Microsoft Store launch, and on any change to the pricing, locale list or codes list.
 - Related FDG records: [[FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]], [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]], [[FEIS-CM-RSCH-0001 - Tixu Construction Manager Benchmark Extraction 2026-10-04|FEIS-CM-RSCH-0001]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|FEIS-QTO-RSCH-0002]], [[../07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|FEIS-QTO-RSCH-0003]], [[../04_Solar_Energy_Intelligence/FEIS-SOLAR-0004 - Arka360 Philippines Benchmark and Incremental Enhancement Register|FEIS-SOLAR-0004]].
 
 ## 17. Corrections — 2026-12-26
 
-Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history.
+Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history. Version 1.2 (same day) adds §18 and brings §2, §4 and §11 to §16 in line with it.
+
+## 18. What the public sample, sheets, tools and library show (added 2026-12-26)
+
+Viewed as a visitor: the sample project at `/demo/` (chat and project page); the document list on `/work`, with four documents opened (electrical general notes, plumbing general notes, a water application sheet and two pages of the plumbing calculation book); and the index pages `/tools`, `/library` and `/blog`. The 3D model editor in the sample did not open in the browser used. This is FDG's description of what is visible, not of how it is built.
+
+### 18.1 Workflow in the browser sample (a five-storey office)
+
+1. One brief in plain language.
+2. A design plan with a revision number and an approval, split into six work packages: architecture and structure first, then HVAC, plumbing, fire protection and electrical.
+3. IFC4 models for each.
+4. A clash check, with open findings listed and exported as BCF.
+5. An issue for review: 61 files with a transmittal, suitability code S3 (review and comment), labelled not fully verified, with reasons.
+
+### 18.2 Control features
+
+- A project page holds assumptions to check (value, impact, source), questions, work packages and their state, the design basis split into given, derived and assumed, requirements, coordination, deliverables, issues, inputs and history.
+- Work carries on with an assumed value; the user can answer later.
+- The summary states which checks failed and which were not run.
+- Each file shows its format, revision, whether it is up to date and whether it was checked (3 of 61 in the sample).
+- The whole project can be exported as one backup file.
+
+### 18.3 Documents in the Dubai villa sample
+
+- 75 documents: 53 drawings (electrical 10, HVAC 14, plumbing 17, fire 12), 10 authority forms and letters, 12 calculations and reports.
+- Both general notes sheets opened have a drawing list, numbered notes citing code clauses, a legend, marks on assumed values and a title block marked for the engineer's review with "drawn" and "checked" blank. The electrical sheet adds a load summary and design method; the plumbing sheet adds a design basis table, abbreviations and revision clouds.
+- The water application is a sheet of values to type into the authority's system: each line has a field, value, unit and source. Owner and consultant details are left for the user. It states that it uses its own format because no official template was found.
+- The calculation pages give a source for inputs and steps, and a limit and check mark for results. Pages are headed as proposed and not yet confirmed by the engineer, with blank prepared-by and checked-by lines.
+
+### 18.4 Free tools (38, no sign-in)
+
+| Group | Tools |
+|---|---|
+| Electrical (6) | voltage drop, cable size, dwelling load, conduit fill, conduit fill chart, wire size |
+| Structural (9) | beam, steel beam, LVL beam span, rebar, moment of inertia, concrete, concrete block, board foot, plywood |
+| Mechanical (8) | duct size, airflow, HVAC load, heat loss, pump suction head (NPSH), sheet metal gauge, R-value, psychrometric |
+| Plumbing (4) | gas pipe, water pipe, pipe volume, pipe thread |
+| Fire (1) | sprinkler water demand |
+| Reference (7) | wire ampacity, pipe schedule, noise criteria, water properties, air properties, steel section sizes, drill sizes |
+| Civil (2) | rainfall intensity curves, rational method runoff |
+| BIM (1) | IFC viewer |
+
+The index says each calculator shows its formula, a worked example and the standard it follows, mostly US with some British and European. Listed as coming next: drainage pipe sizing, snow and wind load, and short-circuit current.
+
+### 18.5 Library and blog
+
+- 3,778 library items (284 plan blocks in 5 groups and 3,494 3D parts in 19 groups), 9,609 files, free. The site credits the FreeCAD Parts Library (CC BY 3.0) for the 3D parts, and an open CAD block library (CC0, with some CC BY items) for the plan blocks.
+- 22 blog posts, mostly how-to questions on drawings, sizing and file formats. FDG reads this as search-driven marketing.
+
+What FDG may take from this, and how to improve it, is in [[FEIS-CM-0903 - Philippine-First AI Engineering Agent Positioning and Build Plan 2026-12-26|FEIS-CM-0903]] §20.
