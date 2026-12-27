@@ -1,5 +1,26 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 2 of the update, 2026-12-27: solo home, three sections, red theme
+
+Done in this stage:
+
+- **SHOW_USERS is off by default.** The sign-in and position screens never show; `u-owner` is signed in as soon as the app boots, and any address like `#!login`, `#!position` or `#!building` is rewritten to the one home at `#!home/app-owner`. Setting `window.SHOW_USERS = true` in the console puts the build-5 sign-in and position flow back, so T04 and the position tests still pass (U08).
+- **One solo home for the owner.** Bold FDG mark, hotel name and Sample chip at the top. Two date tiles for "2 floors" and "Soft opening". A Progress/Punchlist switch. Below, the building drawing. Below that, nine cells: Power, Water, Fire, Lifts, Cooling, Permits, Team, Handover, More. A bottom bar with three tabs: Pre-opening (active), Operations (Next), Maintenance (Last). Operations and Maintenance have no click handler and no pointer cursor — they are labels, not buttons (U09). Pressing Punchlist opens the Problems folder; stage 3 will replace that with the punchlist overlay on the building.
+- **Nine cells reach the earlier scopes.** Permits → Permits. Team → People. Handover → Chief's one-page Summary. Power/Water/Fire/Lifts/Cooling all land in Plant. More opens a list of Rooms, Snags, Tests, Problems, Summary, Buying, Files, Comments, Changes, Hotel and App — every scope the old build 5 owner home had (U10).
+- **Red palette.** `:root` publishes the new tokens — `--red`, `--on-red`, `--night`, `--wine`, `--line`, `--paper`, `--ink`, `--ink2`, `--lit`. The old names (`--lime`, `--dusk`, `--dark-pane`, `--mute`) alias the new ones so the build-5 class rules keep working without a sweep. `styles.css` and `src/building.js` carry no literal from the forbidden list (U11); the hover `rgba(174,246,143,...)` and `rgba(7,21,26,...)` leftovers are gone.
+- **Danger is a white stop sign, not a bare red dot.** `.stop` is a red circle with a white border and a white "×" inside. The legend row carries one; stage 3 will push it into the places that call for it today (U12).
+- **Viewports.** No horizontal scroll at 360×800, 390×844, 820×1180 or 1440×900 (U13). Chrome words on the home, excluding the inline building SVG, come to 38 (U14 ≤ 40).
+
+Not done, carried into stage 3:
+
+- The Progress and Punchlist views of the building: today both show the same drawing. Progress only needs the per-floor colour; Punchlist needs the per-place safety / open / verify / inspect / clear markers.
+- The building SVG still carries Permits, Team, Handover, Power, Water, Fire and Cooling cells drawn next to the floors. File 2 §2 says to remove them from the SVG once the nine-cell grid covers them. The grid is up, but the SVG has not been trimmed; the picture is louder than target-screens-red.png.
+- The five-step construction progress is in `window.PROPERTY.steps` as two steps (first floors, soft opening). The five listed in the founder decisions (Services in, Closed up, Finishes, Fittings, Clean) are a stage-3 schema change.
+
+Checked with `verify/stage2_test.py` in desktop Chromium. The stage-1 tests still pass.
+
+---
+
 ## Stage 1 of the update, 2026-12-27: safe records and MEPF punchlists
 
 **Founder decisions, 2026-12-27.** (1) Users are hidden for now: one person sees and does everything; the user code stays. (2) The app has three sections, built in this order: Pre-opening (construction progress and punchlisting), Operations, Maintenance. (3) The theme changes from green to red. The interactive building stays. (4) The five construction steps are accepted: Services in, Closed up, Finishes, Fittings, Clean. (5) The punchlist gets MEPF functional checks. (6) The founder states that he owns the hotel and will use the prototype there before any launch or sale. That answers the owner-permission block of slice 4 for his own phone. Source: Claude chat.

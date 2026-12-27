@@ -10,7 +10,7 @@ window.OWNER = (function () {
   const TEAM = { 'maintenance-supervisor': 'maintenance', 'plant-supervisor': 'operations' };
 
   function count(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
-  const PAGES = ['hotel', 'accounts', 'comments', 'changes', 'app'];
+  const PAGES = ['hotel', 'accounts', 'comments', 'changes', 'app', 'more'];
   function has(id) { return PAGES.indexOf(id) >= 0; }
   function openTasks(id) {
     return window.DB.all().filter(function (r) {
@@ -78,7 +78,35 @@ window.OWNER = (function () {
   }
 
   function folder(id) {
-    return { hotel: hotel, accounts: accounts, comments: comments, changes: changes, app: app }[id]();
+    return { hotel: hotel, accounts: accounts, comments: comments, changes: changes, app: app, more: more }[id]();
+  }
+
+  // The nine-cell solo home carries most work; the rest live under "More".
+  function more() {
+    var open = window.DB.of('snag').filter(function (s) { return s.state !== 'Closed'; }).length;
+    var tests = window.DB.of('test').filter(function (r) {
+      return r.state === 'Failed' || (r.state !== 'Accepted' && r.due < 0);
+    }).length;
+    var rooms = window.DB.of('room').filter(function (r) { return r.state === 'Ready for Inspection'; }).length;
+    var problems = window.GATES_LOGIC.allBlockers().length;
+    var links = [
+      { f: 'rooms',      l: 'Rooms',      n: rooms },
+      { f: 'snags',      l: 'Snags',      n: open },
+      { f: 'tests',      l: 'Tests',      n: tests },
+      { f: 'problems',   l: 'Problems',   n: problems },
+      { f: 'summary',    l: 'Summary' },
+      { f: 'purchasing', l: 'Buying' },
+      { f: 'files',      l: 'Files' },
+      { f: 'comments',   l: 'Comments',   n: window.COMMENTS.list().length },
+      { f: 'changes',    l: 'Changes' },
+      { f: 'hotel',      l: 'Hotel' },
+      { f: 'app',        l: 'App' }
+    ];
+    return page('More', HOME,
+      '<ul class="list">' + links.map(function (x) {
+        var sub = x.n === undefined ? '' : count(x.n, 'item');
+        return row(x.l, sub, 'data-go="folder" data-pos="app-owner" data-folder="' + esc(x.f) + '"');
+      }).join('') + '</ul>');
   }
   function page(title, back, body) {
     return '<div class="screen owner-screen">' +

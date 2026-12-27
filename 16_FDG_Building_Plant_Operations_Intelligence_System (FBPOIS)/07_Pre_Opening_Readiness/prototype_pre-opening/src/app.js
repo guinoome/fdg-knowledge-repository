@@ -56,10 +56,17 @@
     if (!booted) return;
     window.DB.refreshDates();
     currentRoute = parseHash();
-    // Slice 3 gate: if nobody is signed in, the login screen owns the
-    // route regardless of what the hash says. No real auth, no token —
-    // a pretend sign-in only. Real builds need FSIS-0805 first.
-    if (!window.DB.isSignedIn() && currentRoute.name !== 'login') {
+    // Stage 2: when users are hidden, u-owner is always signed in and
+    // the login / position screens never show. The pre-opening home at
+    // #!home/app-owner owns every route the hash does not specify.
+    if (!window.SHOW_USERS) {
+      if (!window.DB.isSignedIn()) window.DB.signIn('u-owner');
+      if (currentRoute.name === 'login' || currentRoute.name === 'position' ||
+          currentRoute.name === 'building') {
+        currentRoute = { name: 'home', position: 'app-owner' };
+      }
+    } else if (!window.DB.isSignedIn() && currentRoute.name !== 'login') {
+      // Build 5 gate kept alive for SHOW_USERS=true (U08).
       currentRoute = { name: 'login' };
     }
     lookAs(currentRoute);
@@ -719,7 +726,12 @@
   });
   window.DB.ready().then(function () {
     booted = true;
-    if (!location.hash) location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
+    if (!window.SHOW_USERS) {
+      if (!window.DB.isSignedIn()) window.DB.signIn('u-owner');
+      if (!location.hash) location.hash = '#!home/app-owner';
+    } else if (!location.hash) {
+      location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
+    }
     render();
   }).catch(function (e) {
     console.error(e);

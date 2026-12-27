@@ -202,8 +202,84 @@ window.SCREENS = (function () {
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">' + (paths[name] || paths.file) + '</svg>';
   }
 
+  // ---- Solo home (stage 2, SHOW_USERS=false) -----------------------------
+  // One screen the owner sees first. Target: target-screens-red.png.
+  // Operations and Maintenance sit in the bottom bar but do not open yet
+  // (U09); Pre-opening is the only tab that acts.
+  function soloHome() {
+    var step = window.DB.step();
+    var steps = window.PROPERTY.steps;
+    var problems = window.GATES_LOGIC.allBlockers().length;
+    var snags = window.DB.of('snag').filter(function (s) { return s.state !== 'Closed'; }).length;
+    var tests = window.DB.of('test').filter(function (r) {
+      return r.state === 'Failed' || (r.state !== 'Accepted' && r.due < 0);
+    }).length;
+    var toDo = problems + snags + tests;
+
+    var dateTiles = steps.map(function (s) {
+      var active = s.id === step.id;
+      return '<button class="date-tile' + (active ? ' active' : '') + '" data-step="' + s.id + '">' +
+        '<span class="d-days">' + dayCount(s) + '</span>' +
+        '<span class="d-name">' + esc(s.label) + '</span>' +
+        '</button>';
+    }).join('');
+
+    // Nine cells: Power/Water/Fire/Lifts/Cooling → plant, Permits/Team/
+    // Handover → their own folders, More → a fallback hub.
+    var cellDest = {
+      power:    'plant', water:    'plant', fire:     'plant',
+      lifts:    'plant', cooling:  'plant',
+      permits:  'permits', team: 'accounts', handover: 'summary', more: 'more'
+    };
+    var cellsHtml = window.HOME_CELLS.map(function (c) {
+      var dest = cellDest[c.key] || 'more';
+      return '<button class="cell" data-go="folder" data-pos="app-owner" data-folder="' + dest + '">' +
+        '<span class="cell-label">' + esc(c.label) + '</span>' +
+        '</button>';
+    }).join('');
+
+    // Legend swatches: six-step progress palette plus the stop sign.
+    var legend = '' +
+      '<span><i class="sw" style="background:#2C171B"></i>Not built</span>' +
+      '<span><i class="sw" style="background:#8A7A76"></i>Inspect</span>' +
+      '<span><i class="sw" style="background:#F0A63A"></i>Open</span>' +
+      '<span><i class="sw" style="background:#8CC4E8"></i>Verify</span>' +
+      '<span><i class="sw" style="background:#FFE9BF"></i>Clear</span>' +
+      '<span><i class="stop" aria-hidden="true"></i>Safety</span>';
+
+    return '' +
+      '<div class="screen home home-solo" data-position="app-owner">' +
+      safetyBanner() +
+      '  <header class="home-band">' +
+      '    <span class="fdg-mark">FDG</span>' +
+      '    <span class="hotel-name">' + esc(window.PROPERTY.name) + '</span>' +
+      '    <span class="sample-tag">Sample</span>' +
+      '    <button class="gear" data-go="folder" data-pos="app-owner" data-folder="app" aria-label="Settings">⚙</button>' +
+      '  </header>' +
+      '  <div class="date-tiles">' + dateTiles + '</div>' +
+      '  <div class="view-switch" role="tablist">' +
+      '    <button class="vs active" data-view="progress" role="tab" aria-selected="true">Progress</button>' +
+      '    <button class="vs" data-view="punchlist" data-go="folder" data-pos="app-owner" data-folder="problems" role="tab">Punchlist</button>' +
+      '  </div>' +
+      '  <div class="headline">' +
+      '    <span class="num">' + toDo + '</span>' +
+      '    <span class="lbl">to do before ' + esc(step.label.toLowerCase()) + '</span>' +
+      '  </div>' +
+      '  <div class="pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
+      '  <div class="legend">' + legend + '</div>' +
+      '  <div class="cells">' + cellsHtml + '</div>' +
+      '  <nav class="bottom-bar" role="tablist" aria-label="Sections">' +
+      '    <span class="bb active" role="tab" aria-selected="true">Pre-opening</span>' +
+      '    <span class="bb">Operations <span class="tag">Next</span></span>' +
+      '    <span class="bb">Maintenance <span class="tag">Last</span></span>' +
+      '  </nav>' +
+      '</div>';
+  }
+
   // ---- Home (per position) -----------------------------------------------
   function home(positionId) {
+    // Solo mode: one owner, no sign-in, three sections at the bottom.
+    if (!window.SHOW_USERS && positionId === 'app-owner') return soloHome();
     // Walking into a position opens its first sample person.
     var p = window.DB.person();
     if (!p || p.position !== positionId) {

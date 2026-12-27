@@ -1,7 +1,7 @@
 {
- "build": 6,
- "version": "2026-12-27.1",
- "notes": "Photos and records are now stored safely, due dates count down, and rooms and plant have mechanical, electrical, plumbing and fire punchlists. Sign in as Owner to do everything. Hotel, Start with my hotel, removes the sample.",
+ "build": 7,
+ "version": "2026-12-27.2",
+ "notes": "Stage 2: one home for the owner. Days to open and 20 to do are at the top, then the nine gates below the building, then Pre-opening, Operations and Maintenance at the bottom. Red theme. Sample Hotel still signs in as Owner when sign-in is turned on.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -17,11 +17,11 @@
   },
   {
    "path": "src/app.js",
-   "sha256": "2ac3cde16c1de7d5ba9b9c3dcd1275a51cb24710b1b6009a712860b606cca2b6"
+   "sha256": "ff4ca3789d35a1ec39b38b34c9b4ea5a3edd71988e465e58e94ae9fb24d76e0b"
   },
   {
    "path": "src/building.js",
-   "sha256": "c08ea13a8f3ff4cedc0452ccd8f4484c8674d8f9a8f96702a7ebb8953519a33e"
+   "sha256": "1b5a159da28d75d5eb5c3aefdac67be5d90ee4f9b024455752dd67f848a8fdcc"
   },
   {
    "path": "src/comments.js",
@@ -41,15 +41,15 @@
   },
   {
    "path": "src/owner.js",
-   "sha256": "8b1e29a924dd3e68377a9b925929d618ec72e59e54b5aced3d4d9592e00ce34b"
+   "sha256": "e04858f98f4c6a7a281d2f9ae87640d6b31cf3701a36bdc4ca221bc2923c50a2"
   },
   {
    "path": "src/property.js",
-   "sha256": "de31eb6a468cd8d54ec9110cb03438e60f074dfcec4f5c1035956d0a16c4feed"
+   "sha256": "bab7ec025438095542b6a499f0e48d1604ac4f10d887e00dc2190edd6acd9609"
   },
   {
    "path": "src/screens.js",
-   "sha256": "efa184911f1267b8154681f25a0b176b7da3f2b1e369a17a290dde1136e41394"
+   "sha256": "adcd946f7ddecbda74a377bfe268e6a1e575a067672be80877bfb4710fd4d310"
   },
   {
    "path": "src/seed.js",
@@ -57,7 +57,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "7afc2e89e80da5bc24ae1551490084e83ab6e8ade6b0b9afcb0c72913c6990b9"
+   "sha256": "c2370ea030e1edd20a9123c64ab26ba6c307036bb4a7220309623ca3b4b466fb"
   }
  ]
 }

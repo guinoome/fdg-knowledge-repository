@@ -11,13 +11,13 @@
 window.BUILDING = (function () {
   // Colors (dark theme first)
   const C = {
-    night:    '#07151A',
-    dusk:     '#1A4450',
-    paper:    '#F4F5EF',
-    ink:      '#10201F',
-    lime:     '#AEF68F',
-    lit:      '#FFECC6',
-    dark:     '#1b2a30',
+    night:    '#17090C',
+    dusk:     '#17090C',
+    paper:    '#F8F4F2',
+    ink:      '#201215',
+    lime:     '#C81E2E',
+    lit:      '#FFE9BF',
+    dark:     '#5A3036',
     good:     '#3FB667',
     ontime:   '#D6DFE3',
     late:     '#E8A33D',
@@ -91,7 +91,7 @@ window.BUILDING = (function () {
     // Roof deck plant row (2026-12-24). Draws seeded plant items as chips
     // plus a "+" tile keyed with data-add-plant for app.js to pick up.
     const roofItems = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === 'roof-deck'; });
-    parts.push('<rect x="' + left + '" y="' + roofTop + '" width="' + buildingW + '" height="' + roofDeckH + '" fill="#0d1a1e" stroke="#1b2a30"/>');
+    parts.push('<rect x="' + left + '" y="' + roofTop + '" width="' + buildingW + '" height="' + roofDeckH + '" fill="#241014" stroke="#5A3036"/>');
     parts.push('<text x="' + (left + 6) + '" y="' + (roofTop + 12) + '" fill="' + C.mute + '" font-size="9">Roof deck</text>');
     const chipPad = 6, chipH = 26;
     const chipCount = roofItems.length + 1; // +1 for the "+" tile
@@ -100,7 +100,7 @@ window.BUILDING = (function () {
       const cx = left + chipPad + i * chipW;
       const cy = roofTop + roofDeckH - chipH - 4;
       parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
-      parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="#132227" stroke="' + C.lime + '"/>');
+      parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="#241014" stroke="' + C.lime + '"/>');
       parts.push('<text x="' + (cx + chipW / 2).toFixed(1) + '" y="' + (cy + chipH / 2 + 4) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
       parts.push('</g>');
     });
@@ -115,7 +115,7 @@ window.BUILDING = (function () {
     // Roof strip: Cooling
     const coolColor = gateColor(gs.cooling.state);
     parts.push('<g data-gate="cooling" style="cursor:pointer" tabindex="0" role="button" aria-label="Cooling, ' + gs.cooling.state + ', ' + gs.cooling.x + ' of ' + gs.cooling.y + '">');
-    parts.push('<rect x="' + left + '" y="' + roofStripY + '" width="' + buildingW + '" height="' + roofStripH + '" fill="#132227" stroke="' + coolColor + '" stroke-width="2"/>');
+    parts.push('<rect x="' + left + '" y="' + roofStripY + '" width="' + buildingW + '" height="' + roofStripH + '" fill="#241014" stroke="' + coolColor + '" stroke-width="2"/>');
     parts.push('<circle cx="' + (left + 10) + '" cy="' + (roofStripY + roofStripH / 2) + '" r="4" fill="' + coolColor + '"/>');
     parts.push('<text x="' + (left + 22) + '" y="' + (roofStripY + roofStripH / 2 + 4) + '" fill="' + C.paper + '" font-size="10">Cooling ' + gs.cooling.x + '/' + gs.cooling.y + '</text>');
     parts.push('</g>');
@@ -125,7 +125,7 @@ window.BUILDING = (function () {
     // stays readable.
     const liftColor = gateColor(gs.lifts.state);
     parts.push('<g data-gate="lifts" style="cursor:pointer" tabindex="0" role="button" aria-label="Lifts, ' + gs.lifts.state + ', ' + gs.lifts.x + ' of ' + gs.lifts.y + '">');
-    parts.push('<rect x="' + (left - 32) + '" y="' + floorsTop + '" width="18" height="' + (podiumBottom - floorsTop) + '" fill="#0d1a1e" stroke="' + liftColor + '" stroke-width="2"/>');
+    parts.push('<rect x="' + (left - 32) + '" y="' + floorsTop + '" width="18" height="' + (podiumBottom - floorsTop) + '" fill="#241014" stroke="' + liftColor + '" stroke-width="2"/>');
     parts.push('<circle cx="' + (left - 23) + '" cy="' + (podiumBottom + 10) + '" r="5" fill="' + liftColor + '"/>');
     parts.push('<text x="' + (left - 23) + '" y="' + (podiumBottom + 28) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">Lifts ' + gs.lifts.x + '/' + gs.lifts.y + '</text>');
     parts.push('</g>');
@@ -157,7 +157,7 @@ window.BUILDING = (function () {
         else if (room && room.state === 'Released') fill = C.lit;
         else if (dim) fill = '#141d21';
         const wx = left + floorLeftPad + (r - 1) * winW;
-        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 3) + '" width="' + (winW - 1).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#0a1416" />');
+        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 3) + '" width="' + (winW - 1).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#17090C" />');
         if (opts.marked && opts.marked[rid] === 'dot') {
           parts.push('<circle cx="' + (wx + winW / 2).toFixed(1) + '" cy="' + (y + floorH / 2) + '" r="2.5" fill="' + C.lime + '"/>');
         }
@@ -174,7 +174,7 @@ window.BUILDING = (function () {
       const py = podiumTop + idx * podiumRowH;
       const items = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === lvl.id; });
       // Row background
-      parts.push('<rect x="' + left + '" y="' + py + '" width="' + buildingW + '" height="' + (podiumRowH - 2) + '" fill="#0d1a1e" stroke="#1b2a30"/>');
+      parts.push('<rect x="' + left + '" y="' + py + '" width="' + buildingW + '" height="' + (podiumRowH - 2) + '" fill="#241014" stroke="#5A3036"/>');
       // Level label on the left (mirrors the floor numbers above)
       parts.push('<text x="' + (left - 18) + '" y="' + (py + podiumRowH / 2 + 3) + '" fill="' + C.paper + '" font-size="10" text-anchor="end">' + esc(lvl.label) + '</text>');
       // Chip strip inside the row
@@ -186,7 +186,7 @@ window.BUILDING = (function () {
         const cx = chipZoneX + i * slotW;
         const cy = py + (podiumRowH - podiumChipH) / 2;
         parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
-        parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="#132227" stroke="' + C.lime + '"/>');
+        parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="#241014" stroke="' + C.lime + '"/>');
         parts.push('<text x="' + (cx + slotW / 2).toFixed(1) + '" y="' + (cy + podiumChipH / 2 + 3) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
         parts.push('</g>');
       });
@@ -200,14 +200,14 @@ window.BUILDING = (function () {
     });
 
     // Public areas band (across the lower face)
-    parts.push('<rect x="' + left + '" y="' + areasTop + '" width="' + buildingW + '" height="' + areaH + '" fill="#132227" stroke="#0a1416"/>');
+    parts.push('<rect x="' + left + '" y="' + areasTop + '" width="' + buildingW + '" height="' + areaH + '" fill="#241014" stroke="#17090C"/>');
     const areas = window.DB.of('area');
     const abw = buildingW / Math.max(areas.length, 1);
     areas.forEach(function (a, i) {
       var fill = (a.state === 'Released') ? C.lit : C.dark;
       if (window.GATES_LOGIC.hasOpenCriticalSnagInArea(a)) fill = C.block;
       const ax = left + i * abw + 4;
-      parts.push('<rect x="' + ax.toFixed(1) + '" y="' + (areasTop + 6) + '" width="' + (abw - 8).toFixed(1) + '" height="' + (areaH - 14) + '" fill="' + fill + '" stroke="#0a1416" aria-label="' + a.name + ' ' + a.state + '"><title>' + a.name + '</title></rect>');
+      parts.push('<rect x="' + ax.toFixed(1) + '" y="' + (areasTop + 6) + '" width="' + (abw - 8).toFixed(1) + '" height="' + (areaH - 14) + '" fill="' + fill + '" stroke="#17090C" aria-label="' + a.name + ' ' + a.state + '"><title>' + a.name + '</title></rect>');
     });
 
     // Lift shaft was drawn earlier (above the floor rows) so the floor
@@ -223,7 +223,7 @@ window.BUILDING = (function () {
       const bx = left + i * cellW + 2;
       const by = groundY + 8;
       parts.push('<g data-gate="' + gid + '" style="cursor:pointer" tabindex="0" role="button" aria-label="' + gid + ', ' + g.state + ', ' + g.x + ' of ' + g.y + '">');
-      parts.push('<rect x="' + bx.toFixed(1) + '" y="' + by + '" width="' + (cellW - 4).toFixed(1) + '" height="' + basementH + '" fill="#132227" stroke="' + color + '" stroke-width="2"/>');
+      parts.push('<rect x="' + bx.toFixed(1) + '" y="' + by + '" width="' + (cellW - 4).toFixed(1) + '" height="' + basementH + '" fill="#241014" stroke="' + color + '" stroke-width="2"/>');
       parts.push('<circle cx="' + (bx + 10) + '" cy="' + (by + 14) + '" r="5" fill="' + color + '"/>');
       parts.push('<text x="' + (bx + 20) + '" y="' + (by + 18) + '" fill="' + C.paper + '" font-size="11">' + gid[0].toUpperCase() + gid.slice(1) + '</text>');
       parts.push('<text x="' + (bx + 10) + '" y="' + (by + basementH - 10) + '" fill="' + C.paper + '" font-size="11">' + g.x + ' of ' + g.y + '</text>');
@@ -260,7 +260,7 @@ window.BUILDING = (function () {
       const x = 10 + (i % 2) * cellW;
       const y = 10 + Math.floor(i / 2) * cellH;
       parts.push('<g data-gate="' + id + '" style="cursor:pointer">');
-      parts.push('<rect x="' + x + '" y="' + y + '" width="' + (cellW - 10) + '" height="' + (cellH - 10) + '" fill="#132227" stroke="' + col + '" stroke-width="2"/>');
+      parts.push('<rect x="' + x + '" y="' + y + '" width="' + (cellW - 10) + '" height="' + (cellH - 10) + '" fill="#241014" stroke="' + col + '" stroke-width="2"/>');
       parts.push('<circle cx="' + (x + 18) + '" cy="' + (y + 20) + '" r="6" fill="' + col + '"/>');
       parts.push('<text x="' + (x + 32) + '" y="' + (y + 25) + '" fill="' + C.paper + '" font-size="14">' + id[0].toUpperCase() + id.slice(1) + '</text>');
       parts.push('<text x="' + (x + 18) + '" y="' + (y + cellH - 24) + '" fill="' + C.paper + '" font-size="18">' + g.x + ' of ' + g.y + '</text>');
@@ -351,7 +351,7 @@ window.BUILDING = (function () {
       const label = rpf > 15
         ? ('0' + (room.number % 100)).slice(-2)
         : String(room.number);
-      parts.push('<rect x="' + wx.toFixed(1) + '" y="' + 14 + '" width="' + (winW - 2).toFixed(1) + '" height="' + (rowH - 28) + '" fill="' + fill + '" stroke="#0a1416"/>');
+      parts.push('<rect x="' + wx.toFixed(1) + '" y="' + 14 + '" width="' + (winW - 2).toFixed(1) + '" height="' + (rowH - 28) + '" fill="' + fill + '" stroke="#17090C"/>');
       parts.push('<text x="' + (wx + winW / 2).toFixed(1) + '" y="' + (rowH / 2 + 5) + '" fill="' + fg + '" font-size="' + fontSize + '" text-anchor="middle">' + label + '</text>');
     }
     return '<svg class="floor-grid" viewBox="0 0 ' + W + ' ' + rowH + '" role="img" aria-label="Floor ' + floor + ' rooms">' + parts.join('') + '</svg>';

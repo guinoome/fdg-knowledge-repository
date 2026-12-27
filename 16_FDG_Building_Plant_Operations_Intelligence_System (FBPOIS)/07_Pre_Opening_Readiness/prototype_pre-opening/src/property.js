@@ -8,6 +8,28 @@
 //   roof deck carries the high-zone plant: potable booster pump, chilled
 //     water make-up pump, overhead tank, HZ heat pumps. A "+" affordance
 //     on the roof deck lets the user add more plant items later.
+// Stage 2 switch. false (default from 2026-12-27): one person (the
+// owner) sees everything, no sign-in, no position screens. true keeps
+// the earlier sign-in and per-position flow working, so the user code
+// never bitrots. See file 1 section 8 and test U08.
+window.SHOW_USERS = false;
+
+// Nine cells sit under the building on the solo home: Power, Water,
+// Fire, Lifts, Cooling, Permits, Team, Handover, More. Target labels
+// come from target-screens-red.png; each links either to a gate (gid)
+// or to a folder (folder).
+window.HOME_CELLS = [
+  { key: 'power',    label: 'Power',    gid: 'power' },
+  { key: 'water',    label: 'Water',    gid: 'water' },
+  { key: 'fire',     label: 'Fire',     gid: 'fire' },
+  { key: 'lifts',    label: 'Lifts',    gid: 'lifts' },
+  { key: 'cooling',  label: 'Cooling',  gid: 'cooling' },
+  { key: 'permits',  label: 'Permits',  gid: 'permits' },
+  { key: 'team',     label: 'Team',     gid: 'team' },
+  { key: 'handover', label: 'Handover', gid: 'handover' },
+  { key: 'more',     label: 'More',     folder: 'more' }
+];
+
 window.PROPERTY = {
   id: 'prop-sample-hotel',
   name: 'Sample Hotel',
