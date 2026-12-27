@@ -1042,3 +1042,7 @@ The generated HTML should be several thousand lines long if necessary to ensure 
 **Engineering reliance blocked pending correction and independent validation.** The reviewed `FDG-FP-HydroCal.html` has a reproducible psi/feet-head pump-power mismatch and can display favorable hydraulic/recommendation results despite adverse conditions. Its NPSH PASS lacks the required manufacturer/application evidence.
 
 The original build brief above is preserved; its requested features are not evidence that the delivered application is validated. [[22_FDG_Audit_Intelligence_System/04_Engineering_Audit/FAIS_ENGINEERING_CRITICAL_FINDINGS_2026-09-30|Engineering-critical findings]] records exact inputs, source locations and limitations. [[10_FDG_CORE_Intelligence/FDG_CORE_REASONING_ACCEPTANCE_CASES_2026-09-30|Acceptance cases]] defines proposed closure criteria. This review did not modify or certify the calculator.
+
+## Wording rule — 2026-12-27
+
+The app and its PDF describe themselves as a prototype calculation aid. They do not say that a design complies with a code, is certified or is approved, and the PDF's last page is a review record, not a certification. A PASS or FAIL label appears only where the app computes that check. Keep this wording until independent validation is recorded ([[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] R6 and R7). Only words changed on this date; no formula did.
