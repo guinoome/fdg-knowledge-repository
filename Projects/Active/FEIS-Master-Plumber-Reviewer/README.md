@@ -6,11 +6,11 @@ Since version 0.2.0 the app opens on a **dashboard** with two sections: this rev
 
 > **Independent study aid.** Not affiliated with, endorsed by, or approved by the Professional Regulation Commission (PRC) or the Professional Regulatory Board for Master Plumbers. Every question is original and cites its source. None is a past board examination question. Exam length, time limit and pass mark are practice settings, not the official rules.
 
-## Status (2026-12-27)
+## Status (2026-12-28)
 
 | Area | State |
 |---|---|
-| App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
+| App | Version 0.3.0 is published, as a preview. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
 | Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet; `scripts/review_sheet.py` prints a check sheet for one to go through and sign. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
 | HVAC & MEP Library | 22 titles, 24 calculators, 6 trackers and 8 checklists, all AI-checked. **Not reviewed by a licensed engineer.** See [its README](../FEIS-HVAC-MEP-Library/README.md). |
 | Release channel | Empty until a qualified reviewer approves questions. |

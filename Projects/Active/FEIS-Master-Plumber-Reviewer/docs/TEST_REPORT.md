@@ -1,6 +1,6 @@
 # Test report
 
-**Date:** 2026-12-24 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.2.0 is published for that test.
+**Date:** 2026-12-28 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.3.0 is published for that test.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -31,6 +31,11 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 51457162419 | 8eba78d | pass | pass, debug and release | 68 pass, 1 fail | pass | Same failure. Build, tests and lint now run side by side. The library's database schema v1 is committed. |
 | 51459969292 | 2b8c258 | pass | pass, debug and release | **69 pass, 0 fail** | pass | App 0.2.0 and library 1. The new job "HVAC and MEP library" passes too. |
 | 51462082045 | c1c14a2 | pass | pass, debug and release | **69 pass, 0 fail** | pass | The double-tap fixes. Version 0.2.0 is built from this commit. |
+| 51464370211 | 746a178 | pass | pass, debug and release | **69 pass, 0 fail** | pass | The record of release 0.2.0. No app change. |
+| 51480139629 | d526995 | pass | pass, debug and release | **93 pass, 0 fail** | 0 errors, 43 warnings | Live diagrams and the live exam. Version 0.3.0 is built from this commit. |
+| 52112663823 | 14edfdd | pass | pass, debug and release | **93 pass, 0 fail** | pass | Emulator script only: it enters the published 0.2.0 through its dashboard. |
+| 52114541937 | b46cfe3 | pass | pass, debug and release | **93 pass, 0 fail** | pass | `AppFlowTest` also does a task with letters in order. The printable check sheet. No app change. |
+| 52115174140 | 456f191 | pass | pass, debug and release | **93 pass, 0 fail** | pass | Emulator script only: the live walk starts its second exam from the home screen. |
 
 Run 50958453295 produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
 
@@ -48,6 +53,24 @@ The table describes the 51 tests of 0.1.0. Version 0.1.1 adds five: three in `Re
 | `AppFlowTest` | 1 | Robolectric with Compose UI on the real `MainActivity` and an offline network fake | First start installs the bundled pack. The disclaimer is shown. Study by topic: start, see "Question 1 of", pick option A, Check answer, see the explanation and source. Back out to "Continue where you left off". Mock and random exams: start a random exam, answer, open the navigator, submit and confirm. The results show the topic breakdown and the labelled practice pass mark. |
 
 Version 0.2.0 adds thirteen: nine in `LibraryCalcTest` and four in `LibraryStorageTest`, described in the [library's test report](../../FEIS-HVAC-MEP-Library/docs/TEST_REPORT.md). `AppFlowTest` now starts at the dashboard and walks through the library before the reviewer.
+
+Version 0.3.0 adds twenty-four:
+
+| Class | Tests | Kind | Covers |
+|---|---|---|---|
+| `LiveExamTest` | 13 | JVM | Each value task is reworked a second way, from its own words and with separate formulas. The nearest slider step always counts as right, and the start never does. For 13 kinds of value task, the usual slip (a diameter used as a radius, a forgotten height, a ratio without its square) falls outside the accepted margin. The question never states its answer. House tasks ask only for places that have a letter, and the letters are at least a fingertip apart and inside the drawing. An exam mixes kinds and changes with its seed. The drawings give the same answers as twelve worked figures from the question bank. A question opens a drawing about the same subject, and law and board questions open none. |
+| `LiveRoundsTest` | 4 | Robolectric with in-memory Room | A live exam is kept task by task and finished once. An unfinished one can be thrown away, a finished one cannot. The clock marks what is set when it runs out. Letters are taken in order and can be taken back. |
+| `DrawingsTest` | 7 | Robolectric, painting real pictures | Every diagram, exam drawing and calculator picture is painted in light and dark and at both ends of each slider. Every handle stays on the drawing, and reading it back gives the value it was set to. Bars that claim to be the parts of an answer add up to it. An explanation opens and closes its drawing in place. Every diagram is played with, all house letters are tapped, and a blocked vent costs the trap its seal. |
+
+`AppFlowTest` also walks through a diagram, a whole live exam and a calculator slider. Since `04e09e5` it does one more task, which asks for four letters in order, and checks that *Check answer* stays off until the last one.
+
+**The drawings were also looked at.** The tests save each picture, and the author went through all of them. That found fourteen faults no test had caught: overlapping labels, an unclear cut beam, a house letter partly outside its drawing. They are fixed, and the changed pictures were checked again. The author is an AI assistant, so this does not replace a look by a plumber or an engineer.
+
+### Faults the new tests found before release
+
+- The five "find the fault" tasks had the same wording, so the exam took them for one task and offered only one. They are now told apart by their fault.
+- The accepted margin was too wide for small pump powers. It is now 3%, or 0.05 kW if that is more.
+- Two house letters stuck out of the drawing by a few dp. In the simulated walk, "scroll to this letter" then never ended.
 
 ### The dialog stall
 
@@ -71,7 +94,7 @@ The Create button in the name boxes has the same safeguard, but no test double-t
 
 - `validate_content.py`: PASS. 126 questions (123 packed, 3 drafts held back), 12 sources, 9 sets, 0 errors and 0 warnings.
 - `recalc_checks.py`: PASS. All 79 calculation checks recompute the keyed answer within tolerance.
-- `scripts/tests`: 30 tests, OK. The new ones make up to 25 questions from each of the 32 templates and validate them all, show that a wrong answer is caught, simulate 26 weekly runs with no repeated id, and check that a broken bank is refused.
+- `scripts/tests`: 33 tests, OK; three of them cover the printable check sheet. The others make up to 25 questions from each of the 32 templates and validate them all, show that a wrong answer is caught, simulate 26 weekly runs with no repeated id, and check that a broken bank is refused.
 - The 18 new law questions: every RA 1378 quote was matched by script to the PRC-hosted text; the two IRR quotes were read from the scanned pages 7 and 8.
 - Reproducibility: the bundled pack is byte-identical to a fresh build from the sources (`git diff --exit-code` on `content/dist` and the app assets).
 
@@ -148,12 +171,39 @@ Run 51462892908 tested the signed file and published it only after every check h
 
 The sync row used a test build of the same code, pointed at a throwaway branch and signed with a throwaway key. Everything else used the published file. Earlier rounds failed only because of the test script: it checked the network before the emulator had connected, and Wi-Fi came back by itself on Android 8. Both are fixed in `scripts/emulator_smoke.py`.
 
+## Release 0.3.0 on emulators
+
+Run 52148078413 tested the signed file and published it only after every check had passed. `feis-mpr-0.3.0-vc4.apk` is 8,292,791 bytes, SHA-256 `6ec98890c63e79dcd264a5bbaa8ed69d3f757f6cb69f303cee1d5a6233c24280`, built from `d526995`. The public download was then fetched again and is the same file.
+
+| Check | Android 8 | Android 14 | Android 15 |
+|---|---|---|---|
+| Update: take an exam in the published 0.2.0, install 0.3.0 over it, keep the history, then study and take an exam with the network off | 10 of 10 | 10 of 10 | 10 of 10 |
+| Live diagrams and live exam, with the network off | 7 of 7 | 7 of 7 | 7 of 7 |
+| Library, with the network off | 3 of 3 | 3 of 3 | 3 of 3 |
+| Sync: new library and new questions downloaded over the real network, then opened with the network off | pass | pass | pass |
+
+The seven live steps: a finger drags the tank up, the page stays put and the gauge follows; a drawing can be paused; a blocked vent costs the trap its water seal; the exam clock waits while the app is away; a task left alone is marked when its time runs out; five tasks are answered on the drawings and marked at once; after a force-stop, the exam left halfway is offered again and the finished one opens from the history.
+
+- **Letters in order did not come up.** The walk gets five random tasks on each phone. None of the fifteen in this run asked for letters in order, so that kind is proven by `AppFlowTest` and not by the published file on an emulator.
+- **The screens were looked at:** all 42 of the live walk, and one phone's screens for each other check. Ten of the values shown were worked again by hand and agree.
+- **Two earlier rounds stopped, both because of the test script.** In run 51480243071 the update walk looked for the first screen of 0.1.1, which 0.2.0 had replaced with the dashboard (fixed in `14edfdd`). In run 52112663787 everything passed except the live walk. On tasks with letters in order it tapped *Check answer* after one letter, because Android's screen dump reports that button's label as enabled while the button is off. The script now counts the letters from the task's own words (`04e09e5`, `456f191`). Nothing was published from either round, and the app did not change.
+
+## Check of the live exam's content
+
+On 2026-12-27 a second AI session (Opus 5.6, the same provider as the author) read the formulas, units, ranges and margins of the 14 value tasks and the 13 house tasks, and compared the RA 1378 Section 5 items with the text of the law. It found no error. It did not review the drawing code. This is not a review by a licensed plumber.
+
+Reading the code also showed two limits of 0.3.0. Neither was tried on a device:
+
+- Leaving a timed live exam and coming back later starts the open task's clock again.
+- *Test yourself on this* under the house diagram always starts with the same five kinds, which ask for the name of a part. Faults and letters in order come up in the full live exam.
+
 ## The weekly job
 
 Run 50971441635 rehearsed `feis-mpr-weekly.yml` on a throwaway branch: the same file, with only its trigger and branch name changed. It added ten questions, passed every check and the app's tests, and pushed pack 3 (133 questions). The pushed pack matched its checksum, and no earlier question was changed or removed. That branch was deleted. **The schedule itself has not run**, because GitHub runs schedules only from `main`.
 
 ## Not covered yet
 
+- **A licensed plumber.** Nobody licensed has gone through the questions or the live tasks. `scripts/review_sheet.py` prints all 123 questions and the 27 kinds of live task with a sign-off page.
 - **A real phone.** Not run. The emulators do not prove TalkBack, touch comfort or performance on a mid-range phone.
 - **The tag-triggered release workflow.** `feis-mpr-release.yml` ran once (50963048256) and stopped, as designed, because the signing secrets were missing. Its signing and publishing steps have not run. R8 shrinking is off by decision ([ADR-003](../decisions/ADR-003-sideloaded-releases-from-github.md)).
 - **A download from `main`.** Phones look for new content on `main`, so it can work only after the merge. The same download, over the real network, is tested on emulators from a throwaway branch (release 0.2.0 above).

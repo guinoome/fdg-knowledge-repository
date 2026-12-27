@@ -49,6 +49,8 @@ The secrets were not set yet, so 0.1.0 did not come from the workflow above. A t
 
 0.2.0 is released the same way. Its emulator check has three parts that run side by side on each Android version: updating from the published 0.1.1 with history kept; the library on a clean, offline install; and a real download of newer content, using a test build that points at a throwaway branch (`-PcontentBranch=…`). The published APK always points at `main`.
 
+0.3.0 was released the same way on 2026-12-28. The update part starts from the published 0.2.0, and a fourth part tries the live diagrams and the live exam. The publishing step waits for all twelve emulator jobs and does not run if one fails. The temporary `claude/feis-mpr-apk*` branches were still on GitHub when this was written.
+
 ## If something goes wrong
 
 - **A bad release:** publish a fixed version with a higher build number. Android does not install an older build over a newer one, so "rolling back" means releasing a newer build of the old code.

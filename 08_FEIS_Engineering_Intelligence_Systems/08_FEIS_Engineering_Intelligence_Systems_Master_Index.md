@@ -240,5 +240,6 @@ Research evidence only; not FDG standards and not build authorization.
 
 - [[Projects/Active/FEIS-Master-Plumber-Reviewer/README|FEIS Master Plumber Reviewer]] — offline Android app for the Philippine Master Plumber Licensure Examination (brief FDG-EDU-MP-APP-001): study mode with sourced explanations, timed exam simulation, progress, and a validated question pack that updates from this repository.
 - [[Projects/Active/FEIS-Master-Plumber-Reviewer/content/sources/source-register|Source register]] · [[Projects/Active/FEIS-Master-Plumber-Reviewer/docs/CONTENT_GOVERNANCE|Content governance]] · [[Projects/Active/FEIS-Master-Plumber-Reviewer/docs/DISCOVERY_REPORT|Discovery report]]
+- [[Projects/Active/FEIS-HVAC-MEP-Library/README|HVAC & MEP Library]] — the second section of the same app: 22 titles with 24 calculators, 6 trackers and 8 maintenance checklists.
 
-Status: 41 AI-checked preview questions; none approved by a licensed Master Plumber. The Revised National Plumbing Code edition is unresolved, so code-provision questions are held back. Not an FDG standard, and not release authorization.
+Status on 2026-12-28: app 0.3.0 is published as a preview, with 123 AI-checked practice questions. No licensed Master Plumber has approved a question, and no licensed engineer has reviewed the library. The Revised National Plumbing Code edition is unresolved, so code-provision questions are held back. Not an FDG standard, and not release authorization.

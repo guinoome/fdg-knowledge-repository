@@ -1,6 +1,6 @@
 # Test report
 
-**Date:** 2026-12-24 · **Library:** version 1 · **App:** 0.2.0 (build 3) · **Status:** technical pass. No licensed engineer has reviewed the content, and it has not yet run on a physical phone.
+**Date:** 2026-12-28 · **Library:** version 1 · **App:** 0.3.0 (build 4) · **Status:** technical pass. No licensed engineer has reviewed the content, and it has not yet run on a physical phone.
 
 These are the results the runs actually produced. How the app itself was tested, run by run, is in the [reviewer's test report](../../FEIS-Master-Plumber-Reviewer/docs/TEST_REPORT.md).
 
@@ -37,6 +37,8 @@ Run 51462892908, on Android 8, 14 and 15. The first row used the signed file tha
 |---|---|---|---|
 | Library: a guide shows its sources; a calculator keeps a new value after the app is force-stopped; an RFI and a checklist are kept too | 3 of 3 | 3 of 3 | 3 of 3 |
 | Sync: library version 2 and question pack 3 are downloaded over the real network, then opened with the network off | pass | pass | pass |
+
+Run 52148078413 repeated both checks for app 0.3.0 on the same three Android versions, with the same results.
 
 In the calculator check, 1,000 L/s gives a 500 mm round duct at 5.09 m/s, or 650 × 300 mm. Both were also worked out by hand.
 

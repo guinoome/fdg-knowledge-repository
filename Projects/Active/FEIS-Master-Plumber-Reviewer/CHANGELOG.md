@@ -7,7 +7,7 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 ### Added
 - A printable check sheet for a licensed Master Plumber: every question as the app shows it, the 27 kinds of live exam task, and a sign-off page (`scripts/review_sheet.py`).
 
-## App 0.3.0 (preview) — 2026-12-24
+## App 0.3.0 (preview) — built 2026-12-24, published 2026-12-28
 
 ### Added
 - **Live diagrams.** Ten moving drawings to drag, slide and tap: a whole house, a trap and its vent, drain slope, water pressure, a reducer, a pipe offset, a tank, a pump, a hot pipe and a roof in the rain. Each shows its numbers and its source, and eight of them the formula and worked steps.
@@ -17,6 +17,16 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 
 ### Changed
 - The reviewer's home screen has a *Live practice* section, and the two Dashboard cards move a little. Everything stands still when the phone's animations are off.
+
+### Verified
+- GitHub Actions run 51480139629: 93 Android tests pass, 0 fail; the question bank and library checks pass.
+- Run 52148078413: on Android 8, 14 and 15 emulators, the published APK updates 0.2.0 with its history kept, and the live diagrams, live exam, study, exams and library work with the network off. See docs/TEST_REPORT.md.
+
+### Known limits
+- No licensed Master Plumber has approved a question or a live task, and no licensed engineer has reviewed the library.
+- Not yet tested on a physical phone. New content reaches phones only once this is on `main`.
+- Leaving a timed live exam and coming back starts the open task's clock again.
+- *Test yourself on this* under the house diagram always starts with the same five kinds of task.
 
 ## App 0.2.0, library pack 1 (preview) — 2026-12-24
 
