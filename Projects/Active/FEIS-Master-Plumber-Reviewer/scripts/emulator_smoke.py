@@ -351,7 +351,9 @@ def play_live():
     see(r"^Why$", scroll=True)
     shot("live-exam-time-up")
     step("a task left alone is marked when its time runs out, with the explanation")
-    tap(see(r"^Back$"))
+    tap(see(r"^Back$"))  # to the home screen, where the unfinished exam has a card with the same title
+    tap(see(r"^Live exam$", scroll=True, after=r"^Live diagrams$"))
+    tap(see(r"^5 tasks$", scroll=True))
     tap(see(r"^No clock$", scroll=True))
     tap(see(r"^Start$", scroll=True))
     right = ordered = 0
