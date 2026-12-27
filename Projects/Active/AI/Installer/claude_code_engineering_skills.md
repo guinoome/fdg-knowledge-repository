@@ -25,6 +25,8 @@ All commands verified against source repo READMEs at time of writing. Skills exe
 
 ## Install commands
 
+**Licence note (2026-12-27).** Two items below carry non-commercial licences: `mech-engineer-student` (NC-SA) and `cad-skill` (PolyForm Noncommercial). Do not use them in client, paid or revenue work.
+
 ```bash
 # Mechanical / Aerospace / General engineering — 100+ skills, MIT licensed
 git clone https://github.com/Soljourner/claude-engineering-skills ~/.claude/skills/engineering-general

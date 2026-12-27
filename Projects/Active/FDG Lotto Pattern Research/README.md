@@ -112,7 +112,7 @@ Assign collaborators distinct work packages. Each collaborator must use the same
 Tasks:
 1. Identify official operator result sources and rule documents.
 2. Collect every available draw, preserving original published values and draw identifiers.
-3. Record source URL, retrieval date, publication date, game rules, and corrections.
+3. Record source URL, retrieval date, publication date, game rules, corrections, and the source's terms or permission status. Collect only by a method the source allows; if it refuses scripts, read by hand or ask the operator.
 4. Check missing draw dates, duplicate draw IDs, invalid numbers, impossible combinations, and rule changes.
 5. Compare records directly against official results.
 6. Publish a versioned CSV plus a data dictionary.

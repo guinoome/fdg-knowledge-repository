@@ -383,3 +383,12 @@ Additional future work packages:
 - readiness gate.
 
 These additions remain future scope and do not assign a product revision number.
+
+## Release rule for the public calculator — 2026-12-27
+
+Every release of the public calculator meets these points ([[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]], [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]] R3 and R7):
+
+- Results come from the calculation kernel and are labelled as a preliminary estimate, not a quotation or an engineering design.
+- Savings, sizes and percentages show their inputs and assumptions. No page guarantees a saving, a payback or a system size.
+- The form says a request was sent only after the server has received it.
+- A short privacy notice sits beside the form: what is collected, why, who receives it and how to ask for deletion.

@@ -212,7 +212,9 @@ Minimalist
 
 High-end
 
-Every visual must appear as though produced by a professional engineering firm.
+Every visual must look clear, accurate and professional.
+
+An AI-generated visual carries the words "AI-generated illustration". It never stands in for a real FDG project, customer or engineer.
 
 ---
 

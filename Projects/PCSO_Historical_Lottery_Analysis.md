@@ -40,6 +40,7 @@ Every imported record should carry:
 - draw date;
 - six winning numbers, normalized to ascending order while retaining the source representation if needed;
 - source URL / document identifier;
+- the source's terms or permission status and the date checked (collect only by a method the source allows; if it refuses scripts, read by hand or ask PCSO);
 - retrieval date;
 - verification status;
 - correction or discrepancy notes.

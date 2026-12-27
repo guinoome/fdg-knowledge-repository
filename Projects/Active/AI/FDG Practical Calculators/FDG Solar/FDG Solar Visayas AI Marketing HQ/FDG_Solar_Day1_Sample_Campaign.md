@@ -31,12 +31,12 @@ text.
 ```
 
 **Voiceover / on-screen caption script:**
-- 0-3s: "Selling power back to the grid isn't where your solar savings come from."
+- 0-3s: "Your biggest solar savings may come from using the power yourself, not from selling it back."
 - 3-10s: "Exported energy is usually credited at a lower rate than what you pay to buy electricity. Using your own solar power directly is worth more to you than exporting it."
 - 10-15s: "That's why system sizing matters more than panel count."
 - 15-20s: "Message us for a free, engineering-based assessment." [FDG Solar Visayas | 0915 198 3899]
 
-**Post-production note:** Do not rely on the AI model to render legible text. Burn in captions and logo/phone overlay in Canva or CapCut after generation.
+**Post-production note:** Do not rely on the AI model to render legible text. Burn in captions and logo/phone overlay in Canva or CapCut after generation. Show the words "AI-generated illustration" on the visual or in the caption. Do not present it as a real FDG project, customer or engineer.
 
 ---
 
@@ -56,7 +56,7 @@ photography style, sharp focus on subject, high dynamic range,
 authentic and unstaged feel, no text overlay in the generated image.
 ```
 
-**Post-production note:** Add logo (bottom-left) and phone number (bottom-right) in Canva after generation.
+**Post-production note:** Add logo (bottom-left) and phone number (bottom-right) in Canva after generation. Show the words "AI-generated illustration" on the visual or in the caption. Do not present it as a real FDG project, customer or engineer.
 
 ---
 
@@ -69,9 +69,9 @@ authentic and unstaged feel, no text overlay in the generated image.
 | 1. Cover | "Which One Actually Saves You More Money?" / subtitle: "An FDG Solar Visayas Engineering Explainer" |
 | 2. Net Metering | Plain-language definition: excess solar power is exported to the grid and credited, typically at a rate lower than your retail purchase rate. |
 | 3. Net Billing / Self-Consumption | Plain-language definition: system is sized so your home uses most of the solar power it generates in real time, offsetting electricity you'd otherwise buy at full retail rate. |
-| 4. The Engineering Reason | Because exported energy is credited below your buying rate, power you consume directly is worth more than power you export. This is arithmetic, not opinion. |
+| 4. The Engineering Reason | Where exported energy is credited below your buying rate, power you use directly is worth more than power you export. Check your own utility's rates. |
 | 5. What This Means for Sizing | We size systems around your actual daytime load profile, not around maximum panel count. Bigger isn't automatically better. |
-| 6. Trust Detail | Every string we design stays within manufacturer voltage limits (typically 450V DC max) with dedicated DC breakers and surge protection per string. Standard engineering practice, not an upsell. |
+| 6. Trust Detail | Each string design is checked against the panel and inverter datasheet limits for that project. FDG's own design standard is 450 V DC maximum per string, with dedicated DC breakers and surge protection per string. Standard engineering practice, not an upsell. |
 | 7. CTA | "Get a Free Engineering-Based System Assessment" + full contact block |
 
 **Design direction:** Clean technical diagram style, teal/white/navy palette, simple icons (sun, panel, meter, breaker), no stock-photo clutter. Consistent with premium/engineering-focused brand position.
@@ -95,11 +95,11 @@ authentic and unstaged feel, no text overlay in the generated image.
 
 **Reel caption:**
 ```
-Most homeowners think solar savings come from selling power back to
+Many homeowners think solar savings come from selling power back to
 the grid. Here's the engineering reality: exported energy is usually
 credited at a lower rate than what you pay to buy electricity. That
-means the real savings come from using your own solar power directly,
-not exporting it.
+means using your own solar power directly usually saves you more than
+exporting it.
 
 This is why proper system sizing matters more than panel count. A
 bigger system built to maximize export doesn't automatically mean
@@ -120,11 +120,13 @@ a free assessment. 👇
 #NetMeteringPH #NetBillingPH #RenewableEnergyPH #CebuBusiness
 #CebuHomeowners #SouthernLeyte #EngineeringExplained #SolarSavings
 #GoSolarPH #MechanicalEngineeringPH #SustainableCebu
+
+Video is AI-generated and for illustration only.
 ```
 
 **Carousel caption:**
 ```
-Net-metering or net-billing? Most sales pitches skip this part. Swipe
+Net-metering or net-billing? This part is easy to miss. Swipe
 through for the actual engineering difference, and why it changes
 how your solar system should be sized. Save this post for when you
 start comparing quotes.
@@ -164,6 +166,7 @@ start comparing quotes.
 **Verified facts used:** 450V DC max string voltage standard (your BOQ/design standard).
 **Assumptions flagged:**
 - Exact net metering export credit rate not stated or quoted since it varies by utility and was not verified. Content stays at the general principle level intentionally, no fabricated figures.
+- Definitions to confirm before posting: "net billing" usually means that exports are credited at a separate, lower rate, which is not the same as self-consumption (slide 3). Check both terms against the current ERC net-metering rules.
 - Posting times are general Philippine social media engagement benchmarks, not derived from your account's own analytics (no analytics connector active this session). Recommend validating against actual FDG Solar Visayas account insights once posting begins, then adjust Day 2 onward.
 
 ---
