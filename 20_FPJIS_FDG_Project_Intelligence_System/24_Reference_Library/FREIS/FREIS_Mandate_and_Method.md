@@ -80,3 +80,16 @@ Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FA
 
 - Reverse engineering here means studying public behaviour, public documentation and licensed material. No decompiling unless FLIS confirms a lawful basis; no getting past logins or licence checks; no use of other people's accounts; no breaking a site's or product's terms (R1, R8).
 - Reuse lessons, never expression: copy no code, text, images, screenshots, designs or confidential material (R4). Record the licence or terms checked, with the date (R8).
+
+## Wording rules for a study that names a company — 2026-12-27
+
+Added with the review recorded in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]]. This repository is public, so a study is a publication (R5 in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]). Nothing else in this document changed.
+
+1. **Say where and when.** Give the page and the date it was read.
+2. **Say what FDG did.** Write "FDG did not check this", not "unverified claim".
+3. **State differences, not faults.** Write "page A says 6 to 9 years, page B says 4 to 6". Leave out why.
+4. **Write FDG's choice as FDG's rule.** Write "FDG blocks saving when a required field is empty", not that a product lacks it.
+5. **Leave people out.** No names, careers or family details unless the lesson needs them (R3).
+6. **Leave out technical guesses** about how someone else's system is built. Report security findings to its owner in private.
+7. **Record the terms of use** and the date read (R8). Do not read a site by script when its terms forbid it, and open no trial or account when the terms bar building a competing product.
+8. **Name the method honestly.** Call it public-information analysis. Keep "reverse engineering" for quoting a clause that bars it.
