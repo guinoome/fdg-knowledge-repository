@@ -1415,7 +1415,7 @@ window.SCREENS = (function () {
     var grids = all.map(function (fl) {
       var rooms = window.DB.of('room').filter(function (r) { return r.floor === fl; });
       var relCount = rooms.filter(function (r) { return r.state === 'Released'; }).length;
-      return '<section class="floor">' +
+      return '<section class="floor" id="floor-' + fl + '">' +
         '<header class="floor-head"><h2>Floor ' + fl + '</h2>' +
         '<span class="floor-sub">' + relCount + '/' + rooms.length + ' released</span></header>' +
         window.BUILDING.floorGrid(fl) +

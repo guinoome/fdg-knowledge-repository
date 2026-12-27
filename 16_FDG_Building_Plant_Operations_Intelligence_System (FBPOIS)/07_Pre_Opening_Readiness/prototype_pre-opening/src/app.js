@@ -123,12 +123,23 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room],[data-floor-goto]');
     if (!tgt) return;
 
     if (tgt.dataset.soloView) { window.SCREENS.setSoloView(tgt.dataset.soloView); return; }
     if (tgt.dataset.room) {
       go({ name: 'place', id: tgt.dataset.room, position: tgt.dataset.pos || 'app-owner', folder: tgt.dataset.folder || 'rooms' });
+      return;
+    }
+    if (tgt.dataset.floorGoto) {
+      var fn = tgt.dataset.floorGoto;
+      go({ name: 'floors', position: 'app-owner' });
+      // The hash changes before the render is painted; wait one frame,
+      // then scroll the anchor into view (stage 5, 2026-12-27).
+      setTimeout(function () {
+        var el = document.getElementById('floor-' + fn);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
       return;
     }
     if (tgt.dataset.floor) { window.SCREENS.setFloor(tgt.dataset.floor); render(); return; }

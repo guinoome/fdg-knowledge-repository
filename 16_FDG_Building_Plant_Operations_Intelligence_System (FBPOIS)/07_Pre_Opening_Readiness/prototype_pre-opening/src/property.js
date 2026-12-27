@@ -81,36 +81,49 @@ window.PROPERTY = {
     14: 0, 15: 0, 16: 0,
     17: -1, 18: -1, 19: -1
   },
-  // Compute a floor's construction stage from the room records: the
-  // released percentage says how far the floor has climbed. Returns
-  // undefined when no rooms on the floor have moved beyond "Inspection
-  // Required", so the seed map stays authoritative for the un-touched
-  // top of the tower. Real builds extend this with inspection and
-  // punchlist records as those start to carry construction signal
-  // (file 1 section 11, 2026-12-27 follow-up).
+  // Compute a floor's construction stage from the room records, with
+  // a per-room stage derived from state + punchlist completion + open
+  // snags, then aggregated across the floor by the majority rule:
+  // the highest stage reached by more than half the rooms. Returns
+  // undefined when no room on the floor carries any signal, so the
+  // seed map stays authoritative for the un-touched top of the tower
+  // (stage 5, file 1 section 11, 2026-12-27 follow-up).
   stageFromRecords: function (floor) {
     if (!window.DB || typeof window.DB.of !== 'function') return undefined;
     var rooms = window.DB.of('room').filter(function (r) { return r.floor === floor; });
     if (!rooms.length) return undefined;
-    var moved = rooms.filter(function (r) { return r.state && r.state !== 'Inspection Required'; });
-    if (!moved.length) return undefined;
-    var released = rooms.filter(function (r) { return r.state === 'Released'; }).length;
-    var pct = released / rooms.length;
-    if (pct >= 0.80) return 4; // Clean
-    if (pct >= 0.50) return 3; // Fittings
-    if (pct >= 0.25) return 2; // Finishes
-    if (pct > 0)     return 1; // Closed up
-    // At least one room is beyond Inspection Required but none released:
-    // the floor is in Finishes (Ready for Inspection) or earlier.
-    var ready = rooms.filter(function (r) { return r.state === 'Ready for Inspection'; }).length;
-    if (ready > 0) return 2; // Finishes
-    return 1; // Closed up — some repair or inspection work on the floor
+    var allPunchlists = window.DB.of('punchlist');
+    var allSnags = window.DB.of('snag');
+    function roomStage(room) {
+      if (room.state === 'Released') return 4;
+      if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'Complete'; })) return 3;
+      if (room.state === 'Ready for Inspection') return 3;
+      if (room.state === 'Repair In Progress') return 2;
+      if (allSnags.some(function (s) { return s.place === room.id && s.state !== 'Closed'; })) return 2;
+      if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'In progress'; })) return 2;
+      if (room.state === 'Inspection Required') return 1;
+      return 0;
+    }
+    var stages = rooms.map(roomStage);
+    if (!stages.some(function (s) { return s > 0; })) return undefined;
+    var half = rooms.length / 2;
+    for (var s = 4; s >= 0; s--) {
+      var atOrAbove = stages.filter(function (x) { return x >= s; }).length;
+      if (atOrAbove > half) return s;
+    }
+    return undefined;
   },
+  // "Not built" per schedule is sticky: a floor the sample says is bare
+  // stays bare on the picture until the records clearly show it has
+  // climbed past Closed up. That way the schedule leads and the records
+  // only override when they contradict it strongly enough.
   stageOf: function (floor) {
     var computed = (typeof this.stageFromRecords === 'function') ? this.stageFromRecords(floor) : undefined;
-    if (computed !== undefined) return computed;
     var m = this.floorStages || {};
-    return (m[floor] === undefined) ? -1 : m[floor];
+    var seed = (m[floor] === undefined) ? -1 : m[floor];
+    if (seed === -1 && (computed === undefined || computed <= 1)) return -1;
+    if (computed !== undefined) return computed;
+    return seed;
   },
   publicAreas: [
     { id: 'area-lobby',    name: 'Lobby' },

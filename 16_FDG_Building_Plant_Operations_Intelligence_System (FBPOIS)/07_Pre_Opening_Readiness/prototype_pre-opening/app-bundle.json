@@ -1,7 +1,7 @@
 {
- "build": 9,
- "version": "2026-12-27.4",
- "notes": "Stage 4: one Progress colour per floor row, the floor's stage is pulled from the room records, and rooms on the Punchlist view open when you tap them.",
+ "build": 10,
+ "version": "2026-12-27.5",
+ "notes": "Stage 5: the floor stage is drawn from punchlist records with a majority rule, 'Not built' is sticky until records clearly contradict it, and tapping a floor number on the home opens that floor on the floors screen.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -17,11 +17,11 @@
   },
   {
    "path": "src/app.js",
-   "sha256": "a7aeb18721cfd1950cfd7d16427112d5158083d2823ef2f8784e92aea0eb5db4"
+   "sha256": "73d535478291fbfe5422f346b6e7c689a38b0bd1c5eaecfcee7acd7efe38ca33"
   },
   {
    "path": "src/building.js",
-   "sha256": "baecea99892ee7b1b83a5ae216a1f0f826eb131cb66f1a10397a66259d236d6e"
+   "sha256": "6722d4fe8598554f60f721a9a255d6afdc42b89e82d79669d3e5f9392afb24e1"
   },
   {
    "path": "src/comments.js",
@@ -45,11 +45,11 @@
   },
   {
    "path": "src/property.js",
-   "sha256": "12c53428ba5cef67ac1e9ca1e7a0355c80cd6790b6ac16ee324d2ae88aa29179"
+   "sha256": "f8af7f66aac972d25c79d15dfcac2bdc8c083cd32b8fae5b9593ef2d7ecde6ff"
   },
   {
    "path": "src/screens.js",
-   "sha256": "08bf3cd0989527b24fff27adc5657702863970376d5be1585aedd62527f2f2f6"
+   "sha256": "a92951afb5a6ae2fff50823655321be7ca69d320e3dca0c18a4969040de7af5b"
   },
   {
    "path": "src/seed.js",

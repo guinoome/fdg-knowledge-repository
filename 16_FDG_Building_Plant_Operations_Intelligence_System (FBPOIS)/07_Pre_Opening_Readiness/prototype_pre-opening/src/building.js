@@ -456,7 +456,13 @@ window.BUILDING = (function () {
       const stageFill = stageColor(floor);
 
       // Floor number on the left, dimmer when not in the chosen step.
+      // Tap the number to open the floors screen focused on this floor
+      // (stage 5, 2026-12-27). The <g> carries a generous hit box so a
+      // thumb can land on the one-digit label.
+      parts.push('<g data-floor-goto="' + floor + '" style="cursor:pointer" tabindex="0" role="button" aria-label="Floor ' + floor + ' detail">');
+      parts.push('<rect x="' + (left - 26) + '" y="' + (y + 2) + '" width="22" height="' + (floorH - 4) + '" fill="transparent"/>');
       parts.push('<text x="' + (left - 10) + '" y="' + (y + floorH - 6) + '" fill="' + (isCounted ? C.paper : C.nodata) + '" font-size="10" text-anchor="end">' + floor + '</text>');
+      parts.push('</g>');
 
       // Progress view paints the row in its stage colour. Punchlist view
       // paints each room by its own state; the row background drops to

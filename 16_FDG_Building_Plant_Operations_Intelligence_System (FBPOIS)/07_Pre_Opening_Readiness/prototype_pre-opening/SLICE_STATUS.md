@@ -1,5 +1,23 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 5 of the update, 2026-12-27: majority stage rule, Not-built sticky, tap-a-floor focus
+
+Done in this stage:
+
+- **Stage-from-records is no longer a release-% heuristic.** `PROPERTY.stageFromRecords(floor)` now derives a per-room stage from state + punchlist completeness + open snags (Released → 4, Complete punchlist → 3, Ready for Inspection → 3, Repair In Progress → 2, Open snag → 2, In-progress punchlist → 2, Inspection Required → 1), then aggregates to the floor with the majority rule: the highest stage reached by more than half the rooms. On the sample, floors 5–7 are Clean because the released majority sits at stage 4; floor 8 drops to Closed up (10/25 released is not a majority); floors 9–16 land at Closed up because every room is at Inspection Required.
+- **"Not built" is sticky.** `PROPERTY.stageOf(floor)` keeps the seed's `-1` when the records would only compute `1` (Closed up). The schedule leads until the records contradict it strongly. Floors 17–19 still read as Not built; if every room there moved to Released or Ready for Inspection, the compute would override.
+- **Tap a floor number to focus it.** The floor label on the solo home is now a tappable `<g data-floor-goto="N">` (with a transparent hit rect for a thumb-friendly target). A tap routes to `#!floors/app-owner` and scrolls the matching `<section id="floor-N">` into view; the floors screen already draws the per-floor room grid, so this gives Francis the per-floor focus he asked for without a new screen.
+- **Stage-4 taps still work.** Punchlist rooms and public-area rects still open their place card on tap.
+
+Checked with `verify/stage5_test.py` in desktop Chromium. Stages 1–4 still pass.
+
+Not done, carried into stage 6:
+- The stage compute still conflates "the floor exists" with "the floor has room records". A per-floor "physically built" flag would let the compute override the seed cleanly on floors 17–19 once they really come online.
+- Punchlist Complete / In progress punchlist records are read, but the sample seeds none of them. Seeding a realistic punchlist set would exercise stages 2 and 3 of the per-room stage rule end to end.
+- Floors screen scrolls to the tapped section but has no "focus mode" UI — just a scroll. A collapsed-by-default list with the tapped section expanded would read faster.
+
+---
+
 ## Stage 4 of the update, 2026-12-27: honest Progress, stage from records, tap-to-open rooms
 
 Done in this stage:
