@@ -20,6 +20,8 @@ Explanations never refer to options by letter, because options are shuffled in e
 
 An AI can never set `approved`. **[enforced]** A reviewer is recorded by name and role. An approval is never inferred, backdated or attributed to someone who did not give it.
 
+**How a person's review is collected.** `scripts/review_sheet.py` writes a printable sheet of the current pack: every question with the answer marked as right, its explanation, working, notes on the wrong options and source, boxes to tick, the kinds of live exam task, and a sign-off page. An approval makes the reviewer's name and role public, in the app and in this repository, so the sign-off page asks for that consent. Without it the corrections are still used, and the questions stay `ai_checked`. The licence number and the signature stay with the owner and are never committed. If a reviewer asks to be removed, their questions go back to `ai_checked`.
+
 ## 3. Sources
 
 - Only sources in the register may be cited. **[enforced]**

@@ -6,12 +6,12 @@ Since version 0.2.0 the app opens on a **dashboard** with two sections: this rev
 
 > **Independent study aid.** Not affiliated with, endorsed by, or approved by the Professional Regulation Commission (PRC) or the Professional Regulatory Board for Master Plumbers. Every question is original and cites its source. None is a past board examination question. Exam length, time limit and pass mark are practice settings, not the official rules.
 
-## Status (2026-12-24)
+## Status (2026-12-27)
 
 | Area | State |
 |---|---|
 | App | Feature-complete first slice. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
-| Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
+| Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet; `scripts/review_sheet.py` prints a check sheet for one to go through and sign. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
 | HVAC & MEP Library | 22 titles, 24 calculators, 6 trackers and 8 checklists, all AI-checked. **Not reviewed by a licensed engineer.** See [its README](../FEIS-HVAC-MEP-Library/README.md). |
 | Release channel | Empty until a qualified reviewer approves questions. |
 | Distribution | Personal project, no app store. Signed APKs are published on this repository's Releases page under tags `mpr-v*` ([how](docs/RELEASING.md), [why](decisions/ADR-003-sideloaded-releases-from-github.md)). |
@@ -57,6 +57,7 @@ python scripts/import_content.py staging.json          # dry run: what an import
 python scripts/import_content.py staging.json --apply  # add new questions
 python scripts/generate_questions.py --count 10        # dry run: new numbers for the calculation templates
 python scripts/build_pack.py --channel preview --bundle  # publish the preview pack and bundle it
+python scripts/review_sheet.py check.html              # printable check sheet for a licensed Master Plumber
 ```
 
 Publishing a changed pack means bumping `pack_version` in `content/release.json`, rebuilding, and committing `content/dist/`. Phones pick it up within a day once it reaches `main`. See [docs/CONTENT_GOVERNANCE.md](docs/CONTENT_GOVERNANCE.md) for who may change a question's review status.

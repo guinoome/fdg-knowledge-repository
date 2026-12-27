@@ -22,6 +22,7 @@ import mpr_content as mc  # noqa: E402
 import build_pack  # noqa: E402
 import import_content  # noqa: E402
 import generate_questions as gen  # noqa: E402
+import review_sheet  # noqa: E402
 from question_templates import TEMPLATES  # noqa: E402
 
 
@@ -337,6 +338,34 @@ class BuildAndImportTests(unittest.TestCase):
             staging.write_text(json.dumps(staged), encoding="utf-8")
             self.assertEqual(import_content.main([str(staging), "--root", str(dest), "--apply"]), 1)
             self.assertNotIn("MP-CODE-0913", {q["id"] for q in mc.load_content(dest).questions})
+
+
+class ReviewSheetTests(unittest.TestCase):
+    """The sheet a Master Plumber signs must show everything the app would show under their name."""
+
+    def test_every_question_is_shown_whole(self):
+        text = review_sheet.sheet(ROOT, "preview")
+        questions = mc.build_pack(load(), "preview")["questions"]
+        self.assertEqual(text.count('<div class="q"'), len(questions))
+        for q in questions:
+            card = text.split(f'<div class="q" id="{q["id"]}">')[1].split("</div>")[0]
+            right = next(o["text"] for o in q["options"] if o["key"] == q["correct_option"])
+            self.assertEqual(card.count("<li"), len(q["options"]), q["id"])
+            self.assertIn(f'<li class=key>{q["correct_option"]}. {review_sheet.rich(right)}</li>', card)
+            shown = [q["question_text"], q["explanation"], q["source_locator"], q["formula"], q["source_quote"]]
+            for wanted in shown + q["given_data"] + q["assumptions"] + q["solution_steps"] + list(q["distractor_notes"].values()):
+                self.assertIn(review_sheet.rich(wanted or ""), card, q["id"])
+
+    def test_every_live_task_is_listed_with_its_answer(self):
+        kinds = review_sheet.live_tasks(ROOT)
+        self.assertGreaterEqual(len(kinds), 27)
+        self.assertEqual(len({k[0] for k in kinds}), len(kinds))
+        for name, ask, answer in kinds:
+            self.assertGreater(min(len(ask), len(answer)), 20, name)
+            self.assertNotIn("$", ask + answer, name)
+
+    def test_it_says_nothing_is_approved_until_something_is(self):
+        self.assertIn("No licensed Master Plumber has checked them yet.", review_sheet.sheet(ROOT, "preview"))
 
 
 if __name__ == "__main__":
