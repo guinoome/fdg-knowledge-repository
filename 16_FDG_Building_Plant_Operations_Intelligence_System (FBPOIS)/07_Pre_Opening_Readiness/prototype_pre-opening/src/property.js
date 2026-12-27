@@ -71,6 +71,8 @@ window.PROPERTY = {
   // Per-floor construction stage index. -1 is Not built; 0..4 is
   // Services in → Closed up → Finishes → Fittings → Clean. The sample
   // is shaped so "2 floors" (5 and 6) are near done and 19 is bare.
+  // stageFromRecords() takes over as soon as rooms have been released;
+  // until then floorStages is the baseline. See file 1 section 11.
   floorStages: {
     5: 4, 6: 4,
     7: 3, 8: 3,
@@ -79,7 +81,34 @@ window.PROPERTY = {
     14: 0, 15: 0, 16: 0,
     17: -1, 18: -1, 19: -1
   },
+  // Compute a floor's construction stage from the room records: the
+  // released percentage says how far the floor has climbed. Returns
+  // undefined when no rooms on the floor have moved beyond "Inspection
+  // Required", so the seed map stays authoritative for the un-touched
+  // top of the tower. Real builds extend this with inspection and
+  // punchlist records as those start to carry construction signal
+  // (file 1 section 11, 2026-12-27 follow-up).
+  stageFromRecords: function (floor) {
+    if (!window.DB || typeof window.DB.of !== 'function') return undefined;
+    var rooms = window.DB.of('room').filter(function (r) { return r.floor === floor; });
+    if (!rooms.length) return undefined;
+    var moved = rooms.filter(function (r) { return r.state && r.state !== 'Inspection Required'; });
+    if (!moved.length) return undefined;
+    var released = rooms.filter(function (r) { return r.state === 'Released'; }).length;
+    var pct = released / rooms.length;
+    if (pct >= 0.80) return 4; // Clean
+    if (pct >= 0.50) return 3; // Fittings
+    if (pct >= 0.25) return 2; // Finishes
+    if (pct > 0)     return 1; // Closed up
+    // At least one room is beyond Inspection Required but none released:
+    // the floor is in Finishes (Ready for Inspection) or earlier.
+    var ready = rooms.filter(function (r) { return r.state === 'Ready for Inspection'; }).length;
+    if (ready > 0) return 2; // Finishes
+    return 1; // Closed up — some repair or inspection work on the floor
+  },
   stageOf: function (floor) {
+    var computed = (typeof this.stageFromRecords === 'function') ? this.stageFromRecords(floor) : undefined;
+    if (computed !== undefined) return computed;
     var m = this.floorStages || {};
     return (m[floor] === undefined) ? -1 : m[floor];
   },

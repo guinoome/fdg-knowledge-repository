@@ -1,7 +1,7 @@
 {
- "build": 8,
- "version": "2026-12-27.3",
- "notes": "Stage 3: trimmed building drawing (no more Cooling, Lifts, Power, Water, Fire, Permits, Team or Handover in the picture; they stay in the nine cells below). Progress and Punchlist are now two real views of the same drawing. Progress colours each floor by its construction stage (Services in, Closed up, Finishes, Fittings, Clean). Punchlist colours each room by its state, with a stop sign on rooms with a safety snag. The old sign-in flow still works.",
+ "build": 9,
+ "version": "2026-12-27.4",
+ "notes": "Stage 4: one Progress colour per floor row, the floor's stage is pulled from the room records, and rooms on the Punchlist view open when you tap them.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -17,11 +17,11 @@
   },
   {
    "path": "src/app.js",
-   "sha256": "2419470cc5a58c06ad18e0ce19615e828d54a26efc582751d5c1e2069115c866"
+   "sha256": "a7aeb18721cfd1950cfd7d16427112d5158083d2823ef2f8784e92aea0eb5db4"
   },
   {
    "path": "src/building.js",
-   "sha256": "7f78c89c412cafec6d06fcd501090b0faebd40220a554b589da71ff69454a326"
+   "sha256": "baecea99892ee7b1b83a5ae216a1f0f826eb131cb66f1a10397a66259d236d6e"
   },
   {
    "path": "src/comments.js",
@@ -45,7 +45,7 @@
   },
   {
    "path": "src/property.js",
-   "sha256": "101e911d7583ff2f80c147804f9e12059bf072f99fe94bd586182c948b07045c"
+   "sha256": "12c53428ba5cef67ac1e9ca1e7a0355c80cd6790b6ac16ee324d2ae88aa29179"
   },
   {
    "path": "src/screens.js",

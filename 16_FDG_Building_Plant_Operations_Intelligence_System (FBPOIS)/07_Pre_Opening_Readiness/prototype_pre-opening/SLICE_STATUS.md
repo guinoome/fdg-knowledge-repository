@@ -1,5 +1,23 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 4 of the update, 2026-12-27: honest Progress, stage from records, tap-to-open rooms
+
+Done in this stage:
+
+- **Progress rows read as one colour.** The lit-over-stage overlay for released rooms is gone. Every room on a built floor draws in the floor's stage colour; the "released / total" count on the right carries the release signal now. A floor with half the rooms released no longer shows two shades on the same row.
+- **Floor stage is computed from room records** where there is enough signal to compute it. `PROPERTY.stageFromRecords(floor)` reads `DB.of('room')` for that floor and returns a stage index when at least one room has moved past "Inspection Required". The rule maps release percentage to stage: `≥80% released → Clean`, `50–80% → Fittings`, `25–50% → Finishes`, `>0% → Closed up`. Floors where no room is past "Inspection Required" but at least one is "Ready for Inspection" still land at Finishes; the rest at Closed up. `PROPERTY.stageOf(floor)` prefers the compute; the seed map stays as the baseline for the untouched top of the tower. On the sample, floors 5-9 now read from records and floors 10-19 still read from the seed. The compute is more conservative than the earlier seed on floors 5 and 8-10, because the records say so.
+- **Rooms are tappable on the Punchlist view.** Each room rect is wrapped in `<g data-room="room-NNN">`; a tap routes to `#!place/room-NNN/app-owner/rooms`, which opens the room's place card with its punchlist and open snags. Public-area rects on Punchlist are tappable the same way. Progress view stays passive — rooms there are read-only.
+- **The old sign-in flow is unchanged.** SHOW_USERS=true position homes still see `fullBuilding`, with its cells intact.
+
+Checked with `verify/stage4_test.py` in desktop Chromium. Stages 1–3 still pass.
+
+Not done, carried into stage 5:
+- The release-percentage rule is a heuristic. A real build will drive construction stage from punchlist completion, inspection records and move history, not from released percentage alone. The seed map stays as a fallback only.
+- The Punchlist view shows the whole building at once. Francis may want a focus mode that zooms to one floor.
+- Rooms with no record (none exist in the sample, but a future build could prune them) show as whatever `stageOf(floor)` says. A per-room "stage" field would give the Progress view room-level granularity.
+
+---
+
 ## Stage 3 of the update, 2026-12-27: trimmed building, Progress vs Punchlist, five construction stages
 
 Done in this stage:

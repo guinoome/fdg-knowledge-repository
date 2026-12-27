@@ -467,30 +467,39 @@ window.BUILDING = (function () {
       const winW = (buildingW - 10) / maxRooms;
       const winH = floorH - 8;
       const floorLeftPad = 5 + (maxRooms - rpf) * winW / 2;
-      // Count for this floor: Clear rooms under punchlist, Clean rooms
-      // under progress (so the right column reads "ready to turn over").
+      // Count for this floor. Under Progress: released rooms (the
+      // Clean-ready count that goes next to the day countdown). Under
+      // Punchlist: rooms whose punchlist is Clear.
       var done = 0;
       for (var r = 1; r <= rpf; r++) {
         const rid = 'room-' + (floor * 100 + r);
         var fill;
+        var pstate = null;
         if (view === 'punchlist') {
-          const state = punchStateForRoom(floor, rid);
-          fill = punchColor(state);
-          if (state === 'clear') done++;
+          pstate = punchStateForRoom(floor, rid);
+          fill = punchColor(pstate);
+          if (pstate === 'clear') done++;
         } else {
-          // Progress — a room on a built floor keeps the stage colour;
-          // a released room gets the lit tint on top.
+          // Progress — every room on a built floor reads as the floor's
+          // stage colour. The lit overlay for released rooms is gone;
+          // the released count on the right carries that signal now
+          // (stage 4, 2026-12-27). Not-built floors stay dark.
+          fill = floorStage < 0 ? window.NOT_BUILT.color : stageFill;
           const room = window.DB.byId(rid);
-          fill = stageFill;
-          if (room && room.state === 'Released') { fill = C.lit; done++; }
-          else if (floorStage < 0) fill = window.NOT_BUILT.color;
+          if (room && room.state === 'Released') done++;
         }
         const wx = left + floorLeftPad + (r - 1) * winW;
+        // Punchlist rooms are tappable — tap routes to the room's place
+        // card (which shows its punchlist and open snags). Progress
+        // rooms stay read-only to keep the picture passive.
+        if (view === 'punchlist') {
+          parts.push('<g data-room="' + esc(rid) + '" data-pos="app-owner" data-folder="rooms" style="cursor:pointer" tabindex="0" role="button" aria-label="Room ' + (floor * 100 + r) + ', ' + pstate + '">');
+        }
         parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 4) + '" width="' + (winW - 1).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#17090C"/>');
-        // Safety rooms (punchlist view) carry the white stop border.
-        if (view === 'punchlist' && fill === punchColor('safety')) {
+        if (view === 'punchlist' && pstate === 'safety') {
           parts.push('<rect x="' + (wx + 1).toFixed(1) + '" y="' + (y + 5) + '" width="' + (winW - 3).toFixed(1) + '" height="' + (winH - 2) + '" fill="none" stroke="#FFFFFF" stroke-width="1"/>');
         }
+        if (view === 'punchlist') parts.push('</g>');
       }
       // Count on the right: "done / total" per floor.
       const tx = left + buildingW + 6;
@@ -540,10 +549,14 @@ window.BUILDING = (function () {
         fill = (a.state === 'Released') ? C.lit : C.dark;
       }
       const ax = left + i * abw + 4;
+      if (view === 'punchlist') {
+        parts.push('<g data-room="' + esc(a.id) + '" data-pos="app-owner" data-folder="rooms" style="cursor:pointer" tabindex="0" role="button" aria-label="' + esc(a.name) + '">');
+      }
       parts.push('<rect x="' + ax.toFixed(1) + '" y="' + (areasTop + 6) + '" width="' + (abw - 8).toFixed(1) + '" height="' + (areaH - 14) + '" fill="' + fill + '" stroke="#17090C"><title>' + esc(a.name) + '</title></rect>');
       if (view === 'punchlist' && fill === punchColor('safety')) {
         parts.push('<rect x="' + (ax + 1).toFixed(1) + '" y="' + (areasTop + 7) + '" width="' + (abw - 10).toFixed(1) + '" height="' + (areaH - 16) + '" fill="none" stroke="#FFFFFF" stroke-width="1"/>');
       }
+      if (view === 'punchlist') parts.push('</g>');
     });
 
     return '<svg class="bldg bldg-solo" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Hotel ' + view + ' picture">' + parts.join('') + '</svg>';
