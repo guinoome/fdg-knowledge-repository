@@ -1,8 +1,8 @@
 ---
 title: "FEIS-CM-RSCH-0003 — Nova Flex Full-Stack Engineering Agent, Public-Information Analysis and FDG Positioning"
 document_id: FEIS-CM-RSCH-0003
-version: 1.3
-corrected: 2026-12-26
+version: 1.4
+corrected: 2026-12-28
 created: 2026-12-26
 author: FDG — Founder-directed capture
 status: Initial Baseline
@@ -34,8 +34,8 @@ FDG makes no judgment on the "world's first" claim; several AI AEC entrants exis
 | Item | Observed value | Source |
 |---|---|---|
 | Legal entity | Mohammed Zaki Uddin LLC, a Wyoming limited liability company, doing business as Nova Flex | `/legal/terms-of-service` |
-| Mailing address | 680 North Lake Shore Drive, Suite 110-2003, Chicago, IL 60611, United States | same |
-| Founder and CEO | Mohammed Zaki Uddin | `/about` |
+| Mailing address | Chicago, Illinois, United States; the full address is in the terms | same |
+| Founder and CEO | One person, named on the page | `/about` |
 | Primary contact | `contact@novaflex.tech` | `/about`, `/legal/*` |
 | Social channels | Instagram, Facebook, LinkedIn, YouTube (names only, not profile IDs recorded) | `/about` footer |
 | Merchant of record | Stripe, Inc. and Stripe Payments Europe, Ltd. | `/legal/subprocessors` |
@@ -236,7 +236,7 @@ Vendor positions the product as changing the input (brief, sketch, PDF) while **
 | Actual Microsoft Store listing | Not yet published; waitlist form only |
 | Any real customer named | None seen; the samples are a Dubai villa set and an office block in the browser sample |
 | Revenue or user figures | Not stated |
-| Team size or location | Only the founder is named (Mohammed Zaki Uddin) |
+| Team size or location | Only the founder is named |
 | Supabase, Postgres or any vector database | Not named in the subprocessor list |
 | Mobile, iPad, Mac or Linux clients | None disclosed |
 | Philippine coverage | The vendor says it covers projects in all countries; no Philippine code is named and there is no Filipino locale |
@@ -298,7 +298,7 @@ FDG does not need to match Nova Flex feature for feature on day one. Nova Flex s
 ## 15. Legal line — 2026-12-26
 
 - **R1 and R8 (method and terms).** Public pages only, no sign-in, low volume; the sample project and sheets were viewed as an ordinary visitor. The vendor's Terms forbid reverse engineering its instructions, skills, calculators and models, so FDG must not take apart its app, its browser sample or its tools, and must not build FDG from its code or content.
-- **R3 (personal data).** No private personal data is reproduced. The founder's name, the LLC name, the Chicago mailing address and the `contact@novaflex.tech` address are published by the vendor on its own site.
+- **R3 (personal data).** No private personal data is reproduced. The company's legal name is kept because it identifies the business, and it contains a person's name. The founder and the street address are not repeated here.
 - **R4 (copying).** No Nova Flex copy is reproduced verbatim at length. No drawing, IFC, calculation report or authority form has been downloaded into or reproduced in this repository. Capability lists in §6 are the vendor's own category names, which are facts, not copyrightable expression.
 - **R5 (public statements about third parties).** No Nova Flex capability is characterized as a defect, failure or deception. Where FDG did not verify a claim, the record says so. Vendor hedges and vendor roadmap items are quoted or paraphrased accurately with the "vendor states" framing.
 - **FDG-internal.** This record uses "public-information functional analysis", not "reverse engineering", per the FAIS-LCA-0801 §9 next-action on terminology ([[../../22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|FAIS-LCA-0801]]).
@@ -311,7 +311,7 @@ FDG does not need to match Nova Flex feature for feature on day one. Nova Flex s
 
 ## 17. Corrections — 2026-12-26
 
-Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history. Version 1.2 (same day) adds §18 and brings §2, §4 and §11 to §16 in line with it. Version 1.3 (same day) adds §8.1 from their third-party notices, which the earlier versions had missed, and widens §18 after 52 of the 75 sample documents were opened.
+Version 1.1 corrects statements published in version 1.0 on the same day: the company's state of organisation; an unverified remark about its postal address (removed); the sheet, form and calculation counts for the sample set; currency; payment methods (not checked, rather than absent); the web application; whether the vendor's Terms cover its website; the reading of the PostHog date; and an unsupported price comparison with FDG's own tools (removed). The earlier text remains in git history. Version 1.2 (same day) adds §18 and brings §2, §4 and §11 to §16 in line with it. Version 1.3 (same day) adds §8.1 from their third-party notices, which the earlier versions had missed, and widens §18 after 52 of the 75 sample documents were opened. Version 1.4 (2026-12-28) takes out the founder's name as a person and the street address, which FDG does not need.
 
 ## 18. What the public sample, sheets, tools and library show (added 2026-12-26)
 

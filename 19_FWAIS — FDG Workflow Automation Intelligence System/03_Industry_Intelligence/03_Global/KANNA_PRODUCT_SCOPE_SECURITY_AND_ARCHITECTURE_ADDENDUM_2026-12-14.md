@@ -7,7 +7,7 @@ extends: FWAIS-IND-KANNA-2026-11-08
 created: 2026-12-14
 capture_date: 2026-12-14
 source_scope: Public pages of lp.kanna4u.com (English), including features, solutions and about pages
-change_policy: Additive only; the 2026-11-08 study is preserved unchanged
+change_policy: Additive only; this addendum changed nothing in the 2026-11-08 study
 ---
 
 # KANNA Product Scope, Security and Architecture Addendum
@@ -18,7 +18,8 @@ Evidence labels: **[observed]** on a public page; **[inferred]** reasoned, not v
 
 ## 1. Capture method and limits
 
-- About 14 public pages read on 2026-12-14: Gantt chart, S-curve, project dashboard, task management, sub-projects, punch listing, photo and document management, in-house chat, AI assistance, security, solutions, case-study index, company page, plus the sitemap-level feature list. Plain HTTPS fetch; the site is built with Framer and serves complete HTML.
+- About 14 public pages read on 2026-12-14: Gantt chart, S-curve, project dashboard, task management, sub-projects, punch listing, photo and document management, in-house chat, AI assistance, security, solutions, case-study index, company page, plus the sitemap-level feature list. Plain HTTPS fetch; the site serves complete HTML.
+- Terms of Service (read 2026-12-27): they bar reverse engineering, decompiling and similar acts against KANNA. A keyword search found no clause on automated reading of the public pages.
 - Not captured: pricing (not published), the Zendesk help center beyond the pages the earlier study cited, the three customer case studies' full text, the Capterra/GetApp/Software Advice reviews (linked from the site, not read), the product itself, the mobile apps.
 - Language versions linked from the site: English (`/en`), Thai (`/th`), Indonesian (`/id`) and a default root whose language was not checked. [observed from language links]
 
@@ -77,7 +78,7 @@ Multi-tenant project tree: Company → Project → Sub-project (≤5 levels), ea
 Separate: nightly company-dashboard aggregation (from the 2026-11-08 study); AI voice, OCR, assistant; MCP interface
 ```
 
-All of this is **[inferred]** from feature descriptions. Back-end stack, cloud region, database and tenancy isolation are **[unknown]**. The marketing site is built on Framer [observed from page assets].
+All of this is **[inferred]** from feature descriptions. Back-end stack, cloud region, database and tenancy isolation are **[unknown]**.
 
 ## 6. What is new for FDG (patterns, not requirements)
 
@@ -90,7 +91,7 @@ All of this is **[inferred]** from feature descriptions. Back-end stack, cloud r
 | **Project chat auto-filed to the project folder, with read receipts** | Reduces evidence loss from personal messaging apps | FWIS logbook and shift turnover in [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/01_FWIS/01_FWIS_Master_Index|FWIS master index]] | **ADAPT**: capture decisions into the record, not a general chat product |
 | **Start-of-day and end-of-day reports from the field** | Same cadence as shift turnover | FWIS shift turnover prototype ([[Projects/Active/FWIS/README|FWIS]]) | **REUSE** as comparison |
 | **À la carte feature entitlement (security, sub-projects, AI)** | Packaging precedent | [[Projects/Active/FDG Business Platform/README|FDG Business Platform]] | **ADAPT** |
-| **Trial 14 days, no card** | Lower consumer-trust risk than card-first trials | [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]] | Compare with BuildWell's card-first trial in [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|FBIS-CASE-BUILDWELL-001]] |
+| **Trial 14 days, no card** | A trial without a card is simpler for the customer | [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]] | FDG's own trial terms need the FLIS-0602 review; for a trial that asks for a card see [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Public-Information Analysis|FBIS-CASE-BUILDWELL-001]] |
 
 **Do not copy** KANNA branding, copy, UI layouts, template designs or screenshots. KANNA is a benchmark, not a dependency, as the earlier study states.
 
@@ -108,8 +109,10 @@ All of this is **[inferred]** from feature descriptions. Back-end stack, cloud r
 ## 9. Connected FDG knowledge
 
 - [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA Competitive Workflow and Field UX Study (2026-11-08)]]
-- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Reverse-engineering reuse map (BuildWell, DizLog, KANNA)]]
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Public-information reuse map (BuildWell, DizLog, KANNA)]]
 - [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/00_Architecture/FBPOIS-E2C-0001 - Engineering Evidence-to-Clearance Product Definition and UX Contract|FBPOIS-E2C-0001]]
 - [[19_FWAIS — FDG Workflow Automation Intelligence System/README|FWAIS README]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[19_FWAIS — FDG Workflow Automation Intelligence System/README|FWAIS]] → [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA study]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

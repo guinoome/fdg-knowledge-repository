@@ -16,7 +16,6 @@ priority: P1
 Collaborators are requested to review the founder-identified **The AI Creator Course** from ContentCreator.com, compare its publicly stated and—where legitimately accessible—lesson-level methods against existing FDG knowledge, identify genuine capability gaps, and propose improvements to FDG Filmmaking Intelligence.
 
 **Primary source:** [The AI Creator Course — ContentCreator.com](https://www.contentcreator.com/ai-creator-course)  
-**Instructor named on public page:** Anthony Gallo  
 **Public source review:** [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FFI-SRC-001_ContentCreator_AI_Creator_Course_Public_Page_Review|FFI-SRC-001 — Public Source Review]]
 
 The public page has been reviewed. The paid curriculum has not been ingested. A collaborator must not report the course as completed or lessons as reviewed unless they actually accessed and inspected them.
@@ -255,3 +254,5 @@ This operating model consolidates the two public course reviews without treating
 
 - [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FFI-SRC-003_Ai_Creatives_Mastery_Public_Source_Review|FFI-SRC-003 — AI Creatives Mastery]] — public landing page review only; paid lessons and tools not inspected.
 - [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Collaborator_Handover_2026-11-10|Dedicated collaborator handover]] — review assignments and a bounded experiment to compare the baseline workflow against audience-psychology, continuity-matrix and sound/pacing additions.
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

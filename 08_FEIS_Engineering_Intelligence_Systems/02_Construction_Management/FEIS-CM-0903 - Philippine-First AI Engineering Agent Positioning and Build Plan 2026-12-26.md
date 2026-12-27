@@ -243,9 +243,9 @@ Priority order:
    - accepts with a seal, which adds the PRC number, firm stamp and the engineer's digital signature to the watermark area; the PDF is now sealed and the "Draft" watermark is replaced by the PRC seal; or
    - returns to the agent with specific corrections.
 6. The sealed package goes to the LGU building office with the engineer's paper filing. The PDF carries the PRC number, firm registration, Fire Safety Officer where applicable, and the issue log.
-7. The agent keeps the issue log and preserves the superseded versions in Nova Flex-style packages.
+7. The agent keeps the issue log and keeps each superseded version as a dated issue package.
 
-This mirrors Nova Flex's "Issued for the engineer's review" posture but adds the PH-specific seal-and-submit step, which Nova Flex does not reach.
+This mirrors Nova Flex's "Issued for the engineer's review" posture but adds the PH-specific seal-and-submit step, which Nova Flex's public pages do not describe.
 
 ## 12. Minimum viable release (V1a)
 
@@ -313,7 +313,7 @@ The founder's call on each is needed before V0:
 ## 17. Legal line — 2026-12-26
 
 - **R1 (method and terms).** FDG's capture of novaflex.tech was within their explicit robots.txt and agent instructions; no Service use.
-- **R3 (personal data).** No PH client data is in this blueprint; the single external professional named (Mohammed Zaki Uddin) is public from the vendor's own legal filings.
+- **R3 (personal data).** No PH client data is in this blueprint, and no outside person is named.
 - **R4 (copying).** No Nova Flex copy is reproduced. The agent pattern (project lead and discipline specialists, skills, rules, plugins, connections, bring-your-own AI, open file formats) is a common one.
 - **R5 (public statements about third parties).** This blueprint says nothing about Nova Flex that is not already published on novaflex.tech. "What Nova Flex does not do" is framed as "the vendor does not disclose X on 2026-12-26", never as a defect.
 - **R7 (payments and money handling).** FDG does not hold client money; plan payments go through an authorised merchant gateway. VAT and withholding follow Philippine tax law.

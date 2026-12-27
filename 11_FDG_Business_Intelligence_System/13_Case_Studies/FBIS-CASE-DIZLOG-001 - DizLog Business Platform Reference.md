@@ -93,4 +93,4 @@ Hospitality does not duplicate customer, supplier, employee, product/service, in
 
 ## Detailed follow-up dossier — 2026-12-14
 
-The current-state reverse-engineering detail (modules, packaging, public API, integrations, hospitality and construction verticals) is in [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|FBIS-CASE-DIZLOG-002]]. The original text above is preserved unchanged. Source note: `https://helpcenter.dizlog.com/en/` listed under External Sources returned HTTP 404 on 2026-12-14.
+The current-state public-information detail (modules, packaging, public API, integrations, hospitality and construction verticals) is in [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Public-Information Analysis|FBIS-CASE-DIZLOG-002]]. The original text above is preserved unchanged. Source note: `https://helpcenter.dizlog.com/en/` listed under External Sources returned HTTP 404 on 2026-12-14.

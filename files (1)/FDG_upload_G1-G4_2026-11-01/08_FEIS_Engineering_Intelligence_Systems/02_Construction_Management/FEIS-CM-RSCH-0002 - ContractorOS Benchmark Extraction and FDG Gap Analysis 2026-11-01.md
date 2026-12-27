@@ -9,7 +9,7 @@
 **Source:** https://contractoros.build/ (public pages only)  
 **Preservation Rule:** Additive only; do not delete or overwrite approved FDG knowledge solely because of this benchmark.
 
-> **Relationship.** ContractorOS (Tim Fairley, Josh Turner) is an external, third-party, membership-based AI training and workflow product. It is a **benchmark reference** for FDG Construction OS / FDG Project Operations OS ([[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]]). FDG Construction OS remains the FDG-owned product; no ContractorOS code, content or branding is incorporated.
+> **Relationship.** ContractorOS is an external, third-party, membership-based AI training and workflow product. It is a **benchmark reference** for FDG Construction OS / FDG Project Operations OS ([[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0902 - FDG Project Operations OS Complete Detailed Blueprint|FEIS-CM-0902]]). FDG Construction OS remains the FDG-owned product; no ContractorOS code, content or branding is incorporated.
 
 ## 1. Research Boundary
 
@@ -26,7 +26,6 @@ Pages read: home, work-with-us, software, benchmarks (Drawing Q&A, Takeoff, Cons
 | Offer | Community (Skool) + 90-day roadmap + 100+ skills/workflow maps + live calls + member app |
 | Price signal | $97/month; yearly plan adds a one-hour setup/strategy call |
 | Scale claims | 500+ contractors; 100+ skills; 351 videos; 5.0/5.0 on Skool (self-reported) |
-| Founders | Tim Fairley (estimating and commercial); Josh Turner (project management, 10+ years civil, NZ/Canada) |
 | Guarantee | Refund if at least one workflow does not deliver value after following the roadmap |
 | Services tier | Team training, workshops, workflow builds, OS rollout; scoped by enquiry form, agreed price before work |
 | Time expectation | About 5 hours per week over 90 days |
@@ -99,7 +98,7 @@ Jobs (documents): Estimate 31, Programme 54, Progress update 92, Procurement 68,
 
 - **Supports FDG QTO architecture:** counts are partly tractable; measurement is not, even with tooling. This validates the FEIS-QTO position — deterministic calibrated measurement kernel, human review, no guessed dimensions — over "ask the model to measure."
 - **Harness matters more than model choice for many pairings** (their own claim and numbers). Supports provider-replaceable design with investment in the surrounding tool layer.
-- **Limits:** drawings and answer keys unpublished; vendor-run; one run per pairing; discipline coverage narrow (electrical, plumbing for takeoff; one warehouse project for CM); no independent replication. Treat as directional, not as a standard.
+- **Limits:** run by the vendor; one run per pairing; the drawings and answer keys are not published; the scope is electrical and plumbing for takeoff and one warehouse project for CM; FDG has not replicated it. Treat as directional, not as a standard.
 
 ## 6. What Is Already Strong in FDG (Do Not Duplicate)
 
@@ -134,9 +133,9 @@ Jobs (documents): Estimate 31, Programme 54, Progress update 92, Procurement 68,
 
 **Challenge / Reject:**
 1. *Hosted-connector dependency.* Their delivery is a membership-gated cloud MCP service; access ends with membership. FDG must keep customer data and workflows locally owned and exportable.
-2. *Training-first business model.* Their revenue is community and services; FDG's priority is a working toolkit/product outcome for the first paying customer (see [[03_Agentic Framework/FDG_PROJECT_START_SKILLS_SECURITY_GATE_2026-10-25|FDG-P0-SKILLS]] and the delivery-first rule in AGENTS.md).
+2. *Training-first business model.* Their published offer is a community and services; FDG's priority is a working toolkit/product outcome for the first paying customer (see [[03_Agentic Framework/FDG_PROJECT_START_SKILLS_SECURITY_GATE_2026-10-25|FDG-P0-SKILLS]] and the delivery-first rule in AGENTS.md).
 3. *"Ask the model" for quantities.* Their own takeoff data shows measured lines are weak; do not adopt model-measured takeoff.
-4. *Money-back guarantee.* Marketing device; do not copy without verified delivery capability.
+4. *Money-back guarantee.* FDG will not offer one until its own delivery capability is verified.
 5. *Single-run vendor benchmarks as selection criteria.* Re-run on FDG corpus before any model/harness choice.
 6. *Western contract vocabulary.* Jurisdiction pack for Philippine practice required; do not assume equivalence of terms such as variations, payment claims, departures.
 
@@ -155,7 +154,7 @@ Jobs (documents): Estimate 31, Programme 54, Progress update 92, Procurement 68,
 - Skills, templates and app content are behind membership; only a founder-authorized membership could verify what the 100+ skills and 120+ templates actually contain.
 - Benchmark rubric for the CM board is not published.
 - Community size, review scores and "thousands" claims are self-reported.
-- Check licensing/terms before any reuse of their materials; none reused here.
+- Terms of Use (last updated 2026-12-21, read 2026-12-27): members may not publish their material, share it outside their company or use it to build a competing product, and the app may not be scraped or reverse-engineered. No member material was accessed or reused here, and no one is to join in order to collect it for an FDG product (R4, R8).
 
 ## 11. Source Index
 
@@ -169,3 +168,5 @@ Jobs (documents): Estimate 31, Programme 54, Progress update 92, Procurement 68,
 - [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-0007 - Benchmark Corpus Accuracy and Acceptance Standard|FEIS-QTO-0007]]
 - [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-0006 - Construction OS BOQ Cost Procurement Progress and Billing Integration Contract|FEIS-QTO-0006]]
 - [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0001 - Construction Toolkit to Full Platform Commercial Upgrade Path|FEIS-DCKL-0001]]
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

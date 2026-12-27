@@ -45,9 +45,9 @@ FEXIS may observe, analyze, learn, recommend, and optimize authorized external r
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[18_FDG_External_Intelligence_System/FEXIS-MASTER-INDEX|FEXIS-MASTER-INDEX]] → this document
 
-## Reverse-engineering benchmarks — 2026-12-14
+## Public-information product benchmarks — 2026-12-14
 
-- External product benchmarks: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog]] · [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|reuse map]]
+- External product benchmarks: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Public-Information Analysis|BuildWell]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Public-Information Analysis|DizLog]] · [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum]] · [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|reuse map]]
 
 Research evidence only; not FDG standards and not build authorization.
 

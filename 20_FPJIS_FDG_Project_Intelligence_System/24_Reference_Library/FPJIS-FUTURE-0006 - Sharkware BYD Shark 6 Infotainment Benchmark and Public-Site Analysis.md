@@ -1,6 +1,6 @@
 ---
 document_id: FPJIS-FUTURE-0006
-title: Sharkware BYD Shark 6 Infotainment Benchmark and Public-Site Reverse Engineering Dossier
+title: Sharkware BYD Shark 6 Infotainment Benchmark and Public-Site Analysis
 created: 2026-12-12
 status: PUBLIC_REFERENCE_RESEARCH / BENCHMARK_ONLY / NO_VEHICLE_ACCESS_OR_BUILD_AUTHORIZED
 owner_domain: FPJIS Reference Library
@@ -57,7 +57,7 @@ Prices are an AUD snapshot observed 12 December 2026. Public pricebook version: 
 - **Camp Mode:** parked precondition checks, selectable supported cabin/display settings, restoration of supported settings it changes, roof-tent levelling from pitch/roll, SOC alert threshold and parked driver display. Vendor states it leaves SharkSight recording settings alone and works independently of Cluster Pro.
 - **Cluster Pro:** 100 gauge faces and 20 dial styles stated; selected readings independently of gauge face and save layouts. Movable map/camera overlays and indicator-triggered side views are planned for a future OTA.
 - **ADB Rescue / Transfer+:** guided authorized setup/recovery and user-selected Android APK transfer. Actual internal mechanisms are unknown.
-- **SharkGuard:** app discovery, review of 100+ permissions, local baseline comparison and opening Android settings. Pricebook and page availability status are inconsistent.
+- **SharkGuard:** app discovery, review of 100+ permissions, local baseline comparison and opening Android settings. The pricebook and the product page show different availability (viewed 2026-12-12).
 - **Phone Installer:** supported setup from an Android 11+ phone on the same Wi-Fi/hotspot; beta status, phone live-view roadmap.
 - **SharkTrigger:** ten switches, two rotary knobs, direct Bluetooth pairing claim, switch up/down actions, knob rotation/press/long-press actions and colour/brightness controls. Bluetooth chipset, GATT, security, latency, range and recovery are unknown.
 - **USB Module / Ambient Light:** compatible recording storage, clip export and backup wired setup/recovery are claimed. Hardware electrical characteristics, controller protocol, storage limits and endurance are unknown.
@@ -114,7 +114,7 @@ Publicly served assets referenced by the homepage:
 - existing-review-dialog.js — review submission flow.
 - shop.css, selector.css and customer.css — presentation.
 
-The pricebook identifies version au-retail-final-2026-12-11. Package selection uses browser sessionStorage. Public browser pricing is not proof of authenticated customer pricing. Review submission publicly references a Supabase Edge Function; no review/customer records were queried.
+The pricebook identifies version au-retail-final-2026-12-11. Public browser pricing is not proof of authenticated customer pricing. No review or customer records were queried.
 
 FDG inference: separating product content, catalogue, selection/pricing, routing and customer-help responsibilities is a useful modularity pattern. Reuse the lesson, not the code.
 
@@ -126,9 +126,9 @@ Terms describe Sharkware as independent third-party software, not affiliated wit
 
 FDG must define its own privacy, consent, licensing, retention, payment and software-supply-chain controls. Do not adopt vendor choices simply because they appear in a competitor policy.
 
-## 9. Crawl discrepancies and asset rights
+## 9. Pages read and asset rights
 
-The domain map exposed product, catalogue, help, download, compatibility and policy routes. Some mapped legacy routes returned 404 during direct retrieval; some update routes returned generic download content. This is a crawl-time observation, not proof a route is permanently removed.
+The pages read cover products, catalogue, help, download, compatibility and policies.
 
 Screenshots mix live-looking UI, emulator previews, product illustrations, demo readings and planned features. SharkSight media credits PandaSet by Hesai and Scale AI under CC BY 4.0, with stated edits. That does not grant FDG reuse permission; verify asset rights before reuse.
 
@@ -182,8 +182,6 @@ Do not infer these from marketing, screenshots or product descriptions.
 - https://www.sharkwarehub.com/products/waze
 - https://www.sharkwarehub.com/products/phone
 - https://www.sharkwarehub.com/checkout?item=hub
-- https://www.sharkwarehub.com/qa-order-download.html
-- https://sharkware-install.vercel.app/
 - https://www.sharkwarehub.com/Sharkware-Windows-Connection-and-Installation-Guide.pdf
 - https://www.sharkwarehub.com/Sharkware-Mac-Connection-and-Installation-Guide.pdf
 - https://www.sharkwarehub.com/screenshots.html
@@ -199,3 +197,5 @@ Evidence boundary: public-site research only. Every future vehicle project requi
 Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0801 - Legal-Line Sweep of FDG Intelligence and Change Register 2026-12-20|legal-line sweep]] that followed the founder's directive of 2026-12-20. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
 
 - Fetch only public pages that the manufacturer's own sites link to, after checking their terms. Do not probe unlinked, QA or download routes (R1, R8).
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

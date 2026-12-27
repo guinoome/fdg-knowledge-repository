@@ -20,21 +20,21 @@ The user submitted a 720 × 1280, 76.369-second video. Its narration and scenes 
 
 Evidence levels: **V** = actually depicted/stated in video (proof only that it was depicted); **W** = current public website claim; **I** = FDG inference/proposal; **U** = unverified or not shown. Video quotations and website statements are not independently audited claims.
 
-The speaker says his business did **PHP 905,000 in sales in two months**, not PHP 905,000 in verified profits. Video evidence cannot establish revenue recognition, actual collections, chargebacks, refunds, gross/net margins, acquisition spending, operating costs or attribution to AI. Do not use that figure as an FDG projection or advertised benchmark.
+The speaker states sales of **PHP 905,000 over two months**. FDG did not check the figure, which is sales and not profit, and does not use it as a projection or an advertised benchmark.
 
 ## Scene-by-scene extract — audio + visual
 
 | Time | Source observation | Evidence boundary |
 | --- | --- | --- |
-| 00:00–00:14 | A founder with an infant says he built the business with AI, claims 905,000 in sales over two months, and values time with his child. | V for statement; U for revenue and time savings. |
+| 00:00–00:14 | The speaker says the business was built with AI and states 905,000 in sales over two months. | V for statement; U for revenue. |
 | 00:15–00:19 | Presents the dailys.ph hair-regrowth website. | V for shown site, not business performance. |
 | 00:20–00:24 | Walks through a short online questionnaire, including customer profile and hair-concern choices, leading toward a plan. | V for guided assessment, U for qualification/prescription rules. |
 | 00:25–00:30 | Mentions GCash, QRPh and card payments. | V for claimed payment choices; no end-to-end settled transaction demonstrated. |
 | 00:31–00:37 | Says orders appear in a central administration dashboard with overall business visibility. | V for stated design; live data integrity and access controls not shown. |
-| 00:38–00:44 | Says much of the business is performed by AI and he built an AI team. | V for self-report; U for autonomy, performance and reliability. |
+| 00:38–00:44 | Says much of the business is performed by AI and describes an AI team. | V for self-report; U for autonomy, performance and reliability. |
 | 00:45–00:48 | Identifies CFO, CMO and customer-service-officer assistant roles; displays finance, megaphone and support icons. | V for role labels only; role definitions and tool access not revealed. |
 | 00:49–01:00 | Says assistants suggest service improvements using data and feedback from website/portal users. | V for described feedback loop; U for analytical validity, controls, deployment. |
-| 01:01–01:08 | Emphasizes a home-operated business that preserves family time. | V for motivation; U for founder-hours saved. |
+| 01:01–01:08 | Describes running the business from home. | V for statement; U for founder-hours saved. |
 | 01:09–01:16 | Promises a later video on website construction. | V for promise; no implementation tutorial in this clip. |
 
 ## Independently visible commercial characteristics
@@ -97,3 +97,5 @@ A particularly useful boundary: automate commercial intake and coordination whil
 - https://dailys.ph/
 - https://dailys.ph/pages/refund-policy
 - https://github.com/guinoome/fdg-knowledge-repository/blob/main/Projects/Active/FDG%20Business%20Platform/CURRENT_HANDOVER.md
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

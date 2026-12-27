@@ -26,7 +26,7 @@ creator_named_on_page: JayFlix AI
 - Not reviewed: authenticated member-only lesson videos, downloadable materials, assistant internals/system prompts, live calls, actual node graphs, Magnific Spaces workflows, source project files or reproducible demonstrations.
 - This is a public-source review, not an endorsement, purchase recommendation, technical audit or proof of the publisher's performance claims.
 
-The Curzzo page itself did not expose readable page lines to the browser reader; the public indexed result exposed substantial page text and catalogue descriptions. Preserve this extraction limitation in future reviews.
+On 2026-11-10 the page text was read from the public search index, because the browser reader returned no text. On 2026-12-27 the landing page and the course catalogue both opened in a browser without a login; the lessons are for members only and were not opened.
 
 ## 2. Public positioning and offer
 
@@ -36,9 +36,8 @@ Publisher-stated claims and offer details observed in the indexed page:
 - Approximately 2,430 creators inside the community at the time the indexed page was captured.
 - Listed offer: ₱2,997 one-time payment for lifetime access; crossed-out/list price ₱5,000.
 - A 24-hour money-back/satisfaction guarantee is advertised, subject to the page's stated process.
-- Price increase is described as occurring at 2,450 members in several places; another section inconsistently says 1,880 members. Treat member-count/price urgency as unverified, internally inconsistent marketing copy, not a reliable deadline.
-- Creator's self-reported background: 7+ years Facebook Ads experience, P100M+ managed in Meta Ads, approximately ₱500K invested in AI learning, and AI speaking engagements. These are publisher claims, not independently verified credentials.
-- The creator's personal story describes moving from corporate work and online businesses to client Facebook Ads, investing in AI learning from early 2024, and seeking a work model that preserves family time. Treat as creator-provided biography.
+- The page gives two member thresholds for the stated price increase: 2,450 in several places and 1,880 in another section. FDG relied on neither.
+- Creator's background, as stated on the page: 7+ years of Facebook Ads experience, P100M+ managed in Meta Ads, approximately ₱500K invested in AI learning, and AI speaking engagements. FDG did not check these statements.
 - The page says the community is Filipino-first and lessons/support use Filipino-English code-switching.
 - Third-party AI subscriptions (examples named: Midjourney and Runway) are explicitly not included.
 - The page states members can start with free tool tiers and upgrade where needed; this is a publisher statement and must be checked against current tool restrictions.
@@ -134,13 +133,13 @@ The best test is not reproducing every tutorial. Select one real FDG capability 
 
 - **Lesson evidence gap:** module summaries do not show actual instruction, demonstrations, settings, prompts or outputs.
 - **Tool/version drift:** no exact provider/model/version matrix or test dates are exposed in the public catalogue.
-- **Assistant opacity:** names, six assistant specifications, model providers, data handling, tool permissions and reproducibility are not disclosed.
+- **Assistant details:** the public page does not give the six assistants' specifications, model providers, data handling, tool permissions or reproducibility.
 - **Node-graph portability:** Magnific Spaces is a named dependency; export/import, API availability, execution limits, retry semantics and lock-in are unknown.
-- **Quality:** no independent benchmark for image quality, motion quality, temporal consistency, lip sync, voice quality, editing quality or repeatability.
+- **Quality:** FDG found no independent benchmark for image quality, motion quality, temporal consistency, lip sync, voice quality, editing quality or repeatability.
 - **Rights and consent:** cloning face/voice, AI influencer creation, music generation and commercial client work require explicit rights and consent controls.
-- **Commercial claims:** creator income, client acquisition, time saved and conversion results are testimonial/publisher claims until independently evidenced.
-- **Price/urgency inconsistency:** the public page gives inconsistent member thresholds (2,450 versus 1,880) for the stated price increase.
-- **Offer scope ambiguity:** assistants are described as included in the main offer but also as standalone/Inner Circle-related in one catalogue description. Confirm actual entitlement before any purchase decision.
+- **Commercial results:** FDG did not check the income, client, time-saving or conversion statements on the page.
+- **Price increase:** the page gives two member thresholds (2,450 and 1,880). FDG relied on neither.
+- **What the offer includes:** the page describes the assistants in the main offer and, in one catalogue description, as standalone or Inner Circle items. Confirm the entitlement before any purchase.
 - **Cost completeness:** third-party subscriptions are excluded; total cost must include provider plans, credits, rendering, storage, editing and human QA.
 
 ## 9. Lesson-level extraction template
@@ -187,3 +186,5 @@ Added by the [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FA
 
 - Reviews of named sellers report what was read first-hand, with the date, and make no judgement about anyone's conduct or credentials (R5).
 - Cloning a person's likeness or voice, or building an AI influencer from a real person, needs that person's written consent and the labels each platform requires (R3, R5, R8).
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

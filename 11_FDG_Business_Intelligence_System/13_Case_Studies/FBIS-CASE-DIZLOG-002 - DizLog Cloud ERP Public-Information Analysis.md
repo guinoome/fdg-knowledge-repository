@@ -1,8 +1,8 @@
 ---
 document_id: FBIS-CASE-DIZLOG-002
-title: DizLog Cloud ERP Reverse-Engineering Dossier
+title: DizLog Cloud ERP Public-Information Analysis
 status: Research evidence; not an FDG standard; not build authorization
-classification: External product benchmark (public-information reverse engineering)
+classification: External product benchmark (public-information functional analysis)
 owner: FBIS Business Intelligence (case studies); consumers FPJIS hospitality blueprints, FDG Business Platform, FBIS Common Business Core
 created: 2026-12-14
 capture_date: 2026-12-14
@@ -11,7 +11,7 @@ source_scope: Public pages of www.dizlog.com (rendered in a browser), its public
 change_policy: Additive only; FBIS-CASE-DIZLOG-001 is preserved unchanged except for a dated pointer
 ---
 
-# FBIS-CASE-DIZLOG-002 — DizLog Cloud ERP Reverse-Engineering Dossier
+# FBIS-CASE-DIZLOG-002 — DizLog Cloud ERP Public-Information Analysis
 
 > **Plain-language summary.** DizLog is a cloud ERP sold in the Philippines (and four other countries) as separately priced modules — point of sale, inventory, accounting, HR and payroll, hotel property management, warehouse management, construction project costing — that all post into one shared ledger and stock record. Its distinctive design is that **one transaction (a sale, a bill, a stock move, a payroll run) is entered once and flows through "posting rules" into stock, accounting and reports.** [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-001 - DizLog Business Platform Reference|FBIS-CASE-DIZLOG-001]] captured that lesson at a high level in 2026-10; this dossier adds the current detail needed to plan real projects.
 
@@ -24,9 +24,10 @@ Evidence labels: **[observed]** visible on a public page; **[inferred]** reasone
 ## 2. Capture method and limits
 
 - **Public information only.** No account, no demo sign-up (the free demo needs a signup, so it was **not** entered), no login, no traffic interception, no decompilation. `robots.txt` was not blocking. About 14 pages rendered in a browser on 2026-12-14 (the site is a client-rendered React application, so plain HTML is an empty shell).
+- **Terms and Conditions (last updated 2026-10-05, read 2026-12-27):** a keyword search found no clause on automated reading of the public pages, reverse engineering or competing products.
 - **Read:** home, pricing, AI, POS, inventory, WMS, HR and payroll, accounting, hospitality, construction, API, integrations, why-DizLog; the 72-URL sitemap for structure.
 - **Not captured:** the product itself; collapsed FAQ answers (most pages); the five ERP comparison pages (Odoo, NetSuite, Business Central, SAP Business One, Acumatica); F&B, distribution, retail and healthcare vertical pages; customer stories; the 9-page help-center section; the API reference docs.
-- **Link rot found:** the earlier case study cites `https://helpcenter.dizlog.com/en/`, which returned **HTTP 404 on 2026-12-14**; `https://web.dizlog.com/demo` is the signup-gated demo.
+- **Link changed:** the earlier case study cites `https://helpcenter.dizlog.com/en/`, which returned **HTTP 404 on 2026-12-14**; `https://web.dizlog.com/demo` is the signup-gated demo.
 - **Site map [observed: sitemap, 72 URLs]:** products (7), industries, compare (6), get-help (9), integrations (19), pricing (2), plus module pages `/pos /inventory /wms /hr-payroll /accounting /fnb /distribution /hospitality /construction /retail /services /api /ai`, and a Malaysia payroll page `/my/hr-payroll`.
 
 ## 3. Product at a glance
@@ -40,7 +41,7 @@ Evidence labels: **[observed]** visible on a public page; **[inferred]** reasone
 | Delivery | Web and mobile; guided onboarding with industry playbooks; in-app AI assistant "Polaris" plus human support | observed |
 | Industries | F&B, Retail, Distribution, Hospitality and PMS, Construction, Services, Healthcare and Pharmacy | observed |
 
-## 4. Reverse-engineered functional model
+## 4. Functional model, as described on public pages
 
 ### 4.1 Five connected workflows [observed: home, why-DizLog]
 
@@ -89,7 +90,7 @@ Meta Lead Ads, WhatsApp Business, Cloudbeds, Channex, TTLock, Ayala/RLC/CPF mall
 | Offers | new customers: 15% off monthly software for 12 months, or annual with 2 months free; payroll switching offer: pay 50% of current payroll invoice for companies with 50+ employees, price floor ₱50 per employee per month, free migration, sign by 31 January 2027 |
 | Conversion path | 7-day sample-data demo, no card; "Request a reviewed quote", no payment; live demo booking |
 
-**Packaging pattern [inferred]:** a small number of tiers gate **how many modules** you may pick, while quantities of locations, registers, warehouses and accounting users are metered units, and implementation is a separately priced service. Prices are published and a configurator produces an estimate, which [inferred] is uncommon among ERP vendors; the vendor says its comparison pages contrast it with Odoo, NetSuite, Business Central, SAP Business One and Acumatica on pricing, payroll in your country and time to go live [observed: why-DizLog].
+**Packaging pattern [inferred]:** a small number of tiers gate **how many modules** you may pick, while quantities of locations, registers, warehouses and accounting users are metered units, and implementation is a separately priced service. Prices are published and a configurator produces an estimate; the vendor says its comparison pages contrast it with Odoo, NetSuite, Business Central, SAP Business One and Acumatica on pricing, payroll in your country and time to go live [observed: why-DizLog].
 
 ## 6. Inferred architecture
 
@@ -110,16 +111,16 @@ AI layer: Polaris (assistant) · AI Alerts (nightly exceptions) · Targets (nigh
 
 - **Posting rules are the spine.** The site says posting rules send each sale, bill and stock movement to the right accounts. A rules table rather than hard-coded accounting is the pattern to understand. [observed statement; internals inferred]
 - **Offline-first POS** with deferred sync and compliance rules enforced offline is observed behaviour; the sync and conflict design is **[unknown]**.
-- The public marketing site is a React single-page app (build assets named `static/css/main.*.chunk.css`) [observed]; the API host name `api-payroll` suggests the platform's API surface may have grown from payroll [weak inference]; back-end language, cloud and database are **[unknown]**.
+- The public marketing site is a React single-page app [observed]; back-end language, cloud and database are **[unknown]**.
 - AI features are labelled by availability ("where supported by your plan and modules") and the Targets card is explicitly a **staging preview with sample data**, so treat Targets as not yet generally available. [observed]
 
-## 7. Strengths, weaknesses, risks
+## 7. Strengths, limits and FDG's own rules
 
 **Strengths worth learning from:** one entry per event with posting rules; module entitlement with metered units; Philippine compliance depth (BIR, mall files, statutory payroll, discounts offline); API designed to be safe by default (drafts, scoped keys, signatures); hospitality and construction as **vertical packages over the same core**; published prices plus a configurator; guided onboarding playbooks per industry; honesty labels such as "illustrative view with sample data" and "does not replace statutory consolidation".
 
-**Weaknesses or limits [observed or inferred]:** breadth means depth per module is **[unknown]** until a demo; AI alerting and targets are partly preview; implementation fee and "2 weeks to live" are vendor claims; per-module depth for construction (for example percentage-of-completion accounting detail) was in collapsed FAQs and is **[unknown]**.
+**What FDG did not check:** the depth of each module, including construction (for example percentage-of-completion accounting, which was in collapsed FAQs); "typically live in 2 weeks" is the vendor's statement; the site labels part of its AI targets view as a preview with sample data.
 
-**Risks FDG must not inherit:** an ERP-sized scope is a multi-year program; FDG's own gates ("Architecture Complete, Build Narrow" and "Exist First, Enhance by Traceable Patches", cited in [[20_FPJIS_FDG_Project_Intelligence_System/34_Hospitality_Operations_and_Hotel_Management_Blueprints/00_Master_Index|FPJIS-HOSP-0000]]) apply; payroll and BIR rules are regulated and need legal and professional validation ([[13_FDG_Legal_Intelligence_System/09_Procurement_and_Commercial_Law/FLIS-0900 - Procurement and Commercial Law|FLIS-0900]]); anything touching accounts, roles or subscriptions needs [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0805 - JWT Session Revocation and Account Deletion Gate|FSIS-0805]] and [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0804 - Client Data Breach Prevention and Recovery Release Gate|FSIS-0804]] tests.
+**Rules for FDG's own work (not findings about DizLog):** an ERP-sized scope is a multi-year program; FDG's own gates ("Architecture Complete, Build Narrow" and "Exist First, Enhance by Traceable Patches", cited in [[20_FPJIS_FDG_Project_Intelligence_System/34_Hospitality_Operations_and_Hotel_Management_Blueprints/00_Master_Index|FPJIS-HOSP-0000]]) apply; payroll and BIR rules are regulated and need legal and professional validation ([[13_FDG_Legal_Intelligence_System/09_Procurement_and_Commercial_Law/FLIS-0900 - Procurement and Commercial Law|FLIS-0900]]); anything touching accounts, roles or subscriptions needs [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0805 - JWT Session Revocation and Account Deletion Gate|FSIS-0805]] and [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0804 - Client Data Breach Prevention and Recovery Release Gate|FSIS-0804]] tests.
 
 ## 8. FDG reuse map
 
@@ -157,7 +158,7 @@ https://www.dizlog.com/ · `/pricing` · `/ai` · `/pos` · `/inventory` · `/wm
 ## 11. Connected FDG knowledge
 
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]]
-- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier|BuildWell dossier]]
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-BUILDWELL-001 - BuildWell Contractor Estimating and Invoicing Public-Information Analysis|BuildWell dossier]]
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS_PayMongo_Phase_1_Case|PayMongo Phase 1 case]] (Philippine payment rails: GCash, Maya, QR Ph)
 - [[11_FDG_Business_Intelligence_System/11_FDG_Business_Intelligence_System_Master_Index|FBIS Master Index]]
 
@@ -192,7 +193,7 @@ About 20 further pages were read, and the FAQ answers hidden behind accordions w
 
 ### 12.3 Positioning and references
 
-- **Versus Odoo (vendor's own comparison, Odoo facts taken from Odoo's site per the vendor):** DizLog prices by locations, registers and warehouses with cashiers needing no paid seat, while Odoo charges per paying user; the vendor says Odoo's payroll localizations do not list the Philippines, Malaysia or Singapore; implementation is separate for Odoo and fixed-price packages for DizLog. This is **vendor-authored competitive framing**, unverified by FDG.
+- **Comparison pages:** DizLog publishes comparison pages, including one on Odoo. For itself it describes pricing by location, register and warehouse, no paid seat for cashiers, and fixed-price implementation packages. FDG did not check its statements about other vendors and does not repeat them; use each vendor's own pages.
 - **Customer references shown:** SGX Building Solutions; ENSO Bali; resort and hotel names including Taps View Resort, Jamboo Kingdom Hotel & Resort, Oryza Hotel, Anam Beach Resort and Loreland Farm Resort; an education segment. No outcome metrics were published on the page read. [observed]
 
 ### 12.4 Additional FDG implications
@@ -208,3 +209,5 @@ About 20 further pages were read, and the FAQ answers hidden behind accordions w
 ### 12.5 Still unknown after the second pass
 
 Posting-rule configuration and period-change behavior; offline conflict handling; payroll rate maintenance and validation owner; whether Targets and AI Alerts are generally available in the Philippines; real implementation effort behind "2 weeks to live". These need a live demo (no account) or a trial (account; needs the founder's approval).
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

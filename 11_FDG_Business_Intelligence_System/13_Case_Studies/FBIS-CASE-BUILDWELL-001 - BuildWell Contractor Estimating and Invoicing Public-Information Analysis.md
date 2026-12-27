@@ -1,8 +1,8 @@
 ---
 document_id: FBIS-CASE-BUILDWELL-001
-title: BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier
+title: BuildWell Contractor Estimating and Invoicing Public-Information Analysis
 status: Research evidence; not an FDG standard; not build authorization
-classification: External product benchmark (public-information reverse engineering)
+classification: External product benchmark (public-information functional analysis)
 owner: FBIS Business Intelligence (case studies); consumers FEIS QTO, FPJIS, FDG Business Platform
 created: 2026-12-14
 capture_date: 2026-12-09
@@ -10,19 +10,20 @@ source_scope: Public pages of buildwellapp.com, its public privacy policy, and i
 change_policy: Additive only; do not rewrite existing FDG knowledge; treat vendor claims as claims
 ---
 
-# FBIS-CASE-BUILDWELL-001 — BuildWell Contractor Estimating and Invoicing Reverse-Engineering Dossier
+# FBIS-CASE-BUILDWELL-001 — BuildWell Contractor Estimating and Invoicing Public-Information Analysis
 
-> **Plain-language summary.** BuildWell is a phone-first app that lets a US contractor describe a job by voice, text and photos, and get a priced, signable estimate that later becomes an invoice the client can pay from a link. Its key design idea is a strict split: **the AI decides *what work and how much*, but real data decides *what it costs*, and the human confirms before anything is sent.** This dossier records how it appears to work, what FDG can reuse for later projects, and what FDG must not copy.
+> **Plain-language summary.** BuildWell is a phone-first app that lets a US contractor describe a job by voice, text and photos, and get a priced, signable estimate that later becomes an invoice the client can pay from a link. Its key design idea is a strict split: **the AI decides *what work and how much*, but real data decides *what it costs*, and the human confirms before anything is sent.** This dossier records how it appears to work from its public pages, which general ideas matter for FDG's later projects, and what FDG must not copy.
 
 ## 1. Purpose and status
 
-Record, in a form a future collaborator (human or model) can act on without re-researching, how BuildWell is built and run, so FDG can reuse its **patterns** in projects that follow FBPOIS. It is evidence, not a requirement. Nothing here approves, schedules or authorizes any FDG build. It follows the benchmark convention used by [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0008 - SurgePV Benchmark and Evidence Register|FEIS-SOLAR-0008 (SurgePV)]] and [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|the KANNA study]].
+Record, in a form a future collaborator (human or model) can act on without re-researching, what BuildWell's public pages say about how it works, as background on general **patterns** for projects that follow FBPOIS. It is evidence, not a requirement. Nothing here approves, schedules or authorizes any FDG build. It follows the benchmark convention used by [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0008 - SurgePV Benchmark and Evidence Register|FEIS-SOLAR-0008 (SurgePV)]] and [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|the KANNA study]].
 
 Evidence labels: **[observed]** stated on a public page or visible in a public response; **[inferred]** reasoned from observed facts, not stated by the vendor; **[unknown]** not visible without an account or the app itself. Vendor marketing is a claim, not verified performance.
 
 ## 2. Capture method and limits
 
-- **What "reverse engineering" means here:** functional and architectural analysis of **public** material only. No account was created, no app was installed, no login or paywall was passed, no network traffic was intercepted, no code was decompiled. The sign-in page was fetched only to read its public HTML shell. `robots.txt` allows all agents. About 12 page fetches plus 1 sitemap read, on 2026-12-09.
+- **Method:** functional and architectural analysis of **public** material only. No account was created, no app was installed, no login or paywall was passed, no network traffic was intercepted, no code was decompiled. The sign-in page was fetched only to read its public HTML shell. `robots.txt` allows all agents. About 12 page fetches plus 1 sitemap read, on 2026-12-09.
+- **Terms of Service (effective 2026-12-25, read 2026-12-27; earlier versions not checked):** they cover the app and its web pages, and bar reverse engineering, scraping, copying, and using the services to build a competing product. Read these pages by hand, and do not open the app for design work. FDG builds from its own requirements and Philippine sources (R4, R8).
 - **Read:** home, AI estimates, e-signature, client portal, online payments, deposits and progress payments, job photos and renders, pricing, AI estimator tool page, the Jobber comparison page, the privacy policy (effective 2026-12-05), the sitemap index, and the public App Store and Play Store listings.
 - **Not captured:** the application itself; collapsed FAQ answers on pages other than two product pages; the unit-of-work catalog contents; the template designs; real estimate output; the other 10 head-to-head comparison pages and the guides section.
 - **Site size [observed: /sitemap.xml]:** sub-sitemaps for product, industries, generators, calculators, templates, glossary, compare, academy (guides), pages and a Spanish `/es/` mirror. This is a search-led content site as well as a product site [inferred].
@@ -38,7 +39,7 @@ Evidence labels: **[observed]** stated on a public page or visible in a public r
 | Price | $7.99 per week or $79.99 per year; one plan with every feature; 3-day free trial, card required, charged after trial | observed |
 | Scope it says it does **not** do | scheduling, dispatch, CRM, payroll, time tracking, GPS, accounting | observed (comparison page) |
 
-## 4. Reverse-engineered functional model
+## 4. Functional model, as described on public pages
 
 ### 4.1 The estimate pipeline (the core idea)
 
@@ -65,45 +66,40 @@ Evidence labels: **[observed]** stated on a public page or visible in a public r
 - **Export.** PDF, image, and CSV (step, type, item, quantity, unit, unit price, amount, then totals). [observed]
 - **Photos and renders.** Up to 5 photos to start an estimate, up to 10 kept as reference (not printed), up to 10 printed with an invoice; AI renders of a finished room from a before photo after 3–5 clarifying questions, refinable by sentence, attached as a Before/After page; the vendor tells users a render is an illustration, not a design. Projects act as a per-job folder. [observed]
 
-## 5. Inferred architecture and stack
+## 5. Services BuildWell names on its public pages
 
-All names below are **[observed]** in the public privacy policy's processor list or in public response headers; the *roles* are [inferred].
+Names below are **[observed]** in the public privacy policy's processor list or stated on other public pages, as read on 2026-12-09. The grouping is FDG's. FDG did not look inside the app.
 
-```text
-iOS / Android app (Expo)  +  Next.js web app (app.buildwellapp.com)  +  Next.js marketing site
-        │  (voice transcribed on device; photos resized, GPS stripped before AI)
-        ▼
-API/servers on Railway ── Supabase (Postgres, auth, file storage for photos/PDFs)
-        │
-        ├─ AI: Anthropic Claude (estimating, scoping) · Google Gemini (estimating, questions, logos)
-        │       · OpenAI (reading plans, renders, images)
-        ├─ Price data: SerpApi + BigBox (retail price lookups) · BLS median wages (stated)
-        ├─ Money: Stripe (client payments, contractor payout accounts)
-        ├─ Subscriptions: RevenueCat + Superwall (paywall) · Apple/Google billing
-        ├─ Messaging: Twilio (SMS) · Expo (push, app updates)
-        └─ Telemetry: PostHog (analytics, web session replay) · Sentry · AppsFlyer/Meta/TikTok (ad attribution)
-```
+| Purpose | Named services |
+|---|---|
+| Hosting, database, sign-in and files | Railway; Supabase |
+| AI | Anthropic Claude (estimating, scoping); Google Gemini (estimating, questions, logos); OpenAI (reading plans, renders, images) |
+| Price data | SerpApi and BigBox (retail price lookups); BLS median wages |
+| Payments and subscriptions | Stripe; RevenueCat; Superwall; Apple and Google billing |
+| Messaging and app updates | Twilio (SMS); Expo (push, updates) |
+| Analytics and errors | PostHog (analytics, web session replay); Sentry; AppsFlyer, Meta and TikTok (ad attribution) |
 
-- Marketing site and the web app's sign-in page are served by **Netlify** with Next.js assets [observed: `Server: Netlify`, `/_next/static/`]. The web app is a Next.js build [observed: chunk names] sharing one account with the mobile app [observed].
-- **Multi-model routing** — different vendors for different jobs — is stated by the vendor. [observed]
+- Voice is transcribed on the device; photos are resized and lose their GPS data before any AI use. [observed]
+- The web app and the mobile app share one account. [observed]
+- The vendor says it uses different AI providers for different jobs. [observed]
 - **Price lookup is by ZIP or store, and sends no client or contractor identity** to the price providers [observed]. Which retailers the providers cover is **[unknown]**.
 - Data lifecycle [observed]: deleted documents sit in "Recently Deleted" 30 days; temporary AI working data deleted within 30 days; account deletion deletes data but keeps payment records for tax/dispute periods; document links are signed and expiring; AI data sharing can be turned off, which stops new AI work but leaves saved documents.
-- Likely data model [inferred]: Account → Business profile → Clients → Projects → Estimates (versioned, language, template) → Lines (unit-of-work ref, trade, hours, materials, price source and age) → Invoices (staged, deposit %) → Payments (method, amount) ; Signatures and view events attached to documents; a price memory per contractor.
+- A data model for this kind of workflow (FDG's own sketch, not a finding about BuildWell): Account → Business profile → Clients → Projects → Estimates (versioned, language, template) → Lines (unit-of-work ref, trade, hours, materials, price source and age) → Invoices (staged, deposit %) → Payments (method, amount) ; Signatures and view events attached to documents; a price memory per contractor.
 
 ## 6. Business model
 
-- Single plan, all features, trial-first; weekly price is high relative to annual (about $34.6 a month equivalent versus $6.67, roughly 5×), nudging annual. [observed price; nudge is inferred]
+- Single plan, all features, trial-first. The published prices work out to about $34.6 a month on the weekly plan and $6.67 a month on the annual plan. [observed price; monthly figures calculated by FDG]
 - Payments monetization is **not** a payments margin: they pass Stripe cost through. Revenue is the subscription. [observed]
-- Acquisition is paid social plus SEO: ad attribution through AppsFlyer, Meta and TikTok [observed]; large programmatic content set of trade guides, templates, generators and comparisons [observed from sitemap; programmatic generation is inferred].
+- The privacy policy lists AppsFlyer, Meta and TikTok for ad attribution, and the sitemap lists trade guides, templates, generators and comparisons. [observed]
 - Positions itself against Jobber, Housecall Pro, Joist, QuickBooks, Buildertrend and others through 11 head-to-head comparison pages (plus "best of" and "alternatives" pages). [observed]
 
-## 7. Strengths, weaknesses, risks
+## 7. Strengths, limits and FDG's own rules
 
 **Strengths worth learning from:** the AI/data split; assumptions printed instead of invented; send-gate on unconfirmed prices; immutable sent documents with revision and link retirement; link-not-login clients; owner-only reminders; lineage estimate → invoice → payment; per-document language.
 
-**Weaknesses or limits [observed or inferred]:** US-centric data (BLS wages, US retail, US ACH); no scheduling, accounting or formal progress billing; AI output "can be wrong" and quality is **[unknown]** without trial; client photos and job details go to three AI vendors; dependence on third-party price-lookup providers.
+**Limits for a Philippine user [from its public pages]:** it uses US data (BLS wages, US retail prices, US bank transfer); the vendor says it does not do scheduling, accounting or formal pay applications; the vendor says AI output "can be wrong"; job photos and details go to the AI providers its privacy policy names; prices come from third-party lookup services. FDG did not test estimate quality.
 
-**Risks FDG must not inherit:** scraping or API-reselling retailer prices can conflict with retailer terms [inferred; verify per source]; sending client photos to external models needs consent and a data-minimization stance consistent with [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0803 - Agent Generated App Security Verification and Acceptance Pack|FSIS-0803]] and [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0804 - Client Data Breach Prevention and Recovery Release Gate|FSIS-0804]]; weekly auto-renewing trial billing is a consumer-trust risk to review under [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]].
+**Rules for FDG's own design (not findings about BuildWell):** check the licence or terms of every price source before using it; get consent and send the least data possible before a client photo goes to an outside AI model, consistent with [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0803 - Agent Generated App Security Verification and Acceptance Pack|FSIS-0803]] and [[12_FDG_Security_Intelligence_System/08_Cybersecurity/FSIS-0804 - Client Data Breach Prevention and Recovery Release Gate|FSIS-0804]]; review FDG's own trial and renewal terms under [[13_FDG_Legal_Intelligence_System/06_Corporate_and_Business_Compliance/FLIS-0602 - Digital Product Legal and Consumer Trust Release Gate|FLIS-0602]].
 
 ## 8. FDG reuse map (REUSE → EXTEND → MERGE → REPLACE → NEW)
 
@@ -132,7 +128,7 @@ FDG already has the estimating substrate; BuildWell is mainly a **workflow and t
 4. What the "fair-use limits" on AI are.
 5. How revisions are numbered and how signature validity is bound to a version.
 
-A trial would require creating an account and adding a payment card; **that is not done and needs the founder's explicit approval.**
+A trial would require creating an account and adding a payment card; **that is not done.** The terms bar using the services to build a competing product, so a trial for FDG's estimating work needs BuildWell's written consent or a legal opinion first (R8).
 
 ## 10. Sources (captured 2026-12-09; paraphrased, none reproduced)
 
@@ -142,9 +138,11 @@ A trial would require creating an account and adding a payment card; **that is n
 ## 11. Connected FDG knowledge
 
 - [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]] (this study's cross-product synthesis)
-- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog dossier]]
+- [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Public-Information Analysis|DizLog dossier]]
 - [[11_FDG_Business_Intelligence_System/06_Business_Architecture/FBIS-ARCH-CBC-001 - FDG Common Business Core Architecture|FDG Common Business Core]]
 - [[11_FDG_Business_Intelligence_System/11_FDG_Business_Intelligence_System_Master_Index|FBIS Master Index]]
 - [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/00_Architecture/FBPOIS-E2C-0001 - Engineering Evidence-to-Clearance Product Definition and UX Contract|FBPOIS-E2C-0001]] (the product these follow)
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[11_FDG_Business_Intelligence_System/13_Case_Studies/13_Case_Studies_Master_Index|13 Case Studies Master Index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

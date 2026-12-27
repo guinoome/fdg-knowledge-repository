@@ -44,9 +44,9 @@ This folder incorporates the approved FSIS architecture baseline and the FDG eng
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[12_FDG_Security_Intelligence_System/README|README]] → this document
 
-## Reverse-engineering benchmarks — 2026-12-14
+## Public-information product benchmarks — 2026-12-14
 
 - Security control checklist observed in KANNA (2FA, device and IP restrictions, audit log): [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_PRODUCT_SCOPE_SECURITY_AND_ARCHITECTURE_ADDENDUM_2026-12-14|KANNA addendum §4]]
-- Maker–checker and reopen-with-audit patterns observed in DizLog: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Reverse-Engineering Dossier|DizLog dossier §12]]
+- Maker–checker and reopen-with-audit patterns observed in DizLog: [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-DIZLOG-002 - DizLog Cloud ERP Public-Information Analysis|DizLog dossier §12]]
 
 Research evidence only; not FDG standards and not build authorization.

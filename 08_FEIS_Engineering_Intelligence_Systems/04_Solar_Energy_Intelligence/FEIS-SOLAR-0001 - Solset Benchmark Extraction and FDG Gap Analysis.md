@@ -340,7 +340,7 @@ This maps to:
 
 Solset presents recurring service history attached to the original job.
 
-It also publicly identifies live inverter monitoring as a gap/roadmap item in its own platform.
+Its own public pages describe live inverter monitoring as a roadmap item (as read for this register).
 
 FDG opportunity:
 
@@ -407,18 +407,9 @@ The current component accepts:
 - optional rate;
 - name;
 - phone;
-- email;
+- email.
 
-and simulates proposal submission.
-
-It currently promises:
-- exact system sizing;
-- monthly/annual savings;
-- BOM estimate;
-
-but the reviewed component does not itself contain the advanced deterministic calculation logic discussed in FDG Solar planning.
-
-This creates a current implementation gap:
+The component reviewed on 2026-10-04 did not yet run the calculation kernel planned for FDG Solar. This is the implementation gap:
 
 ~~~text
 FDG Knowledge / Formula Direction
@@ -451,7 +442,7 @@ Implementation handover:
 | Loan/ROI calculators | public tools | partial economics | expand |
 | Project handoff | integrated | future | use FPJIS/FEIS lineage |
 | O&M history | integrated | future | connect to operations |
-| Live inverter monitoring | public gap | future | opportunity |
+| Live inverter monitoring | roadmap item on its public pages | future | opportunity |
 | Provider-neutral architecture | not primary public emphasis | mandatory FDG principle | preserve |
 | Local-first/offline | not core public emphasis | FDG requirement | differentiate |
 | Philippine compliance | not applicable | FRCIM | differentiate |
@@ -495,3 +486,5 @@ The goal is an FDG-owned Solar Engineering Intelligence capability, not a cloned
 - [[11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-002_FDG_Social_Platform_Launch_Content_Engine_Blueprint|Social Platform Launch Engine]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/00_Solar_Energy_Intelligence_Master_Index|Solar Energy Intelligence Master Index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].
