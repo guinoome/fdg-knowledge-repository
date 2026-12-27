@@ -66,8 +66,12 @@ def u27_not_built_sticky(pg):
     for fl in (17, 18, 19):
         check(f"U27 floor {fl} stays Not built", pg.evaluate(f"window.PROPERTY.stageOf({fl})"), -1)
     # A computed 1 does not override the seed's -1.
-    check("U27 stageFromRecords(19) still signals 1",
-          pg.evaluate("window.PROPERTY.stageFromRecords(19)"), 1)
+    # Stage 7 (2026-12-27): rooms carry their own constructionStage.
+    # A Not-built floor's rooms are seeded at 0, so stageFromRecords(19)
+    # now reads 0 — the old `IR → 1` default is gone. floorBuilt still
+    # forces the Not-built reading at the Progress view.
+    check("U27 stageFromRecords(19) reads Services in",
+          pg.evaluate("window.PROPERTY.stageFromRecords(19)"), 0)
 
 
 def u28_floor_tap_opens_floors(pg):

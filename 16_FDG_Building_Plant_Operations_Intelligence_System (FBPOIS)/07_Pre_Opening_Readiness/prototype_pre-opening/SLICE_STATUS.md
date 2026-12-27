@@ -1,5 +1,23 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 7 of the update, 2026-12-27: per-room construction stage, snap focus scroll, show-all chip
+
+Done in this stage:
+
+- **Every room carries its own `constructionStage`.** The baseline is seeded from the floor's intended stage (`PROPERTY.floorStages[floor]`) at seed time, then the per-room field owns the reading. Not-built floors seed their rooms at `0` (Services in); the compute reads that straight off the records. The sticky Services-in-seed workaround that stage 5/6 needed is gone — `stageOf` now goes `floorBuilt` → `stageFromRecords`, and the old `floorStages` map is only a cold-start fallback.
+- **`stageFromRecords` is a lot shorter.** The per-room rule collapsed to: Released → Clean (4); open snag or Repair In Progress → `min(construction, 2)`; otherwise → `room.constructionStage`. Punchlist state doesn't move the construction reading — that's inspection progress, not where the walls, services and fittings are. The floor compute is still the majority rule.
+- **Show-all chip in the floors headline.** A pill-style button next to the "X / Y rooms released" line toggles between focus-first (one floor expanded, stage 6 default) and show-all (every floor's grid open, the stage 5 whole-tower view). The chip's `aria-pressed` tracks state; the label flips between "Show all" and "One floor".
+- **Focus scroll is a snap, flushed by render().** Taps set a pending-floor latch; `render()` flushes it at the very end, so the scroll lands on the same frame as the newly-painted DOM. `scrollIntoView` now uses `behavior: 'auto'`, which does not queue overlapping smooth animations when the user taps several floors in a row. `requestAnimationFrame` is out — it gets throttled on a backgrounded tab, which made automated tests and parked phones drop scrolls silently.
+
+Checked with `verify/stage7_test.py` in desktop Chromium (40/40 pass). Stages 2-6 regression suites still pass (17 + 18 + 10 + 13 + 31 = 89/89). Stage 1 is a pre-SHOW_USERS=false legacy suite and was not re-plumbed.
+
+Not done, carried into stage 8:
+- The construction-stage baseline lives in `PROPERTY.floorStages`, which is still founder-set. A real build would edit a floor's rooms directly (e.g. "floor 12's rooms are at Closed up now") and the floor reading would follow. A small screen that lets the owner move a floor's rooms forward by one stage would close this loop.
+- The show-all view scrolls the page, not an internal container. On a phone, keeping the floors drawing pinned to the top while the grids scroll below would read better.
+- The chip is only on the floors screen. The same toggle could live in the home's building SVG — tap the drawing to open the focused floor's grid without a route change.
+
+---
+
 ## Stage 6 of the update, 2026-12-27: built-flag, seeded punchlists, focus-first floors
 
 Done in this stage:
@@ -12,10 +30,7 @@ Done in this stage:
 
 Checked with `verify/stage6_test.py` in desktop Chromium (31/31 pass). Stages 2-5 regression suites still pass (17 + 18 + 10 + 13). Stage 1 is a pre-SHOW_USERS=false legacy suite and was not fully re-plumbed here.
 
-Not done, carried into stage 7:
-- The construction-stage data model still infers "Services in" from the schedule rather than from records. A per-room `constructionStage` field would let the compute own that reading without a sticky-seed rule.
-- The focus-first floors screen scrolls the expanded section into view, but a rapid tap-switch sequence on different floors can make the scroll animation lag. A `scrollIntoView({behavior: 'auto'})` would be more responsive.
-- No way to see "the whole tower" on the floors screen now that only one floor expands. A "show all" chip in the header could toggle back to the stage-5 behavior.
+All three "carried into stage 7" items landed in stage 7 above.
 
 ---
 

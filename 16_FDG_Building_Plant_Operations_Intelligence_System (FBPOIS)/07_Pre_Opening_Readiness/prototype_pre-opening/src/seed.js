@@ -149,13 +149,27 @@ window.SEED = (function () {
   const RELEASE_ORDER = [3, 4, 9, 10, 2, 5, 8, 11, 1, 6, 7, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
   const releasedCount = { 5: 20, 6: 22, 7: 18, 8: 10, 9: 4, 10: 0 };
   const rooms = [];
+  // A room's `constructionStage` is the per-room baseline for the
+  // Progress compute (stage 7, 2026-12-27). It is seeded from the
+  // floor's intended stage, then individual room records (released,
+  // repair, open snag) move it. Removing the seed's floor-level
+  // override lets stageFromRecords read the floor straight from the
+  // room records instead of falling back to a sticky-floorStages hint.
+  const floorStageMap = window.PROPERTY.floorStages || {};
+  function floorBaseline(floor) {
+    if (!window.PROPERTY.floorBuilt(floor)) return 0;
+    var v = floorStageMap[floor];
+    return (v === undefined) ? 0 : v;
+  }
   window.PROPERTY.floors.forEach(function (floor) {
     var rpf = window.PROPERTY.roomsPerFloor(floor);
+    var baseline = floorBaseline(floor);
     for (var r = 1; r <= rpf; r++) {
       var id = 'room-' + (floor * 100 + r);
       rooms.push({
         id: id, type: 'room', floor: floor, number: floor * 100 + r,
         state: 'Inspection Required',
+        constructionStage: baseline,
         due: D(floor === 5 || floor === 6 ? 15 : 29),
         history: [{ at: 'seed', move: 'Add', by: 'u-dino', state: 'Inspection Required' }]
       });

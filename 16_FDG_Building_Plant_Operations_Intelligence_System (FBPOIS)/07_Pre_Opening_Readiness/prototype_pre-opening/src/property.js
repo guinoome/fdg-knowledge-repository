@@ -94,59 +94,54 @@ window.PROPERTY = {
     var m = this.floorsBuilt || {};
     return m[floor] !== false;
   },
-  // Compute a floor's construction stage from the room records, with
-  // a per-room stage derived from state + punchlist completion + open
-  // snags, then aggregated across the floor by the majority rule:
-  // the highest stage reached by more than half the rooms. Returns
-  // undefined when no room on the floor carries any signal, so the
-  // seed map stays authoritative for the un-touched top of the tower
-  // (stage 5, file 1 section 11, 2026-12-27 follow-up).
+  // Compute a floor's construction stage from the room records. Each
+  // room's `constructionStage` field is the physical baseline — where
+  // the walls, services, finishes and fittings actually are — seeded
+  // when the room is created. Inspection state then moves the per-room
+  // reading away from that baseline: a released room is 4 (Clean), an
+  // open snag or a room under repair is dragged back toward Finishes.
+  // The floor's stage is the majority: the highest s such that more
+  // than half the rooms are at or above s. stage 7 (2026-12-27) folded
+  // in the per-room baseline so the compute reads the floor directly;
+  // the old `floorStages`-sticky-seed workaround is gone.
   stageFromRecords: function (floor) {
     if (!window.DB || typeof window.DB.of !== 'function') return undefined;
     var rooms = window.DB.of('room').filter(function (r) { return r.floor === floor; });
     if (!rooms.length) return undefined;
-    var allPunchlists = window.DB.of('punchlist');
     var allSnags = window.DB.of('snag');
     function roomStage(room) {
+      var base = (typeof room.constructionStage === 'number') ? room.constructionStage : 0;
       if (room.state === 'Released') return 4;
-      // An open snag or a room in Repair In Progress drags the per-room
-      // stage down to Finishes (2) regardless of whether an earlier
-      // punchlist landed Complete: the room is under active rework, so
-      // it cannot be past the Finishes stage in the Progress reading,
-      // matching how punchStateForRoom paints the same room on the
-      // Punchlist view. Without this guard the two views disagree —
-      // Punchlist shows a Safety stop, Progress counts Fittings.
-      if (allSnags.some(function (s) { return s.place === room.id && s.state !== 'Closed'; })) return 2;
-      if (room.state === 'Repair In Progress') return 2;
-      if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'Complete'; })) return 3;
-      if (room.state === 'Ready for Inspection') return 3;
-      if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'In progress'; })) return 2;
-      if (room.state === 'Inspection Required') return 1;
-      return 0;
+      // Active rework drags the per-room reading back toward Finishes.
+      // Open snag and Repair In Progress both bite: the physical room
+      // is at `base`, but something has to come out to fix it, so the
+      // Progress view reports it as Finishes (2) at best. This is also
+      // what the Punchlist view paints: Safety-red for an open snag,
+      // Open-orange for Repair. The two views cannot disagree.
+      if (allSnags.some(function (s) { return s.place === room.id && s.state !== 'Closed'; })) return Math.min(base, 2);
+      if (room.state === 'Repair In Progress') return Math.min(base, 2);
+      return base;
     }
     var stages = rooms.map(roomStage);
-    if (!stages.some(function (s) { return s > 0; })) return undefined;
     var half = rooms.length / 2;
     for (var s = 4; s >= 0; s--) {
       var atOrAbove = stages.filter(function (x) { return x >= s; }).length;
       if (atOrAbove > half) return s;
     }
-    return undefined;
+    return 0;
   },
   // stageOf is the drawing's source of truth. floorBuilt gates it to
-  // Not built; then the compute leads where it has signal; then the
-  // seed baseline fills in. Services in is sticky until the compute
-  // clearly shows finishes (stage 2 or above), so a floor that has
-  // services in but no walls does not read as Closed up just because
-  // its rooms were created with "Inspection Required".
+  // Not built; otherwise the compute leads. The old sticky-seed
+  // fallback is no longer needed because every room carries its own
+  // constructionStage baseline, so stageFromRecords always has signal.
   stageOf: function (floor) {
     if (!this.floorBuilt(floor)) return -1;
-    var computed = (typeof this.stageFromRecords === 'function') ? this.stageFromRecords(floor) : undefined;
-    var m = this.floorStages || {};
-    var seed = (m[floor] === undefined) ? 1 : m[floor];
-    if (seed === 0 && (computed === undefined || computed <= 1)) return 0;
+    var computed = this.stageFromRecords(floor);
     if (computed !== undefined) return computed;
-    return seed;
+    // Fallback only if the floor has no room records at all (e.g. the
+    // very first tick before seed, or an unexpected data gap).
+    var m = this.floorStages || {};
+    return (m[floor] === undefined) ? 0 : m[floor];
   },
   publicAreas: [
     { id: 'area-lobby',    name: 'Lobby' },

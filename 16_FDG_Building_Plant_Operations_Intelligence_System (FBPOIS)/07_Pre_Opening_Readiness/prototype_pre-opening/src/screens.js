@@ -210,6 +210,9 @@ window.SCREENS = (function () {
   var soloView = 'progress';
   // Which floor is expanded on the floors screen; null picks a default.
   var focusFloor = null;
+  // Stage 7: the floors screen can also open every floor at once. The
+  // chip in its headline toggles this flag.
+  var showAllFloors = false;
   function setSoloView(v) {
     soloView = (v === 'punchlist') ? 'punchlist' : 'progress';
     window.APP.render();
@@ -1435,7 +1438,10 @@ window.SCREENS = (function () {
       var stage = window.PROPERTY.stageOf(fl);
       var stageName = stage < 0 ? 'Not built'
                     : (window.STAGES[stage] && window.STAGES[stage].label) || '';
-      var isFocus = fl === focus;
+      // Stage 7: "Show all" opens every floor at once. Otherwise the
+      // focus-first layout from stage 6 stays — one expanded, rest in
+      // one-line headers you can tap to switch focus.
+      var isFocus = showAllFloors || (fl === focus);
       var cls = 'floor' + (isFocus ? ' is-focus' : ' is-collapsed');
       // The header is a button so taps switch focus. The floor name
       // keeps a heading-level-2 role via ARIA rather than a nested
@@ -1449,6 +1455,14 @@ window.SCREENS = (function () {
         (isFocus ? window.BUILDING.floorGrid(fl) : '') +
         '</section>';
     }).join('');
+    // The chip in the headline toggles between focus-first (one floor
+    // expanded, the stage 6 default) and show-all (every floor open,
+    // the stage 5 whole-tower view). The whole-tower mode is useful
+    // for a walk-through or a hand-off; focus-first is the default
+    // because it keeps the list to one screen on a phone.
+    var chip = '<button type="button" class="chip floors-chip" data-floor-view-toggle ' +
+      'aria-pressed="' + (showAllFloors ? 'true' : 'false') + '">' +
+      (showAllFloors ? 'One floor' : 'Show all') + '</button>';
     return '' +
       '<div class="screen floors-screen">' +
       '  <header class="band band--dark">' +
@@ -1456,12 +1470,13 @@ window.SCREENS = (function () {
       '    <h1>All floors</h1>' +
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
-      '  <div class="floors-headline"><b>' + released + '/' + total + '</b> rooms released</div>' +
+      '  <div class="floors-headline"><b>' + released + '/' + total + '</b> rooms released' + chip + '</div>' +
       '  <div class="floors-pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
       '  <div class="floors-list">' + grids + '</div>' +
       '  <p class="floors-note">The drawing shows progress. It is not an engineering drawing.</p>' +
       '</div>';
   }
+  function toggleShowAllFloors() { showAllFloors = !showAllFloors; }
   function setFocusFloor(fl) {
     if (fl === null || fl === undefined) { focusFloor = null; return; }
     var n = parseInt(fl, 10);
@@ -1476,6 +1491,8 @@ window.SCREENS = (function () {
     setGroup: setGroup, setFloor: setFloor, snagsCsv: snagsCsv,
     setSoloView: setSoloView, soloView: function () { return soloView; },
     setFocusFloor: setFocusFloor, focusFloor: function () { return focusFloor; },
+    toggleShowAllFloors: toggleShowAllFloors,
+    showAllFloors: function () { return showAllFloors; },
     POSITIONS: POSITIONS, personIn: personIn, positionLabel: positionLabel, noAccess: noAccess,
     // shared with owner.js
     ui: { esc: esc, iconSvg: iconSvg, folderTabs: folderTabs, nextRow: nextRow, renderNext: renderNext,

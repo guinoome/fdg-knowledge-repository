@@ -53,11 +53,13 @@ def u31_floor_built_flag(pg):
         check(f"U31 floor {fl} is built", pg.evaluate(f"window.PROPERTY.floorBuilt({fl})"), True)
     for fl in (17, 18, 19):
         check(f"U31 floor {fl} is not built", pg.evaluate(f"window.PROPERTY.floorBuilt({fl})"), False)
-    # stageOf still returns -1 for those, even though the compute would
-    # return 1 (every room on floor 17 is Inspection Required).
+    # stageOf still returns -1 for those: floorBuilt is the hard gate.
+    # Stage 7 (2026-12-27) seeded a per-room constructionStage, so a
+    # Not-built floor's rooms sit at 0 (Services in) and the compute
+    # reads 0 — the old `IR → 1` default is gone.
     check("U31 stageOf(17) returns Not built", pg.evaluate("window.PROPERTY.stageOf(17)"), -1)
-    check("U31 stageFromRecords(17) still signals 1",
-          pg.evaluate("window.PROPERTY.stageFromRecords(17)"), 1)
+    check("U31 stageFromRecords(17) reads Services in",
+          pg.evaluate("window.PROPERTY.stageFromRecords(17)"), 0)
 
 
 def u32_seeded_punchlists(pg):
@@ -88,14 +90,14 @@ def u33_sample_gradient(pg):
     check("U33 the full tower gradient matches", got, expected)
 
 
-def u34_services_in_sticky(pg):
-    # Floors 14-16 seed at Services in. Their records compute Closed up
-    # (every room is Inspection Required). The seed wins until records
-    # clearly push past Closed up.
+def u34_services_in_from_records(pg):
+    # Floors 14-16 are at Services in. Stage 7 moved the baseline into
+    # each room's constructionStage, so the compute reads Services in
+    # (0) straight from the records — no sticky-seed fallback needed.
     for fl in (14, 15, 16):
-        check(f"U34 floor {fl} compute is Closed up",
-              pg.evaluate(f"window.PROPERTY.stageFromRecords({fl})"), 1)
-        check(f"U34 floor {fl} stageOf sticks at Services in",
+        check(f"U34 floor {fl} compute is Services in",
+              pg.evaluate(f"window.PROPERTY.stageFromRecords({fl})"), 0)
+        check(f"U34 floor {fl} stageOf matches the compute",
               pg.evaluate(f"window.PROPERTY.stageOf({fl})"), 0)
 
 
@@ -181,7 +183,7 @@ def main():
         u31_floor_built_flag(pg)
         u32_seeded_punchlists(pg)
         u33_sample_gradient(pg)
-        u34_services_in_sticky(pg)
+        u34_services_in_from_records(pg)
         u35_punchlist_view_reflects_records(pg)
         u36_focus_mode_one_floor(pg)
         u37_tap_a_header_switches_focus(pg)

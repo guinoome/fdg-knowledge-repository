@@ -52,18 +52,22 @@
     if (who.id !== window.DB.person().id) window.DB.setPerson(who.id);
   }
 
-  // Scroll a #floor-N section into view after the next two paints,
-  // so render() has rebuilt the DOM. A fixed setTimeout is a timing
-  // heuristic: on a slow phone the 60ms can expire before the DOM is
-  // ready and the scroll silently drops (stage 6 review, 2026-12-27).
-  function scrollToFloor(fn) {
-    if (typeof requestAnimationFrame !== 'function') { return; }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        var el = document.getElementById('floor-' + fn);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+  // Scroll a #floor-N section into view AFTER render() rebuilds the
+  // DOM. The previous timing used setTimeout(60) and then a double
+  // requestAnimationFrame — both are heuristics: the first could fire
+  // before render finished, the second gets throttled when the tab is
+  // backgrounded. Stage 7 holds the pending floor in a latch and
+  // flushes it at the very end of render(), which is deterministic.
+  // Behavior is "auto" (snap, no smooth animation) so rapid tap-
+  // switches never queue overlapping scrolls that read as lag.
+  var pendingScrollFloor = null;
+  function scrollToFloor(fn) { pendingScrollFloor = fn; }
+  function flushPendingScroll() {
+    if (pendingScrollFloor === null) return;
+    var fn = pendingScrollFloor;
+    pendingScrollFloor = null;
+    var el = document.getElementById('floor-' + fn);
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
 
   function render() {
@@ -114,6 +118,10 @@
     document.body.classList.toggle('real', window.DB.isReal());
     showPhotos();
     document.body.classList.toggle('dark', ['building','position','home'].indexOf(currentRoute.name) >= 0 || !!document.querySelector('.band--dark'));
+    // Fulfill any pending scroll request now that the DOM is in place.
+    // Doing it inside render() instead of a timed callback means a
+    // rapid sequence of focus taps never races the paint.
+    flushPendingScroll();
   }
 
   // Stored photos are files, not text in the page: fetch each one shown.
@@ -145,7 +153,7 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room],[data-floor-goto],[data-floor-focus]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room],[data-floor-goto],[data-floor-focus],[data-floor-view-toggle]');
     if (!tgt) return;
 
     if (tgt.dataset.soloView) { window.SCREENS.setSoloView(tgt.dataset.soloView); return; }
@@ -165,11 +173,19 @@
     if (tgt.dataset.floorFocus) {
       // On the floors screen: switch the expanded floor without a route
       // change. Tap-to-switch only; nothing collapses the whole list on
-      // purpose — showing "nothing" is not a useful state.
+      // purpose — showing "nothing" is not a useful state. The scroll
+      // latch is set before render so render's flush catches it.
       var ff = tgt.dataset.floorFocus;
       window.SCREENS.setFocusFloor(ff);
-      render();
       scrollToFloor(ff);
+      render();
+      return;
+    }
+    if (tgt.hasAttribute && tgt.hasAttribute('data-floor-view-toggle')) {
+      // Stage 7: flip between focus-first (one floor) and show-all
+      // (every floor). The same chip switches both directions.
+      window.SCREENS.toggleShowAllFloors();
+      render();
       return;
     }
     if (tgt.dataset.floor) { window.SCREENS.setFloor(tgt.dataset.floor); render(); return; }
