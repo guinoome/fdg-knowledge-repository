@@ -1,0 +1,273 @@
+{
+ "title": "What a permit set needs, who signs it, and the first FEIS plumbing sheets",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "2004 rules of PD 1096, section 302; sheet list from FEIS-CM-0903 section 12",
+ "read_from": "Unofficial copy: https://legaldex.com/laws/revised-implementing-rules-and-regulations-of-the-national-building-code",
+ "rights": "Official text: no copyright (RA 8293, sections 175 and 176). Sheet list: FDG.",
+ "sets_required": 5,
+ "owner_papers": [
+  "Certified true copy of the title (OCT or TCT)",
+  "Tax declaration",
+  "Current real property tax receipt",
+  "If the applicant is not the registered owner: notarized contract of lease or deed of absolute sale",
+  "Locational clearance from the zoning office",
+  "Clearances from other agencies where the project needs them"
+ ],
+ "documents": [
+  {
+   "discipline": "Survey",
+   "signed_and_sealed_by": "Geodetic Engineer",
+   "papers": [
+    "Vicinity or location plan",
+    "Lot plan",
+    "Relocation survey plan and report",
+    "Line and grade",
+    "Detailed topographic plan of the site and immediate vicinity"
+   ],
+   "where": "Section 302.3a, 11"
+  },
+  {
+   "discipline": "Architectural",
+   "signed_and_sealed_by": "Architect (for interior design papers, an interior designer may sign instead)",
+   "papers": [
+    "Vicinity map: within 2 km for commercial, industrial and institutional work, 0.5 km for homes",
+    "Site development plan",
+    "Perspective",
+    "Floor plans, 1:100 or larger",
+    "At least four elevations",
+    "At least two sections",
+    "Reflected ceiling plan, 1:100 or larger",
+    "Details, including accessible facilities",
+    "Schedule of doors and windows",
+    "Schedule of finishes",
+    "Fire safety documents"
+   ],
+   "where": "Section 302.3b, 4"
+  },
+  {
+   "discipline": "Civil and structural",
+   "signed_and_sealed_by": "Civil Engineer",
+   "papers": [
+    "Site development plan",
+    "Foundation plans and details, 1:100 or larger",
+    "Floor and roof framing plans and details, 1:100 or larger",
+    "Details and schedules of structural and civil works",
+    "Structural analysis and design, except a single detached one-storey building of 20 m2 or less",
+    "Boring tests, and load tests if needed, for three storeys and higher. Soil exploration for lower buildings too, where the ground may be hazardous",
+    "Seismic analysis"
+   ],
+   "where": "Section 302.3c, 5"
+  },
+  {
+   "discipline": "Electrical",
+   "signed_and_sealed_by": "Professional Electrical Engineer",
+   "papers": [
+    "Location and site plans",
+    "Legend or symbols",
+    "General notes or specifications",
+    "Electrical layout",
+    "Schedule of loads, transformers and generating or UPS units",
+    "Design analysis",
+    "One-line diagram"
+   ],
+   "where": "Section 302.3d, 6"
+  },
+  {
+   "discipline": "Mechanical",
+   "signed_and_sealed_by": "Professional Mechanical Engineer",
+   "papers": [
+    "Location plan and key plan",
+    "General layout for each floor, 1:100 or larger",
+    "Sections, 1:100 or larger",
+    "Isometric of gas, fuel and oil systems",
+    "Plans of store rooms, fuel tanks, fire doors, fire escape ladders and other protective facilities, 1:100",
+    "Duct work details",
+    "Machinery foundations, 1:50 or larger",
+    "Plans of boilers and pressure vessels above 70 kPa",
+    "Computations and plans of elevators and escalators, 1:50",
+    "Fire suppression, smoke detector and alarm plans"
+   ],
+   "where": "Section 302.3e, 7"
+  },
+  {
+   "discipline": "Sanitary",
+   "signed_and_sealed_by": "Sanitary Engineer",
+   "papers": [
+    "Location plan and site plan",
+    "Detailed plan and layout, 1:100 or larger",
+    "Design analysis and technical specifications",
+    "Cost estimates"
+   ],
+   "where": "Section 302.3f, 8"
+  },
+  {
+   "discipline": "Plumbing",
+   "signed_and_sealed_by": "Master Plumber",
+   "papers": [
+    "Location plan and site plan, 1:2000 or larger",
+    "Plumbing plans, layouts and details, 1:50 or larger",
+    "Legend and general notes",
+    "Isometric drawings of the systems",
+    "Design analysis and technical specifications",
+    "Cost estimates"
+   ],
+   "where": "Section 302.3g, 9"
+  },
+  {
+   "discipline": "Electronics",
+   "signed_and_sealed_by": "Electronics Engineer",
+   "papers": [
+    "General layout plans with legends",
+    "Single-line diagram",
+    "Riser diagram",
+    "Isometry of the system",
+    "Equipment specifications",
+    "Design analysis, as applicable",
+    "Cost estimates"
+   ],
+   "where": "Section 302.3h, 10"
+  }
+ ],
+ "documents_note": "This is a short form. Section 302 gives more detail for many of these papers: read it before filing.",
+ "mechanical_note": "Machinery of at most 14.9 kW: the signature of a licensed Mechanical Engineer is enough, except for pressure vessels, elevators, escalators, dumbwaiters, central, split or packaged air conditioners, and steam, gas or fuel piping.",
+ "feis_plumbing_set": [
+  {
+   "sheet": "P-001",
+   "title": "General notes",
+   "must_show": [
+    "Legend (use FDG-REF-01)",
+    "Codes and editions used",
+    "Design basis: people, litres per person per day, pressures, storage hours",
+    "Assumptions in Filipino and English",
+    "Pipe materials and tests",
+    "How often the owner must have the septic tank emptied. The tank size assumes every 3 years"
+   ],
+   "formulas": [
+    "FEIS-F-PLB-030",
+    "FEIS-F-PLB-034"
+   ]
+  },
+  {
+   "sheet": "P-101",
+   "title": "Ground floor water supply",
+   "must_show": [
+    "Meter, main valve and backflow protection",
+    "Cold and hot pipes with sizes and tags",
+    "A valve for each branch",
+    "Hose bibbs with backflow protection"
+   ],
+   "formulas": [
+    "FEIS-F-PLB-006",
+    "FEIS-F-PLB-010",
+    "FEIS-F-PLB-012"
+   ]
+  },
+  {
+   "sheet": "P-102",
+   "title": "Second floor water supply",
+   "must_show": [
+    "Pipes, sizes, tags and valves",
+    "Pressure at the highest and farthest fixture"
+   ],
+   "formulas": [
+    "FEIS-F-PLB-012",
+    "FEIS-F-PLB-020"
+   ]
+  },
+  {
+   "sheet": "P-201",
+   "title": "Ground floor drainage",
+   "must_show": [
+    "Soil, waste and vent pipes with sizes, slopes and flow arrows",
+    "Cleanouts and floor drains",
+    "House sewer to the septic tank or public sewer, with levels"
+   ],
+   "formulas": [
+    "FEIS-F-DRN-001",
+    "FEIS-F-DRN-005",
+    "FEIS-F-DRN-007"
+   ]
+  },
+  {
+   "sheet": "P-202",
+   "title": "Second floor drainage",
+   "must_show": [
+    "Branches, slopes, vents and stack location",
+    "Ceiling space needed for falls"
+   ],
+   "formulas": [
+    "FEIS-F-DRN-005",
+    "FEIS-F-DRN-007"
+   ]
+  },
+  {
+   "sheet": "P-301",
+   "title": "Water supply riser",
+   "must_show": [
+    "Tank, pump and riser in one view",
+    "Levels, sizes and valves",
+    "Pressure at each floor"
+   ],
+   "formulas": [
+    "FEIS-F-PMP-001",
+    "FEIS-F-PLB-020"
+   ]
+  },
+  {
+   "sheet": "P-302",
+   "title": "Drainage and vent riser",
+   "must_show": [
+    "Every stack, branch and vent with sizes",
+    "Vent ends above the roof",
+    "Cleanout at the base of each stack",
+    "Fixture units on each stack, checked against Table A-7 for one or two storeys (short_stacks in data/stacks-and-vents-1961.json)"
+   ],
+   "formulas": [
+    "FEIS-F-DRN-001",
+    "FEIS-F-DRN-005"
+   ]
+  },
+  {
+   "sheet": "P-401",
+   "title": "Tank and pump room",
+   "must_show": [
+    "Ground and roof tank sizes, levels, overflow, drain and vent",
+    "Pump duty: flow, head, power, suction check",
+    "Roof load of the full tank, checked by the structural engineer"
+   ],
+   "formulas": [
+    "FEIS-F-PLB-032",
+    "FEIS-F-PMP-003",
+    "FEIS-F-PMP-005"
+   ]
+  },
+  {
+   "sheet": "P-402",
+   "title": "Drain connections and septic tank",
+   "must_show": [
+    "House sewer profile with levels",
+    "Septic tank plan, section and size",
+    "Leaching field or sewer connection, with distances"
+   ],
+   "formulas": [
+    "FEIS-F-ONS-001",
+    "FEIS-F-ONS-002",
+    "FEIS-F-ONS-003",
+    "FEIS-F-ONS-005"
+   ]
+  },
+  {
+   "sheet": "P-501",
+   "title": "Schedules",
+   "must_show": [
+    "Fixture schedule",
+    "Pipe and valve schedule",
+    "Pump and tank schedule",
+    "Check list: done, failed, not run"
+   ],
+   "formulas": []
+  }
+ ],
+ "title_block": "The rules show a model title block as Figure III.2, which is a picture the copy does not include. FDG-SHEET-A1 and FDG-SHEET-A3 are FDG's own layout: compare them with the official figure before filing."
+}

@@ -235,3 +235,9 @@ The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE
 - QTO commercial benchmarks: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0002 - PlanSwift Benchmark and Evidence Register|PlanSwift]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0003 - Bluebeam Revu Benchmark and Evidence Register|Bluebeam Revu]] · [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|build and token estimate]]
 
 Research evidence only; not FDG standards and not build authorization.
+
+## Open reference library — 2026-12-27
+
+Files FEIS may use freely, with their sources and licences: [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0002 - Open Reference Library Register and Licence Rules|register and licence rules]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0003 - Engineering Formula Library|133 formulas]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0004 - Drawing, CAD Part and Permit Sheet Reference|drawings, CAD parts and permit sheets]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0005 - AI Instruction and Skill Reference|AI instructions and skills]]
+
+Draft reference material only. No licensed professional has reviewed it, and it is not build authorization.

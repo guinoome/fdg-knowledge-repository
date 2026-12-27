@@ -1,0 +1,154 @@
+{
+ "_about": "Blank project record. null means not answered yet. Zero is an answer.",
+ "draft_line": "Draft for review by a PRC-licensed professional. Not for construction or filing until signed.",
+ "project_id": null,
+ "status": "FACTS",
+ "status_choices": [
+  "FACTS",
+  "CALCULATIONS",
+  "DRAWINGS",
+  "PACKAGE",
+  "PROFESSIONAL REVIEW",
+  "SIGNED BY PROFESSIONAL"
+ ],
+ "facts": {
+  "place": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Barangay, and city or municipality?",
+   "why": "decides the offices, rain, wind and ground"
+  },
+  "owner_of_lot": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Does the client own the lot, or is there a lease or deed of sale?",
+   "why": "decides the papers"
+  },
+  "use_and_size": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Use, floors, floor area, new or renovation?",
+   "why": "decides the codes and the sheets"
+  },
+  "people": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "How many people, bedrooms, toilets and baths?",
+   "why": "decides water, sewage and trench size"
+  },
+  "water_source": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Who supplies the water, and on which hours?",
+   "why": "decides the tank"
+  },
+  "water_pressure": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Pressure at the busiest hour, with the unit on the gauge?",
+   "why": "decides the pump"
+  },
+  "public_sewer": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Is there a public sewer within 100 m?",
+   "why": "decides sewer or septic tank"
+  },
+  "wells_nearby": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Is any well or spring within 25 m, on this lot or next door?",
+   "why": "limits the septic tank and leaching field"
+  },
+  "floods": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "How high has flood water come, and when?",
+   "why": "may rule out a leaching field"
+  },
+  "soil_test": {
+   "value": null,
+   "unit": null,
+   "source": null,
+   "ask": "Minutes for water to fall 25 mm, and who did the test?",
+   "why": "decides the trench area"
+  }
+ },
+ "professionals": [
+  {
+   "discipline": "Architectural",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Civil and structural",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Electrical",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Mechanical",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Sanitary",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Plumbing",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Electronics",
+   "name": null,
+   "agreed_to_review": null
+  },
+  {
+   "discipline": "Survey",
+   "name": null,
+   "agreed_to_review": null
+  }
+ ],
+ "files_received": [
+  {
+   "file": null,
+   "date": null,
+   "revision": null,
+   "read": false
+  }
+ ],
+ "sheets": [
+  {
+   "sheet": null,
+   "title": null,
+   "revision": 0,
+   "state": "NOT STARTED"
+  }
+ ],
+ "open_questions": [],
+ "assumptions": [],
+ "not_checked": [],
+ "gates": {
+  "facts": null,
+  "calculations": null,
+  "drawings": null,
+  "package": null,
+  "professional_review": null
+ }
+}

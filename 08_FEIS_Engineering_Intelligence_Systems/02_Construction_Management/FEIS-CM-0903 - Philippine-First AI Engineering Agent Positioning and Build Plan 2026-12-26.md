@@ -1,8 +1,8 @@
 ---
 title: "FEIS-CM-0903 — Philippine-First AI Engineering Agent, Positioning and Build Plan"
 document_id: FEIS-CM-0903
-version: 1.3
-corrected: 2026-12-26
+version: 1.4
+corrected: 2026-12-27
 created: 2026-12-26
 author: FDG — Founder-directed
 status: Draft (Founder-requested)
@@ -68,6 +68,7 @@ The first FDG paying customer is a composite of S1 and S2: a Master Plumber or S
 |---|---|---|
 | V1a | **LGU Building Official** (per PD 1096 IRR; each LGU has its own forms) | Building permit application forms, Line and Grade, zoning compliance, plans and specifications, structural analysis, MEP, electrical, mechanical, sanitary, locational clearance |
 | V1a | **Barangay** | Barangay clearance (simple form) |
+| V1a | **Local Health Office** (city or municipal) | Sanitary or plumbing permit application before work starts, approval of the sewage disposal plan before construction, a check of the application sent by the Building Official, the soil test for a leaching field, and the operational permit before discharge |
 | V1b | **BFP (Bureau of Fire Protection)** | FSEC (Fire Safety Evaluation Clearance, pre-construction) and FSIC (Fire Safety Inspection Certificate, pre-occupancy); includes fire alarm/sprinkler/egress plans and calculation books |
 | V1c | **Local Water District / LWUA / private utility** | Water service application, demand calculation, meter sizing, tank/booster sizing |
 | V2a | **Electric Cooperative / DU** (Meralco, Visayan Electric, Davao Light, Panay Electric, CEBECO-III etc.) | Service connection application, load letter, panel schedules, SLD |
@@ -87,6 +88,7 @@ An LGU's building-permit forms vary; the agent must support a templating system 
 | **NSCP 2015** — National Structural Code of the Philippines (ASEP) | For structural analysis | V1b |
 | **PEC 2017** — Philippine Electrical Code | PRC Electrical Engineer | V2a |
 | **Revised National Plumbing Code of the Philippines (1999)** | PRC Sanitary Engineer / Master Plumber | **V1a** (first discipline) |
+| **PD 856** — Code on Sanitation, Chapter XVII, 2021 rules (DOH Department Circular 2021-0240), and **DOH AO 2019-0047** on septic tanks | DOH, Local Health Office | **V1a** |
 | **RA 9514** — Fire Code of the Philippines 2008, IRR 2019 | BFP | V1b |
 | **BP 220** — Rules and Standards for Socialized and Economic Housing | DHSUD | V3 |
 | **Philippine Green Building Code 2015** | DPWH | V2 (optional) |
@@ -378,3 +380,18 @@ Before any of them goes into an FDG product:
 3. Review its security and origin, more closely for projects only months old (all the "Craft" programs).
 4. Check which code it follows. FDG's sizing must follow the Philippine codes in §4, whatever the library assumes.
 5. Plan where it runs. These are desktop programs and server libraries, so the Android app (§6) would call them on a server, or work from cached results offline.
+
+## 22. Open library ready for the first release (added 2026-12-27)
+
+[[FEIS-DCKL-0002 - Open Reference Library Register and Licence Rules|FEIS-DCKL-0002]] now holds files that V1a can start from. They are drafts that no licensed professional has reviewed.
+
+| Part of this plan | Ready as a draft | Still open |
+|---|---|---|
+| §4.3, areas 1 to 3 | Water, pump, drain, rain and septic formulas with check values ([[FEIS-DCKL-0003 - Engineering Formula Library\|FEIS-DCKL-0003]]) | Plumbing code tables, signed DOH AO 2019-0047, PAGASA rainfall |
+| §7.1 roles | Shared rules and eight role files ([[FEIS-DCKL-0005 - AI Instruction and Skill Reference\|FEIS-DCKL-0005]]) | Tests on a live agent. Reading by a Filipino speaker |
+| §7.3 hard rules | Written into the shared rules and 15 behaviour tests | The same tests inside the app |
+| §12, sheets P-001 to P-501 | What each sheet must show, symbols, detail sheets, blank A1 and A3 ([[FEIS-DCKL-0004 - Drawing, CAD Part and Permit Sheet Reference\|FEIS-DCKL-0004]]) | One real, accepted set |
+| §20 free CAD library | 259 CC0 parts | Philippine product sizes |
+| §21 open-source parts | Sample models with answer keys to test them with | Nothing installed or chosen |
+
+**Added to §4.1 and §4.2.** The first release also needs the Local Health Office and the sanitation rules, which version 1.3 left out. Use the 2021 rules, not the 1995 ones. Two of their points change a plumbing design: the first septic compartment is two-thirds of the tank, and a leaching field needs a soil test.

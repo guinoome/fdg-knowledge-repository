@@ -1,0 +1,57 @@
+{
+ "model": "multisplit-house.ifc",
+ "measured_by": "FDG script, from the centre lines in the model",
+ "pipes": [
+  {
+   "system": "Condensate",
+   "size": "3/4\"",
+   "outside_mm": 26.7,
+   "pieces": 10,
+   "length_m": 11.29
+  },
+  {
+   "system": "Condensate",
+   "size": "1/2\"",
+   "outside_mm": 21.3,
+   "pieces": 9,
+   "length_m": 6.03
+  },
+  {
+   "system": "Refrigerant gas line",
+   "size": "15.88 mm",
+   "outside_mm": 15.9,
+   "pieces": 4,
+   "length_m": 9.54
+  },
+  {
+   "system": "Refrigerant gas line",
+   "size": "12.7 mm",
+   "outside_mm": 12.7,
+   "pieces": 12,
+   "length_m": 12.74
+  },
+  {
+   "system": "Refrigerant liquid line",
+   "size": "9.52 mm",
+   "outside_mm": 9.5,
+   "pieces": 4,
+   "length_m": 9.7
+  },
+  {
+   "system": "Refrigerant liquid line",
+   "size": "6.35 mm",
+   "outside_mm": 6.3,
+   "pieces": 12,
+   "length_m": 12.97
+  }
+ ],
+ "total_pieces": 51,
+ "total_length_m": 62.27,
+ "fittings": 42,
+ "fixtures_and_equipment": [
+  "split-cassette",
+  "split-outdoor",
+  "split-wall",
+  "split-wall"
+ ]
+}

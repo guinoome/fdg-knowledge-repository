@@ -1,0 +1,6272 @@
+{
+ "title": "FEIS open formula library",
+ "status": "DRAFT. Not reviewed by a licensed professional. Not for construction or filing until signed.",
+ "prepared": "2026-12-27",
+ "license": "CC0-1.0",
+ "formulas": 133,
+ "checks": 178,
+ "checks_by_basis": {
+  "matches a value printed in the source": 50,
+  "exact arithmetic": 77,
+  "matches a second calculation by another route": 51
+ },
+ "how_to_run": "Expressions use Python syntax: ** is power. Allowed names: sqrt log log10 exp sin cos tan asin acos atan atan2 asinh hypot pi ceil floor radians degrees min max abs sum len range, and comb(n, r) for the number of ways to choose r of n. log is the natural logarithm and angles are in radians. Parse them with an allow-list; never run text from a user or a web page. Expressions marked python_only need a loop in other languages.",
+ "rules": [
+  "Units are part of the formula. Convert first, then calculate.",
+  "If stop_when is true, do not use the result as it stands: do what the entry says instead, or give no number and say why.",
+  "After any change, run every check again.",
+  "Code tables (plumbing, electrical, structural, fire) are not included. The licensed designer supplies the edition in force."
+ ],
+ "groups": [
+  {
+   "code": "GEN",
+   "name": "General: water, pressure, units",
+   "count": 7
+  },
+  {
+   "code": "PLB",
+   "name": "Water supply",
+   "count": 31
+  },
+  {
+   "code": "PMP",
+   "name": "Pumps",
+   "count": 11
+  },
+  {
+   "code": "DRN",
+   "name": "Drainage and vents",
+   "count": 12
+  },
+  {
+   "code": "STM",
+   "name": "Rain and storm drainage",
+   "count": 6
+  },
+  {
+   "code": "ONS",
+   "name": "Septic tanks, leaching and sewage flow",
+   "count": 8
+  },
+  {
+   "code": "FIR",
+   "name": "Fire water",
+   "count": 4
+  },
+  {
+   "code": "ELE",
+   "name": "Electrical",
+   "count": 9
+  },
+  {
+   "code": "MEC",
+   "name": "Air conditioning and ventilation",
+   "count": 11
+  },
+  {
+   "code": "STR",
+   "name": "Structures: first checks only",
+   "count": 16
+  },
+  {
+   "code": "EST",
+   "name": "Quantities and cost",
+   "count": 9
+  },
+  {
+   "code": "SIT",
+   "name": "Lot survey",
+   "count": 4
+  },
+  {
+   "code": "BLD",
+   "name": "Rooms and exits",
+   "count": 5
+  }
+ ],
+ "items": [
+  {
+   "id": "FEIS-F-GEN-001",
+   "group": "GEN",
+   "name": "Water density",
+   "gives": {
+    "symbol": "rho",
+    "unit": "kg/m3"
+   },
+   "expression": "(999.83952 + 16.945176*T - 7.9870401e-3*T**2 - 46.170461e-6*T**3 + 105.56302e-9*T**4 - 280.54253e-12*T**5)/(1 + 16.879850e-3*T)",
+   "display": "(999.83952 + 16.945176 × T - 7.9870401e-3 × T^2 - 46.170461e-6 × T^3 + 105.56302e-9 × T^4 - 280.54253e-12 × T^5) / (1 + 16.879850e-3 × T)",
+   "inputs": [
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "water temperature"
+    }
+   ],
+   "use_for": "Pumps, NPSH, tank expansion. 0 to 100 degC at normal pressure.",
+   "stop_when": "Below 0 or above 100 degC; salt water.",
+   "source": "Kell (1975) equation; checked against Kestin, Sokolov and Wakeham (1978)",
+   "checks": [
+    {
+     "inputs": {
+      "T": 20
+     },
+     "expected": 998.2336,
+     "tolerance": 0.0001,
+     "basis": "printed",
+     "note": "1978 table: 998.23 at 20 degC"
+    },
+    {
+     "inputs": {
+      "T": 60
+     },
+     "expected": 983.24,
+     "tolerance": 0.0001,
+     "basis": "printed",
+     "note": "1978 table: 983.24 at 60 degC"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-GEN-002",
+   "group": "GEN",
+   "name": "Water dynamic viscosity",
+   "gives": {
+    "symbol": "mu",
+    "unit": "Pa.s"
+   },
+   "expression": "2.414e-5*10**(247.8/(T + 273.15 - 140))",
+   "display": "2.414e-5 × 10^(247.8 / (T + 273.15 - 140))",
+   "inputs": [
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "water temperature"
+    }
+   ],
+   "use_for": "Reynolds number. Good to about 2.5% from 0 to 370 degC.",
+   "stop_when": "Fluids other than water.",
+   "source": "Standard engineering correlation; checked against Kestin, Sokolov and Wakeham (1978)",
+   "checks": [
+    {
+     "inputs": {
+      "T": 20
+     },
+     "expected": 0.001002,
+     "tolerance": 0.005,
+     "basis": "printed",
+     "note": "1978 table: 1.0020 mPa.s at 20 degC"
+    },
+    {
+     "inputs": {
+      "T": 60
+     },
+     "expected": 0.0004666,
+     "tolerance": 0.01,
+     "basis": "printed",
+     "note": "1978 table: 0.4666 mPa.s at 60 degC"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-GEN-003",
+   "group": "GEN",
+   "name": "Water vapour pressure over liquid water",
+   "gives": {
+    "symbol": "pv",
+    "unit": "kPa"
+   },
+   "expression": "exp(-5.8002206e3/(T+273.15) + 1.3914993 - 4.8640239e-2*(T+273.15) + 4.1764768e-5*(T+273.15)**2 - 1.4452093e-8*(T+273.15)**3 + 6.5459673*log(T+273.15))/1000",
+   "display": "exp(-5.8002206e3 / (T+273.15) + 1.3914993 - 4.8640239e-2 × (T+273.15) + 4.1764768e-5 × (T+273.15)^2 - 1.4452093e-8 × (T+273.15)^3 + 6.5459673 × log(T+273.15)) / 1000",
+   "inputs": [
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "water or air temperature"
+    }
+   ],
+   "use_for": "NPSH and humidity. 0 to 200 degC.",
+   "stop_when": "Below 0 degC (use the ice equation).",
+   "source": "Hyland and Wexler (1983) equation; PsychroLib (MIT licence), published test values",
+   "checks": [
+    {
+     "inputs": {
+      "T": 25
+     },
+     "expected": 3.1697,
+     "tolerance": 0.0003,
+     "basis": "printed",
+     "note": "library test value 3169.7 Pa"
+    },
+    {
+     "inputs": {
+      "T": 50
+     },
+     "expected": 12.3513,
+     "tolerance": 0.0003,
+     "basis": "printed",
+     "note": "library test value 12351.3 Pa"
+    },
+    {
+     "inputs": {
+      "T": 100
+     },
+     "expected": 101.418,
+     "tolerance": 0.0003,
+     "basis": "printed",
+     "note": "library test value 101418 Pa"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-GEN-004",
+   "group": "GEN",
+   "name": "Air pressure at altitude",
+   "gives": {
+    "symbol": "pa",
+    "unit": "kPa"
+   },
+   "expression": "101.325*(1 - 2.25577e-5*z)**5.2559",
+   "display": "101.325 × (1 - 2.25577e-5 × z)^5.2559",
+   "inputs": [
+    {
+     "symbol": "z",
+     "unit": "m",
+     "meaning": "height above sea level"
+    }
+   ],
+   "use_for": "NPSH and fan work in high places such as Baguio.",
+   "stop_when": "Above 11,000 m.",
+   "source": "US Standard Atmosphere; PsychroLib (MIT licence), published test values",
+   "checks": [
+    {
+     "inputs": {
+      "z": 500
+     },
+     "expected": 95.461,
+     "tolerance": 0.0001,
+     "basis": "printed",
+     "note": "library test value 95461 Pa"
+    },
+    {
+     "inputs": {
+      "z": 1000
+     },
+     "expected": 89.875,
+     "tolerance": 0.0001,
+     "basis": "printed",
+     "note": "library test value 89875 Pa"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-GEN-005",
+   "group": "GEN",
+   "name": "Pressure to head of water",
+   "gives": {
+    "symbol": "h",
+    "unit": "m"
+   },
+   "expression": "1000*p/(rho*9.80665)",
+   "display": "1000 × p / (rho × 9.80665)",
+   "inputs": [
+    {
+     "symbol": "p",
+     "unit": "kPa",
+     "meaning": "gauge pressure"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    }
+   ],
+   "use_for": "Every pump and pressure check.",
+   "stop_when": "The unit of p is not known. Never mix psi with metres or feet.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "p": 689.4757293168001,
+      "rho": 1000
+     },
+     "expected": 70.30699680000001,
+     "tolerance": 0.0003,
+     "basis": "exact",
+     "note": "100 psi = 230.67 ft = 70.31 m of water at 1000 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-GEN-006",
+   "group": "GEN",
+   "name": "Reynolds number",
+   "gives": {
+    "symbol": "Re",
+    "unit": "-"
+   },
+   "expression": "rho*v*(d/1000)/mu",
+   "display": "rho × v × (d / 1000) / mu",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "density"
+    },
+    {
+     "symbol": "v",
+     "unit": "m/s",
+     "meaning": "velocity"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "mu",
+     "unit": "Pa.s",
+     "meaning": "dynamic viscosity"
+    }
+   ],
+   "use_for": "Choosing the friction method. Laminar below about 2,300.",
+   "stop_when": "The density or viscosity is not for the real liquid and temperature.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 998.2,
+      "v": 1.0,
+      "d": 50,
+      "mu": 0.001002
+     },
+     "expected": 49810.37191412294,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "using kinematic viscosity 1.0038e-6 m2/s"
+    }
+   ],
+   "note": "Between 2,300 and 4,000 friction is uncertain: say so."
+  },
+  {
+   "id": "FEIS-F-GEN-007",
+   "group": "GEN",
+   "name": "Straight-line reading between two table rows",
+   "gives": {
+    "symbol": "y",
+    "unit": "table unit"
+   },
+   "expression": "y1 + (x - x1)*(y2 - y1)/(x2 - x1)",
+   "display": "y1 + (x - x1) × (y2 - y1) / (x2 - x1)",
+   "inputs": [
+    {
+     "symbol": "x",
+     "unit": "table unit",
+     "meaning": "value wanted"
+    },
+    {
+     "symbol": "x1",
+     "unit": "table unit",
+     "meaning": "row below"
+    },
+    {
+     "symbol": "y1",
+     "unit": "table unit",
+     "meaning": "result below"
+    },
+    {
+     "symbol": "x2",
+     "unit": "table unit",
+     "meaning": "row above"
+    },
+    {
+     "symbol": "y2",
+     "unit": "table unit",
+     "meaning": "result above"
+    }
+   ],
+   "use_for": "Demand curve and other smooth tables.",
+   "stop_when": "Outside the table, or where a code says to use the next row up.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "x": 15,
+      "x1": 10,
+      "y1": 100,
+      "x2": 20,
+      "y2": 200
+     },
+     "expected": 150,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "midpoint"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-001",
+   "group": "PLB",
+   "name": "Chance that one fixture is running",
+   "gives": {
+    "symbol": "p",
+    "unit": "-"
+   },
+   "expression": "t/T",
+   "display": "t / T",
+   "inputs": [
+    {
+     "symbol": "t",
+     "unit": "s",
+     "meaning": "length of one use"
+    },
+    {
+     "symbol": "T",
+     "unit": "s",
+     "meaning": "time between uses at the busiest time"
+    }
+   ],
+   "use_for": "First step of Hunter's method.",
+   "stop_when": "T is a guess with no survey behind it.",
+   "source": "Hunter, Methods of Estimating Loads in Plumbing Systems, NBS BMS65 (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "t": 9,
+      "T": 300
+     },
+     "expected": 0.03,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "flush valve, 9 s every 300 s"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-002",
+   "group": "PLB",
+   "name": "Chance that exactly r of n fixtures run together",
+   "gives": {
+    "symbol": "P",
+    "unit": "-"
+   },
+   "expression": "comb(n, r)*p**r*(1 - p)**(n - r)",
+   "display": "comb(n, r) × p^r × (1 - p)^(n - r)",
+   "inputs": [
+    {
+     "symbol": "n",
+     "unit": "-",
+     "meaning": "number of fixtures"
+    },
+    {
+     "symbol": "r",
+     "unit": "-",
+     "meaning": "number running"
+    },
+    {
+     "symbol": "p",
+     "unit": "-",
+     "meaning": "chance for one fixture"
+    }
+   ],
+   "use_for": "Second step of Hunter's method.",
+   "stop_when": "Fixtures are used on a timetable (schools at recess, factories at shift change). Then use a schedule, not chance.",
+   "source": "Hunter, Methods of Estimating Loads in Plumbing Systems, NBS BMS65 (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "n": 6,
+      "r": 2,
+      "p": 0.03
+     },
+     "expected": 0.0119,
+     "tolerance": 0.006,
+     "basis": "printed",
+     "note": "Table 2, flush valves"
+    },
+    {
+     "inputs": {
+      "n": 199,
+      "r": 12,
+      "p": 0.03
+     },
+     "expected": 0.0102,
+     "tolerance": 0.006,
+     "basis": "printed",
+     "note": "Table 2, flush valves"
+    },
+    {
+     "inputs": {
+      "n": 9,
+      "r": 5,
+      "p": 0.2
+     },
+     "expected": 0.0165,
+     "tolerance": 0.006,
+     "basis": "printed",
+     "note": "Table 2, flush tanks"
+    },
+    {
+     "inputs": {
+      "n": 8,
+      "r": 3,
+      "p": 0.06666666666666667
+     },
+     "expected": 0.0118,
+     "tolerance": 0.006,
+     "basis": "printed",
+     "note": "Table 2, bathtubs"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-003",
+   "group": "PLB",
+   "name": "Number of fixtures to design for",
+   "gives": {
+    "symbol": "m",
+    "unit": "fixtures"
+   },
+   "expression": "min(k for k in range(n + 1) if 1 - sum(comb(n, r)*p**r*(1 - p)**(n - r) for r in range(k + 1)) <= 0.01)",
+   "display": "min(k for k in range(n + 1) if 1 - sum(comb(n, r) × p^r × (1 - p)^(n - r) for r in range(k + 1)) <= 0.01)",
+   "inputs": [
+    {
+     "symbol": "n",
+     "unit": "-",
+     "meaning": "number of fixtures"
+    },
+    {
+     "symbol": "p",
+     "unit": "-",
+     "meaning": "chance for one fixture"
+    }
+   ],
+   "use_for": "Smallest m that is exceeded no more than 1% of the busiest time.",
+   "stop_when": "Same as FEIS-F-PLB-002.",
+   "source": "Hunter, Methods of Estimating Loads in Plumbing Systems, NBS BMS65 (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "n": 16,
+      "p": 0.03
+     },
+     "expected": 3,
+     "tolerance": 0,
+     "basis": "printed",
+     "note": "Table 2: m becomes 3 at 16 flush valves"
+    },
+    {
+     "inputs": {
+      "n": 15,
+      "p": 0.03
+     },
+     "expected": 2,
+     "tolerance": 0,
+     "basis": "printed",
+     "note": "and is still 2 at 15"
+    },
+    {
+     "inputs": {
+      "n": 132,
+      "p": 0.2
+     },
+     "expected": 37,
+     "tolerance": 0,
+     "basis": "printed",
+     "note": "Table 2: 37 of 132 flush tanks"
+    },
+    {
+     "inputs": {
+      "n": 113,
+      "p": 0.06666666666666667
+     },
+     "expected": 14,
+     "tolerance": 0,
+     "basis": "printed",
+     "note": "Table 2: 14 of 113 bathtubs"
+    }
+   ],
+   "python_only": true
+  },
+  {
+   "id": "FEIS-F-PLB-004",
+   "group": "PLB",
+   "name": "Peak flow from the design number",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "m*q",
+   "display": "m × q",
+   "inputs": [
+    {
+     "symbol": "m",
+     "unit": "fixtures",
+     "meaning": "design number"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/s",
+     "meaning": "flow of one fixture"
+    }
+   ],
+   "use_for": "One kind of fixture only.",
+   "stop_when": "Mixed fixtures: use fixture units and the demand curve.",
+   "source": "Hunter, Methods of Estimating Loads in Plumbing Systems, NBS BMS65 (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "m": 3,
+      "q": 1.7034353027999998
+     },
+     "expected": 5.110305908399999,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "16 flush valves (160 units) give 81 gpm"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-005",
+   "group": "PLB",
+   "name": "Fixture units for hot or cold water alone",
+   "gives": {
+    "symbol": "W1",
+    "unit": "units"
+   },
+   "expression": "0.75*W",
+   "display": "0.75 × W",
+   "inputs": [
+    {
+     "symbol": "W",
+     "unit": "units",
+     "meaning": "listed weight of a fixture with both hot and cold supply"
+    }
+   ],
+   "use_for": "Sizing the hot main and the cold main separately.",
+   "stop_when": "Fixtures with one supply only: use the full weight.",
+   "source": "Hunter, Water-Distributing Systems for Buildings, NBS BMS79 (1941), Table 6 note 3",
+   "checks": [
+    {
+     "inputs": {
+      "W": 2
+     },
+     "expected": 1.5,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "BMS65 uses 1.5 of 2"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-006",
+   "group": "PLB",
+   "name": "Total building demand",
+   "gives": {
+    "symbol": "Qt",
+    "unit": "L/s"
+   },
+   "expression": "Qf + Qc",
+   "display": "Qf + Qc",
+   "inputs": [
+    {
+     "symbol": "Qf",
+     "unit": "L/s",
+     "meaning": "fixture demand from the curve"
+    },
+    {
+     "symbol": "Qc",
+     "unit": "L/s",
+     "meaning": "continuous uses such as hose, cooling or pool make-up"
+    }
+   ],
+   "use_for": "Always add continuous uses after the curve, never before it.",
+   "stop_when": "Continuous uses were not asked about.",
+   "source": "Hunter, Methods of Estimating Loads in Plumbing Systems, NBS BMS65 (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "Qf": 15.583278510799998,
+      "Qc": 14.195294189999998
+     },
+     "expected": 29.778572700799998,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "247 + 225 = 472 gpm"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-010",
+   "group": "PLB",
+   "name": "Water velocity in a pipe",
+   "gives": {
+    "symbol": "v",
+    "unit": "m/s"
+   },
+   "expression": "4*(Q/1000)/(pi*(d/1000)**2)",
+   "display": "4 × (Q / 1000) / (π × (d / 1000)^2)",
+   "inputs": [
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "flow"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "actual inside diameter"
+    }
+   ],
+   "use_for": "Noise, wear and water-hammer checks. The limit comes from the project code or pipe maker.",
+   "stop_when": "Only the nominal size is known. Ask for the inside diameter.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "Q": 0.630901964,
+      "d": 26.644599999999997
+     },
+     "expected": 1.1314927994431123,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "US form v = 0.4085 Q/d2 for 10 gpm in 1.049 in pipe"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-011",
+   "group": "PLB",
+   "name": "Smallest inside diameter for a velocity limit",
+   "gives": {
+    "symbol": "d",
+    "unit": "mm"
+   },
+   "expression": "1000*sqrt(4*(Q/1000)/(pi*v))",
+   "display": "1000 × √(4 × (Q / 1000) / (π × v))",
+   "inputs": [
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "flow"
+    },
+    {
+     "symbol": "v",
+     "unit": "m/s",
+     "meaning": "velocity limit"
+    }
+   ],
+   "use_for": "First trial size. Then check pressure.",
+   "stop_when": "Used as the final size without the pressure check.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "Q": 0.5,
+      "v": 1.5
+     },
+     "expected": 20.601,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "put back into FEIS-F-PLB-010 gives 1.5 m/s"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-012",
+   "group": "PLB",
+   "name": "Pipe friction, Hazen-Williams",
+   "gives": {
+    "symbol": "hf",
+    "unit": "m"
+   },
+   "expression": "10.667*L*(Q/1000)**1.852/(C**1.852*(d/1000)**4.871)",
+   "display": "10.667 × L × (Q / 1000)^1.852 / (C^1.852 × (d / 1000)^4.871)",
+   "inputs": [
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "pipe length plus fitting allowance"
+    },
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "flow"
+    },
+    {
+     "symbol": "C",
+     "unit": "-",
+     "meaning": "roughness coefficient"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "actual inside diameter"
+    }
+   ],
+   "use_for": "Water near room temperature, turbulent flow, pipes of 50 mm and larger; common for smaller pipe with care.",
+   "stop_when": "Hot water, other liquids, or laminar flow: use FEIS-F-PLB-013.",
+   "source": "US EPA, EPANET 2.2 User Manual, chapter 3, equation in US units converted to SI",
+   "checks": [
+    {
+     "inputs": {
+      "L": 100,
+      "Q": 2,
+      "C": 140,
+      "d": 50
+     },
+     "expected": 2.467350749870754,
+     "tolerance": 0.0007,
+     "basis": "second",
+     "note": "same case in US units with the EPA coefficient 4.727"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-013",
+   "group": "PLB",
+   "name": "Pipe friction, Darcy-Weisbach",
+   "gives": {
+    "symbol": "hf",
+    "unit": "m"
+   },
+   "expression": "fr*(L/(d/1000))*v**2/(2*9.80665)",
+   "display": "fr × (L / (d / 1000)) × v^2 / (2 × 9.80665)",
+   "inputs": [
+    {
+     "symbol": "fr",
+     "unit": "-",
+     "meaning": "friction factor"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "pipe length"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "actual inside diameter"
+    },
+    {
+     "symbol": "v",
+     "unit": "m/s",
+     "meaning": "velocity"
+    }
+   ],
+   "use_for": "Any liquid, any temperature. The more exact method.",
+   "stop_when": "The friction factor was guessed.",
+   "source": "US EPA, EPANET 2.2 User Manual, chapter 3; standard hydraulics",
+   "checks": [
+    {
+     "inputs": {
+      "fr": 0.02,
+      "L": 100,
+      "d": 50,
+      "v": 1.0
+     },
+     "expected": 2.039977287626737,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "same case in US units with the EPA coefficient 0.0252"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-014",
+   "group": "PLB",
+   "name": "Friction factor, Swamee-Jain (direct)",
+   "gives": {
+    "symbol": "fr",
+    "unit": "-"
+   },
+   "expression": "0.25/log10((e/d)/3.7 + 5.74/Re**0.9)**2",
+   "display": "0.25 / log10((e / d) / 3.7 + 5.74 / Re^0.9)^2",
+   "inputs": [
+    {
+     "symbol": "e",
+     "unit": "mm",
+     "meaning": "roughness height"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "Re",
+     "unit": "-",
+     "meaning": "Reynolds number"
+    }
+   ],
+   "use_for": "Turbulent flow, Re from 5,000 to 100 million. No repeated trials needed.",
+   "stop_when": "Re below 4,000.",
+   "source": "Swamee and Jain (1976); fluids library (MIT licence), documented example values",
+   "checks": [
+    {
+     "inputs": {
+      "e": 0.0001,
+      "d": 1,
+      "Re": 100000.0
+     },
+     "expected": 0.018452424431901808,
+     "tolerance": 1e-05,
+     "basis": "printed",
+     "note": "library example (it uses a slightly finer constant)"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-015",
+   "group": "PLB",
+   "name": "Friction factor, Colebrook (one improvement step)",
+   "gives": {
+    "symbol": "fr2",
+    "unit": "-"
+   },
+   "expression": "1/(-2*log10((e/d)/3.7 + 2.51/(Re*sqrt(fr1))))**2",
+   "display": "1 / (-2 × log10((e / d) / 3.7 + 2.51 / (Re × √(fr1))))^2",
+   "inputs": [
+    {
+     "symbol": "e",
+     "unit": "mm",
+     "meaning": "roughness height"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "Re",
+     "unit": "-",
+     "meaning": "Reynolds number"
+    },
+    {
+     "symbol": "fr1",
+     "unit": "-",
+     "meaning": "previous value; start with FEIS-F-PLB-014"
+    }
+   ],
+   "use_for": "Repeat until the change is under 0.0001.",
+   "stop_when": "Re below 4,000.",
+   "source": "Colebrook (1939); fluids library (MIT licence), documented example values",
+   "checks": [
+    {
+     "inputs": {
+      "e": 0.0001,
+      "d": 1,
+      "Re": 100000.0,
+      "fr1": 0.01851386607747165
+     },
+     "expected": 0.01851386607747165,
+     "tolerance": 0.0002,
+     "basis": "printed",
+     "note": "library value stays the same after one more step"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-016",
+   "group": "PLB",
+   "name": "Friction factor, laminar flow",
+   "gives": {
+    "symbol": "fr",
+    "unit": "-"
+   },
+   "expression": "64/Re",
+   "display": "64 / Re",
+   "inputs": [
+    {
+     "symbol": "Re",
+     "unit": "-",
+     "meaning": "Reynolds number"
+    }
+   ],
+   "use_for": "Re below 2,300.",
+   "stop_when": "Turbulent flow.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "Re": 1600
+     },
+     "expected": 0.04,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-017",
+   "group": "PLB",
+   "name": "Loss through a fitting",
+   "gives": {
+    "symbol": "hm",
+    "unit": "m"
+   },
+   "expression": "K*v**2/(2*9.80665)",
+   "display": "K × v^2 / (2 × 9.80665)",
+   "inputs": [
+    {
+     "symbol": "K",
+     "unit": "-",
+     "meaning": "loss coefficient"
+    },
+    {
+     "symbol": "v",
+     "unit": "m/s",
+     "meaning": "velocity"
+    }
+   ],
+   "use_for": "Valves, bends, tees, entrances. Published K values are in the data file.",
+   "stop_when": "Maker's data exist: use them.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), Figure 40 for K values",
+   "checks": [
+    {
+     "inputs": {
+      "K": 0.9,
+      "v": 2.0
+     },
+     "expected": 0.1835489183360271,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "one 90 degree elbow at 2 m/s"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-018",
+   "group": "PLB",
+   "name": "Fitting loss as extra pipe length",
+   "gives": {
+    "symbol": "Le",
+    "unit": "m"
+   },
+   "expression": "K*(d/1000)/fr",
+   "display": "K × (d / 1000) / fr",
+   "inputs": [
+    {
+     "symbol": "K",
+     "unit": "-",
+     "meaning": "loss coefficient"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "fr",
+     "unit": "-",
+     "meaning": "friction factor"
+    }
+   ],
+   "use_for": "Adding fittings to the pipe length.",
+   "stop_when": "Friction factor not known.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), Tables 15 and 16",
+   "checks": [
+    {
+     "inputs": {
+      "K": 1.5,
+      "d": 1000,
+      "fr": 0.033
+     },
+     "expected": 45.4,
+     "tolerance": 0.002,
+     "basis": "printed",
+     "note": "Table 15: 45.4 pipe diameters for a 4 in stack"
+    },
+    {
+     "inputs": {
+      "K": 1,
+      "d": 77.9272,
+      "fr": 0.033
+     },
+     "expected": 2.3622,
+     "tolerance": 0.002,
+     "basis": "printed",
+     "note": "Table 16: 7.75 ft for a 3 in vent"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-020",
+   "group": "PLB",
+   "name": "Pressure left at the far fixture",
+   "gives": {
+    "symbol": "p2",
+    "unit": "kPa"
+   },
+   "expression": "p1 - rho*9.80665*(z2 - z1)/1000 - rho*9.80665*h/1000 - dpm",
+   "display": "p1 - rho × 9.80665 × (z2 - z1) / 1000 - rho × 9.80665 × h / 1000 - dpm",
+   "inputs": [
+    {
+     "symbol": "p1",
+     "unit": "kPa",
+     "meaning": "lowest measured supply pressure"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "z1",
+     "unit": "m",
+     "meaning": "level of the supply point"
+    },
+    {
+     "symbol": "z2",
+     "unit": "m",
+     "meaning": "level of the fixture"
+    },
+    {
+     "symbol": "h",
+     "unit": "m",
+     "meaning": "pipe and fitting loss"
+    },
+    {
+     "symbol": "dpm",
+     "unit": "kPa",
+     "meaning": "meter, filter and backflow device loss"
+    }
+   ],
+   "use_for": "The main pass or fail check for a water system.",
+   "stop_when": "p1 is missing: ask, never fill in a default.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "p1": 300,
+      "rho": 1000,
+      "z1": 0,
+      "z2": 6,
+      "h": 5,
+      "dpm": 40
+     },
+     "expected": 152.12685,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "6 m lift + 5 m loss = 11 m = 107.87 kPa"
+    },
+    {
+     "inputs": {
+      "p1": 275.79029172672,
+      "rho": 999.5520912000001,
+      "z1": 0,
+      "z2": 6.096,
+      "h": 0,
+      "dpm": 0
+     },
+     "expected": 215.94379842202179,
+     "tolerance": 0.002,
+     "basis": "second",
+     "note": "0.434 psi lost per foot of height, the factor printed in BMS79"
+    }
+   ],
+   "note": "Zero is a value: calculate with it. If p2 is negative, the answer is FAIL: say how much head is missing. If p2 is under the fixture's need, the answer is FAIL, whatever the size table says."
+  },
+  {
+   "id": "FEIS-F-PLB-021",
+   "group": "PLB",
+   "name": "Friction allowed per 100 m of pipe",
+   "gives": {
+    "symbol": "s",
+    "unit": "m per 100 m"
+   },
+   "expression": "100*(ha - hs - hr - hd)/Le",
+   "display": "100 × (ha - hs - hr - hd) / Le",
+   "inputs": [
+    {
+     "symbol": "ha",
+     "unit": "m",
+     "meaning": "supply head"
+    },
+    {
+     "symbol": "hs",
+     "unit": "m",
+     "meaning": "height to the fixture"
+    },
+    {
+     "symbol": "hr",
+     "unit": "m",
+     "meaning": "head the fixture needs"
+    },
+    {
+     "symbol": "hd",
+     "unit": "m",
+     "meaning": "meter and device loss"
+    },
+    {
+     "symbol": "Le",
+     "unit": "m",
+     "meaning": "pipe length with fittings"
+    }
+   ],
+   "use_for": "Choosing pipe sizes along the worst route.",
+   "stop_when": "The result is zero or negative: no pipe size works. Say so and offer a tank or pump.",
+   "source": "Hunter, Water-Distributing Systems for Buildings, NBS BMS79 (1941), method in the text",
+   "checks": [
+    {
+     "inputs": {
+      "ha": 30,
+      "hs": 8,
+      "hr": 10.5,
+      "hd": 4,
+      "Le": 60
+     },
+     "expected": 12.5,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "7.5 m over 60 m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-030",
+   "group": "PLB",
+   "name": "Average day demand",
+   "gives": {
+    "symbol": "Qd",
+    "unit": "m3/day"
+   },
+   "expression": "N*q/1000",
+   "display": "N × q / 1000",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "people served"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/person/day",
+     "meaning": "use per person"
+    }
+   ],
+   "use_for": "Tank, pump and service sizing.",
+   "stop_when": "Population is a guess: show the range.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "N": 500,
+      "q": 100
+     },
+     "expected": 50,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-031",
+   "group": "PLB",
+   "name": "Supply needed after leakage",
+   "gives": {
+    "symbol": "Qs",
+    "unit": "m3/day"
+   },
+   "expression": "Qd/(1 - w)",
+   "display": "Qd / (1 - w)",
+   "inputs": [
+    {
+     "symbol": "Qd",
+     "unit": "m3/day",
+     "meaning": "average day demand"
+    },
+    {
+     "symbol": "w",
+     "unit": "-",
+     "meaning": "share lost as non-revenue water, e.g. 0.15"
+    }
+   ],
+   "use_for": "New system 15%, rising to 20% in ten years in the manual cited.",
+   "stop_when": "w is 1 or more.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "Qd": 261,
+      "w": 0.15
+     },
+     "expected": 307,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "manual example 261/0.85 = 307"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-032",
+   "group": "PLB",
+   "name": "Pump flow for a set number of hours",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "Qday*1000/(hours*3600)",
+   "display": "Qday × 1000 / (hours × 3600)",
+   "inputs": [
+    {
+     "symbol": "Qday",
+     "unit": "m3/day",
+     "meaning": "volume to pump on the busiest day"
+    },
+    {
+     "symbol": "hours",
+     "unit": "h",
+     "meaning": "pump running hours"
+    }
+   ],
+   "use_for": "Well and transfer pumps.",
+   "stop_when": "Running hours not agreed with the owner.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "Qday": 400,
+      "hours": 18
+     },
+     "expected": 6.17,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "manual example 6.17 L/s"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-033",
+   "group": "PLB",
+   "name": "Balancing storage",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "k*Qd",
+   "display": "k × Qd",
+   "inputs": [
+    {
+     "symbol": "k",
+     "unit": "-",
+     "meaning": "share of a day's use kept in the tank; 0.25 is the manual's minimum"
+    },
+    {
+     "symbol": "Qd",
+     "unit": "m3/day",
+     "meaning": "average day demand"
+    }
+   ],
+   "use_for": "Elevated or ground tank with a steady supply.",
+   "stop_when": "Supply is only part of the day: use FEIS-F-PLB-034.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "k": 0.25,
+      "Qd": 43.44
+     },
+     "expected": 10.86,
+     "tolerance": 1e-06,
+     "basis": "printed",
+     "note": "manual example 10,860 L"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-034",
+   "group": "PLB",
+   "name": "Storage to ride through a supply break",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "Qd*hours/24",
+   "display": "Qd × hours / 24",
+   "inputs": [
+    {
+     "symbol": "Qd",
+     "unit": "m3/day",
+     "meaning": "average day demand"
+    },
+    {
+     "symbol": "hours",
+     "unit": "h",
+     "meaning": "longest break in supply"
+    }
+   ],
+   "use_for": "Areas with rationed water, common in the Philippines.",
+   "stop_when": "Peak use falls inside the break: use hourly figures.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "Qd": 12,
+      "hours": 16
+     },
+     "expected": 8,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "two-thirds of a day"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-035",
+   "group": "PLB",
+   "name": "Water delivered by a pressure tank per cycle",
+   "gives": {
+    "symbol": "Vd",
+    "unit": "L"
+   },
+   "expression": "Vt*(pc + 101.325)*(1/(pon + 101.325) - 1/(poff + 101.325))",
+   "display": "Vt × (pc + 101.325) × (1 / (pon + 101.325) - 1 / (poff + 101.325))",
+   "inputs": [
+    {
+     "symbol": "Vt",
+     "unit": "L",
+     "meaning": "total tank volume"
+    },
+    {
+     "symbol": "pc",
+     "unit": "kPa",
+     "meaning": "air charge with the tank empty, gauge"
+    },
+    {
+     "symbol": "pon",
+     "unit": "kPa",
+     "meaning": "pump starts, gauge"
+    },
+    {
+     "symbol": "poff",
+     "unit": "kPa",
+     "meaning": "pump stops, gauge"
+    }
+   ],
+   "use_for": "Bladder or diaphragm tanks.",
+   "stop_when": "pc is above pon: the tank empties before the pump starts.",
+   "source": "Boyle's law; derived",
+   "checks": [
+    {
+     "inputs": {
+      "Vt": 300,
+      "pc": 140,
+      "pon": 140,
+      "poff": 280
+     },
+     "expected": 110.14226709499769,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "with charge equal to start pressure it reduces to 1 - p_on/p_off"
+    },
+    {
+     "inputs": {
+      "Vt": 100,
+      "pc": 0,
+      "pon": 101.325,
+      "poff": 303.975
+     },
+     "expected": 25.0,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "1 atm charge squeezed to 2 then 4 atm: 50 L less 25 L of air"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-036",
+   "group": "PLB",
+   "name": "Tank volume between pump start and stop",
+   "gives": {
+    "symbol": "V",
+    "unit": "L"
+   },
+   "expression": "Q*Tc*60/4",
+   "display": "Q × Tc × 60 / 4",
+   "inputs": [
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "pump flow"
+    },
+    {
+     "symbol": "Tc",
+     "unit": "min",
+     "meaning": "shortest time allowed between starts"
+    }
+   ],
+   "use_for": "One fixed-speed pump. Worst case is when use is half the pump flow.",
+   "stop_when": "Maker's limit on starts per hour not known.",
+   "source": "Derived by least-time analysis",
+   "checks": [
+    {
+     "inputs": {
+      "Q": 2,
+      "Tc": 6
+     },
+     "expected": 180.0,
+     "tolerance": 0.0001,
+     "basis": "second",
+     "note": "numerical search for the inflow that gives the shortest cycle"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-037",
+   "group": "PLB",
+   "name": "Pressure wave speed in a pipe",
+   "gives": {
+    "symbol": "a",
+    "unit": "m/s"
+   },
+   "expression": "sqrt(Kw*1e9/rho)/sqrt(1 + (Kw*d)/(E*e))",
+   "display": "√(Kw × 1e9 / rho) / √(1 + (Kw × d) / (E × e))",
+   "inputs": [
+    {
+     "symbol": "Kw",
+     "unit": "GPa",
+     "meaning": "bulk modulus of water, about 2.2"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "E",
+     "unit": "GPa",
+     "meaning": "pipe stiffness"
+    },
+    {
+     "symbol": "e",
+     "unit": "mm",
+     "meaning": "wall thickness"
+    }
+   ],
+   "use_for": "Water hammer.",
+   "stop_when": "Air in the pipe: the wave is much slower.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "Kw": 2.2,
+      "rho": 998.2,
+      "d": 100,
+      "E": 1000000000000.0,
+      "e": 5
+     },
+     "expected": 1482,
+     "tolerance": 0.003,
+     "basis": "second",
+     "note": "a rigid pipe gives the speed of sound in water, about 1,482 m/s at 20 degC"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-038",
+   "group": "PLB",
+   "name": "Water-hammer pressure rise",
+   "gives": {
+    "symbol": "dp",
+    "unit": "kPa"
+   },
+   "expression": "rho*a*dv/1000",
+   "display": "rho × a × dv / 1000",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "a",
+     "unit": "m/s",
+     "meaning": "wave speed"
+    },
+    {
+     "symbol": "dv",
+     "unit": "m/s",
+     "meaning": "velocity stopped suddenly"
+    }
+   ],
+   "use_for": "Largest rise from a quick-closing valve in a simple pipe.",
+   "stop_when": "Pump trips, branches and dead ends: they need a surge study.",
+   "source": "Joukowsky equation",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1000,
+      "a": 1200,
+      "dv": 1
+     },
+     "expected": 1200,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "1 m/s stopped gives about 12 bar"
+    }
+   ],
+   "note": "A valve that closes slower than 2L/a gives a smaller rise; L is the length of the pipe."
+  },
+  {
+   "id": "FEIS-F-PLB-040",
+   "group": "PLB",
+   "name": "Heater power",
+   "gives": {
+    "symbol": "P",
+    "unit": "kW"
+   },
+   "expression": "V*(rho/1000)*4.186*(Th - Tc)/(3600*t)",
+   "display": "V × (rho / 1000) × 4.186 × (Th - Tc) / (3600 × t)",
+   "inputs": [
+    {
+     "symbol": "V",
+     "unit": "L",
+     "meaning": "water heated"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "Tc",
+     "unit": "degC",
+     "meaning": "cold water"
+    },
+    {
+     "symbol": "Th",
+     "unit": "degC",
+     "meaning": "hot water"
+    },
+    {
+     "symbol": "t",
+     "unit": "h",
+     "meaning": "recovery time"
+    }
+   ],
+   "use_for": "Storage and instant heaters, before efficiency.",
+   "stop_when": "The delivery temperature is not agreed. Hot water scalds: agree the setting and a mixing valve with the licensed designer.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "V": 2271.2470703999998,
+      "rho": 999.0,
+      "Tc": 15.5556,
+      "Th": 26.6667,
+      "t": 1
+     },
+     "expected": 29.307107017222226,
+     "tolerance": 0.003,
+     "basis": "second",
+     "note": "US rule 500 x gpm x degF = Btu/h for 10 gpm and 20 degF"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-041",
+   "group": "PLB",
+   "name": "Share of hot water in a mix",
+   "gives": {
+    "symbol": "x",
+    "unit": "-"
+   },
+   "expression": "(Tm - Tc)/(Th - Tc)",
+   "display": "(Tm - Tc) / (Th - Tc)",
+   "inputs": [
+    {
+     "symbol": "Tm",
+     "unit": "degC",
+     "meaning": "mixed water"
+    },
+    {
+     "symbol": "Tc",
+     "unit": "degC",
+     "meaning": "cold water"
+    },
+    {
+     "symbol": "Th",
+     "unit": "degC",
+     "meaning": "hot water"
+    }
+   ],
+   "use_for": "Hot-water demand at showers and basins.",
+   "stop_when": "Tm is not between Tc and Th.",
+   "source": "Heat balance",
+   "checks": [
+    {
+     "inputs": {
+      "Tm": 40,
+      "Tc": 26,
+      "Th": 60
+     },
+     "expected": 0.4117647058823529,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "heat balance"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-042",
+   "group": "PLB",
+   "name": "Hot-water return flow",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "H/((rho/1000)*4.186*dT)",
+   "display": "H / ((rho / 1000) × 4.186 × dT)",
+   "inputs": [
+    {
+     "symbol": "H",
+     "unit": "kW",
+     "meaning": "heat lost by the pipe loop"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "dT",
+     "unit": "degC",
+     "meaning": "allowed drop round the loop"
+    }
+   ],
+   "use_for": "Return pump sizing.",
+   "stop_when": "Heat loss was not worked out for the real pipe and insulation.",
+   "source": "Heat balance",
+   "checks": [
+    {
+     "inputs": {
+      "H": 1.0,
+      "rho": 983.2,
+      "dT": 5
+     },
+     "expected": 0.04859469960117358,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "heat balance"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-043",
+   "group": "PLB",
+   "name": "Pipe growth when heated",
+   "gives": {
+    "symbol": "dL",
+    "unit": "mm"
+   },
+   "expression": "alpha*1e-6*(L*1000)*dT",
+   "display": "alpha × 1e-6 × (L × 1000) × dT",
+   "inputs": [
+    {
+     "symbol": "alpha",
+     "unit": "10^-6/degC",
+     "meaning": "expansion coefficient; annealed copper 17"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    },
+    {
+     "symbol": "dT",
+     "unit": "degC",
+     "meaning": "temperature change"
+    }
+   ],
+   "use_for": "Loops, guides and anchors.",
+   "stop_when": "Plastic pipe without the maker's coefficient.",
+   "source": "NBS Handbook 100, Copper Wire Tables (1966)",
+   "checks": [
+    {
+     "inputs": {
+      "alpha": 17,
+      "L": 30,
+      "dT": 40
+     },
+     "expected": 20.4,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "with the copper coefficient printed in Handbook 100, 0.000017 per degC"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PLB-044",
+   "group": "PLB",
+   "name": "Water growth when heated",
+   "gives": {
+    "symbol": "dV",
+    "unit": "L"
+   },
+   "expression": "V*(rho1/rho2 - 1)",
+   "display": "V × (rho1 / rho2 - 1)",
+   "inputs": [
+    {
+     "symbol": "V",
+     "unit": "L",
+     "meaning": "water in the closed system"
+    },
+    {
+     "symbol": "rho1",
+     "unit": "kg/m3",
+     "meaning": "density cold"
+    },
+    {
+     "symbol": "rho2",
+     "unit": "kg/m3",
+     "meaning": "density hot"
+    }
+   ],
+   "use_for": "First step only for an expansion tank in a closed hot-water system. The tank must be larger than this.",
+   "stop_when": "Relief valve or check valve not shown on the drawing.",
+   "source": "Mass balance",
+   "checks": [
+    {
+     "inputs": {
+      "V": 200,
+      "rho1": 998.2,
+      "rho2": 983.2
+     },
+     "expected": 3.051,
+     "tolerance": 0.001,
+     "basis": "exact",
+     "note": "20 to 60 degC: about 1.5%"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-001",
+   "group": "PMP",
+   "name": "Total pump head",
+   "gives": {
+    "symbol": "H",
+    "unit": "m"
+   },
+   "expression": "hs + hf + hm + hr",
+   "display": "hs + hf + hm + hr",
+   "inputs": [
+    {
+     "symbol": "hs",
+     "unit": "m",
+     "meaning": "height from lowest water level to delivery point"
+    },
+    {
+     "symbol": "hf",
+     "unit": "m",
+     "meaning": "pipe friction, suction and discharge"
+    },
+    {
+     "symbol": "hm",
+     "unit": "m",
+     "meaning": "fitting and device losses not already in hf"
+    },
+    {
+     "symbol": "hr",
+     "unit": "m",
+     "meaning": "pressure needed at the end, as head"
+    }
+   ],
+   "use_for": "Every pump.",
+   "stop_when": "Any part given in psi or kPa. Convert first.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "hs": 9,
+      "hf": 17.4,
+      "hm": 0,
+      "hr": 6
+     },
+     "expected": 32.4,
+     "tolerance": 1e-06,
+     "basis": "printed",
+     "note": "manual example 14.2"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-002",
+   "group": "PMP",
+   "name": "Water power",
+   "gives": {
+    "symbol": "Pw",
+    "unit": "kW"
+   },
+   "expression": "rho*9.80665*(Q/1000)*H/1000",
+   "display": "rho × 9.80665 × (Q / 1000) × H / 1000",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "density"
+    },
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "flow"
+    },
+    {
+     "symbol": "H",
+     "unit": "m",
+     "meaning": "total head"
+    }
+   ],
+   "use_for": "Lowest power that could do the job.",
+   "stop_when": "H is in psi.",
+   "source": "Philippine Rural Water Supply Design Manual, Vol. 1 (2012)",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1000,
+      "Q": 2,
+      "H": 32.4
+     },
+     "expected": 0.6354709199999999,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "manual example 0.864 metric hp"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-003",
+   "group": "PMP",
+   "name": "Shaft power",
+   "gives": {
+    "symbol": "Pb",
+    "unit": "kW"
+   },
+   "expression": "rho*9.80665*(Q/1000)*H/(1000*eta)",
+   "display": "rho × 9.80665 × (Q / 1000) × H / (1000 × eta)",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "density"
+    },
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "flow"
+    },
+    {
+     "symbol": "H",
+     "unit": "m",
+     "meaning": "total head"
+    },
+    {
+     "symbol": "eta",
+     "unit": "-",
+     "meaning": "pump efficiency from the maker's curve"
+    }
+   ],
+   "use_for": "Motor choice.",
+   "stop_when": "Efficiency is not from a real pump curve. Never put pressure in psi where head belongs.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1000,
+      "Q": 31.545098199999995,
+      "H": 70.30695796391225,
+      "eta": 0.8
+     },
+     "expected": 27.18702419809503,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "500 gpm at 100 psi and 80%: 36.46 hp by power = flow x pressure"
+    },
+    {
+     "inputs": {
+      "rho": 1000,
+      "Q": 2,
+      "H": 32.4,
+      "eta": 0.5
+     },
+     "expected": 1.2709418399999999,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "manual example 1.728 metric hp"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-004",
+   "group": "PMP",
+   "name": "Electric input power",
+   "gives": {
+    "symbol": "Pe",
+    "unit": "kW"
+   },
+   "expression": "Pb/etam",
+   "display": "Pb / etam",
+   "inputs": [
+    {
+     "symbol": "Pb",
+     "unit": "kW",
+     "meaning": "shaft power"
+    },
+    {
+     "symbol": "etam",
+     "unit": "-",
+     "meaning": "motor efficiency"
+    }
+   ],
+   "use_for": "Cable, breaker and running cost.",
+   "stop_when": "Motor will run above its rated load.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "Pb": 1.27,
+      "etam": 0.8
+     },
+     "expected": 1.5875,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-005",
+   "group": "PMP",
+   "name": "Suction head available (NPSHa)",
+   "gives": {
+    "symbol": "NPSHa",
+    "unit": "m"
+   },
+   "expression": "1000*(pa - pv)/(rho*9.80665) + zs - hfs",
+   "display": "1000 × (pa - pv) / (rho × 9.80665) + zs - hfs",
+   "inputs": [
+    {
+     "symbol": "pa",
+     "unit": "kPa",
+     "meaning": "air pressure on the water surface"
+    },
+    {
+     "symbol": "pv",
+     "unit": "kPa",
+     "meaning": "vapour pressure of the water"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "density"
+    },
+    {
+     "symbol": "zs",
+     "unit": "m",
+     "meaning": "water level above pump centre; negative if below"
+    },
+    {
+     "symbol": "hfs",
+     "unit": "m",
+     "meaning": "suction pipe loss"
+    }
+   ],
+   "use_for": "Cavitation check. Must stay above the maker's NPSHr with a margin.",
+   "stop_when": "The maker's NPSHr is missing: report NOT CHECKED, never PASS.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "pa": 101.325,
+      "pv": 2.339,
+      "rho": 998.2,
+      "zs": 0,
+      "hfs": 0
+     },
+     "expected": 10.11,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "highest possible suction lift at sea level and 20 degC"
+    },
+    {
+     "inputs": {
+      "pa": 101.325,
+      "pv": 0,
+      "rho": 1000,
+      "zs": 0,
+      "hfs": 0
+     },
+     "expected": 10.3,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "manual gives 10.3 m theoretical"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-006",
+   "group": "PMP",
+   "name": "New flow after a speed change",
+   "gives": {
+    "symbol": "Q2",
+    "unit": "L/s"
+   },
+   "expression": "Q1*(n2/n1)",
+   "display": "Q1 × (n2 / n1)",
+   "inputs": [
+    {
+     "symbol": "Q1",
+     "unit": "L/s",
+     "meaning": "flow at speed 1"
+    },
+    {
+     "symbol": "n1",
+     "unit": "rpm",
+     "meaning": "speed 1"
+    },
+    {
+     "symbol": "n2",
+     "unit": "rpm",
+     "meaning": "speed 2"
+    }
+   ],
+   "use_for": "Variable-speed pumps, same impeller.",
+   "stop_when": "The system has fixed height to lift: read the new point from the curves.",
+   "source": "Affinity laws",
+   "checks": [
+    {
+     "inputs": {
+      "Q1": 10,
+      "n1": 1750,
+      "n2": 1400
+     },
+     "expected": 8,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "80% speed"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-007",
+   "group": "PMP",
+   "name": "New head after a speed change",
+   "gives": {
+    "symbol": "H2",
+    "unit": "m"
+   },
+   "expression": "H1*(n2/n1)**2",
+   "display": "H1 × (n2 / n1)^2",
+   "inputs": [
+    {
+     "symbol": "H1",
+     "unit": "m",
+     "meaning": "head at speed 1"
+    },
+    {
+     "symbol": "n1",
+     "unit": "rpm",
+     "meaning": "speed 1"
+    },
+    {
+     "symbol": "n2",
+     "unit": "rpm",
+     "meaning": "speed 2"
+    }
+   ],
+   "use_for": "As FEIS-F-PMP-006.",
+   "stop_when": "As FEIS-F-PMP-006.",
+   "source": "Affinity laws",
+   "checks": [
+    {
+     "inputs": {
+      "H1": 50,
+      "n1": 1750,
+      "n2": 1400
+     },
+     "expected": 32,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "0.8 squared"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-008",
+   "group": "PMP",
+   "name": "New power after a speed change",
+   "gives": {
+    "symbol": "P2",
+    "unit": "kW"
+   },
+   "expression": "P1*(n2/n1)**3",
+   "display": "P1 × (n2 / n1)^3",
+   "inputs": [
+    {
+     "symbol": "P1",
+     "unit": "kW",
+     "meaning": "power at speed 1"
+    },
+    {
+     "symbol": "n1",
+     "unit": "rpm",
+     "meaning": "speed 1"
+    },
+    {
+     "symbol": "n2",
+     "unit": "rpm",
+     "meaning": "speed 2"
+    }
+   ],
+   "use_for": "Energy saving estimate.",
+   "stop_when": "Large fixed height: savings are smaller.",
+   "source": "Affinity laws",
+   "checks": [
+    {
+     "inputs": {
+      "P1": 10,
+      "n1": 1750,
+      "n2": 1400
+     },
+     "expected": 5.12,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "0.8 cubed"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-009",
+   "group": "PMP",
+   "name": "Rough pump curve from one point",
+   "gives": {
+    "symbol": "H",
+    "unit": "m"
+   },
+   "expression": "H0*(4 - (Q/Q0)**2)/3",
+   "display": "H0 × (4 - (Q / Q0)^2) / 3",
+   "inputs": [
+    {
+     "symbol": "H0",
+     "unit": "m",
+     "meaning": "head at the duty point"
+    },
+    {
+     "symbol": "Q0",
+     "unit": "L/s",
+     "meaning": "flow at the duty point"
+    },
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "other flow"
+    }
+   ],
+   "use_for": "Early study only: shut-off head 133% of duty head, no head at twice the duty flow.",
+   "stop_when": "Buying a pump. Use the maker's curve.",
+   "source": "US EPA, EPANET 2.2 User Manual, chapter 3",
+   "checks": [
+    {
+     "inputs": {
+      "H0": 30,
+      "Q0": 5,
+      "Q": 0
+     },
+     "expected": 40,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "133% at zero flow"
+    },
+    {
+     "inputs": {
+      "H0": 30,
+      "Q0": 5,
+      "Q": 10
+     },
+     "expected": 0,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "zero head at twice the flow"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-010",
+   "group": "PMP",
+   "name": "Where the rough pump curve meets the pipe system",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "sqrt((4*H0/3 - hs)/(H0/(3*Q0**2) + k))",
+   "display": "√((4 × H0 / 3 - hs) / (H0 / (3 × Q0^2) + k))",
+   "inputs": [
+    {
+     "symbol": "H0",
+     "unit": "m",
+     "meaning": "duty head"
+    },
+    {
+     "symbol": "Q0",
+     "unit": "L/s",
+     "meaning": "duty flow"
+    },
+    {
+     "symbol": "hs",
+     "unit": "m",
+     "meaning": "height to lift"
+    },
+    {
+     "symbol": "k",
+     "unit": "m/(L/s)2",
+     "meaning": "system loss factor = loss / flow squared"
+    }
+   ],
+   "use_for": "Early study of what the pump will really deliver.",
+   "stop_when": "4H0/3 is not above hs: the pump cannot lift the water.",
+   "source": "Derived from FEIS-F-PMP-009",
+   "checks": [
+    {
+     "inputs": {
+      "H0": 30,
+      "Q0": 5,
+      "hs": 12,
+      "k": 0.72
+     },
+     "expected": 5,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "k set from the duty point returns the duty flow"
+    },
+    {
+     "inputs": {
+      "H0": 30,
+      "Q0": 5,
+      "hs": 12,
+      "k": 0.4
+     },
+     "expected": 5.916079783099615,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "trial-and-error search for equal heads"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-PMP-011",
+   "group": "PMP",
+   "name": "Yearly pumping energy",
+   "gives": {
+    "symbol": "E",
+    "unit": "kWh/yr"
+   },
+   "expression": "Pe*hours*days",
+   "display": "Pe × hours × days",
+   "inputs": [
+    {
+     "symbol": "Pe",
+     "unit": "kW",
+     "meaning": "electric input"
+    },
+    {
+     "symbol": "hours",
+     "unit": "h/day",
+     "meaning": "running hours"
+    },
+    {
+     "symbol": "days",
+     "unit": "days/yr",
+     "meaning": "days used"
+    }
+   ],
+   "use_for": "Running cost: multiply by the price on the client's bill.",
+   "stop_when": "Tariff is assumed and not shown.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "Pe": 1.5,
+      "hours": 6,
+      "days": 365
+     },
+     "expected": 3285,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-001",
+   "group": "DRN",
+   "name": "Full pipe flow, Manning",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "1000*(1/n)*(pi*(d/1000)**2/4)*((d/1000)/4)**(2/3)*sqrt(S)",
+   "display": "1000 × (1 / n) × (π × (d / 1000)^2 / 4) × ((d / 1000) / 4)^(2 / 3) × √(S)",
+   "inputs": [
+    {
+     "symbol": "n",
+     "unit": "-",
+     "meaning": "roughness, e.g. 0.013"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "S",
+     "unit": "m/m",
+     "meaning": "slope"
+    }
+   ],
+   "use_for": "Gravity drains and sewers.",
+   "stop_when": "Pipe under pressure.",
+   "source": "US EPA, EPANET 2.2 User Manual, chapter 3, Chezy-Manning coefficient 4.66",
+   "checks": [
+    {
+     "inputs": {
+      "n": 0.013,
+      "d": 100,
+      "S": 0.02
+     },
+     "expected": 7.320212688879224,
+     "tolerance": 0.012,
+     "basis": "second",
+     "note": "same case in US units with the EPA equation"
+    },
+    {
+     "inputs": {
+      "n": 0.013,
+      "d": 100,
+      "S": 0.02
+     },
+     "expected": 7.304930745093736,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "US form 1.4859/n"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-002",
+   "group": "DRN",
+   "name": "Full pipe velocity, Manning",
+   "gives": {
+    "symbol": "V",
+    "unit": "m/s"
+   },
+   "expression": "(1/n)*((d/1000)/4)**(2/3)*sqrt(S)",
+   "display": "(1 / n) × ((d / 1000) / 4)^(2 / 3) × √(S)",
+   "inputs": [
+    {
+     "symbol": "n",
+     "unit": "-",
+     "meaning": "roughness"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    },
+    {
+     "symbol": "S",
+     "unit": "m/m",
+     "meaning": "slope"
+    }
+   ],
+   "use_for": "Self-cleaning check. The lowest velocity allowed comes from the project code.",
+   "stop_when": "The pipe runs part full: multiply by FEIS-F-DRN-007.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "n": 0.013,
+      "d": 100,
+      "S": 0.02
+     },
+     "expected": 0.9301042981238298,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "flow divided by area"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-003",
+   "group": "DRN",
+   "name": "Water angle in a part-full pipe",
+   "gives": {
+    "symbol": "theta",
+    "unit": "rad"
+   },
+   "expression": "2*acos(1 - 2*y)",
+   "display": "2 × acos(1 - 2 × y)",
+   "inputs": [
+    {
+     "symbol": "y",
+     "unit": "-",
+     "meaning": "depth of water divided by diameter"
+    }
+   ],
+   "use_for": "First step for part-full pipes.",
+   "stop_when": "y is not between 0 and 1.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "y": 0.5
+     },
+     "expected": 3.141592653589793,
+     "tolerance": 1e-12,
+     "basis": "exact",
+     "note": "half full"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-004",
+   "group": "DRN",
+   "name": "Part-full flow as a share of full flow",
+   "gives": {
+    "symbol": "ratio",
+    "unit": "-"
+   },
+   "expression": "((theta - sin(theta))/(2*pi))*((theta - sin(theta))/theta)**(2/3)",
+   "display": "((theta - sin(theta)) / (2 × π)) × ((theta - sin(theta)) / theta)^(2 / 3)",
+   "inputs": [
+    {
+     "symbol": "theta",
+     "unit": "rad",
+     "meaning": "from FEIS-F-DRN-003"
+    }
+   ],
+   "use_for": "Drains designed to run part full.",
+   "stop_when": "Used above 94% depth, where flow is unstable.",
+   "source": "Geometry; exact with Manning",
+   "checks": [
+    {
+     "inputs": {
+      "theta": 3.141592653589793
+     },
+     "expected": 0.5,
+     "tolerance": 1e-12,
+     "basis": "exact",
+     "note": "half full carries half the flow"
+    },
+    {
+     "inputs": {
+      "theta": 5.276603212274805
+     },
+     "expected": 1.075705744988422,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "water area added up in thin strips at 93.8% depth: about 1.076, the most a pipe can carry"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-005",
+   "group": "DRN",
+   "name": "Fall along a drain",
+   "gives": {
+    "symbol": "dz",
+    "unit": "mm"
+   },
+   "expression": "L*1000*s/100",
+   "display": "L × 1000 × s / 100",
+   "inputs": [
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    },
+    {
+     "symbol": "s",
+     "unit": "%",
+     "meaning": "slope"
+    }
+   ],
+   "use_for": "Invert levels.",
+   "stop_when": "The result needs more depth than the site has.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "L": 12,
+      "s": 2
+     },
+     "expected": 240,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "2% over 12 m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-006",
+   "group": "DRN",
+   "name": "Slope from inches per foot",
+   "gives": {
+    "symbol": "s",
+    "unit": "%"
+   },
+   "expression": "100*i/12",
+   "display": "100 × i / 12",
+   "inputs": [
+    {
+     "symbol": "i",
+     "unit": "in/ft",
+     "meaning": "slope"
+    }
+   ],
+   "use_for": "Reading older or US drawings.",
+   "stop_when": "The figure is already a percentage or a ratio such as 1:50: do not convert it again.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "i": 0.25
+     },
+     "expected": 2.0833333,
+     "tolerance": 1e-06,
+     "basis": "exact",
+     "note": "1/4 inch per foot"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-007",
+   "group": "DRN",
+   "name": "Part-full speed as a share of full speed",
+   "gives": {
+    "symbol": "ratio",
+    "unit": "-"
+   },
+   "expression": "((theta - sin(theta))/theta)**(2/3)",
+   "display": "((theta - sin(theta)) / theta)^(2 / 3)",
+   "inputs": [
+    {
+     "symbol": "theta",
+     "unit": "rad",
+     "meaning": "from FEIS-F-DRN-003"
+    }
+   ],
+   "use_for": "Self-cleaning check of a drain that runs part full: multiply the speed from FEIS-F-DRN-002 by it.",
+   "stop_when": "The depth of the flow is not known.",
+   "source": "Geometry; exact with Manning",
+   "checks": [
+    {
+     "inputs": {
+      "theta": 3.141592653589793
+     },
+     "expected": 1.0,
+     "tolerance": 1e-12,
+     "basis": "exact",
+     "note": "half full runs at the full-pipe speed"
+    },
+    {
+     "inputs": {
+      "theta": 2.0943951023931957
+     },
+     "expected": 0.7006701895155628,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "water area added up in thin strips, one-quarter deep: about 0.70"
+    }
+   ],
+   "note": "Example: 100 mm pipe at 2%, n = 0.013: 0.93 m/s when full, 0.65 m/s at one-quarter depth."
+  },
+  {
+   "id": "FEIS-F-DRN-010",
+   "group": "DRN",
+   "name": "Flow a drainage stack can carry",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "3.1461e-4*r**(5/3)*d**(8/3)",
+   "display": "3.1461e-4 × r^(5 / 3) × d^(8 / 3)",
+   "inputs": [
+    {
+     "symbol": "r",
+     "unit": "-",
+     "meaning": "share of the pipe filled by water, 1/4 to 1/3 at most"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    }
+   ],
+   "use_for": "Stacks of three storeys or more, where the water reaches its top speed.",
+   "stop_when": "The building has one or two storeys: use Table A-7 of the report (data file stacks-and-vents-1961.json). r above 1/3. Offsets and the base of the stack need their own check. The code in force still sets the size.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), equation 53",
+   "checks": [
+    {
+     "inputs": {
+      "r": 0.2916666666666667,
+      "d": 76.19999999999999
+     },
+     "expected": 4.2144251195199995,
+     "tolerance": 0.003,
+     "basis": "printed",
+     "note": "Table 14: 3 in stack 66.8 gpm"
+    },
+    {
+     "inputs": {
+      "r": 0.25,
+      "d": 101.6
+     },
+     "expected": 7.0030118003999995,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "Table 14: 4 in stack 111 gpm"
+    },
+    {
+     "inputs": {
+      "r": 0.3,
+      "d": 152.39999999999998
+     },
+     "expected": 28.012047201599998,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "Table 14: 6 in stack 444 gpm"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-011",
+   "group": "DRN",
+   "name": "Terminal velocity in a stack",
+   "gives": {
+    "symbol": "Vt",
+    "unit": "m/s"
+   },
+   "expression": "3.0*0.3048*((Q/0.0630902)/(d/25.4))**(2/5)",
+   "display": "3.0 × 0.3048 × ((Q / 0.0630902) / (d / 25.4))^(2 / 5)",
+   "inputs": [
+    {
+     "symbol": "Q",
+     "unit": "L/s",
+     "meaning": "water flow"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    }
+   ],
+   "use_for": "Shows why tall stacks do not need velocity breaks.",
+   "stop_when": "Short stacks: the water has not reached this speed.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), equation 46",
+   "checks": [
+    {
+     "inputs": {
+      "Q": 4.2144251195199995,
+      "d": 76.2
+     },
+     "expected": 3.1684854671697993,
+     "tolerance": 0.002,
+     "basis": "second",
+     "note": "flow divided by the water area at r = 7/24"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-012",
+   "group": "DRN",
+   "name": "Fall needed to reach terminal velocity",
+   "gives": {
+    "symbol": "Lt",
+    "unit": "m"
+   },
+   "expression": "0.052*(Vt/0.3048)**2*0.3048",
+   "display": "0.052 × (Vt / 0.3048)^2 × 0.3048",
+   "inputs": [
+    {
+     "symbol": "Vt",
+     "unit": "m/s",
+     "meaning": "terminal velocity"
+    }
+   ],
+   "use_for": "About one storey for common sizes.",
+   "stop_when": "The stack bends, or another branch enters, within that length.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), equation 52",
+   "checks": [
+    {
+     "inputs": {
+      "Vt": 3.048
+     },
+     "expected": 1.5849600000000001,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "10 ft/s needs 5.2 ft"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-013",
+   "group": "DRN",
+   "name": "Air drawn down a stack",
+   "gives": {
+    "symbol": "Qa",
+    "unit": "L/s"
+   },
+   "expression": "27.8*0.0630902*r**(2/3)*(1 - r)*(d/25.4)**(8/3)",
+   "display": "27.8 × 0.0630902 × r^(2 / 3) × (1 - r) × (d / 25.4)^(8 / 3)",
+   "inputs": [
+    {
+     "symbol": "r",
+     "unit": "-",
+     "meaning": "share of the pipe filled by water"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "inside diameter"
+    }
+   ],
+   "use_for": "Vent sizing. This is the design value used for the report's vent table (equation 56 less one-third).",
+   "stop_when": "The building has one or two storeys. Sewer gas pressure or a surcharged sewer.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), equation 56 and Table 14",
+   "checks": [
+    {
+     "inputs": {
+      "r": 0.25,
+      "d": 76.2
+     },
+     "expected": 9.778980441999998,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "Table 14: 155 gpm for a 3 in stack"
+    },
+    {
+     "inputs": {
+      "r": 0.25,
+      "d": 101.6
+     },
+     "expected": 21.072125597599996,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "Table 14: 334 gpm for a 4 in stack"
+    },
+    {
+     "inputs": {
+      "r": 0.3,
+      "d": 127
+     },
+     "expected": 40.18845510679999,
+     "tolerance": 0.004,
+     "basis": "printed",
+     "note": "Table 14: 637 gpm for a 5 in stack"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-DRN-014",
+   "group": "DRN",
+   "name": "Longest vent for 25 mm of water pressure",
+   "gives": {
+    "symbol": "Lv",
+    "unit": "m"
+   },
+   "expression": "0.3048*2200*(dv/25.4)**5/(fr*(Qa/0.0630902)**2)",
+   "display": "0.3048 × 2200 × (dv / 25.4)^5 / (fr × (Qa / 0.0630902)^2)",
+   "inputs": [
+    {
+     "symbol": "dv",
+     "unit": "mm",
+     "meaning": "actual inside diameter of the vent"
+    },
+    {
+     "symbol": "fr",
+     "unit": "-",
+     "meaning": "friction factor; 0.0367, 0.0330, 0.0307, 0.0286 for 3, 4, 5, 6 in stacks"
+    },
+    {
+     "symbol": "Qa",
+     "unit": "L/s",
+     "meaning": "air flow from FEIS-F-DRN-013"
+    }
+   ],
+   "use_for": "Vent stack size against length, with fittings counted as length.",
+   "stop_when": "The building has one or two storeys. Water can enter the vent, or the permit code gives a shorter length: the code wins.",
+   "source": "Wyly and Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961), equation 59 and Tables 13 and 14",
+   "checks": [
+    {
+     "inputs": {
+      "dv": 52.5018,
+      "fr": 0.0367,
+      "Qa": 9.778980441999998
+     },
+     "expected": 28.651200000000003,
+     "tolerance": 0.02,
+     "basis": "printed",
+     "note": "Table 14: 2 in vent, 3 in stack, 94 ft"
+    },
+    {
+     "inputs": {
+      "dv": 77.9272,
+      "fr": 0.033,
+      "Qa": 21.072125597599996
+     },
+     "expected": 50.292,
+     "tolerance": 0.02,
+     "basis": "printed",
+     "note": "Table 14: 3 in vent, 4 in stack, 165 ft"
+    },
+    {
+     "inputs": {
+      "dv": 102.26039999999999,
+      "fr": 0.033,
+      "Qa": 21.072125597599996
+     },
+     "expected": 193.548,
+     "tolerance": 0.02,
+     "basis": "printed",
+     "note": "Table 14: 4 in vent, 4 in stack, 635 ft"
+    },
+    {
+     "inputs": {
+      "dv": 77.9272,
+      "fr": 0.033,
+      "Qa": 21.072125597599996
+     },
+     "expected": 49.29269796513884,
+     "tolerance": 0.01,
+     "basis": "second",
+     "note": "Darcy equation for air at 60 degF and 1 inch of water"
+    }
+   ],
+   "note": "Take off the entrance length of Table 15 (same data file). Example: 3 in vent on a 4 in stack, 165 - 12 = 153 ft (46.6 m)."
+  },
+  {
+   "id": "FEIS-F-STM-001",
+   "group": "STM",
+   "name": "Roof or yard runoff",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/s"
+   },
+   "expression": "C*i*A/3600",
+   "display": "C × i × A / 3600",
+   "inputs": [
+    {
+     "symbol": "C",
+     "unit": "-",
+     "meaning": "runoff share: 1.0 for roofs"
+    },
+    {
+     "symbol": "i",
+     "unit": "mm/h",
+     "meaning": "rain intensity for the place and return period"
+    },
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "area seen from above"
+    }
+   ],
+   "use_for": "Gutters, downspouts, yard drains.",
+   "stop_when": "Rain intensity is not from PAGASA or the project code for that place.",
+   "source": "Rational method; Beij, Flow in Roof Gutters, NBS Research Paper RP644 (1934), equation 14",
+   "checks": [
+    {
+     "inputs": {
+      "C": 1,
+      "i": 25.4,
+      "A": 0.09290304
+     },
+     "expected": 0.0006541191562752,
+     "tolerance": 0.003,
+     "basis": "printed",
+     "note": "2.31e-5 cfs per square foot at 1 inch per hour"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STM-002",
+   "group": "STM",
+   "name": "Half-round level gutter width",
+   "gives": {
+    "symbol": "b",
+    "unit": "mm"
+   },
+   "expression": "304.8*0.0182*((i/25.4)*(A/0.09290304))**(2/5)",
+   "display": "304.8 × 0.0182 × ((i / 25.4) × (A / 0.09290304))^(2 / 5)",
+   "inputs": [
+    {
+     "symbol": "i",
+     "unit": "mm/h",
+     "meaning": "rain intensity"
+    },
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "roof area seen from above"
+    }
+   ],
+   "use_for": "Level half-round gutters with free outfall.",
+   "stop_when": "Sloped gutters, blocked outlets, or no freeboard allowed for leaves.",
+   "source": "Beij, Flow in Roof Gutters, NBS Research Paper RP644 (1934), equation 15",
+   "checks": [
+    {
+     "inputs": {
+      "i": 254,
+      "A": 36.789603840000005
+     },
+     "expected": 152.2233170569148,
+     "tolerance": 0.005,
+     "basis": "second",
+     "note": "the report's flow form, equations 8a and 14: about 6 in"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STM-003",
+   "group": "STM",
+   "name": "Rectangular level gutter width",
+   "gives": {
+    "symbol": "b",
+    "unit": "mm"
+   },
+   "expression": "304.8*0.0106*m**(-4/7)*(l/0.3048)**(3/28)*((i/25.4)*(A/0.09290304))**(5/14)",
+   "display": "304.8 × 0.0106 × m^(-4 / 7) × (l / 0.3048)^(3 / 28) × ((i / 25.4) × (A / 0.09290304))^(5 / 14)",
+   "inputs": [
+    {
+     "symbol": "m",
+     "unit": "-",
+     "meaning": "gutter depth divided by width"
+    },
+    {
+     "symbol": "l",
+     "unit": "m",
+     "meaning": "gutter length to the outlet"
+    },
+    {
+     "symbol": "i",
+     "unit": "mm/h",
+     "meaning": "rain intensity"
+    },
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "roof area seen from above"
+    }
+   ],
+   "use_for": "Level box gutters.",
+   "stop_when": "Same as FEIS-F-STM-002.",
+   "source": "Beij, Flow in Roof Gutters, NBS Research Paper RP644 (1934), equation 16",
+   "checks": [
+    {
+     "inputs": {
+      "m": 0.75,
+      "l": 12,
+      "i": 150,
+      "A": 80
+     },
+     "expected": 119.70115052053663,
+     "tolerance": 0.01,
+     "basis": "second",
+     "note": "the report's flow form, equations 13a and 14"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STM-004",
+   "group": "STM",
+   "name": "Rainwater harvest",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "A*R*Cr/1000",
+   "display": "A × R × Cr / 1000",
+   "inputs": [
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "roof area seen from above"
+    },
+    {
+     "symbol": "R",
+     "unit": "mm",
+     "meaning": "rain in the period"
+    },
+    {
+     "symbol": "Cr",
+     "unit": "-",
+     "meaning": "share collected, often 0.8 to 0.9"
+    }
+   ],
+   "use_for": "Cistern planning by month.",
+   "stop_when": "Water is for drinking without treatment.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "A": 100,
+      "R": 200,
+      "Cr": 0.8
+     },
+     "expected": 16,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STM-005",
+   "group": "STM",
+   "name": "Time for runoff to arrive",
+   "gives": {
+    "symbol": "tc",
+    "unit": "min"
+   },
+   "expression": "0.0195*L**0.77*S**(-0.385)",
+   "display": "0.0195 × L^0.77 × S^(-0.385)",
+   "inputs": [
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "longest water path"
+    },
+    {
+     "symbol": "S",
+     "unit": "m/m",
+     "meaning": "average slope of the path"
+    }
+   ],
+   "use_for": "Small natural catchments.",
+   "stop_when": "Paved city lots: use a local method, with the shortest time allowed by the code.",
+   "source": "Kirpich (1940)",
+   "checks": [
+    {
+     "inputs": {
+      "L": 500,
+      "S": 0.02
+     },
+     "expected": 10.512679794405996,
+     "tolerance": 0.003,
+     "basis": "second",
+     "note": "US form 0.0078 L^0.77 S^-0.385 with L in feet"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STM-006",
+   "group": "STM",
+   "name": "Rain intensity from a depth table",
+   "gives": {
+    "symbol": "i",
+    "unit": "mm/h"
+   },
+   "expression": "60*P/t",
+   "display": "60 × P / t",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "mm",
+     "meaning": "rain depth for the chosen storm, from the PAGASA station table"
+    },
+    {
+     "symbol": "t",
+     "unit": "min",
+     "meaning": "storm length for that depth"
+    }
+   ],
+   "use_for": "Turns a PAGASA rainfall depth (RIDF table) into the intensity STM-001 needs. Use a storm length equal to the arrival time from STM-005.",
+   "stop_when": "The depth is from another station or an unknown return period; the storm is shorter than 5 minutes.",
+   "source": "Definition of intensity",
+   "checks": [
+    {
+     "inputs": {
+      "P": 20,
+      "t": 10
+     },
+     "expected": 120,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "20 mm in 10 minutes is 120 mm in an hour"
+    },
+    {
+     "inputs": {
+      "P": 75,
+      "t": 60
+     },
+     "expected": 75,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "one-hour depth equals the hourly intensity"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-001",
+   "group": "ONS",
+   "name": "Daily sewage flow",
+   "gives": {
+    "symbol": "Qw",
+    "unit": "m3/day"
+   },
+   "expression": "N*q/1000",
+   "display": "N × q / 1000",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons, beds or meals",
+     "meaning": "users"
+    },
+    {
+     "symbol": "q",
+     "unit": "L per user per day",
+     "meaning": "from the 2021 rules table"
+    }
+   ],
+   "use_for": "Septic and leaching design.",
+   "stop_when": "The use is not in the table: ask the Local Health Office. A row marked 'drain fields not recommended' (some day schools, hospitals, swimming pools, country clubs): no leaching field.",
+   "source": "2021 Revised IRR of PD 856 Chapter XVII, DOH Department Circular 2021-0240, quantities of sewage flow",
+   "checks": [
+    {
+     "inputs": {
+      "N": 10,
+      "q": 189.5
+     },
+     "expected": 1.89,
+     "tolerance": 0.004,
+     "basis": "second",
+     "note": "the rules pair 10 persons with 1.89 m3/day"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-002",
+   "group": "ONS",
+   "name": "Septic tank volume, WHO method",
+   "gives": {
+    "symbol": "V",
+    "unit": "L"
+   },
+   "expression": "N*q + N*n*Fs*S1",
+   "display": "N × q + N × n × Fs × S1",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "users"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/person/day",
+     "meaning": "sewage to the tank"
+    },
+    {
+     "symbol": "n",
+     "unit": "years",
+     "meaning": "time between desludging"
+    },
+    {
+     "symbol": "Fs",
+     "unit": "-",
+     "meaning": "digestion factor: above 20 degC 1.3 for 1 year, 1.0 for 2 or more"
+    },
+    {
+     "symbol": "S1",
+     "unit": "L/person/year",
+     "meaning": "sludge: 25 toilet only, 40 all wastewater"
+    }
+   ],
+   "use_for": "First check of a tank size. The DOH order governs in the Philippines.",
+   "stop_when": "Result under 1,000 L: use at least 1,000 L. Never file a permit on this method alone.",
+   "source": "Franceys, Pickford and Reed, A Guide to the Development of On-Site Sanitation, WHO (1992)",
+   "checks": [
+    {
+     "inputs": {
+      "N": 8,
+      "q": 180,
+      "n": 3,
+      "Fs": 1.0,
+      "S1": 40
+     },
+     "expected": 2400,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "guide example: 1,440 + 960 L"
+    },
+    {
+     "inputs": {
+      "N": 5,
+      "q": 40,
+      "n": 3,
+      "Fs": 1.0,
+      "S1": 25
+     },
+     "expected": 575,
+     "tolerance": 1e-09,
+     "basis": "printed",
+     "note": "guide example: 200 + 375 L"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-003",
+   "group": "ONS",
+   "name": "First compartment",
+   "gives": {
+    "symbol": "V1",
+    "unit": "m3"
+   },
+   "expression": "2*V/3",
+   "display": "2 × V / 3",
+   "inputs": [
+    {
+     "symbol": "V",
+     "unit": "m3",
+     "meaning": "total liquid volume"
+    }
+   ],
+   "use_for": "Two-compartment tank under the 2021 rules.",
+   "stop_when": "Using the 1995 rule, which allowed one-half to two-thirds.",
+   "source": "2021 Revised IRR of PD 856 Chapter XVII, DOH Department Circular 2021-0240, section 3.3",
+   "checks": [
+    {
+     "inputs": {
+      "V": 3.0
+     },
+     "expected": 2.0,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "first compartment is two-thirds"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-004",
+   "group": "ONS",
+   "name": "Tank width for a 2:1 and 1:1 compartment layout",
+   "gives": {
+    "symbol": "W",
+    "unit": "m"
+   },
+   "expression": "sqrt(V/(3*d))",
+   "display": "√(V / (3 × d))",
+   "inputs": [
+    {
+     "symbol": "V",
+     "unit": "m3",
+     "meaning": "total liquid volume"
+    },
+    {
+     "symbol": "d",
+     "unit": "m",
+     "meaning": "liquid depth, 1.2 m or more"
+    }
+   ],
+   "use_for": "Compartments 2W and W long, both W wide.",
+   "stop_when": "Width under 0.60 m: use 0.60 m and recompute the length.",
+   "source": "Franceys, Pickford and Reed, A Guide to the Development of On-Site Sanitation, WHO (1992)",
+   "checks": [
+    {
+     "inputs": {
+      "V": 2.4,
+      "d": 1.5
+     },
+     "expected": 0.73,
+     "tolerance": 0.002,
+     "basis": "printed",
+     "note": "guide example 0.73 m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-005",
+   "group": "ONS",
+   "name": "Trench length for a leaching field",
+   "gives": {
+    "symbol": "L",
+    "unit": "m"
+   },
+   "expression": "max(2, nb)*A/w",
+   "display": "max(2, nb) × A / w",
+   "inputs": [
+    {
+     "symbol": "nb",
+     "unit": "bedrooms",
+     "meaning": "bedrooms served; the formula never goes below 2"
+    },
+    {
+     "symbol": "A",
+     "unit": "m2 per bedroom",
+     "meaning": "trench-bottom area from the 2021 rules table, next slower row"
+    },
+    {
+     "symbol": "w",
+     "unit": "m",
+     "meaning": "trench width, 0.45 to 0.90"
+    }
+   ],
+   "use_for": "Only the trench bottom counts. Split into lines of 30 m or less.",
+   "stop_when": "Percolation is slower than 60 minutes, floods occur, or groundwater or rock is within 1.2 m below: not allowed. UNIT TO CONFIRM: the copy of the 2021 rules says the areas are 'for residences', but not whether per bedroom or per house. The same figures in the 1963 US guide are per bedroom, with at least 2 bedrooms. Keep per bedroom unless the Local Health Office confirms another reading in writing.",
+   "source": "2021 Revised IRR of PD 856 Chapter XVII, DOH Department Circular 2021-0240, Annex B; unit from US Department of Agriculture, Farmstead Sewage and Refuse Disposal, Agriculture Information Bulletin 274 (1963), Table 3",
+   "checks": [
+    {
+     "inputs": {
+      "nb": 3,
+      "A": 17.65,
+      "w": 0.6
+     },
+     "expected": 88.25,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "15-minute soil, 3 bedrooms, 0.60 m trench"
+    },
+    {
+     "inputs": {
+      "nb": 3,
+      "A": 15.329001600000002,
+      "w": 0.6095999999999999
+     },
+     "expected": 75.438,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "US tables: 165 sq ft per bedroom, 24 in trench gives 2.0 sq ft per foot"
+    },
+    {
+     "inputs": {
+      "nb": 1,
+      "A": 15.33,
+      "w": 0.6
+     },
+     "expected": 51.1,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "one bedroom is counted as two"
+    }
+   ],
+   "note": "Soil faster than 1 minute or slower than 30 minutes needs a clearance first (section 10.5 of the rules)."
+  },
+  {
+   "id": "FEIS-F-ONS-006",
+   "group": "ONS",
+   "name": "Retention time, DOH order",
+   "gives": {
+    "symbol": "th",
+    "unit": "days"
+   },
+   "expression": "max(0.2, 1.5 - 0.3*log10(N*q))",
+   "display": "max(0.2, 1.5 - 0.3 × log10(N × q))",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "users, not less than 10"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/person/day",
+     "meaning": "sewage per person"
+    }
+   ],
+   "use_for": "Comparison only.",
+   "stop_when": "UNVERIFIED COPY. Read from an unofficial, partly garbled copy of DOH AO 2019-0047. Do not design with it until checked against the signed order.",
+   "source": "DOH AO 2019-0047, unofficial copy",
+   "checks": [
+    {
+     "inputs": {
+      "N": 10,
+      "q": 189
+     },
+     "expected": 0.5170614587480268,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "about 0.52 day (12.5 h)"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-007",
+   "group": "ONS",
+   "name": "Sewer peak factor, Harmon",
+   "gives": {
+    "symbol": "PF",
+    "unit": "-"
+   },
+   "expression": "1 + 14/(4 + sqrt(N/1000))",
+   "display": "1 + 14 / (4 + √(N / 1000))",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "people served"
+    }
+   ],
+   "use_for": "Small community sewers.",
+   "stop_when": "Fewer than about 1,000 people: use fixture units.",
+   "source": "Harmon (1918)",
+   "checks": [
+    {
+     "inputs": {
+      "N": 4000
+     },
+     "expected": 3.3333333333333335,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "4,000 people"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ONS-008",
+   "group": "ONS",
+   "name": "Empty tank floating check",
+   "gives": {
+    "symbol": "FS",
+    "unit": "-"
+   },
+   "expression": "(Wc + Ws)/(9.80665*Vs*rho/1000)",
+   "display": "(Wc + Ws) / (9.80665 × Vs × rho / 1000)",
+   "inputs": [
+    {
+     "symbol": "Wc",
+     "unit": "kN",
+     "meaning": "weight of the empty tank"
+    },
+    {
+     "symbol": "Ws",
+     "unit": "kN",
+     "meaning": "weight of soil held above the tank; below groundwater, use the soil's underwater weight"
+    },
+    {
+     "symbol": "Vs",
+     "unit": "m3",
+     "meaning": "tank volume below groundwater"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    }
+   ],
+   "use_for": "Any buried tank where groundwater can rise.",
+   "stop_when": "Groundwater level not known: assume it reaches the ground. No least factor given by the professional: ASK A PERSON.",
+   "source": "Archimedes; derived",
+   "checks": [
+    {
+     "inputs": {
+      "Wc": 60,
+      "Ws": 10,
+      "Vs": 5,
+      "rho": 1000
+     },
+     "expected": 1.4276026981690995,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "uplift is the weight of water displaced"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-FIR-001",
+   "group": "FIR",
+   "name": "Flow from one sprinkler",
+   "gives": {
+    "symbol": "q",
+    "unit": "L/min"
+   },
+   "expression": "K*sqrt(p/100)",
+   "display": "K × √(p / 100)",
+   "inputs": [
+    {
+     "symbol": "K",
+     "unit": "L/min/bar^0.5",
+     "meaning": "sprinkler K-factor"
+    },
+    {
+     "symbol": "p",
+     "unit": "kPa",
+     "meaning": "pressure at the sprinkler"
+    }
+   ],
+   "use_for": "Hydraulic study of sprinkler systems.",
+   "stop_when": "Hazard class, spacing and density not fixed by a fire-protection professional.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "K": 80.72792,
+      "p": 48.263301052176004
+     },
+     "expected": 56.08544586644916,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "K 5.6 at 7 psi in US units"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-FIR-002",
+   "group": "FIR",
+   "name": "Fire water reserve",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "Q*t/1000",
+   "display": "Q × t / 1000",
+   "inputs": [
+    {
+     "symbol": "Q",
+     "unit": "L/min",
+     "meaning": "sprinkler plus hose flow"
+    },
+    {
+     "symbol": "t",
+     "unit": "min",
+     "meaning": "time required by the code"
+    }
+   ],
+   "use_for": "Tank sizing. Keep it apart from domestic storage.",
+   "stop_when": "Flow or time is not taken from the fire code in force.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "Q": 1900,
+      "t": 60
+     },
+     "expected": 114,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-FIR-003",
+   "group": "FIR",
+   "name": "Flow from a hydrant test",
+   "gives": {
+    "symbol": "QR",
+    "unit": "L/min"
+   },
+   "expression": "QF*((ps - pr)/(ps - pf))**0.54",
+   "display": "QF × ((ps - pr) / (ps - pf))^0.54",
+   "inputs": [
+    {
+     "symbol": "QF",
+     "unit": "L/min",
+     "meaning": "measured flow"
+    },
+    {
+     "symbol": "ps",
+     "unit": "kPa",
+     "meaning": "static pressure"
+    },
+    {
+     "symbol": "pf",
+     "unit": "kPa",
+     "meaning": "pressure while flowing"
+    },
+    {
+     "symbol": "pr",
+     "unit": "kPa",
+     "meaning": "pressure wanted, often 138"
+    }
+   ],
+   "use_for": "What the main can give at a chosen pressure.",
+   "stop_when": "Pressure drop in the test was under 10%: test again with more flow.",
+   "source": "Follows from Hazen-Williams (1/1.852 = 0.54)",
+   "checks": [
+    {
+     "inputs": {
+      "QF": 3000,
+      "ps": 450,
+      "pf": 300,
+      "pr": 300
+     },
+     "expected": 3000,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "same pressure gives the same flow"
+    },
+    {
+     "inputs": {
+      "QF": 3000,
+      "ps": 450,
+      "pf": 300,
+      "pr": 138
+     },
+     "expected": 4455.143696508443,
+     "tolerance": 0.0005,
+     "basis": "second",
+     "note": "solved from h = kQ^1.852"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-FIR-004",
+   "group": "FIR",
+   "name": "Flow from a pitot reading",
+   "gives": {
+    "symbol": "Q",
+    "unit": "L/min"
+   },
+   "expression": "60000*c*pi*(d/1000)**2/4*sqrt(2000*pp/rho)",
+   "display": "60000 × c × π × (d / 1000)^2 / 4 × √(2000 × pp / rho)",
+   "inputs": [
+    {
+     "symbol": "c",
+     "unit": "-",
+     "meaning": "outlet coefficient, often 0.9"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "outlet diameter"
+    },
+    {
+     "symbol": "pp",
+     "unit": "kPa",
+     "meaning": "pitot pressure"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    }
+   ],
+   "use_for": "Hydrant and hose stream tests.",
+   "stop_when": "Outlet not running full.",
+   "source": "Torricelli; derived",
+   "checks": [
+    {
+     "inputs": {
+      "c": 0.9,
+      "d": 63.5,
+      "pp": 68.94757293168,
+      "rho": 998.2
+     },
+     "expected": 2009.2523055378015,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "US form 29.84 c d2 sqrt(p)"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-001",
+   "group": "ELE",
+   "name": "Current, single phase",
+   "gives": {
+    "symbol": "I",
+    "unit": "A"
+   },
+   "expression": "1000*P/(V*pf*eta)",
+   "display": "1000 × P / (V × pf × eta)",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kW",
+     "meaning": "output power"
+    },
+    {
+     "symbol": "V",
+     "unit": "V",
+     "meaning": "voltage"
+    },
+    {
+     "symbol": "pf",
+     "unit": "-",
+     "meaning": "power factor"
+    },
+    {
+     "symbol": "eta",
+     "unit": "-",
+     "meaning": "efficiency; 1 for heaters"
+    }
+   ],
+   "use_for": "Load schedules.",
+   "stop_when": "Motor circuits: use the nameplate or the PEC motor table.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "P": 2.3,
+      "V": 230,
+      "pf": 1,
+      "eta": 1
+     },
+     "expected": 10,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "2.3 kW heater at 230 V"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-002",
+   "group": "ELE",
+   "name": "Current, three phase",
+   "gives": {
+    "symbol": "I",
+    "unit": "A"
+   },
+   "expression": "1000*P/(sqrt(3)*V*pf*eta)",
+   "display": "1000 × P / (√(3) × V × pf × eta)",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kW",
+     "meaning": "output power"
+    },
+    {
+     "symbol": "V",
+     "unit": "V",
+     "meaning": "line voltage"
+    },
+    {
+     "symbol": "pf",
+     "unit": "-",
+     "meaning": "power factor"
+    },
+    {
+     "symbol": "eta",
+     "unit": "-",
+     "meaning": "efficiency"
+    }
+   ],
+   "use_for": "Load schedules, balanced loads.",
+   "stop_when": "Unbalanced phases.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "P": 7.5,
+      "V": 400,
+      "pf": 0.85,
+      "eta": 0.88
+     },
+     "expected": 14.472349662173105,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "three single-phase thirds at 400/sqrt(3) V"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-003",
+   "group": "ELE",
+   "name": "Copper wire resistance",
+   "gives": {
+    "symbol": "R",
+    "unit": "ohm/km"
+   },
+   "expression": "17.241*(1 + 0.00393*(T - 20))/A",
+   "display": "17.241 × (1 + 0.00393 × (T - 20)) / A",
+   "inputs": [
+    {
+     "symbol": "A",
+     "unit": "mm2",
+     "meaning": "conductor area"
+    },
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "conductor temperature"
+    }
+   ],
+   "use_for": "Voltage drop and losses, direct current or small wires.",
+   "stop_when": "Aluminium; large cables on AC (skin effect).",
+   "source": "NBS Handbook 100, Copper Wire Tables (1966)",
+   "checks": [
+    {
+     "inputs": {
+      "A": 3.31,
+      "T": 20
+     },
+     "expected": 5.21,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "AWG 12"
+    },
+    {
+     "inputs": {
+      "A": 8.367,
+      "T": 20
+     },
+     "expected": 2.061,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "AWG 8"
+    },
+    {
+     "inputs": {
+      "A": 33.62,
+      "T": 20
+     },
+     "expected": 0.5128,
+     "tolerance": 0.001,
+     "basis": "printed",
+     "note": "AWG 2"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-004",
+   "group": "ELE",
+   "name": "Voltage drop, single phase",
+   "gives": {
+    "symbol": "dV",
+    "unit": "V"
+   },
+   "expression": "2*I*(L/1000)*(R*pf + X*sqrt(1 - pf**2))",
+   "display": "2 × I × (L / 1000) × (R × pf + X × √(1 - pf^2))",
+   "inputs": [
+    {
+     "symbol": "I",
+     "unit": "A",
+     "meaning": "current"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "one-way length"
+    },
+    {
+     "symbol": "R",
+     "unit": "ohm/km",
+     "meaning": "resistance at working temperature"
+    },
+    {
+     "symbol": "X",
+     "unit": "ohm/km",
+     "meaning": "reactance"
+    },
+    {
+     "symbol": "pf",
+     "unit": "-",
+     "meaning": "power factor"
+    }
+   ],
+   "use_for": "Feeders and branch circuits.",
+   "stop_when": "The limit is not agreed. The project code decides it.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "I": 20,
+      "L": 30,
+      "R": 6.3,
+      "X": 0.1,
+      "pf": 0.9
+     },
+     "expected": 6.877751429230585,
+     "tolerance": 0.005,
+     "basis": "second",
+     "note": "exact phasor calculation at 230 V; the short form runs 0.3% low"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-005",
+   "group": "ELE",
+   "name": "Voltage drop, three phase",
+   "gives": {
+    "symbol": "dV",
+    "unit": "V"
+   },
+   "expression": "sqrt(3)*I*(L/1000)*(R*pf + X*sqrt(1 - pf**2))",
+   "display": "√(3) × I × (L / 1000) × (R × pf + X × √(1 - pf^2))",
+   "inputs": [
+    {
+     "symbol": "I",
+     "unit": "A",
+     "meaning": "current"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "one-way length"
+    },
+    {
+     "symbol": "R",
+     "unit": "ohm/km",
+     "meaning": "resistance"
+    },
+    {
+     "symbol": "X",
+     "unit": "ohm/km",
+     "meaning": "reactance"
+    },
+    {
+     "symbol": "pf",
+     "unit": "-",
+     "meaning": "power factor"
+    }
+   ],
+   "use_for": "Feeders, balanced loads.",
+   "stop_when": "As FEIS-F-ELE-004.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "I": 60,
+      "L": 50,
+      "R": 1.5,
+      "X": 0.09,
+      "pf": 0.85
+     },
+     "expected": 6.888345467331371,
+     "tolerance": 0.005,
+     "basis": "second",
+     "note": "exact phasor calculation at 400 V; the short form runs 0.2% low"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-006",
+   "group": "ELE",
+   "name": "Resistance of one ground rod",
+   "gives": {
+    "symbol": "Rg",
+    "unit": "ohm"
+   },
+   "expression": "rho/(2*pi*L)*(log(8*L/d) - 1)",
+   "display": "rho / (2 × π × L) × (log(8 × L / d) - 1)",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "ohm.m",
+     "meaning": "soil resistivity"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "rod length in the ground"
+    },
+    {
+     "symbol": "d",
+     "unit": "m",
+     "meaning": "rod diameter"
+    }
+   ],
+   "use_for": "First estimate before a field test.",
+   "stop_when": "Soil resistivity was not measured. The site test decides, not this sum.",
+   "source": "Dwight's formula; standard",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 100,
+      "L": 3,
+      "d": 0.016
+     },
+     "expected": 33.49974557937242,
+     "tolerance": 0.002,
+     "basis": "second",
+     "note": "numerical average of the soil voltage along the rod"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-007",
+   "group": "ELE",
+   "name": "Number of lights, lumen method",
+   "gives": {
+    "symbol": "N",
+    "unit": "fixtures"
+   },
+   "expression": "ceil(E*A/(lm*UF*MF))",
+   "display": "ceil(E × A / (lm × UF × MF))",
+   "inputs": [
+    {
+     "symbol": "E",
+     "unit": "lux",
+     "meaning": "light level wanted"
+    },
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "floor area"
+    },
+    {
+     "symbol": "lm",
+     "unit": "lm",
+     "meaning": "light output of one fixture"
+    },
+    {
+     "symbol": "UF",
+     "unit": "-",
+     "meaning": "utilisation factor from the maker"
+    },
+    {
+     "symbol": "MF",
+     "unit": "-",
+     "meaning": "maintenance factor"
+    }
+   ],
+   "use_for": "Even general lighting.",
+   "stop_when": "Factors are guessed.",
+   "source": "Lumen method",
+   "checks": [
+    {
+     "inputs": {
+      "E": 300,
+      "A": 48,
+      "lm": 3600,
+      "UF": 0.6,
+      "MF": 0.8
+     },
+     "expected": 9,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "8.33 rounds up to 9"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-008",
+   "group": "ELE",
+   "name": "Capacitor to correct power factor",
+   "gives": {
+    "symbol": "Qc",
+    "unit": "kvar"
+   },
+   "expression": "P*(tan(acos(pf1)) - tan(acos(pf2)))",
+   "display": "P × (tan(acos(pf1)) - tan(acos(pf2)))",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kW",
+     "meaning": "load"
+    },
+    {
+     "symbol": "pf1",
+     "unit": "-",
+     "meaning": "present power factor"
+    },
+    {
+     "symbol": "pf2",
+     "unit": "-",
+     "meaning": "wanted power factor"
+    }
+   ],
+   "use_for": "Utility penalty studies.",
+   "stop_when": "Harmonics from drives: needs a specialist.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "P": 100,
+      "pf1": 0.8,
+      "pf2": 0.95
+     },
+     "expected": 42.13158948211369,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "75 kvar less the remaining kvar"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-ELE-009",
+   "group": "ELE",
+   "name": "Short-circuit current at a transformer",
+   "gives": {
+    "symbol": "Isc",
+    "unit": "kA"
+   },
+   "expression": "S/(sqrt(3)*V)*100/Z",
+   "display": "S / (√(3) × V) × 100 / Z",
+   "inputs": [
+    {
+     "symbol": "S",
+     "unit": "kVA",
+     "meaning": "transformer rating"
+    },
+    {
+     "symbol": "V",
+     "unit": "V",
+     "meaning": "secondary line voltage"
+    },
+    {
+     "symbol": "Z",
+     "unit": "%",
+     "meaning": "impedance"
+    }
+   ],
+   "use_for": "Likely fault current at the transformer, three phase, strong supply. The breaking capacity (kA) of the breaker must not be lower than this.",
+   "stop_when": "Motors or generators add to the fault, or the fault is far along a cable: needs a full study by the electrical engineer.",
+   "source": "Circuit theory",
+   "checks": [
+    {
+     "inputs": {
+      "S": 500,
+      "V": 400,
+      "Z": 5
+     },
+     "expected": 14.434,
+     "tolerance": 0.0001,
+     "basis": "exact",
+     "note": "721.7 A full load divided by 0.05"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-001",
+   "group": "MEC",
+   "name": "Sensible heat carried by air",
+   "gives": {
+    "symbol": "Qs",
+    "unit": "kW"
+   },
+   "expression": "rho*(q/1000)*1.006*dT",
+   "display": "rho × (q / 1000) × 1.006 × dT",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "air density, about 1.2"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/s",
+     "meaning": "air flow"
+    },
+    {
+     "symbol": "dT",
+     "unit": "degC",
+     "meaning": "temperature difference"
+    }
+   ],
+   "use_for": "Supply air and fresh air loads.",
+   "stop_when": "Humid air removed as water: add FEIS-F-MEC-002.",
+   "source": "Heat balance",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1.2015,
+      "q": 471.94745,
+      "dT": 11.11111111111111
+     },
+     "expected": 6.3303351157200005,
+     "tolerance": 0.01,
+     "basis": "second",
+     "note": "US rule 1.08 x cfm x degF"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-002",
+   "group": "MEC",
+   "name": "Latent heat carried by air",
+   "gives": {
+    "symbol": "Ql",
+    "unit": "kW"
+   },
+   "expression": "rho*(q/1000)*2501*dW",
+   "display": "rho × (q / 1000) × 2501 × dW",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "air density"
+    },
+    {
+     "symbol": "q",
+     "unit": "L/s",
+     "meaning": "air flow"
+    },
+    {
+     "symbol": "dW",
+     "unit": "kg/kg",
+     "meaning": "humidity ratio difference"
+    }
+   ],
+   "use_for": "Fresh air in a humid climate: large in the Philippines.",
+   "stop_when": "Humidity ratio not worked out from real weather data.",
+   "source": "Heat balance",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1.2015,
+      "q": 471.94745,
+      "dW": 0.005
+     },
+     "expected": 7.092319898167777,
+     "tolerance": 0.02,
+     "basis": "second",
+     "note": "US rule 4840 x cfm x lb/lb"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-003",
+   "group": "MEC",
+   "name": "Humidity ratio",
+   "gives": {
+    "symbol": "W",
+    "unit": "kg/kg"
+   },
+   "expression": "0.621945*RH*pws/(p - RH*pws)",
+   "display": "0.621945 × RH × pws / (p - RH × pws)",
+   "inputs": [
+    {
+     "symbol": "RH",
+     "unit": "-",
+     "meaning": "relative humidity, 0 to 1"
+    },
+    {
+     "symbol": "pws",
+     "unit": "kPa",
+     "meaning": "vapour pressure from FEIS-F-GEN-003"
+    },
+    {
+     "symbol": "p",
+     "unit": "kPa",
+     "meaning": "air pressure"
+    }
+   ],
+   "use_for": "Cooling load and condensation.",
+   "stop_when": "RH typed as a percent.",
+   "source": "Gas law; PsychroLib (MIT licence), published test values",
+   "checks": [
+    {
+     "inputs": {
+      "RH": 1.0,
+      "pws": 3.1697,
+      "p": 101.325
+     },
+     "expected": 0.020084285479235457,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "saturated air at 25 degC: about 0.0201"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-004",
+   "group": "MEC",
+   "name": "Heat content of moist air",
+   "gives": {
+    "symbol": "h",
+    "unit": "kJ/kg"
+   },
+   "expression": "1.006*T + W*(2501 + 1.86*T)",
+   "display": "1.006 × T + W × (2501 + 1.86 × T)",
+   "inputs": [
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "dry-bulb temperature"
+    },
+    {
+     "symbol": "W",
+     "unit": "kg/kg",
+     "meaning": "humidity ratio"
+    }
+   ],
+   "use_for": "Cooling coil load.",
+   "stop_when": "Below 0 degC, or W read from a chart made for another altitude.",
+   "source": "PsychroLib (MIT licence), published test values",
+   "checks": [
+    {
+     "inputs": {
+      "T": 30,
+      "W": 0.02
+     },
+     "expected": 81.316,
+     "tolerance": 0.0003,
+     "basis": "printed",
+     "note": "library test value 81316 J/kg"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-005",
+   "group": "MEC",
+   "name": "Volume of moist air",
+   "gives": {
+    "symbol": "v",
+    "unit": "m3/kg"
+   },
+   "expression": "0.287042*(T + 273.15)*(1 + 1.607858*W)/p",
+   "display": "0.287042 × (T + 273.15) × (1 + 1.607858 × W) / p",
+   "inputs": [
+    {
+     "symbol": "T",
+     "unit": "degC",
+     "meaning": "dry-bulb temperature"
+    },
+    {
+     "symbol": "W",
+     "unit": "kg/kg",
+     "meaning": "humidity ratio"
+    },
+    {
+     "symbol": "p",
+     "unit": "kPa",
+     "meaning": "air pressure"
+    }
+   ],
+   "use_for": "Air density for fans and ducts.",
+   "stop_when": "The pressure is a gauge reading. Use absolute air pressure.",
+   "source": "PsychroLib (MIT licence), published test values",
+   "checks": [
+    {
+     "inputs": {
+      "T": 30,
+      "W": 0.02,
+      "p": 95.461
+     },
+     "expected": 0.940855374,
+     "tolerance": 0.0003,
+     "basis": "printed",
+     "note": "library test value"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-006",
+   "group": "MEC",
+   "name": "Round duct equal to a rectangular duct",
+   "gives": {
+    "symbol": "De",
+    "unit": "mm"
+   },
+   "expression": "1.30*(a*b)**0.625/(a + b)**0.25",
+   "display": "1.30 × (a × b)^0.625 / (a + b)^0.25",
+   "inputs": [
+    {
+     "symbol": "a",
+     "unit": "mm",
+     "meaning": "one side"
+    },
+    {
+     "symbol": "b",
+     "unit": "mm",
+     "meaning": "other side"
+    }
+   ],
+   "use_for": "Same flow and same friction.",
+   "stop_when": "Side ratio above 4: poor duct.",
+   "source": "Huebscher (1948)",
+   "checks": [
+    {
+     "inputs": {
+      "a": 300,
+      "b": 300
+     },
+     "expected": 327.9,
+     "tolerance": 0.0005,
+     "basis": "exact",
+     "note": "square duct: 1.30 / 2^0.25 = 1.093 times the side"
+    },
+    {
+     "inputs": {
+      "a": 600,
+      "b": 300
+     },
+     "expected": 458.1026564905152,
+     "tolerance": 0.02,
+     "basis": "second",
+     "note": "equal friction found by trial with the Darcy equation"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-007",
+   "group": "MEC",
+   "name": "Velocity pressure in a duct",
+   "gives": {
+    "symbol": "pv",
+    "unit": "Pa"
+   },
+   "expression": "rho*v**2/2",
+   "display": "rho × v^2 / 2",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "air density"
+    },
+    {
+     "symbol": "v",
+     "unit": "m/s",
+     "meaning": "air velocity"
+    }
+   ],
+   "use_for": "Duct fitting losses and pitot readings.",
+   "stop_when": "Air faster than about 100 m/s, where it starts to compress.",
+   "source": "Standard hydraulics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1.2015,
+      "v": 20.3454
+     },
+     "expected": 249.08891,
+     "tolerance": 0.002,
+     "basis": "second",
+     "note": "US rule: 4005 fpm is 1 inch of water"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-008",
+   "group": "MEC",
+   "name": "Fan or duct flow from air changes",
+   "gives": {
+    "symbol": "q",
+    "unit": "L/s"
+   },
+   "expression": "ACH*V/3.6",
+   "display": "ACH × V / 3.6",
+   "inputs": [
+    {
+     "symbol": "ACH",
+     "unit": "1/h",
+     "meaning": "air changes per hour"
+    },
+    {
+     "symbol": "V",
+     "unit": "m3",
+     "meaning": "room volume"
+    }
+   ],
+   "use_for": "Toilets, kitchens, pump rooms.",
+   "stop_when": "Fumes, gas or combustion air: needs its own calculation.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "ACH": 10,
+      "V": 36
+     },
+     "expected": 100,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-009",
+   "group": "MEC",
+   "name": "Fan shaft power",
+   "gives": {
+    "symbol": "P",
+    "unit": "kW"
+   },
+   "expression": "(q/1000)*dp/(1000*eta)",
+   "display": "(q / 1000) × dp / (1000 × eta)",
+   "inputs": [
+    {
+     "symbol": "q",
+     "unit": "L/s",
+     "meaning": "air flow"
+    },
+    {
+     "symbol": "dp",
+     "unit": "Pa",
+     "meaning": "total pressure rise"
+    },
+    {
+     "symbol": "eta",
+     "unit": "-",
+     "meaning": "fan efficiency"
+    }
+   ],
+   "use_for": "Motor choice.",
+   "stop_when": "Efficiency is guessed.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "q": 471.94745,
+      "dp": 249.08891,
+      "eta": 1
+     },
+     "expected": 0.11732219502553022,
+     "tolerance": 0.003,
+     "basis": "second",
+     "note": "US rule: 6356 cfm at 1 inch of water is 1 hp (rounded)"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-010",
+   "group": "MEC",
+   "name": "Heat through a wall or roof",
+   "gives": {
+    "symbol": "Q",
+    "unit": "W"
+   },
+   "expression": "A*dT/Rt",
+   "display": "A × dT / Rt",
+   "inputs": [
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "area"
+    },
+    {
+     "symbol": "dT",
+     "unit": "degC",
+     "meaning": "temperature difference; use a sun-adjusted value for roofs"
+    },
+    {
+     "symbol": "Rt",
+     "unit": "m2.degC/W",
+     "meaning": "sum of all layer resistances and air films"
+    }
+   ],
+   "use_for": "Cooling load, steady state.",
+   "stop_when": "Sun on the roof was ignored.",
+   "source": "Heat transfer",
+   "checks": [
+    {
+     "inputs": {
+      "A": 20,
+      "dT": 8,
+      "Rt": 0.4
+     },
+     "expected": 400,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-MEC-011",
+   "group": "MEC",
+   "name": "Chilled water flow",
+   "gives": {
+    "symbol": "q",
+    "unit": "L/s"
+   },
+   "expression": "Qc/((rho/1000)*4.186*dT)",
+   "display": "Qc / ((rho / 1000) × 4.186 × dT)",
+   "inputs": [
+    {
+     "symbol": "Qc",
+     "unit": "kW",
+     "meaning": "cooling load"
+    },
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "dT",
+     "unit": "degC",
+     "meaning": "water temperature rise"
+    }
+   ],
+   "use_for": "Chiller and coil piping.",
+   "stop_when": "The load did not come from a cooling-load calculation, or the loop carries glycol, which holds less heat.",
+   "source": "Heat balance",
+   "checks": [
+    {
+     "inputs": {
+      "Qc": 35.168528420667,
+      "rho": 999.7,
+      "dT": 5.555555555555555
+     },
+     "expected": 1.5141647135999998,
+     "tolerance": 0.005,
+     "basis": "second",
+     "note": "US rule: 24 x tons / degF = 24 gpm"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-001",
+   "group": "STR",
+   "name": "Simple beam, even load: moment",
+   "gives": {
+    "symbol": "M",
+    "unit": "kN.m"
+   },
+   "expression": "w*L**2/8",
+   "display": "w × L^2 / 8",
+   "inputs": [
+    {
+     "symbol": "w",
+     "unit": "kN/m",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "span"
+    }
+   ],
+   "use_for": "First check of slab strips, lintels and pipe supports.",
+   "stop_when": "Any permit design. A civil or structural engineer must design and sign.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "w": 10,
+      "L": 6
+     },
+     "expected": 45.0,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "numerical sum of shear along the beam"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-002",
+   "group": "STR",
+   "name": "Simple beam, even load: sag",
+   "gives": {
+    "symbol": "y",
+    "unit": "mm"
+   },
+   "expression": "5*w*(L*1000)**4/(384*E*1000*I*1e6)",
+   "display": "5 × w × (L × 1000)^4 / (384 × E × 1000 × I × 1e6)",
+   "inputs": [
+    {
+     "symbol": "w",
+     "unit": "kN/m",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "span"
+    },
+    {
+     "symbol": "E",
+     "unit": "GPa",
+     "meaning": "stiffness"
+    },
+    {
+     "symbol": "I",
+     "unit": "10^6 mm4",
+     "meaning": "second moment of area"
+    }
+   ],
+   "use_for": "Serviceability look.",
+   "stop_when": "Cracked concrete or long-term load.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "w": 10,
+      "L": 6,
+      "E": 200,
+      "I": 50
+     },
+     "expected": 16.875000000000043,
+     "tolerance": 1e-05,
+     "basis": "second",
+     "note": "numerical double integration of M/EI"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-003",
+   "group": "STR",
+   "name": "Simple beam, load at the middle: moment",
+   "gives": {
+    "symbol": "M",
+    "unit": "kN.m"
+   },
+   "expression": "P*L/4",
+   "display": "P × L / 4",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kN",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "span"
+    }
+   ],
+   "use_for": "Beams carrying one load in the middle, such as a pipe hanger.",
+   "stop_when": "Never for lifting: a lifting engineer must add impact and safety factors. Otherwise as FEIS-F-STR-001.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "P": 20,
+      "L": 4
+     },
+     "expected": 20,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "half the load times half the span"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-004",
+   "group": "STR",
+   "name": "Simple beam, load at the middle: sag",
+   "gives": {
+    "symbol": "y",
+    "unit": "mm"
+   },
+   "expression": "P*1000*(L*1000)**3/(48*E*1000*I*1e6)",
+   "display": "P × 1000 × (L × 1000)^3 / (48 × E × 1000 × I × 1e6)",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kN",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "span"
+    },
+    {
+     "symbol": "E",
+     "unit": "GPa",
+     "meaning": "stiffness"
+    },
+    {
+     "symbol": "I",
+     "unit": "10^6 mm4",
+     "meaning": "second moment of area"
+    }
+   ],
+   "use_for": "As FEIS-F-STR-002.",
+   "stop_when": "As FEIS-F-STR-002.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "P": 20,
+      "L": 4,
+      "E": 200,
+      "I": 50
+     },
+     "expected": 2.666666666666667,
+     "tolerance": 1e-05,
+     "basis": "second",
+     "note": "numerical double integration of M/EI"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-005",
+   "group": "STR",
+   "name": "Cantilever, even load: moment",
+   "gives": {
+    "symbol": "M",
+    "unit": "kN.m"
+   },
+   "expression": "w*L**2/2",
+   "display": "w × L^2 / 2",
+   "inputs": [
+    {
+     "symbol": "w",
+     "unit": "kN/m",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    }
+   ],
+   "use_for": "Canopies, brackets.",
+   "stop_when": "As FEIS-F-STR-001.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "w": 5,
+      "L": 2
+     },
+     "expected": 10,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "load times half the length"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-006",
+   "group": "STR",
+   "name": "Cantilever, load at the end: sag",
+   "gives": {
+    "symbol": "y",
+    "unit": "mm"
+   },
+   "expression": "P*1000*(L*1000)**3/(3*E*1000*I*1e6)",
+   "display": "P × 1000 × (L × 1000)^3 / (3 × E × 1000 × I × 1e6)",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kN",
+     "meaning": "load"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    },
+    {
+     "symbol": "E",
+     "unit": "GPa",
+     "meaning": "stiffness"
+    },
+    {
+     "symbol": "I",
+     "unit": "10^6 mm4",
+     "meaning": "second moment of area"
+    }
+   ],
+   "use_for": "Brackets and pipe supports.",
+   "stop_when": "As FEIS-F-STR-002.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "P": 5,
+      "L": 1.5,
+      "E": 200,
+      "I": 10
+     },
+     "expected": 2.812499999999999,
+     "tolerance": 1e-05,
+     "basis": "second",
+     "note": "numerical double integration of M/EI"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-007",
+   "group": "STR",
+   "name": "Rectangle: second moment of area",
+   "gives": {
+    "symbol": "I",
+    "unit": "10^6 mm4"
+   },
+   "expression": "b*h**3/12/1e6",
+   "display": "b × h^3 / 12 / 1e6",
+   "inputs": [
+    {
+     "symbol": "b",
+     "unit": "mm",
+     "meaning": "width"
+    },
+    {
+     "symbol": "h",
+     "unit": "mm",
+     "meaning": "depth"
+    }
+   ],
+   "use_for": "Section properties.",
+   "stop_when": "Cracked concrete: the real value is smaller. Hollow or built-up shapes need their parts added or taken away.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "b": 200,
+      "h": 300
+     },
+     "expected": 449.99999999999994,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "numerical sum of y2 dA"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-008",
+   "group": "STR",
+   "name": "Soil pressure under a footing",
+   "gives": {
+    "symbol": "q",
+    "unit": "kPa"
+   },
+   "expression": "P/(B*L) + 6*M/(B*L**2)",
+   "display": "P / (B × L) + 6 × M / (B × L^2)",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kN",
+     "meaning": "column load with footing weight"
+    },
+    {
+     "symbol": "M",
+     "unit": "kN.m",
+     "meaning": "moment along L"
+    },
+    {
+     "symbol": "B",
+     "unit": "m",
+     "meaning": "width"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length in the direction of the moment"
+    }
+   ],
+   "use_for": "Largest pressure when M/P is not above L/6.",
+   "stop_when": "M/P above L/6: use FEIS-F-STR-009. Allowable soil pressure must come from a soil report.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "P": 200,
+      "M": 20,
+      "B": 1.5,
+      "L": 1.5
+     },
+     "expected": 124.44444444444444,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "load balance of the pressure block"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-009",
+   "group": "STR",
+   "name": "Soil pressure when part of the footing lifts",
+   "gives": {
+    "symbol": "q",
+    "unit": "kPa"
+   },
+   "expression": "2*P/(3*B*(L/2 - M/P))",
+   "display": "2 × P / (3 × B × (L / 2 - M / P))",
+   "inputs": [
+    {
+     "symbol": "P",
+     "unit": "kN",
+     "meaning": "load"
+    },
+    {
+     "symbol": "M",
+     "unit": "kN.m",
+     "meaning": "moment"
+    },
+    {
+     "symbol": "B",
+     "unit": "m",
+     "meaning": "width"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    }
+   ],
+   "use_for": "M/P between L/6 and L/2.",
+   "stop_when": "M/P at or above L/2: the footing overturns.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "P": 200,
+      "M": 50,
+      "B": 1.5,
+      "L": 1.5
+     },
+     "expected": 177.77777777777777,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "at M/P = L/6 it equals twice the average"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-010",
+   "group": "STR",
+   "name": "Active earth pressure factor",
+   "gives": {
+    "symbol": "Ka",
+    "unit": "-"
+   },
+   "expression": "tan(radians(45 - phi/2))**2",
+   "display": "tan(radians(45 - phi / 2))^2",
+   "inputs": [
+    {
+     "symbol": "phi",
+     "unit": "deg",
+     "meaning": "soil friction angle"
+    }
+   ],
+   "use_for": "Yielding walls, level backfill, drained soil.",
+   "stop_when": "Basement and tank walls that cannot move need the higher at-rest value.",
+   "source": "Rankine",
+   "checks": [
+    {
+     "inputs": {
+      "phi": 30
+     },
+     "expected": 0.3333333333333333,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "30 degrees gives one-third"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-011",
+   "group": "STR",
+   "name": "Earth push on a wall",
+   "gives": {
+    "symbol": "Pa",
+    "unit": "kN/m"
+   },
+   "expression": "0.5*Ka*g*H**2",
+   "display": "0.5 × Ka × g × H^2",
+   "inputs": [
+    {
+     "symbol": "Ka",
+     "unit": "-",
+     "meaning": "pressure factor"
+    },
+    {
+     "symbol": "g",
+     "unit": "kN/m3",
+     "meaning": "soil unit weight"
+    },
+    {
+     "symbol": "H",
+     "unit": "m",
+     "meaning": "height"
+    }
+   ],
+   "use_for": "Acts at H/3 above the base.",
+   "stop_when": "Groundwater behind the wall: add water pressure. Vehicles, buildings or stored soil near the top: add their push.",
+   "source": "Rankine",
+   "checks": [
+    {
+     "inputs": {
+      "Ka": 0.3333333333333333,
+      "g": 18,
+      "H": 3
+     },
+     "expected": 27,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "area of the pressure triangle"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-012",
+   "group": "STR",
+   "name": "Water push on a tank wall: base moment",
+   "gives": {
+    "symbol": "M",
+    "unit": "kN.m/m"
+   },
+   "expression": "9.80665*(rho/1000)*h**3/6",
+   "display": "9.80665 × (rho / 1000) × h^3 / 6",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "h",
+     "unit": "m",
+     "meaning": "water depth"
+    }
+   ],
+   "use_for": "Wall free at the top, fixed at the base.",
+   "stop_when": "Walls held on three or four sides: use plate theory.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1000,
+      "h": 2
+     },
+     "expected": 13.075533333333333,
+     "tolerance": 1e-06,
+     "basis": "second",
+     "note": "numerical sum of pressure times lever arm"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-013",
+   "group": "STR",
+   "name": "Ring pull in a round tank",
+   "gives": {
+    "symbol": "T",
+    "unit": "kN/m"
+   },
+   "expression": "9.80665*(rho/1000)*h*D/2",
+   "display": "9.80665 × (rho / 1000) × h × D / 2",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "water density"
+    },
+    {
+     "symbol": "h",
+     "unit": "m",
+     "meaning": "depth to the ring"
+    },
+    {
+     "symbol": "D",
+     "unit": "m",
+     "meaning": "diameter"
+    }
+   ],
+   "use_for": "Free-sliding base.",
+   "stop_when": "Fixed base; earthquake sloshing.",
+   "source": "Standard mechanics; derived, no code table used",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1000,
+      "h": 3,
+      "D": 2
+     },
+     "expected": 29.41995,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "pressure times radius"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-014",
+   "group": "STR",
+   "name": "Column buckling load",
+   "gives": {
+    "symbol": "Pcr",
+    "unit": "kN"
+   },
+   "expression": "pi**2*E*1000*I*1e6/(Kc*L*1000)**2/1000",
+   "display": "π^2 × E × 1000 × I × 1e6 / (Kc × L × 1000)^2 / 1000",
+   "inputs": [
+    {
+     "symbol": "E",
+     "unit": "GPa",
+     "meaning": "stiffness"
+    },
+    {
+     "symbol": "I",
+     "unit": "10^6 mm4",
+     "meaning": "smallest second moment of area"
+    },
+    {
+     "symbol": "Kc",
+     "unit": "-",
+     "meaning": "end factor, 1.0 for pinned ends"
+    },
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "length"
+    }
+   ],
+   "use_for": "Slender steel posts.",
+   "stop_when": "Used as the design strength. Code reductions apply.",
+   "source": "Euler",
+   "checks": [
+    {
+     "inputs": {
+      "E": 200,
+      "I": 5,
+      "Kc": 1,
+      "L": 4
+     },
+     "expected": 616.8501720148565,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "numerical solution of the bent column"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-015",
+   "group": "STR",
+   "name": "Concrete beam: bending strength of a rectangle",
+   "gives": {
+    "symbol": "Mn",
+    "unit": "kN.m"
+   },
+   "expression": "As*fy*(d - As*fy/(0.85*fc*b)/2)/1e6",
+   "display": "As × fy × (d - As × fy / (0.85 × fc × b) / 2) / 1e6",
+   "inputs": [
+    {
+     "symbol": "As",
+     "unit": "mm2",
+     "meaning": "tension bar area"
+    },
+    {
+     "symbol": "fy",
+     "unit": "MPa",
+     "meaning": "bar yield strength"
+    },
+    {
+     "symbol": "fc",
+     "unit": "MPa",
+     "meaning": "concrete strength (cylinder)"
+    },
+    {
+     "symbol": "b",
+     "unit": "mm",
+     "meaning": "width"
+    },
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "depth from the top to the bar centre"
+    }
+   ],
+   "use_for": "First check of a beam or slab strip with bars in tension only. This is the nominal strength, before any strength-reduction factor.",
+   "stop_when": "Bars in compression, a flanged beam, or steel that does not reach yield. The structural code (NSCP) sets the reduction factor, least and most steel, shear, cover, spacing and earthquake details: none are here.",
+   "source": "Textbook mechanics (Whitney stress block)",
+   "checks": [
+    {
+     "inputs": {
+      "As": 1500,
+      "fy": 414,
+      "fc": 28,
+      "b": 300,
+      "d": 500
+     },
+     "expected": 283.4943277310924,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "same moment from the concrete side: compression force x lever arm"
+    },
+    {
+     "inputs": {
+      "As": 1500,
+      "fy": 414,
+      "fc": 1000000000.0,
+      "b": 300,
+      "d": 500
+     },
+     "expected": 310.5,
+     "tolerance": 1e-06,
+     "basis": "exact",
+     "note": "very strong concrete: lever arm becomes the full depth"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-STR-016",
+   "group": "STR",
+   "name": "Wind push from wind speed (physics only)",
+   "gives": {
+    "symbol": "q",
+    "unit": "kPa"
+   },
+   "expression": "0.5*rho*V**2/1000",
+   "display": "0.5 × rho × V^2 / 1000",
+   "inputs": [
+    {
+     "symbol": "rho",
+     "unit": "kg/m3",
+     "meaning": "air density, 1.225 at sea level and 15 degC"
+    },
+    {
+     "symbol": "V",
+     "unit": "m/s",
+     "meaning": "wind speed"
+    }
+   ],
+   "use_for": "Shows how fast wind load grows: double the speed, four times the push. A sense check on a code calculation.",
+   "stop_when": "Used as a design load. The structural code (NSCP) adds the local wind speed map, height, ground roughness, hills, gusts, building shape and openings.",
+   "source": "Bernoulli equation",
+   "checks": [
+    {
+     "inputs": {
+      "rho": 1.225,
+      "V": 1.0
+     },
+     "expected": 0.0006125,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "0.613 V^2 in N/m2, the metric form used in wind codes"
+    },
+    {
+     "inputs": {
+      "rho": 1.225,
+      "V": 70.0
+     },
+     "expected": 3.00125,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "twice the speed gives four times the push"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-001",
+   "group": "EST",
+   "name": "Weight of reinforcing bar",
+   "gives": {
+    "symbol": "w",
+    "unit": "kg/m"
+   },
+   "expression": "7850*pi*(d/1000)**2/4",
+   "display": "7850 × π × (d / 1000)^2 / 4",
+   "inputs": [
+    {
+     "symbol": "d",
+     "unit": "mm",
+     "meaning": "bar diameter"
+    }
+   ],
+   "use_for": "Rebar lists. Short form: d squared divided by 162.",
+   "stop_when": "Lap lengths and waste not added.",
+   "source": "Steel density 7,850 kg/m3",
+   "checks": [
+    {
+     "inputs": {
+      "d": 16
+     },
+     "expected": 1.5802469135802468,
+     "tolerance": 0.002,
+     "basis": "second",
+     "note": "trade rule d2/162"
+    },
+    {
+     "inputs": {
+      "d": 12
+     },
+     "expected": 0.888,
+     "tolerance": 0.001,
+     "basis": "second",
+     "note": "the usual table value for a 12 mm bar, 0.888 kg/m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-002",
+   "group": "EST",
+   "name": "Concrete hollow blocks per square metre",
+   "gives": {
+    "symbol": "n",
+    "unit": "pcs/m2"
+   },
+   "expression": "1/(h*l)",
+   "display": "1 / (h × l)",
+   "inputs": [
+    {
+     "symbol": "h",
+     "unit": "m",
+     "meaning": "block height with joint"
+    },
+    {
+     "symbol": "l",
+     "unit": "m",
+     "meaning": "block length with joint"
+    }
+   ],
+   "use_for": "Net wall area, openings taken out.",
+   "stop_when": "Waste and half blocks not added.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "h": 0.2,
+      "l": 0.4
+     },
+     "expected": 12.5,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "200 x 400 mm face"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-003",
+   "group": "EST",
+   "name": "Concrete order",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "sum(vols)*(1 + waste)",
+   "display": "sum(vols) × (1 + waste)",
+   "inputs": [
+    {
+     "symbol": "vols",
+     "unit": "m3",
+     "meaning": "list of member volumes"
+    },
+    {
+     "symbol": "waste",
+     "unit": "-",
+     "meaning": "allowance, e.g. 0.05"
+    }
+   ],
+   "use_for": "Cast-in-place concrete.",
+   "stop_when": "Members counted twice at joints.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "vols": [
+       1.2,
+       0.8,
+       2.0
+      ],
+      "waste": 0.05
+     },
+     "expected": 4.2,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "sum"
+    }
+   ],
+   "python_only": true
+  },
+  {
+   "id": "FEIS-F-EST-004",
+   "group": "EST",
+   "name": "Cement in one cubic metre of concrete",
+   "gives": {
+    "symbol": "C",
+    "unit": "kg"
+   },
+   "expression": "(1 - air)/(wc/1000 + 1/3150 + fa/rs + ca/rg)",
+   "display": "(1 - air) / (wc / 1000 + 1 / 3150 + fa / rs + ca / rg)",
+   "inputs": [
+    {
+     "symbol": "air",
+     "unit": "-",
+     "meaning": "air share, e.g. 0.02"
+    },
+    {
+     "symbol": "wc",
+     "unit": "-",
+     "meaning": "water to cement ratio by weight"
+    },
+    {
+     "symbol": "fa",
+     "unit": "-",
+     "meaning": "sand to cement by weight"
+    },
+    {
+     "symbol": "ca",
+     "unit": "-",
+     "meaning": "gravel to cement by weight"
+    },
+    {
+     "symbol": "rs",
+     "unit": "kg/m3",
+     "meaning": "sand particle density, about 2650"
+    },
+    {
+     "symbol": "rg",
+     "unit": "kg/m3",
+     "meaning": "gravel particle density, about 2700"
+    }
+   ],
+   "use_for": "Material list from a mix design. Divide by the bag weight, 40 kg.",
+   "stop_when": "The mix strength was not proven by tests.",
+   "source": "Absolute volume; derived",
+   "checks": [
+    {
+     "inputs": {
+      "air": 0.02,
+      "wc": 0.5,
+      "fa": 2.0,
+      "ca": 3.0,
+      "rs": 2650,
+      "rg": 2700
+     },
+     "expected": 365.223505775992,
+     "tolerance": 1e-09,
+     "basis": "second",
+     "note": "the parts add back to 1 m3"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-005",
+   "group": "EST",
+   "name": "Earth volume between two sections",
+   "gives": {
+    "symbol": "V",
+    "unit": "m3"
+   },
+   "expression": "L/6*(A1 + 4*Am + A2)",
+   "display": "L / 6 × (A1 + 4 × Am + A2)",
+   "inputs": [
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "distance"
+    },
+    {
+     "symbol": "A1",
+     "unit": "m2",
+     "meaning": "first section"
+    },
+    {
+     "symbol": "Am",
+     "unit": "m2",
+     "meaning": "middle section, measured or drawn"
+    },
+    {
+     "symbol": "A2",
+     "unit": "m2",
+     "meaning": "last section"
+    }
+   ],
+   "use_for": "Trenches, pits and roads.",
+   "stop_when": "The middle section was taken as the average of the ends.",
+   "source": "Prismoidal rule",
+   "checks": [
+    {
+     "inputs": {
+      "L": 3,
+      "A1": 16,
+      "Am": 9,
+      "A2": 4
+     },
+     "expected": 28,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "cut pyramid 4 m to 2 m square, 3 m high: 28 m3"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-006",
+   "group": "EST",
+   "name": "Loose volume to haul",
+   "gives": {
+    "symbol": "Vl",
+    "unit": "m3"
+   },
+   "expression": "Vb*(1 + sw)",
+   "display": "Vb × (1 + sw)",
+   "inputs": [
+    {
+     "symbol": "Vb",
+     "unit": "m3",
+     "meaning": "volume in the ground"
+    },
+    {
+     "symbol": "sw",
+     "unit": "-",
+     "meaning": "swell, e.g. 0.25"
+    }
+   ],
+   "use_for": "Truck trips.",
+   "stop_when": "Swell is a guess for that soil.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "Vb": 40,
+      "sw": 0.25
+     },
+     "expected": 50,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-007",
+   "group": "EST",
+   "name": "Pipe lengths to buy",
+   "gives": {
+    "symbol": "n",
+    "unit": "pcs"
+   },
+   "expression": "ceil(L*(1 + waste)/Lp)",
+   "display": "ceil(L × (1 + waste) / Lp)",
+   "inputs": [
+    {
+     "symbol": "L",
+     "unit": "m",
+     "meaning": "measured length"
+    },
+    {
+     "symbol": "waste",
+     "unit": "-",
+     "meaning": "allowance"
+    },
+    {
+     "symbol": "Lp",
+     "unit": "m",
+     "meaning": "length of one pipe, e.g. 3 or 6"
+    }
+   ],
+   "use_for": "Bill of materials.",
+   "stop_when": "Pieces cut on site do not fit the joints.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "L": 55,
+      "waste": 0.05,
+      "Lp": 3
+     },
+     "expected": 20,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "19.25 rounds up to 20"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-008",
+   "group": "EST",
+   "name": "Selling price with VAT",
+   "gives": {
+    "symbol": "SP",
+    "unit": "PHP"
+   },
+   "expression": "DC*(1 + oh)*(1 + pr)*(1 + vat)",
+   "display": "DC × (1 + oh) × (1 + pr) × (1 + vat)",
+   "inputs": [
+    {
+     "symbol": "DC",
+     "unit": "PHP",
+     "meaning": "direct cost: materials, labour, equipment"
+    },
+    {
+     "symbol": "oh",
+     "unit": "-",
+     "meaning": "overhead"
+    },
+    {
+     "symbol": "pr",
+     "unit": "-",
+     "meaning": "profit"
+    },
+    {
+     "symbol": "vat",
+     "unit": "-",
+     "meaning": "value-added tax"
+    }
+   ],
+   "use_for": "Private quotations. VAT is applied last.",
+   "stop_when": "Tax status was not checked with the accountant. Government bids follow the agency's own form.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "DC": 100000,
+      "oh": 0.1,
+      "pr": 0.1,
+      "vat": 0.12
+     },
+     "expected": 135520,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "1.1 x 1.1 x 1.12"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-EST-009",
+   "group": "EST",
+   "name": "Working days for a crew",
+   "gives": {
+    "symbol": "D",
+    "unit": "days"
+   },
+   "expression": "Qty/(out*crews)",
+   "display": "Qty / (out × crews)",
+   "inputs": [
+    {
+     "symbol": "Qty",
+     "unit": "unit",
+     "meaning": "quantity"
+    },
+    {
+     "symbol": "out",
+     "unit": "unit/day",
+     "meaning": "output of one crew per day"
+    },
+    {
+     "symbol": "crews",
+     "unit": "-",
+     "meaning": "number of crews"
+    }
+   ],
+   "use_for": "Schedule and labour cost.",
+   "stop_when": "Output is not from FDG's own records.",
+   "source": "Geometry; exact",
+   "checks": [
+    {
+     "inputs": {
+      "Qty": 120,
+      "out": 10,
+      "crews": 2
+     },
+     "expected": 6,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-SIT-001",
+   "group": "SIT",
+   "name": "North part of a lot line (latitude)",
+   "gives": {
+    "symbol": "dN",
+    "unit": "m"
+   },
+   "expression": "D*cos(radians(b))",
+   "display": "D × cos(radians(b))",
+   "inputs": [
+    {
+     "symbol": "D",
+     "unit": "m",
+     "meaning": "distance on the title"
+    },
+    {
+     "symbol": "b",
+     "unit": "deg",
+     "meaning": "angle from north, clockwise 0 to 360"
+    }
+   ],
+   "use_for": "Drawing a lot from a Philippine title. S 45 E is 135 degrees.",
+   "stop_when": "The title text is unclear: get the certified copy.",
+   "source": "Plane surveying",
+   "checks": [
+    {
+     "inputs": {
+      "D": 20,
+      "b": 135
+     },
+     "expected": -14.142136,
+     "tolerance": 1e-06,
+     "basis": "exact",
+     "note": "S 45 E, 20 m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-SIT-002",
+   "group": "SIT",
+   "name": "East part of a lot line (departure)",
+   "gives": {
+    "symbol": "dE",
+    "unit": "m"
+   },
+   "expression": "D*sin(radians(b))",
+   "display": "D × sin(radians(b))",
+   "inputs": [
+    {
+     "symbol": "D",
+     "unit": "m",
+     "meaning": "distance"
+    },
+    {
+     "symbol": "b",
+     "unit": "deg",
+     "meaning": "angle from north, clockwise"
+    }
+   ],
+   "use_for": "As FEIS-F-SIT-001.",
+   "stop_when": "As FEIS-F-SIT-001.",
+   "source": "Plane surveying",
+   "checks": [
+    {
+     "inputs": {
+      "D": 20,
+      "b": 135
+     },
+     "expected": 14.142136,
+     "tolerance": 1e-06,
+     "basis": "exact",
+     "note": "S 45 E, 20 m"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-SIT-003",
+   "group": "SIT",
+   "name": "Gap when the lot is closed",
+   "gives": {
+    "symbol": "e",
+    "unit": "m"
+   },
+   "expression": "hypot(sum(dN), sum(dE))",
+   "display": "hypot(sum(dN), sum(dE))",
+   "inputs": [
+    {
+     "symbol": "dN",
+     "unit": "m",
+     "meaning": "list of north parts"
+    },
+    {
+     "symbol": "dE",
+     "unit": "m",
+     "meaning": "list of east parts"
+    }
+   ],
+   "use_for": "Quality check. Compare with the total boundary length.",
+   "stop_when": "The gap is large: do not adjust it away. A geodetic engineer must settle it.",
+   "source": "Plane surveying",
+   "checks": [
+    {
+     "inputs": {
+      "dN": [
+       10,
+       0,
+       -10,
+       0.03
+      ],
+      "dE": [
+       0,
+       20,
+       0,
+       -19.96
+      ]
+     },
+     "expected": 0.05,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "0.03 and 0.04 give 0.05"
+    }
+   ],
+   "python_only": true
+  },
+  {
+   "id": "FEIS-F-SIT-004",
+   "group": "SIT",
+   "name": "Lot area from corner points",
+   "gives": {
+    "symbol": "A",
+    "unit": "m2"
+   },
+   "expression": "abs(sum(x[i]*y[(i + 1) % len(x)] - x[(i + 1) % len(x)]*y[i] for i in range(len(x))))/2",
+   "display": "abs(sum(x[i] × y[(i + 1) % len(x)] - x[(i + 1) % len(x)] × y[i] for i in range(len(x)))) / 2",
+   "inputs": [
+    {
+     "symbol": "x",
+     "unit": "m",
+     "meaning": "list of east positions in order"
+    },
+    {
+     "symbol": "y",
+     "unit": "m",
+     "meaning": "list of north positions in order"
+    }
+   ],
+   "use_for": "Compare with the area printed on the title.",
+   "stop_when": "Lines cross each other, or the area differs from the title.",
+   "source": "Shoelace rule",
+   "checks": [
+    {
+     "inputs": {
+      "x": [
+       0,
+       20,
+       20,
+       0
+      ],
+      "y": [
+       0,
+       0,
+       10,
+       10
+      ]
+     },
+     "expected": 200,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "20 x 10 m lot"
+    },
+    {
+     "inputs": {
+      "x": [
+       0,
+       4,
+       0
+      ],
+      "y": [
+       0,
+       0,
+       3
+      ]
+     },
+     "expected": 6,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "3-4-5 triangle"
+    }
+   ],
+   "python_only": true
+  },
+  {
+   "id": "FEIS-F-BLD-001",
+   "group": "BLD",
+   "name": "People to plan for (occupant load)",
+   "gives": {
+    "symbol": "N",
+    "unit": "persons"
+   },
+   "expression": "ceil(A/a)",
+   "display": "ceil(A / a)",
+   "inputs": [
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "floor area of the use"
+    },
+    {
+     "symbol": "a",
+     "unit": "m2/person",
+     "meaning": "from the building code table"
+    }
+   ],
+   "use_for": "Exits, toilets and ventilation.",
+   "stop_when": "Fixed seats: count the seats.",
+   "source": "2004 Revised IRR of the National Building Code, PD 1096, section 1207",
+   "checks": [
+    {
+     "inputs": {
+      "A": 93,
+      "a": 9.3
+     },
+     "expected": 10,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "93 m2 office"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-BLD-002",
+   "group": "BLD",
+   "name": "Total exit width",
+   "gives": {
+    "symbol": "w",
+    "unit": "m"
+   },
+   "expression": "(N + 0.5*N1 + 0.25*N2)/165",
+   "display": "(N + 0.5 × N1 + 0.25 × N2) / 165",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "people of this storey"
+    },
+    {
+     "symbol": "N1",
+     "unit": "persons",
+     "meaning": "people of the next storey up, plus the next one down if it goes out through this level"
+    },
+    {
+     "symbol": "N2",
+     "unit": "persons",
+     "meaning": "people of the storey beyond that"
+    }
+   ],
+   "use_for": "Keep the largest width all the way out. Find the number of exits with FEIS-F-BLD-005. Smallest door: 0.90 m x 2.00 m.",
+   "stop_when": "The Fire Code asks for more: the stricter rule wins.",
+   "source": "2004 Revised IRR of the National Building Code, PD 1096, section 1207",
+   "checks": [
+    {
+     "inputs": {
+      "N": 330,
+      "N1": 0,
+      "N2": 0
+     },
+     "expected": 2,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "one metre per 165 persons"
+    },
+    {
+     "inputs": {
+      "N": 300,
+      "N1": 300,
+      "N2": 300
+     },
+     "expected": 3.1818181818181817,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "ground floor of three storeys with 300 each: 300 + 150 + 75 = 525 persons"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-BLD-003",
+   "group": "BLD",
+   "name": "Smallest window area",
+   "gives": {
+    "symbol": "Aw",
+    "unit": "m2"
+   },
+   "expression": "max(0.10*Af, 1.0)",
+   "display": "max(0.10 × Af, 1.0)",
+   "inputs": [
+    {
+     "symbol": "Af",
+     "unit": "m2",
+     "meaning": "floor area of the room"
+    }
+   ],
+   "use_for": "Habitable rooms with natural light and air.",
+   "stop_when": "The window does not open to a court, yard or street.",
+   "source": "2004 Revised IRR of the National Building Code, PD 1096, section 808",
+   "checks": [
+    {
+     "inputs": {
+      "Af": 8
+     },
+     "expected": 1.0,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "the 1.00 m2 minimum rules"
+    },
+    {
+     "inputs": {
+      "Af": 15
+     },
+     "expected": 1.5,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "10% of floor area"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-BLD-004",
+   "group": "BLD",
+   "name": "Room air volume per person",
+   "gives": {
+    "symbol": "va",
+    "unit": "m3/person"
+   },
+   "expression": "A*H/N",
+   "display": "A × H / N",
+   "inputs": [
+    {
+     "symbol": "A",
+     "unit": "m2",
+     "meaning": "floor area"
+    },
+    {
+     "symbol": "H",
+     "unit": "m",
+     "meaning": "ceiling height"
+    },
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "people"
+    }
+   ],
+   "use_for": "Compare: habitable 14.00, workshop and office 12.00, school 3.00.",
+   "stop_when": "The ceiling slopes: use its average height. A result below the least for that use means fewer people.",
+   "source": "2004 Revised IRR of the National Building Code, PD 1096, section 807",
+   "checks": [
+    {
+     "inputs": {
+      "A": 12,
+      "H": 2.7,
+      "N": 2
+     },
+     "expected": 16.2,
+     "tolerance": 1e-09,
+     "basis": "exact",
+     "note": "definition"
+    }
+   ]
+  },
+  {
+   "id": "FEIS-F-BLD-005",
+   "group": "BLD",
+   "name": "Number of exits",
+   "gives": {
+    "symbol": "E",
+    "unit": "exits"
+   },
+   "expression": "1 + min(1, max(0, ceil(N) - k)) + min(1, max(0, ceil(N) - 499)) + min(1, max(0, ceil(N) - 999))",
+   "display": "1 + min(1, max(0, ceil(N) - k)) + min(1, max(0, ceil(N) - 499)) + min(1, max(0, ceil(N) - 999))",
+   "inputs": [
+    {
+     "symbol": "N",
+     "unit": "persons",
+     "meaning": "people counted as in FEIS-F-BLD-002: this storey + 50% of the next + 25% of the one beyond"
+    },
+    {
+     "symbol": "k",
+     "unit": "persons",
+     "meaning": "two exits are needed above this many: 10 on the second floor, 0 on any floor above it and in a basement, otherwise the last column of the people table in ph-building-code-rules-2004.json"
+    }
+   ],
+   "use_for": "Least number of exits of one storey. One to start with, two above k people, three from 500, four from 1,000. Keep the largest number all the way out.",
+   "stop_when": "A mezzanine larger than 185 m2 or longer than 18 m: two stairs. The Fire Code asks for more: the stricter rule wins.",
+   "source": "2004 Revised IRR of the National Building Code, PD 1096, section 1207",
+   "checks": [
+    {
+     "inputs": {
+      "N": 525,
+      "k": 50
+     },
+     "expected": 3,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "ground floor of three storeys with 300 each"
+    },
+    {
+     "inputs": {
+      "N": 12,
+      "k": 10
+     },
+     "expected": 2,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "second floor with 12 people"
+    },
+    {
+     "inputs": {
+      "N": 8,
+      "k": 10
+     },
+     "expected": 1,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "second floor with 8 people"
+    },
+    {
+     "inputs": {
+      "N": 1000,
+      "k": 50
+     },
+     "expected": 4,
+     "tolerance": 0,
+     "basis": "exact",
+     "note": "1,000 people"
+    }
+   ],
+   "note": "A basement used only to service the building is not counted as a storey that needs two."
+  }
+ ]
+}

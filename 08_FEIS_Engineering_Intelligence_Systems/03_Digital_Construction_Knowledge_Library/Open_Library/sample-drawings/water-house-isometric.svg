@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1046" font-family="Arial, sans-serif"><rect width="1200" height="1046" fill="#fff"/>
+<text x="60" y="40" font-size="22">Sample house: cold water, hot water and return</text>
+<text x="60" y="62" font-size="13" fill="#555">Isometric view drawn by FDG from the model. Gaps between pipes are fittings. Circles mark the base of each fixture. For testing software only, not a design to copy.</text>
+<line x1="525.0" y1="122.5" x2="494.9" y2="105.1" stroke="#1f5fd0" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="435.7" y1="594.7" x2="435.7" y2="584.7" stroke="#1f5fd0" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="437.5" y1="583.6" x2="547.1" y2="646.9" stroke="#1f5fd0" stroke-width="2.1" stroke-linecap="round"/>
+<text x="497.3" y="610.3" font-size="11" fill="#1f5fd0">5/8&quot;</text>
+<line x1="486.9" y1="565.1" x2="486.9" y2="510.1" stroke="#1f5fd0" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="485.4" y1="507.4" x2="190.1" y2="336.9" stroke="#1f5fd0" stroke-width="2.0" stroke-linecap="round"/>
+<text x="342.8" y="417.2" font-size="11" fill="#1f5fd0">1/2&quot;</text>
+<line x1="545.0" y1="531.6" x2="545.0" y2="476.2" stroke="#1f5fd0" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="546.2" y1="475.5" x2="678.7" y2="552.0" stroke="#1f5fd0" stroke-width="1.9" stroke-linecap="round"/>
+<text x="617.5" y="508.7" font-size="11" fill="#1f5fd0">3/8&quot;</text>
+<line x1="274.8" y1="680.0" x2="281.0" y2="683.6" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="286.5" y1="683.6" x2="433.2" y2="598.9" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<text x="364.9" y="636.2" font-size="11" fill="#1f5fd0">1&quot;</text>
+<line x1="438.1" y1="596.1" x2="484.5" y2="569.3" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="489.4" y1="566.5" x2="542.6" y2="535.7" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<text x="521.0" y="546.1" font-size="11" fill="#1f5fd0">1&quot;</text>
+<line x1="547.4" y1="532.9" x2="755.4" y2="412.9" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<text x="656.4" y="467.9" font-size="11" fill="#1f5fd0">1&quot;</text>
+<line x1="760.2" y1="410.1" x2="765.1" y2="407.3" stroke="#1f5fd0" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="757.8" y1="408.7" x2="757.8" y2="348.4" stroke="#1f5fd0" stroke-width="2.1" stroke-linecap="round"/>
+<text x="762.8" y="373.6" font-size="11" fill="#1f5fd0">5/8&quot;</text>
+<line x1="759.7" y1="347.4" x2="862.5" y2="406.8" stroke="#1f5fd0" stroke-width="2.1" stroke-linecap="round"/>
+<text x="816.1" y="372.1" font-size="11" fill="#1f5fd0">5/8&quot;</text>
+<line x1="768.8" y1="405.2" x2="794.4" y2="390.4" stroke="#1f5fd0" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="796.5" y1="386.6" x2="796.5" y2="281.8" stroke="#1f5fd0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="801.5" y="329.2" font-size="11" fill="#1f5fd0">3/4&quot;</text>
+<line x1="794.4" y1="278.0" x2="538.3" y2="130.2" stroke="#1f5fd0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="671.3" y="199.1" font-size="11" fill="#1f5fd0">3/4&quot;</text>
+<line x1="533.5" y1="127.4" x2="528.6" y2="124.6" stroke="#1f5fd0" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="533.5" y1="130.2" x2="402.0" y2="206.1" stroke="#1f5fd0" stroke-width="2.0" stroke-linecap="round"/>
+<text x="472.7" y="163.2" font-size="11" fill="#1f5fd0">1/2&quot;</text>
+<line x1="400.4" y1="205.2" x2="400.4" y2="91.5" stroke="#1f5fd0" stroke-width="2.0" stroke-linecap="round"/>
+<text x="405.4" y="143.4" font-size="11" fill="#1f5fd0">1/2&quot;</text>
+<line x1="398.9" y1="88.8" x2="393.3" y2="85.6" stroke="#1f5fd0" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="136.0" y1="415.7" x2="136.0" y2="408.5" stroke="#d02a2a" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="138.7" y1="403.7" x2="342.5" y2="286.1" stroke="#d02a2a" stroke-width="2.3" stroke-linecap="round"/>
+<text x="245.6" y="339.9" font-size="11" fill="#d02a2a">1&quot;</text>
+<line x1="347.3" y1="283.3" x2="352.2" y2="280.5" stroke="#d02a2a" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="344.9" y1="287.5" x2="344.9" y2="402.2" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round"/>
+<text x="349.9" y="339.8" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="343.4" y1="403.1" x2="209.5" y2="325.8" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round"/>
+<text x="281.4" y="359.4" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="509.4" y1="186.9" x2="509.4" y2="143.2" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="507.9" y1="140.6" x2="403.0" y2="80.0" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round"/>
+<text x="460.4" y="105.3" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="355.9" y1="278.4" x2="507.0" y2="191.1" stroke="#d02a2a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="436.4" y="229.7" font-size="11" fill="#d02a2a">3/4&quot;</text>
+<line x1="511.8" y1="188.3" x2="584.6" y2="146.3" stroke="#d02a2a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="553.2" y="162.3" font-size="11" fill="#d02a2a">3/4&quot;</text>
+<line x1="588.9" y1="146.3" x2="802.1" y2="269.4" stroke="#d02a2a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="804.3" y1="273.1" x2="804.3" y2="368.4" stroke="#d02a2a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="804.3" y1="373.9" x2="804.3" y2="381.8" stroke="#d02a2a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="801.9" y1="372.5" x2="592.7" y2="493.3" stroke="#d02a2a" stroke-width="1.9" stroke-linecap="round"/>
+<text x="702.3" y="427.9" font-size="11" fill="#d02a2a">3/8&quot;</text>
+<line x1="591.5" y1="495.4" x2="591.5" y2="511.4" stroke="#d02a2a" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="592.7" y1="513.5" x2="669.0" y2="557.6" stroke="#d02a2a" stroke-width="1.9" stroke-linecap="round"/>
+<text x="635.9" y="530.5" font-size="11" fill="#d02a2a">3/8&quot;</text>
+<line x1="810.1" y1="387.7" x2="843.2" y2="406.8" stroke="#d02a2a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="848.0" y1="409.5" x2="852.8" y2="412.3" stroke="#d02a2a" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="843.2" y1="409.5" x2="656.8" y2="517.1" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="755.0" y="458.3" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="655.3" y1="519.8" x2="655.3" y2="544.2" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<line x1="653.7" y1="545.1" x2="334.1" y2="360.5" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="498.9" y="447.8" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="331.0" y1="360.5" x2="60.0" y2="517.0" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="200.5" y="433.7" font-size="11" fill="#d02a2a">1/2&quot;</text>
+<line x1="60.0" y1="518.7" x2="88.1" y2="534.9" stroke="#d02a2a" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<circle cx="625.5" cy="700.0" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="633.5" y="714.0" font-size="12.5" font-weight="bold">Water closet</text>
+<circle cx="722.2" cy="644.1" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="730.2" y="658.1" font-size="12.5" font-weight="bold">Lavatory</text>
+<circle cx="867.4" cy="560.4" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="875.4" y="574.4" font-size="12.5" font-weight="bold">Bath tub</text>
+<circle cx="141.8" cy="364.9" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="149.8" y="378.9" font-size="12.5" font-weight="bold">Kitchen sink</text>
+<circle cx="306.2" cy="269.9" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="314.2" y="283.9" font-size="12.5" font-weight="bold">Shower tray</text>
+<circle cx="441.7" cy="191.7" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="449.7" y="205.7" font-size="12.5" font-weight="bold">Laundry tub</text>
+<circle cx="219.2" cy="655.3" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="227.2" y="669.3" font-size="12.5" font-weight="bold">tank</text>
+<circle cx="122.4" cy="599.5" r="4.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="130.4" y="613.5" font-size="12.5" font-weight="bold">heater</text>
+<text x="60" y="760" font-size="13" font-weight="bold">Pipe measured from the model</text>
+<line x1="60" y1="778" x2="110" y2="778" stroke="#1f5fd0" stroke-width="3"/><text x="122" y="782" font-size="13">Domestic cold water, 1&quot;: 6 pieces, 4.81 m</text>
+<line x1="60" y1="800" x2="110" y2="800" stroke="#1f5fd0" stroke-width="3"/><text x="122" y="804" font-size="13">Domestic cold water, 3/4&quot;: 4 pieces, 3.90 m</text>
+<line x1="60" y1="822" x2="110" y2="822" stroke="#1f5fd0" stroke-width="3"/><text x="122" y="826" font-size="13">Domestic cold water, 5/8&quot;: 5 pieces, 3.14 m</text>
+<line x1="60" y1="844" x2="110" y2="844" stroke="#1f5fd0" stroke-width="3"/><text x="122" y="848" font-size="13">Domestic cold water, 1/2&quot;: 5 pieces, 5.98 m</text>
+<line x1="60" y1="866" x2="110" y2="866" stroke="#1f5fd0" stroke-width="3"/><text x="122" y="870" font-size="13">Domestic cold water, 3/8&quot;: 2 pieces, 1.86 m</text>
+<line x1="60" y1="888" x2="110" y2="888" stroke="#d02a2a" stroke-width="3"/><text x="122" y="892" font-size="13">Domestic hot water, 1&quot;: 3 pieces, 2.22 m</text>
+<line x1="60" y1="910" x2="110" y2="910" stroke="#d02a2a" stroke-width="3"/><text x="122" y="914" font-size="13">Domestic hot water, 3/4&quot;: 5 pieces, 5.44 m</text>
+<line x1="60" y1="932" x2="110" y2="932" stroke="#d02a2a" stroke-width="3"/><text x="122" y="936" font-size="13">Domestic hot water, 5/8&quot;: 2 pieces, 0.39 m</text>
+<line x1="60" y1="954" x2="110" y2="954" stroke="#d02a2a" stroke-width="3"/><text x="122" y="958" font-size="13">Domestic hot water, 1/2&quot;: 4 pieces, 3.89 m</text>
+<line x1="60" y1="976" x2="110" y2="976" stroke="#d02a2a" stroke-width="3"/><text x="122" y="980" font-size="13">Domestic hot water, 3/8&quot;: 3 pieces, 3.09 m</text>
+<line x1="60" y1="998" x2="110" y2="998" stroke="#d02a2a" stroke-width="3" stroke-dasharray="7 5"/><text x="122" y="1002" font-size="13">Hot water return, 1/2&quot;: 5 pieces, 8.54 m</text></svg>

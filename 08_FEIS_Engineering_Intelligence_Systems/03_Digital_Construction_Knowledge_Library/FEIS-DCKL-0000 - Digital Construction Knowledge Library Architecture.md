@@ -246,3 +246,18 @@ The corresponding platform experience projection is:
 **Suggested lesson object fields:** approved engineering learning objective; original equipment reference geometry; component/state/color identity; source and revision; Markdown storyboard and per-shot metadata; visualization confidence (`ILLUSTRATIVE` / `CALCULATED` / `SIMULATED`); linked computation and operating limits; assessment question with verifiable expected answer; technical/creative review status; licensing and accessibility metadata. Do not conflate a cinematic visual with measured plant behavior or an authorized engineering calculation.
 
 **Proposed first pilot, not built:** Original 45–60-second centrifugal-pump lesson with labeled impeller, evidence-linked flow/head relationships, speed-change prediction, operational limits, and one scored learner question; verify geometry fidelity, deterministic calculations, learning comprehension, mobile/offline usability and cost per accepted lesson before broad adoption. **Disposition: ADOPT_AS_ENHANCEMENT / DOCUMENTED_ONLY**. No software installation, lesson rendering, tests, student release or qualified-user acceptance occurred.
+
+---
+
+## Open Reference Library Extension — 2026-12-27
+
+At the founder's request, the library now holds working files as well as a plan for them. They are in the folder [Open_Library](Open_Library/README.md), and four documents explain them:
+
+- [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0002 - Open Reference Library Register and Licence Rules|FEIS-DCKL-0002]]: register of sources, licences, checks and open points.
+- [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0003 - Engineering Formula Library|FEIS-DCKL-0003]]: 133 engineering formulas with units, limits, sources and check values.
+- [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0004 - Drawing, CAD Part and Permit Sheet Reference|FEIS-DCKL-0004]]: FDG reference drawings, symbols, 259 CAD parts, permit papers and the first plumbing sheet set.
+- [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0005 - AI Instruction and Skill Reference|FEIS-DCKL-0005]]: AI instructions for FEIS agents, forms, tests, and open skills worth studying.
+
+This follows the Research and Source Integrity rule above: each item is FDG's own, public domain, official or openly licensed, and its source is kept. Philippine plumbing comes first. FEIS-DCKL-0003 §3 lists the gaps in other disciplines.
+
+**Status:** Draft. No licensed professional has reviewed the content. It authorizes no construction, filing, paid product or software build.

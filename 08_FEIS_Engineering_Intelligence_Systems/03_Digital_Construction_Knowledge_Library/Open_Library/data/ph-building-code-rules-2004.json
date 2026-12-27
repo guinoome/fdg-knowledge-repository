@@ -1,0 +1,897 @@
+{
+ "title": "Philippine building code rules a designer meets first",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "Revised Implementing Rules and Regulations of the National Building Code of the Philippines (PD 1096), 2004",
+ "read_from": "Unofficial copy: https://legaldex.com/laws/revised-implementing-rules-and-regulations-of-the-national-building-code",
+ "get_the_official_text_from": "DPWH National Building Code Development Office, dpwh.gov.ph",
+ "rights": "Official text: no copyright (RA 8293, sections 175 and 176)",
+ "also_check": "The Fire Code (RA 9514) and its 2019 rules, the accessibility law (BP 344), the structural, electrical and plumbing codes, and city ordinances. The stricter rule wins.",
+ "rules": [
+  {
+   "id": "PH-NBC-001",
+   "topic": "Rooms",
+   "rule": "Ceiling height, artificial ventilation",
+   "kind": "min",
+   "value": 2.4,
+   "unit": "m",
+   "where": "805.1",
+   "official_words": "Habitable rooms provided with artificial ventilation shall have ceiling heights not less than 2.40 meters"
+  },
+  {
+   "id": "PH-NBC-002",
+   "topic": "Rooms",
+   "rule": "Ceiling height, more than one storey: first, second, others",
+   "kind": "min",
+   "value": [
+    2.7,
+    2.4,
+    2.1
+   ],
+   "unit": "m",
+   "where": "805.1",
+   "official_words": "the minimum ceiling height of the first storey shall be 2.70 meters ... second storey 2.40 meters ... not less than 2.10 meters above the finished floor"
+  },
+  {
+   "id": "PH-NBC-003",
+   "topic": "Rooms",
+   "rule": "Ceiling height, natural ventilation",
+   "kind": "min",
+   "value": 2.7,
+   "unit": "m",
+   "where": "805.1",
+   "official_words": "Above-stated rooms with natural ventilation shall have ceiling heights of not less than 2.70 meters."
+  },
+  {
+   "id": "PH-NBC-004",
+   "topic": "Rooms",
+   "rule": "Mezzanine, clear height above and below",
+   "kind": "min",
+   "value": 1.8,
+   "unit": "m",
+   "where": "805.2",
+   "official_words": "a clear ceiling height not less than 1.80 meters above and below it"
+  },
+  {
+   "id": "PH-NBC-005",
+   "topic": "Rooms",
+   "rule": "Room for people to live or sleep in: area, smallest side",
+   "kind": "min",
+   "value": [
+    6.0,
+    2.0
+   ],
+   "unit": "m2, m",
+   "where": "806.1 a",
+   "official_words": "6.00 sq. meters with a least dimension of 2.00 meters"
+  },
+  {
+   "id": "PH-NBC-006",
+   "topic": "Rooms",
+   "rule": "Kitchen: area, smallest side",
+   "kind": "min",
+   "value": [
+    3.0,
+    1.5
+   ],
+   "unit": "m2, m",
+   "where": "806.1 b",
+   "official_words": "3.00 sq. meters with a least dimension of 1.50 meters"
+  },
+  {
+   "id": "PH-NBC-007",
+   "topic": "Rooms",
+   "rule": "Bath and toilet: area, smallest side",
+   "kind": "min",
+   "value": [
+    1.2,
+    0.9
+   ],
+   "unit": "m2, m",
+   "where": "806.1 c",
+   "official_words": "1.20 sq. meters with a least dimension of 900 millimeters"
+  },
+  {
+   "id": "PH-NBC-008",
+   "topic": "Air space",
+   "rule": "School room: air and floor per person",
+   "kind": "min",
+   "value": [
+    3.0,
+    1.0
+   ],
+   "unit": "m3, m2",
+   "where": "807.1 a",
+   "official_words": "3.00 cu. meters with 1.00 sq. meter of floor area per person"
+  },
+  {
+   "id": "PH-NBC-009",
+   "topic": "Air space",
+   "rule": "Workshop, factory, office: air per person",
+   "kind": "min",
+   "value": 12.0,
+   "unit": "m3",
+   "where": "807.1 b",
+   "official_words": "12.00 cu. meters of air space per person"
+  },
+  {
+   "id": "PH-NBC-010",
+   "topic": "Air space",
+   "rule": "Habitable room: air per person",
+   "kind": "min",
+   "value": 14.0,
+   "unit": "m3",
+   "where": "807.1 c",
+   "official_words": "14.00 cu. meters of air space per person"
+  },
+  {
+   "id": "PH-NBC-011",
+   "topic": "Windows",
+   "rule": "Opening area, share of floor area, and least area",
+   "kind": "min",
+   "value": [
+    10,
+    1.0
+   ],
+   "unit": "%, m2",
+   "where": "808.1",
+   "official_words": "equal to at least 10% of the floor area of the room ... not less than 1.00 sq. meter"
+  },
+  {
+   "id": "PH-NBC-012",
+   "topic": "Windows",
+   "rule": "Toilet, bath, laundry: share of floor area",
+   "kind": "min",
+   "value": "1/20",
+   "unit": "of floor area",
+   "where": "808.1",
+   "official_words": "with an area not less than 1/20 of the floor area of such rooms"
+  },
+  {
+   "id": "PH-NBC-013",
+   "topic": "Windows",
+   "rule": "Eaves over required windows, from side and rear lines",
+   "kind": "min",
+   "value": 0.75,
+   "unit": "m",
+   "where": "808.3",
+   "official_words": "shall not be less than 750 millimeters from the side and rear property lines"
+  },
+  {
+   "id": "PH-NBC-014",
+   "topic": "Windows",
+   "rule": "Emergency window: clear width, height, sill at most",
+   "kind": "limits",
+   "value": [
+    0.82,
+    1.0,
+    0.82
+   ],
+   "unit": "m",
+   "where": "808.5",
+   "official_words": "a width not less than 820 millimeters and a height of 1 meter ... should not be more than 820 millimeters from the floor"
+  },
+  {
+   "id": "PH-NBC-015",
+   "topic": "Vent shaft",
+   "rule": "Area per metre of height, and smallest side",
+   "kind": "min",
+   "value": [
+    1.0,
+    0.6
+   ],
+   "unit": "m2, m",
+   "where": "809.1",
+   "official_words": "not less than 1.00 sq. meter for every meter of height of shaft ... No vent shaft shall have its least dimension less than 600 millimeters"
+  },
+  {
+   "id": "PH-NBC-016",
+   "topic": "Water supply",
+   "rule": "Water, waste and vent piping follow the Revised National Plumbing Code of the Philippines",
+   "kind": "see",
+   "value": null,
+   "unit": "",
+   "where": "902.5",
+   "official_words": "shall conform to the provision of the Revised National Plumbing Code of the Philippines"
+  },
+  {
+   "id": "PH-NBC-017",
+   "topic": "Water supply",
+   "rule": "Potable water comes from the city or municipal system whenever available",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "902.1",
+   "official_words": "shall be supplied from existing municipal or city waterworks system"
+  },
+  {
+   "id": "PH-NBC-018",
+   "topic": "Wastewater",
+   "rule": "No sewer available: Imhoff or septic tank and absorption field, or a treatment plant",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "903.2",
+   "official_words": "shall dispose their sewage to \"Imhoff\" or septic tank and subsurface absorption field or to a suitable waste water treatment plant"
+  },
+  {
+   "id": "PH-NBC-019",
+   "topic": "Storm drainage",
+   "rule": "Rainwater must not enter the sanitary sewer",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "904.1",
+   "official_words": "Rainwater drainage shall not discharge to the sanitary sewer system."
+  },
+  {
+   "id": "PH-NBC-020",
+   "topic": "House",
+   "rule": "Lot covered: corner lot, inside lot. The zone table may allow less (PH-NBC-041), and then the stricter rule is used",
+   "kind": "max",
+   "value": [
+    90,
+    80
+   ],
+   "unit": "% of lot",
+   "where": "708.1",
+   "official_words": "not more than 90% of a corner lot and 80% of an inside lot"
+  },
+  {
+   "id": "PH-NBC-021",
+   "topic": "House",
+   "rule": "Distance from the property line. The zone table may ask for more (PH-NBC-042), and then the stricter rule is used",
+   "kind": "min",
+   "value": 2.0,
+   "unit": "m",
+   "where": "708.1",
+   "official_words": "shall be at least 2.00 meters from the property line"
+  },
+  {
+   "id": "PH-NBC-022",
+   "topic": "House",
+   "rule": "Footing: thickness, depth below ground",
+   "kind": "min",
+   "value": [
+    0.25,
+    0.6
+   ],
+   "unit": "m",
+   "where": "708.4",
+   "official_words": "at least 250 millimeters thick and 600 millimeters below the surface of the ground"
+  },
+  {
+   "id": "PH-NBC-023",
+   "topic": "House",
+   "rule": "Floor live load: first floor, second floor",
+   "kind": "min",
+   "value": [
+    200,
+    150
+   ],
+   "unit": "kg/m2",
+   "where": "708.6",
+   "official_words": "The live load of the first floor shall be at least 200 kilograms per sq. meter and for the second floor, at least 150 kilograms per sq. meter."
+  },
+  {
+   "id": "PH-NBC-024",
+   "topic": "House",
+   "rule": "Stairs: clear width at least, rise at most, run at least. Section 708.8 allows a run of 0.20 m in a small house, but 1207.5 b asks for 0.25 m, so use 0.25 m",
+   "kind": "limits",
+   "value": [
+    0.75,
+    0.2,
+    0.25
+   ],
+   "unit": "m",
+   "where": "708.8, 1207.5 b",
+   "official_words": "at least 750 millimeters in clear width, with a rise of 200 millimeters and a minimum run of 200 millimeters ... the run shall not be less than 250 millimeters"
+  },
+  {
+   "id": "PH-NBC-025",
+   "topic": "Exits",
+   "rule": "Total exit width in metres = people served / 165. People served: this storey, plus 50% of the next storey up (and of the next one down if it goes out through this level), plus 25% of the storey beyond",
+   "kind": "min",
+   "value": 165,
+   "unit": "persons per m",
+   "where": "1207.2 b",
+   "official_words": "divided by one hundred sixty five (165) ... 50% of the occupant load in the first adjacent storey above ... 25% of the occupant load In the storey immediately beyond the first adjacent storey"
+  },
+  {
+   "id": "PH-NBC-026",
+   "topic": "Exits",
+   "rule": "Upper floor with more than 10 people: exits",
+   "kind": "min",
+   "value": 2,
+   "unit": "exits",
+   "where": "1207.2 a",
+   "official_words": "floors above the first storey having an occupant load of more than ten (10) shall not have less than two (2) exits"
+  },
+  {
+   "id": "PH-NBC-027",
+   "topic": "Exits",
+   "rule": "500 to 999 people: exits",
+   "kind": "min",
+   "value": 3,
+   "unit": "exits",
+   "where": "1207.2 a",
+   "official_words": "having an occupant load of 500 to 999 shall have at least three (3) exits"
+  },
+  {
+   "id": "PH-NBC-028",
+   "topic": "Exits",
+   "rule": "1,000 people or more: exits",
+   "kind": "min",
+   "value": 4,
+   "unit": "exits",
+   "where": "1207.2 a",
+   "official_words": "having an occupant load of one thousand (1000) or more shall have at least four (4) exits"
+  },
+  {
+   "id": "PH-NBC-029",
+   "topic": "Exits",
+   "rule": "Two exits: distance apart, share of the perimeter",
+   "kind": "min",
+   "value": "1/5",
+   "unit": "of perimeter",
+   "where": "1207.2 c",
+   "official_words": "not less than one-fifth (1/5) of the perimeter of the area served"
+  },
+  {
+   "id": "PH-NBC-030",
+   "topic": "Exits",
+   "rule": "Longest walk to an exit: no sprinklers, with sprinklers",
+   "kind": "max",
+   "value": [
+    45.0,
+    60.0
+   ],
+   "unit": "m",
+   "where": "1207.2 d",
+   "official_words": "No point in a building without a sprinkler system shall be more than 45.00 meters ... the distance from exits may be increased to 60.00 meters"
+  },
+  {
+   "id": "PH-NBC-031",
+   "topic": "Exits",
+   "rule": "Door swings out when serving this many people or a hazardous area",
+   "kind": "from",
+   "value": 50,
+   "unit": "persons",
+   "where": "1207.3 a",
+   "official_words": "when serving an occupant load of fifty (50) or more"
+  },
+  {
+   "id": "PH-NBC-032",
+   "topic": "Exits",
+   "rule": "Exit door: width, height, clear way",
+   "kind": "min",
+   "value": [
+    0.9,
+    2.0,
+    0.7
+   ],
+   "unit": "m",
+   "where": "1207.3 c",
+   "official_words": "not less than 900 millimeters in width and not less than 2.00 meters in height ... the clear width of the exitway is not less than 700 millimeters"
+  },
+  {
+   "id": "PH-NBC-033",
+   "topic": "Exits",
+   "rule": "Exit door leaf width",
+   "kind": "max",
+   "value": 1.2,
+   "unit": "m",
+   "where": "1207.3 d",
+   "official_words": "No leaf of an exit door shall exceed 1.20 meters in width."
+  },
+  {
+   "id": "PH-NBC-034",
+   "topic": "Exits",
+   "rule": "People counted for the number of exits: this storey, plus 50% of the next storey up (and of the next one down if it goes out through this level), plus 25% of the storey beyond",
+   "kind": "must",
+   "value": [
+    1,
+    0.5,
+    0.25
+   ],
+   "unit": "share of people",
+   "where": "1207.2 a",
+   "official_words": "The number of exits required from any storey of a building shall be determined by using the occupant loads of floors which exit through the level ... 25% of the occupant load in the storey immediately beyond the first adjacent storey"
+  },
+  {
+   "id": "PH-NBC-035",
+   "topic": "Exits",
+   "rule": "The largest number of exits and the largest width of any storey are kept all the way out",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "1207.2 a and b",
+   "official_words": "The maximum number of exits required for any storey shall be maintained until egress is provided from the structures. ... The maximum exit width from any storey of a building shall be maintained."
+  },
+  {
+   "id": "PH-NBC-036",
+   "topic": "Exits",
+   "rule": "Every building, or part of it in use: exits",
+   "kind": "min",
+   "value": 1,
+   "unit": "exits",
+   "where": "1207.2 a",
+   "official_words": "Every building or usable portion thereof shall have at least one (1) exit."
+  },
+  {
+   "id": "PH-NBC-037",
+   "topic": "Exits",
+   "rule": "Floors above the second storey, and basements used for more than servicing the building: exits",
+   "kind": "min",
+   "value": 2,
+   "unit": "exits",
+   "where": "1207.2 a",
+   "official_words": "Floors above the second storey, basements and cellars used for other than service of the building shall have not less than two (2) exits."
+  },
+  {
+   "id": "PH-NBC-038",
+   "topic": "Exits",
+   "rule": "Mezzanine larger than 185 m2 or longer than 18 m, not for storage: stairs to the next floor",
+   "kind": "min",
+   "value": 2,
+   "unit": "stairs",
+   "where": "1207.2 a",
+   "official_words": "if greater in area than 185 sq. meters or more than 18.00 meters in any dimension, shall have at least, two (2) stairways to an adjacent floor"
+  },
+  {
+   "id": "PH-NBC-039",
+   "topic": "House",
+   "rule": "Where the rules on lot cover, yards and fire differ, the stricter one is used",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "704.4 a",
+   "official_words": "the more stringent but applicable regulation out of the aforementioned rules should be observed"
+  },
+  {
+   "id": "PH-NBC-040",
+   "topic": "House",
+   "rule": "No firewall on an R-1 (low density) lot",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "704.4 c iii",
+   "official_words": "Absolutely no firewalls are allowed for a low density residential (R-1) uses or occupancies"
+  },
+  {
+   "id": "PH-NBC-041",
+   "topic": "House",
+   "rule": "Zone table, lot covered by the building: basic R-2 without and with a firewall, basic R-3 without and with a firewall. The copy shows no R-1 row",
+   "kind": "max",
+   "value": [
+    55,
+    60,
+    65,
+    70
+   ],
+   "unit": "% of lot",
+   "where": "Table VIII.1",
+   "official_words": "Basic 55e 30 15 45 Residential 2 (R-2)/Medium Density Housing [single family dwelling unit with a Building 60f ... Basic 65e 20 15 35 Residential 3 (R-3)/High Density Housing (single family dwelling unit with a BHL 70f ... without firewall ... with firewall"
+  },
+  {
+   "id": "PH-NBC-042",
+   "topic": "House",
+   "rule": "Zone table, front yard in new subdivisions: R-1, basic R-2, basic R-3. Small lots in low-cost projects may be allowed less (note f)",
+   "kind": "min",
+   "value": [
+    4.5,
+    3.0,
+    3.0
+   ],
+   "unit": "m",
+   "where": "Table VIII.2",
+   "official_words": "Front 4.50 3.00 8.00 * 3.00 8.00 * ... The setback requirements in Table VIII.2. above are for newly-developed subdivisions."
+  },
+  {
+   "id": "PH-NBC-043",
+   "topic": "House",
+   "rule": "If the lot-cover limit and the light and air rules differ, the smaller building footprint is used",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "803.2",
+   "official_words": "the resulting lesser building/structure footprint or gross floor area at the ground floor (or at grade level) must prevail"
+  }
+ ],
+ "people_per_floor_area": {
+  "where": "Table XII.1",
+  "columns": "use; m2 per person; two exits needed when people exceed",
+  "rows": [
+   [
+    "Dwellings",
+    28.0,
+    10
+   ],
+   [
+    "Hotels",
+    18.6,
+    10
+   ],
+   [
+    "Apartments",
+    18.6,
+    10
+   ],
+   [
+    "Dormitories",
+    18.6,
+    10
+   ],
+   [
+    "Classrooms",
+    1.8,
+    50
+   ],
+   [
+    "Conference Rooms",
+    1.4,
+    50
+   ],
+   [
+    "Exhibit Rooms",
+    1.4,
+    50
+   ],
+   [
+    "Gymnasia",
+    1.4,
+    50
+   ],
+   [
+    "School Shops",
+    4.6,
+    50
+   ],
+   [
+    "Vocational Institutions",
+    4.6,
+    50
+   ],
+   [
+    "Laboratories",
+    4.6,
+    50
+   ],
+   [
+    "Hospitals, Sanitaria",
+    8.4,
+    5
+   ],
+   [
+    "Nursing Homes",
+    7.4,
+    5
+   ],
+   [
+    "Children's Homes",
+    7.4,
+    5
+   ],
+   [
+    "Homes for the Aged",
+    7.4,
+    5
+   ],
+   [
+    "Nurseries for Children",
+    3.25,
+    6
+   ],
+   [
+    "Retail store, basement",
+    2.8,
+    50
+   ],
+   [
+    "Retail store, ground floor",
+    2.8,
+    50
+   ],
+   [
+    "Retail store, upper floors",
+    5.6,
+    10
+   ],
+   [
+    "Offices",
+    9.3,
+    30
+   ],
+   [
+    "Aircraft Hangars (no repair)",
+    46.5,
+    10
+   ],
+   [
+    "Parking Garages",
+    18.6,
+    30
+   ],
+   [
+    "Drinking Establishments",
+    1.4,
+    30
+   ],
+   [
+    "Kitchens (commercial)",
+    18.6,
+    50
+   ],
+   [
+    "Warehouses",
+    28.0,
+    30
+   ],
+   [
+    "Mechanical Equipment Rooms",
+    28.0,
+    30
+   ],
+   [
+    "Garages",
+    9.3,
+    10
+   ],
+   [
+    "Auditoriums",
+    0.65,
+    50
+   ],
+   [
+    "Theaters",
+    0.65,
+    50
+   ],
+   [
+    "Churches and chapels",
+    0.65,
+    50
+   ],
+   [
+    "Dance Floors",
+    0.65,
+    50
+   ],
+   [
+    "Reviewing Stands",
+    0.65,
+    50
+   ],
+   [
+    "Stadia",
+    0.65,
+    50
+   ]
+  ],
+  "note": "Any upper floor with more than 10 people needs two exits, whatever the row says. Sleeping departments in institutions: 11 m2 per person of gross floor area; in-patient treatment: 22 m2."
+ },
+ "fresh_air": {
+  "where": "Table VIII.4",
+  "columns": "space; m3 per minute per person, least and most; air changes per hour at ceiling 2.40, 3.00, 3.70, 4.90, 6.10 m",
+  "rows": [
+   [
+    "Apartment",
+    0.29,
+    0.43,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Banking Space",
+    0.22,
+    0.29,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Barber Shop",
+    0.22,
+    0.29,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Beauty Parlor",
+    0.22,
+    0.29,
+    3,
+    null,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Broker's Board Room",
+    0.57,
+    0.85,
+    8,
+    6,
+    4.5,
+    3,
+    2.5
+   ],
+   [
+    "Cafeteria",
+    0.43,
+    0.57,
+    6,
+    4.5,
+    3.5,
+    2.5,
+    1.75
+   ],
+   [
+    "Cocktail Bar",
+    0.57,
+    0.85,
+    8,
+    6,
+    4.5,
+    3,
+    2.25
+   ],
+   [
+    "Churches",
+    0.14,
+    0.22,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Department Stores",
+    0.22,
+    0.43,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Director's Room",
+    0.85,
+    0.14,
+    8,
+    6,
+    4.5,
+    3,
+    2.25
+   ],
+   [
+    "Drugstore (no counter)",
+    0.22,
+    0.29,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Drugstore (w/counter)",
+    0.29,
+    0.43,
+    5,
+    3.75,
+    3,
+    2,
+    1.5
+   ],
+   [
+    "Funeral Parlor",
+    0.14,
+    0.22,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Gambling Rooms",
+    0.57,
+    0.85,
+    6,
+    6,
+    4.5,
+    3,
+    2.25
+   ],
+   [
+    "Hospital Room",
+    0.29,
+    0.43,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Hotel Room",
+    0.29,
+    0.43,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Laboratories",
+    0.43,
+    0.57,
+    6,
+    4.5,
+    3.5,
+    2.5,
+    1.75
+   ],
+   [
+    "Office",
+    0.29,
+    0.43,
+    4,
+    3,
+    2.25,
+    1.5,
+    1
+   ],
+   [
+    "Restaurant Kitchen",
+    0.34,
+    0.43,
+    5,
+    3.75,
+    3,
+    2,
+    1.5
+   ],
+   [
+    "Shop, Retail",
+    0.22,
+    0.29,
+    3,
+    2,
+    1.5,
+    1,
+    0.75
+   ],
+   [
+    "Theaters",
+    0.14,
+    0.22,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "slips_in_the_copy": [
+   "Director's Room shows a least value larger than the most (0.85 and 0.14).",
+   "Gambling Rooms repeats 6 where similar rooms start at 8.",
+   "Beauty Parlor has one value missing; it is shown as null."
+  ]
+ },
+ "slips_in_the_copy": [
+  "Section 808.1 gives the least window for toilets as 240 square millimetres, which cannot be right. Check the official text."
+ ]
+}
