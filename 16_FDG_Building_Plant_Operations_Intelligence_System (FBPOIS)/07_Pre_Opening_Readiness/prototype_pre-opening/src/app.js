@@ -52,10 +52,32 @@
     if (who.id !== window.DB.person().id) window.DB.setPerson(who.id);
   }
 
+  // Scroll a #floor-N section into view after the next two paints,
+  // so render() has rebuilt the DOM. A fixed setTimeout is a timing
+  // heuristic: on a slow phone the 60ms can expire before the DOM is
+  // ready and the scroll silently drops (stage 6 review, 2026-12-27).
+  function scrollToFloor(fn) {
+    if (typeof requestAnimationFrame !== 'function') { return; }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var el = document.getElementById('floor-' + fn);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   function render() {
     if (!booted) return;
     window.DB.refreshDates();
+    var prevRoute = currentRoute && currentRoute.name;
     currentRoute = parseHash();
+    // Leaving the floors screen clears the focused floor so the next
+    // visit from the home picks a fresh default (the top released
+    // floor), not a stale sticky choice.
+    if (prevRoute === 'floors' && currentRoute.name !== 'floors' &&
+        window.SCREENS && typeof window.SCREENS.setFocusFloor === 'function') {
+      window.SCREENS.setFocusFloor(null);
+    }
     // Stage 2: when users are hidden, u-owner is always signed in and
     // the login / position screens never show. The pre-opening home at
     // #!home/app-owner owns every route the hash does not specify.
@@ -123,7 +145,7 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room],[data-floor-goto]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view],[data-room],[data-floor-goto],[data-floor-focus]');
     if (!tgt) return;
 
     if (tgt.dataset.soloView) { window.SCREENS.setSoloView(tgt.dataset.soloView); return; }
@@ -132,14 +154,22 @@
       return;
     }
     if (tgt.dataset.floorGoto) {
+      // Home → floors tap. Set focus first so the right section expands
+      // after the route change (stage 6, 2026-12-27).
       var fn = tgt.dataset.floorGoto;
+      window.SCREENS.setFocusFloor(fn);
       go({ name: 'floors', position: 'app-owner' });
-      // The hash changes before the render is painted; wait one frame,
-      // then scroll the anchor into view (stage 5, 2026-12-27).
-      setTimeout(function () {
-        var el = document.getElementById('floor-' + fn);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+      scrollToFloor(fn);
+      return;
+    }
+    if (tgt.dataset.floorFocus) {
+      // On the floors screen: switch the expanded floor without a route
+      // change. Tap-to-switch only; nothing collapses the whole list on
+      // purpose — showing "nothing" is not a useful state.
+      var ff = tgt.dataset.floorFocus;
+      window.SCREENS.setFocusFloor(ff);
+      render();
+      scrollToFloor(ff);
       return;
     }
     if (tgt.dataset.floor) { window.SCREENS.setFloor(tgt.dataset.floor); render(); return; }

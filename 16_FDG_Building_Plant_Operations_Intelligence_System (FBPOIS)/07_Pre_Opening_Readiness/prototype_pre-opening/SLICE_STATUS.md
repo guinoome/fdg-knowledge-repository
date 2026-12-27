@@ -1,5 +1,24 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 6 of the update, 2026-12-27: built-flag, seeded punchlists, focus-first floors
+
+Done in this stage:
+
+- **A per-floor "physically built" flag replaces the sticky -1.** `PROPERTY.floorsBuilt` is now the source of truth for whether a floor exists yet; `PROPERTY.floorBuilt(floor)` is the gate. `PROPERTY.stageOf(floor)` first checks `floorBuilt`; when false, returns -1 regardless of records. Services in (seed 0) stays sticky until the compute clearly shows the floor has climbed past Closed up. Floors 17–19 are still Not built; flip them to `true` in the map once their walls are up and the records will take over.
+- **Seeded punchlists on floors 8-10 exercise stages 2 and 3 of the per-room rule.** Floor 8 gets 10 Complete punchlists on its un-released rooms; floor 9 gets 5 Complete + 10 In-progress; floor 10 gets 13 In-progress. The sample now tells a real construction story: 5-7 Clean, 8 Fittings, 9-10 Finishes, 11-13 Closed up, 14-16 Services in, 17-19 Not built.
+- **`punchStateForRoom` reads punchlist records too.** A room with a Complete punchlist draws as Verify (blue) on the Punchlist view; a room with an In-progress punchlist draws as Open (orange). The room's base state (Released / Ready / Repair) still wins where present, and Safety (open critical snag) still wins over everything.
+- **The per-room stage compute agrees with the Punchlist view.** An open snag or a room in Repair In Progress drags the per-room stage down to Finishes (2), overriding an earlier Complete punchlist. Without the guard a room could count as Fittings (3) in Progress and show Safety (red) on Punchlist for the same tap — one picture said "nearly released", the other said "stop". Now one room only ever votes for one stage.
+- **Focus-first floors screen.** `floors()` expands one floor's grid at a time; every other floor is a one-line collapsed header that shows the stage label ("Floor 14 — 0/25 released · Services in"). Tapping a collapsed header switches focus. Tapping a floor number on the solo home sets focus first, then opens the floors screen, so the right section is already open when the screen paints.
+
+Checked with `verify/stage6_test.py` in desktop Chromium (31/31 pass). Stages 2-5 regression suites still pass (17 + 18 + 10 + 13). Stage 1 is a pre-SHOW_USERS=false legacy suite and was not fully re-plumbed here.
+
+Not done, carried into stage 7:
+- The construction-stage data model still infers "Services in" from the schedule rather than from records. A per-room `constructionStage` field would let the compute own that reading without a sticky-seed rule.
+- The focus-first floors screen scrolls the expanded section into view, but a rapid tap-switch sequence on different floors can make the scroll animation lag. A `scrollIntoView({behavior: 'auto'})` would be more responsive.
+- No way to see "the whole tower" on the floors screen now that only one floor expands. A "show all" chip in the header could toggle back to the stage-5 behavior.
+
+---
+
 ## Stage 5 of the update, 2026-12-27: majority stage rule, Not-built sticky, tap-a-floor focus
 
 Done in this stage:

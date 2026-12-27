@@ -53,9 +53,10 @@ def u26_majority_rule(pg):
     # majority (19/25, 22/25, 18/25) sits at stage 4.
     check("U26 floor 6 Clean from records", pg.evaluate("window.PROPERTY.stageFromRecords(6)"), 4)
     check("U26 floor 7 Clean from records", pg.evaluate("window.PROPERTY.stageFromRecords(7)"), 4)
-    # Floor 8 drops to Closed up because only 10/25 are released and the
-    # rest are at Inspection Required (stage 1).
-    check("U26 floor 8 Closed up from records", pg.evaluate("window.PROPERTY.stageFromRecords(8)"), 1)
+    # Floor 8 reads Fittings: stage 6 seeds 10 Complete punchlists on
+    # the un-released rooms, so 10 released (stage 4) + 10 Complete
+    # (stage 3) = 20 at stage >= 3, a clear majority of 25.
+    check("U26 floor 8 Fittings from records", pg.evaluate("window.PROPERTY.stageFromRecords(8)"), 3)
 
 
 def u27_not_built_sticky(pg):
@@ -76,8 +77,11 @@ def u28_floor_tap_opens_floors(pg):
     pg.wait_for_timeout(300)
     check("U28 floor tap routes to floors screen",
           pg.evaluate("location.hash"), "#!floors/app-owner")
+    # Stage 6 replaced the h2 inside the floor-head button with a span
+    # that carries role=heading. The anchor is the section id; the title
+    # text lives in .floor-title.
     check("U28 floor-7 anchor exists",
-          pg.evaluate("document.getElementById('floor-7')?.querySelector('h2')?.textContent"), "Floor 7")
+          pg.evaluate("document.getElementById('floor-7')?.querySelector('.floor-title')?.textContent"), "Floor 7")
     # The section is within the viewport after the scroll.
     in_view = pg.evaluate(
         "(() => { const r = document.getElementById('floor-7').getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; })()"

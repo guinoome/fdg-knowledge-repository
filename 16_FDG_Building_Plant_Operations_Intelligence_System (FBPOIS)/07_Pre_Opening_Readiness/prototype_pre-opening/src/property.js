@@ -68,18 +68,31 @@ window.PROPERTY = {
   ],
   floors: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   roomsPerFloor: function (floor) { return floor === 19 ? 7 : 25; },
-  // Per-floor construction stage index. -1 is Not built; 0..4 is
-  // Services in → Closed up → Finishes → Fittings → Clean. The sample
-  // is shaped so "2 floors" (5 and 6) are near done and 19 is bare.
-  // stageFromRecords() takes over as soon as rooms have been released;
-  // until then floorStages is the baseline. See file 1 section 11.
+  // Per-floor construction stage index. 0..4 is Services in → Closed up
+  // → Finishes → Fittings → Clean. Not-built floors are tracked in
+  // floorsBuilt below, not here. floorStages is a baseline hint: the
+  // compute leads where it has signal, and the baseline fills in where
+  // it does not. Services in (0) is sticky until the compute clearly
+  // shows the floor has climbed past Closed up.
   floorStages: {
     5: 4, 6: 4,
     7: 3, 8: 3,
     9: 2, 10: 2,
     11: 1, 12: 1, 13: 1,
-    14: 0, 15: 0, 16: 0,
-    17: -1, 18: -1, 19: -1
+    14: 0, 15: 0, 16: 0
+  },
+  // Which floors are physically built. A floor that is not built draws
+  // as Not built (-1) regardless of records. The schedule leads until
+  // the walls and services say otherwise; once a floor comes online,
+  // set it true here and the records take over (stage 6, 2026-12-27).
+  floorsBuilt: {
+    5: true, 6: true, 7: true, 8: true, 9: true, 10: true,
+    11: true, 12: true, 13: true, 14: true, 15: true, 16: true,
+    17: false, 18: false, 19: false
+  },
+  floorBuilt: function (floor) {
+    var m = this.floorsBuilt || {};
+    return m[floor] !== false;
   },
   // Compute a floor's construction stage from the room records, with
   // a per-room stage derived from state + punchlist completion + open
@@ -96,10 +109,17 @@ window.PROPERTY = {
     var allSnags = window.DB.of('snag');
     function roomStage(room) {
       if (room.state === 'Released') return 4;
+      // An open snag or a room in Repair In Progress drags the per-room
+      // stage down to Finishes (2) regardless of whether an earlier
+      // punchlist landed Complete: the room is under active rework, so
+      // it cannot be past the Finishes stage in the Progress reading,
+      // matching how punchStateForRoom paints the same room on the
+      // Punchlist view. Without this guard the two views disagree —
+      // Punchlist shows a Safety stop, Progress counts Fittings.
+      if (allSnags.some(function (s) { return s.place === room.id && s.state !== 'Closed'; })) return 2;
+      if (room.state === 'Repair In Progress') return 2;
       if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'Complete'; })) return 3;
       if (room.state === 'Ready for Inspection') return 3;
-      if (room.state === 'Repair In Progress') return 2;
-      if (allSnags.some(function (s) { return s.place === room.id && s.state !== 'Closed'; })) return 2;
       if (allPunchlists.some(function (pl) { return pl.roomId === room.id && pl.state === 'In progress'; })) return 2;
       if (room.state === 'Inspection Required') return 1;
       return 0;
@@ -113,15 +133,18 @@ window.PROPERTY = {
     }
     return undefined;
   },
-  // "Not built" per schedule is sticky: a floor the sample says is bare
-  // stays bare on the picture until the records clearly show it has
-  // climbed past Closed up. That way the schedule leads and the records
-  // only override when they contradict it strongly enough.
+  // stageOf is the drawing's source of truth. floorBuilt gates it to
+  // Not built; then the compute leads where it has signal; then the
+  // seed baseline fills in. Services in is sticky until the compute
+  // clearly shows finishes (stage 2 or above), so a floor that has
+  // services in but no walls does not read as Closed up just because
+  // its rooms were created with "Inspection Required".
   stageOf: function (floor) {
+    if (!this.floorBuilt(floor)) return -1;
     var computed = (typeof this.stageFromRecords === 'function') ? this.stageFromRecords(floor) : undefined;
     var m = this.floorStages || {};
-    var seed = (m[floor] === undefined) ? -1 : m[floor];
-    if (seed === -1 && (computed === undefined || computed <= 1)) return -1;
+    var seed = (m[floor] === undefined) ? 1 : m[floor];
+    if (seed === 0 && (computed === undefined || computed <= 1)) return 0;
     if (computed !== undefined) return computed;
     return seed;
   },

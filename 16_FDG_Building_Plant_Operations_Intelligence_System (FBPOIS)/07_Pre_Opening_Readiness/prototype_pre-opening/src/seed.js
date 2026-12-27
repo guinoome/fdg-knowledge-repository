@@ -287,8 +287,52 @@ window.SEED = (function () {
     };
   });
 
+  // ---- Punchlist records (stage 6, 2026-12-27) ----------------------------
+  // The sample used to seed no punchlists, so stageFromRecords never saw
+  // the Complete / In-progress signals. Floors 8 and 9 now have real
+  // inspection activity: 8 has mostly Complete punchlists on its
+  // finishes (reads Fittings); 9 has Complete plus In-progress
+  // punchlists (reads Finishes). The inspector is u-dino per section 6;
+  // results and custom stay empty because this is a baseline only.
+  const punchlists = [];
+  function seedPunchlist(roomId, state, inspector) {
+    punchlists.push({
+      id: 'pl-seed-' + roomId,
+      type: 'punchlist',
+      roomId: roomId,
+      set: 'room',
+      inspector: inspector || 'u-dino',
+      state: state,
+      results: {},
+      custom: [],
+      history: [
+        { at: 'seed', move: 'Start', by: inspector || 'u-dino', state: 'In progress' }
+      ].concat(state === 'Complete'
+        ? [{ at: 'seed', move: 'Finish', by: inspector || 'u-dino', state: 'Complete' }]
+        : [])
+    });
+  }
+  // Floor 8: 10 Complete punchlists on the un-released rooms in RELEASE_ORDER
+  // positions 11-20 (rooms 7, 12-20). 10 released + 10 Complete = 20 at
+  // stage ≥ 3, which is a clear majority of 25 → Fittings. Note:
+  // room-812 is one of the 10 Complete rooms AND carries the sample's
+  // one open critical snag (s1), so the Punchlist view paints it
+  // Safety-red and stageFromRecords drops its contribution back to
+  // Finishes — the floor compute still lands on Fittings.
+  const f8Complete = RELEASE_ORDER.slice(10, 20);
+  f8Complete.forEach(function (r) { seedPunchlist('room-' + (8 * 100 + r), 'Complete'); });
+  // Floor 9: 5 Complete + 10 In-progress. 4 released + 5 Complete = 9 at
+  // stage ≥ 3 (not a majority), but 4 + 5 + 10 = 19 at stage ≥ 2 → Finishes.
+  const f9Complete = RELEASE_ORDER.slice(4, 9);
+  const f9InProg = RELEASE_ORDER.slice(9, 19);
+  f9Complete.forEach(function (r) { seedPunchlist('room-' + (9 * 100 + r), 'Complete'); });
+  f9InProg.forEach(function (r) { seedPunchlist('room-' + (9 * 100 + r), 'In progress'); });
+  // Floor 10: 13 In-progress punchlists. 13/25 > 50% → Finishes.
+  const f10InProg = RELEASE_ORDER.slice(0, 13);
+  f10InProg.forEach(function (r) { seedPunchlist('room-' + (10 * 100 + r), 'In progress'); });
+
   // ---- Return everything with sample:true ---------------------------------
-  const all = [].concat(snags, testsAll, rooms, areas, permits, posts, purchases, decisions, files, plantItems);
+  const all = [].concat(snags, testsAll, rooms, areas, permits, posts, purchases, decisions, files, plantItems, punchlists);
   all.forEach(function (r) { r.sample = true; });
   return all;
 })();

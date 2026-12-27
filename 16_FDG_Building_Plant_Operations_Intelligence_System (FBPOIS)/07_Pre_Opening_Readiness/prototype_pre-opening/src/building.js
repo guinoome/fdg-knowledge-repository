@@ -370,6 +370,13 @@ window.BUILDING = (function () {
     if (room.state === 'Released') return 'clear';
     if (room.state === 'Ready for Inspection') return 'verify';
     if (room.state === 'Repair In Progress') return 'open';
+    // Punchlist records are a stronger signal than the base room state:
+    // a Complete punchlist shows as Verify (the room is ready for the
+    // final check); an In-progress punchlist shows as Open (inspection
+    // is actively on) (stage 6, 2026-12-27).
+    var pls = window.DB.of('punchlist').filter(function (p) { return p.roomId === roomId; });
+    if (pls.some(function (p) { return p.state === 'Complete'; })) return 'verify';
+    if (pls.some(function (p) { return p.state === 'In progress'; })) return 'open';
     return 'inspect';
   }
   function punchColor(id) {

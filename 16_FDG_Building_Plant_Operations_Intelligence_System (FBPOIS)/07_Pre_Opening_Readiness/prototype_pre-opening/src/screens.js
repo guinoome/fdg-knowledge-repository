@@ -208,6 +208,8 @@ window.SCREENS = (function () {
   // (U09); Pre-opening is the only tab that acts. The Progress/Punchlist
   // switch toggles the drawing in place without changing the hash.
   var soloView = 'progress';
+  // Which floor is expanded on the floors screen; null picks a default.
+  var focusFloor = null;
   function setSoloView(v) {
     soloView = (v === 'punchlist') ? 'punchlist' : 'progress';
     window.APP.render();
@@ -1403,22 +1405,48 @@ window.SCREENS = (function () {
       '</div>';
   }
 
-  // ---- Floors detail (slice 6) -------------------------------------------
-  // Full-page Sample Hotel drawing: every floor at larger scale with the
-  // per-floor room grid underneath. No real hotel photo (master prompt
-  // §9); the SVG is a generic placeholder footprint.
+  // ---- Floors detail (slice 6, focus mode added in stage 6) -------------
+  // One floor's grid is expanded at a time; the rest read as a one-line
+  // header you can tap to focus. This keeps the whole-building drawing
+  // at the top but stops the list below from being a very long scroll.
+  // No real hotel photo (master prompt §9); the SVG is a generic
+  // placeholder footprint.
   function floors(backPos) {
     var step = window.DB.step();
     var all = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
     var released = window.DB.of('room').filter(function (r) { return r.state === 'Released'; }).length;
     var total = window.DB.of('room').length;
+    // Default focus: the top released floor (where the work is live).
+    // If none is released, fall back to the first built floor, or the
+    // top of the tower.
+    var focus = focusFloor;
+    if (focus === null || all.indexOf(focus) < 0) {
+      var topReleased = null;
+      all.slice().sort(function (a, b) { return a - b; }).forEach(function (f) {
+        var rel = window.DB.of('room').filter(function (r) { return r.floor === f && r.state === 'Released'; }).length;
+        if (rel > 0) topReleased = f;
+      });
+      focus = topReleased !== null ? topReleased
+            : all.filter(function (f) { return window.PROPERTY.floorBuilt(f); })[0] || all[0];
+    }
     var grids = all.map(function (fl) {
       var rooms = window.DB.of('room').filter(function (r) { return r.floor === fl; });
       var relCount = rooms.filter(function (r) { return r.state === 'Released'; }).length;
-      return '<section class="floor" id="floor-' + fl + '">' +
-        '<header class="floor-head"><h2>Floor ' + fl + '</h2>' +
-        '<span class="floor-sub">' + relCount + '/' + rooms.length + ' released</span></header>' +
-        window.BUILDING.floorGrid(fl) +
+      var stage = window.PROPERTY.stageOf(fl);
+      var stageName = stage < 0 ? 'Not built'
+                    : (window.STAGES[stage] && window.STAGES[stage].label) || '';
+      var isFocus = fl === focus;
+      var cls = 'floor' + (isFocus ? ' is-focus' : ' is-collapsed');
+      // The header is a button so taps switch focus. The floor name
+      // keeps a heading-level-2 role via ARIA rather than a nested
+      // <h2>, since h1-h6 are flow content and must not sit inside a
+      // <button> per the HTML5 content model (stage 6 nit, 2026-12-27).
+      return '<section class="' + cls + '" id="floor-' + fl + '">' +
+        '<button type="button" class="floor-head" data-floor-focus="' + fl + '" aria-expanded="' + (isFocus ? 'true' : 'false') + '">' +
+        '<span class="floor-title" role="heading" aria-level="2">Floor ' + fl + '</span>' +
+        '<span class="floor-sub">' + relCount + '/' + rooms.length + ' released · ' + esc(stageName) + '</span>' +
+        '</button>' +
+        (isFocus ? window.BUILDING.floorGrid(fl) : '') +
         '</section>';
     }).join('');
     return '' +
@@ -1434,6 +1462,11 @@ window.SCREENS = (function () {
       '  <p class="floors-note">The drawing shows progress. It is not an engineering drawing.</p>' +
       '</div>';
   }
+  function setFocusFloor(fl) {
+    if (fl === null || fl === undefined) { focusFloor = null; return; }
+    var n = parseInt(fl, 10);
+    focusFloor = isFinite(n) ? n : null;
+  }
 
   return {
     loginScreen: loginScreen,
@@ -1442,6 +1475,7 @@ window.SCREENS = (function () {
     floors: floors, punchlist: punchlistScreen, place: placeScreen, placeOf: placeOf, checksOf: checksOf,
     setGroup: setGroup, setFloor: setFloor, snagsCsv: snagsCsv,
     setSoloView: setSoloView, soloView: function () { return soloView; },
+    setFocusFloor: setFocusFloor, focusFloor: function () { return focusFloor; },
     POSITIONS: POSITIONS, personIn: personIn, positionLabel: positionLabel, noAccess: noAccess,
     // shared with owner.js
     ui: { esc: esc, iconSvg: iconSvg, folderTabs: folderTabs, nextRow: nextRow, renderNext: renderNext,

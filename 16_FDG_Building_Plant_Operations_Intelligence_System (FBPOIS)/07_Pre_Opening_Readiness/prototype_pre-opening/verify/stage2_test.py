@@ -119,7 +119,11 @@ def u11_no_old_hex(pg):
 
 
 def u12_stop_sign(pg):
-    # Danger is a white stop sign, not a bare red dot. The legend exposes one.
+    # Danger is a white stop sign, not a bare red dot. The legend
+    # exposes one on the Punchlist view (stage 3 moved the swatches
+    # behind the Progress/Punchlist toggle).
+    pg.evaluate("document.querySelector('[data-solo-view=\"punchlist\"]').click()")
+    pg.wait_for_timeout(200)
     el = pg.locator(".home-solo .legend .stop").first
     bg = pg.evaluate("(el) => getComputedStyle(el).backgroundColor", el.element_handle())
     border = pg.evaluate("(el) => getComputedStyle(el).borderColor", el.element_handle())
@@ -149,7 +153,7 @@ def u14_chrome_words(pg):
       })()
     """)
     words = len([w for w in chrome.split(" ") if w])
-    check(f"U14 home chrome ≤ 40 words ({words} words)", words <= 40)
+    check(f"U14 home chrome <= 40 words ({words} words)", words <= 40)
 
 
 def main():
