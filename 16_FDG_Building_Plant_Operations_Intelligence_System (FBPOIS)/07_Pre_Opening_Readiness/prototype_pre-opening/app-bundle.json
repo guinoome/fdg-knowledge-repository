@@ -1,7 +1,7 @@
 {
  "build": 6,
  "version": "2026-12-27.1",
- "notes": "Stage 1: real dates (Asia/Manila), photos in IndexedDB, failed-save banner, old data carried over.",
+ "notes": "Photos and records are now stored safely, due dates count down, and rooms and plant have mechanical, electrical, plumbing and fire punchlists. Sign in as Owner to do everything. Hotel, Start with my hotel, removes the sample.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -9,15 +9,15 @@
   },
   {
    "path": "index.html",
-   "sha256": "a05470540e127c570e70614d12640e6e22c75af7a4de03ea0b8cbe07e29d0e00"
+   "sha256": "00153b96c87d087c73c131203638b0d94530f809bc9a94d07e6fd16311a5326a"
   },
   {
    "path": "src/access.js",
-   "sha256": "92b97be9909c4a44e2e06e2e334b3691e649858d77acebb16923ef571d1b19bb"
+   "sha256": "86f3eb582febc15d04444aeb94b66a47ee2c7f3d525796e4010457836c81debb"
   },
   {
    "path": "src/app.js",
-   "sha256": "5384b3edcdffc7b30edb984386d4bb6338a9d2e26e9830e71ae57c57a4973fbb"
+   "sha256": "2ac3cde16c1de7d5ba9b9c3dcd1275a51cb24710b1b6009a712860b606cca2b6"
   },
   {
    "path": "src/building.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "src/db.js",
-   "sha256": "dc988a67bd3927dca28dd1ab45641dbb8d96af9382bdd5ed753644de8a2b7bca"
+   "sha256": "b11eb0bd8535f54100d8a5c98c9a047565a4f5549eff1836b369b94231afffd2"
   },
   {
    "path": "src/gates.js",
@@ -37,35 +37,27 @@
   },
   {
    "path": "src/moves.js",
-   "sha256": "2bf0715373126ff8301f8566f79c408b949062bec8efe442d3342e150cb02df9"
+   "sha256": "ac1b5f712097c32c78c6b68e69c32c05e26776bbfe30993a01f35ce54c96c63e"
   },
   {
    "path": "src/owner.js",
-   "sha256": "0cb4c65fa42383be005a12f0a72d14424d06295049724276d0202b151d830b4c"
-  },
-  {
-   "path": "src/photos.js",
-   "sha256": "d58359194084c45c7b07d93df61cbaeabf38d7400d84b84b66125b0f4d426114"
+   "sha256": "8b1e29a924dd3e68377a9b925929d618ec72e59e54b5aced3d4d9592e00ce34b"
   },
   {
    "path": "src/property.js",
-   "sha256": "a9b26908e4305305e7772444d85abdab8560cf9223846bbea5483db13b2697a2"
+   "sha256": "de31eb6a468cd8d54ec9110cb03438e60f074dfcec4f5c1035956d0a16c4feed"
   },
   {
    "path": "src/screens.js",
-   "sha256": "b10cc2ddf11aa66e9babd009827ec982361d65d9765bb7979ffbc42bb98d052b"
+   "sha256": "efa184911f1267b8154681f25a0b176b7da3f2b1e369a17a290dde1136e41394"
   },
   {
    "path": "src/seed.js",
    "sha256": "fd7021b22a11c8cc336bb7162ae60e853fb22f3d3c638fb88bd3db0faa1959d5"
   },
   {
-   "path": "src/store.js",
-   "sha256": "b7f4465956f7c78ec51e879b5fb250307c40962662be0ee550d6d712340adebe"
-  },
-  {
    "path": "styles.css",
-   "sha256": "c6c7f0af376b6ba14ec54a1f3193445ac00d19b5d1cc3c84197e3a1d1e22db2f"
+   "sha256": "7afc2e89e80da5bc24ae1551490084e83ab6e8ade6b0b9afcb0c72913c6990b9"
   }
  ]
 }

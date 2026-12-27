@@ -1,21 +1,28 @@
 # FBPOIS pre-opening prototype — slice status
 
-As of 2026-12-27. Source of record: `src/*.js`, `index.html`, `styles.css` in this folder.
+## Stage 1 of the update, 2026-12-27: safe records and MEPF punchlists
 
-## Founder decisions, 2026-12-27
+**Founder decisions, 2026-12-27.** (1) Users are hidden for now: one person sees and does everything; the user code stays. (2) The app has three sections, built in this order: Pre-opening (construction progress and punchlisting), Operations, Maintenance. (3) The theme changes from green to red. The interactive building stays. (4) The five construction steps are accepted: Services in, Closed up, Finishes, Fittings, Clean. (5) The punchlist gets MEPF functional checks. (6) The founder states that he owns the hotel and will use the prototype there before any launch or sale. That answers the owner-permission block of slice 4 for his own phone. Source: Claude chat.
 
-> **Founder decisions, 2026-12-27.** (1) Users are hidden for now: one person sees and does everything; the user code stays, switched off. (2) The app has three sections, built in this order: Pre-opening (construction progress and punchlisting), Operations, Maintenance. (3) The theme changes from green to red. The interactive building stays. Source: Claude chat, 27 December 2026.
+Done in this stage:
 
-Scope the founder authorized on the branch `claude/project-thread-e3769a`: stages 1–4 with sample data, pushing each finished stage to that branch. Not authorized: a merge to `main`, a new APK on anyone's phone, or real hotel records.
+- **Records** are in IndexedDB, one row each, photos as files. "Saved" messages appear only after the phone has stored the change; a failed save is announced and taken back, and the report form keeps what was typed.
+- **Dates** entered by a person are real days and become late. The sample keeps relative days.
+- **Build 5 data** is copied over once: records, settings, account, photos. Its old copy stays in `localStorage`, without photos from the second start.
+- **No photo step passes without a photo.**
+- **MEPF functional punchlists** for guest rooms (46 checks), public areas, pumps and tanks, heat pumps, generators and panels, the fire pump and lifts, grouped by trade. Wording shortened from the pre-punchlist library; each check keeps its PPC reference. No limits are set. Which failed checks start as critical is an engineering proposal for the founder to review.
+- **Owner account** sees every record and can make every move. Snags take two moves: Fixed (trade and photo after), then Verify. A move that needs a second person under the full rules is marked "same person".
+- **Start with my hotel** removes the sample and keeps the building, tests and permits, all unstarted.
+
+Not done: hiding sign-in and the three sections, red theme (stage 2), construction steps (stage 3), the rest of the punchlist work (stage 4), backup. **There is no backup.** A lost phone is lost data until the Android app can save a file.
+
+Checked with `verify/stage1_test.py` in desktop Chromium. Real hotel names, dates and photos stay on the phone and never go into this public repository.
+
+---
+
+As of 2026-12-26. Source of record: `src/*.js`, `index.html`, `styles.css` in this folder.
 
 ## Done
-
-### Stage 1 — Safe records (founder stages, 2026-12-27)
-IndexedDB replaces the full-blob localStorage write. Each record and each photo is its own row, so a save of one item no longer rewrites every other photo. Photos are shrunk to 1 280 px on the long side and stored as JPEG blobs, resolved for `<img>` tags at render time. `src/db.js` `daysFromToday` now takes a record and returns real days until `dueOn`, so an item created with "due in 5 days" ages against the phone's own clock (Asia/Manila, UTC+8, no DST). A failed write (quota, disabled storage) does not lose what the user typed: the in-memory state keeps the change, every listener still fires, and a sticky "Not saved. Free some space, then try again." banner (`#save-failed` in `index.html`, styled in `styles.css`) comes up and clears on the next successful write. The migration reads the old `fbpois.preopen.slice1.v2` once, extracts any inline data-URL photo into the photos store, and sets the `stub.png` placeholder (build 5's camera-cancel bug) to null. The old blob is left in place.
-
-Tests U01, U03, U04 and U06 (and a round-trip for U02) run from `tests_u1.html`, which exercises `DB._setNow`, forces a save failure, seeds the old blob to check the carry-over, and simulates a camera cancel. All six auto checks pass on Chrome at 2026-12-27. U02 (photo on reload) and U05 (comments survive an update) are the manual phone steps the master prompt lists.
-
-Build 6 (`app-bundle.json` version `2026-12-27.1`). `prototype_android/make_bundle.py` globs `src/*.js`, so the new `store.js` and `photos.js` are included without a change to the script.
 
 ### Slice 1 — the headline screens + T06 flow
 Building → Position → per-position Home → Folders → Record card → Report FAB. Hash router, localStorage store, moves table, 10 opening-gate calc, SVG building drawing. All 10 sample gate counts match 02§6.
@@ -24,7 +31,7 @@ Building → Position → per-position Home → Folders → Record card → Repo
 Per-record Needs panel (photo, days, text, one-of, tech-of-dept, system), can-wait toggle for test/room/area/post/file/purchase, Rooms colour-light on the Chief's building SVG when released.
 
 ### Slice 3 — sample sign-in gate
-`#!login` lists the 11 sample people grouped by position. Tap → `DB.signIn(id)` → home. Sign out on every home header → `DB.signOut()` → login. Persists a `signedIn` flag in localStorage.
+`#!login` lists the 11 sample people grouped by position. Tap → `DB.signIn(id)` → home. Sign out on every home header → `DB.signOut()` → login. Persists a `signedIn` flag on the phone.
 This is a UI prototype gate, not real auth.
 
 ### Slice 5 — rest of Admin, one-page Summary, turnover, plant log, readings
@@ -44,7 +51,7 @@ The build pack names no position for the person who runs the app, so apart from 
 - **Comments** lists every saved comment, opens the screen it was written on, and sends them all.
 - **Changes** is the record of every account and settings change. It survives a restore.
 - **App** shows the version and what is new, and checks for an update.
-- **No engineering approval and no hotel records.** As itself, the account can only report a problem and follow it. `sees()` and `can()` refuse the rest.
+- Superseded 2026-12-27: the account now sees every record and can make every move.
 
 **Decisions stay private (founder decision, 2026-12-26).** They remain between the sender and the Chief Engineer. "View as" can show the sample ones, as the Position screen always could. A real build must not carry "View as" over to a real hotel's records without the hotel's agreement and FSIS-0804; that is undecided.
 

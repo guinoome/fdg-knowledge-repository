@@ -69,6 +69,18 @@ def see(pattern, timeout=60):
     raise AssertionError(f"not on screen: {pattern}\nsaw: {[n[0][:60] for n in nodes()][:40]}")
 
 
+def reach(pattern):
+    """Scrolls down until it is on screen, clear of the buttons that float at the bottom."""
+    width, height = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+    for _ in range(12):
+        n = find(pattern)
+        if n and n[2] < height * 0.75:
+            return n
+        adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.6)), str(width // 2), str(int(height * 0.35)), "400")
+        time.sleep(1)
+    raise AssertionError(f"not reached by scrolling: {pattern}")
+
+
 def gone(pattern, timeout=20):
     end = time.time() + timeout
     while time.time() < end:
@@ -191,6 +203,7 @@ def updating_from_an_old_version():
     see("(?i)to verify")
     network(False)
     restart()
+    see("(?i)to verify")
     tap(see("^Comment ?1$"))
     see(re.escape(f"Version {RELEASE['version']} (build {RELEASE['build']})"))
     network(True)
@@ -239,21 +252,21 @@ def using_the_phone():
 def being_the_app_owner():
     tap(see("^Sign out$"))
     tap(see("^Owner"))
-    see("^View as$")
+    see("^Plant$")
     shot("6-owner-home")
-    tap(see("^Hotel$"))
+    tap(reach("^Hotel$"))
     see("Floors that open first")
     shot("7-owner-hotel")
     tap(see(r"\b20\d\d\b"))
     see("(?i)^set$")
     tap(see("(?i)^cancel$"))
     back()
-    tap(see("^View as$"))
+    tap(reach("^View as$"))
     tap(see("^Chief Engineer$"))
     see("^Viewing as Ana")
     shot("8-viewing-as")
     tap(see("^Exit$"))
-    see("^View as$")
+    see("^Plant$")
     gone("^Viewing as")
     ok("The App Owner signs in, gets the phone's date picker for the last days, views as the Chief Engineer and comes back")
 

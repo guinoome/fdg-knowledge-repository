@@ -18,7 +18,39 @@ window.SCREENS = (function () {
     if (area) return area.name;
     var machine = window.PROPERTY.machines.find(function (m) { return m.id === place; });
     if (machine) return machine.name;
-    return place;
+    var added = window.DB.byId(place);
+    return added && added.name || place;
+  }
+  // Anything a punchlist can be made for: a room, a public area or a machine.
+  // `set` names its checks in PUNCHLISTS; unknown plant is asked for once.
+  function placeOf(id) {
+    var r = window.DB.byId(id);
+    var m = window.PROPERTY.machines.find(function (x) { return x.id === id; });
+    if (r && (r.type === 'room' || r.type === 'area')) return { id: id, name: placeLabel(id), set: r.type, record: r };
+    if (!m && !(r && r.type === 'plant-item')) return null;
+    var sys = (m || r).system || null;
+    return { id: id, name: (m || r).name, system: sys, record: r || null, set: r && r.set || (/heatpump/.test(id) ? 'heatpump' :
+      { 'sys-fire': 'firepump', 'sys-lift': 'lift', 'sys-power': 'electrical', 'sys-water': 'pump', 'sys-chiller': 'pump' }[sys] || null) };
+  }
+  // Every machine once: the fixed list, then what was added on the drawing.
+  function plantList() {
+    var fixed = window.PROPERTY.machines.map(function (m) { return m.id; });
+    return fixed.concat(window.DB.of('plant-item').map(function (p) { return p.id; }).filter(function (id) { return fixed.indexOf(id) < 0; })).map(placeOf);
+  }
+  // The checks of one punchlist. One finished before the trades were added
+  // keeps only the checks it had.
+  function checksOf(pl) {
+    var groups = (window.PUNCHLISTS[pl.set || 'room'] || window.PUNCHLISTS.room).groups;
+    if (pl.state === 'Complete' && !pl.set) {
+      groups = groups.map(function (g) { return { group: g.group, items: g.items.filter(function (it) { return (pl.results || {})[it.key]; }) }; })
+        .filter(function (g) { return g.items.length; });
+    }
+    return (pl.custom || []).length ? groups.concat([{ group: 'Added', items: pl.custom }]) : groups;
+  }
+  // A stored photo is filled in after the screen is drawn (app.js).
+  function photoHtml(id, caption) {
+    if (!id) return '';
+    return '<figure class="record-photo"><img ' + (/^data:/.test(id) ? 'src' : 'data-photo') + '="' + esc(id) + '" alt="' + esc(caption) + '"/><figcaption>' + esc(caption) + '</figcaption></figure>';
   }
   function sysShort(sysId) { var s = window.SYSTEMS[sysId]; return s ? (s.short || s.name) : sysId; }
 
@@ -196,7 +228,7 @@ window.SCREENS = (function () {
 
     // Slice 6 — the "All floors" expand-view is offered to roles whose
     // home already shows the big building picture.
-    var hasBuildingPic = ['app-owner','chief-engineer','area-manager','duty-engineer','service-manager','maintenance-supervisor'].indexOf(positionId) >= 0;
+    var hasBuildingPic = ['chief-engineer','area-manager','duty-engineer','service-manager','maintenance-supervisor'].indexOf(positionId) >= 0;
     var floorsLink = hasBuildingPic ? '<button class="floors-link" data-go="floors" data-pos="' + positionId + '">All floors →</button>' : '';
     return '' +
       '<div class="screen home" data-position="' + positionId + '">' +
@@ -791,7 +823,8 @@ window.SCREENS = (function () {
   function folder(positionId, folderId) {
     const p = window.DB.person();
     if (!window.ACCESS.opens(p, folderId)) return noAccess();
-    if (window.ACCESS.runsApp(p)) return window.OWNER.folder(folderId);
+    if (window.ACCESS.runsApp(p) && window.OWNER.has(folderId)) return window.OWNER.folder(folderId);
+    if (folderId === 'rooms' && window.ACCESS.runsApp(p)) return roomsScreen(positionId);
     const posDef = POSITIONS.find(function (x) { return x.id === positionId; });
     const title = posDef ? (posDef.label + ' · ' + capitalize(folderId)) : folderId;
 
@@ -817,6 +850,7 @@ window.SCREENS = (function () {
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
       (isSummary ? summaryHtml : '<ul class="list">' + listHtml + '</ul>') +
+      (folderId === 'snags' && rows.length ? '<div class="owner-foot"><button class="action-btn action-btn--soft share-list" data-share="snags">Share list</button></div>' : '') +
       addFab +
       '  <button class="report-fab" data-go="report">' + iconSvg('tool') + ' Report</button>' +
       '</div>';
@@ -834,7 +868,7 @@ window.SCREENS = (function () {
     if (!p) return false;
     var entry = (window.MOVES_BY_TYPE[type] || []).find(function (m) { return m.from === null; });
     if (!entry) return false;
-    return entry.who.indexOf(p.position) >= 0 || entry.who.indexOf('*') >= 0;
+    return window.ACCESS.runsApp(p) || entry.who.indexOf(p.position) >= 0 || entry.who.indexOf('*') >= 0;
   }
 
   function summaryBlock() {
@@ -895,8 +929,10 @@ window.SCREENS = (function () {
     } else if (folderId === 'rooms') {
       arr = window.DB.of('room').concat(window.DB.of('area')).filter(seesIt);
     } else if (folderId === 'plant') {
-      // machines (not stored as records in slice 1; show stub list)
-      arr = window.PROPERTY.machines.map(function (m) { return { id: m.id, type: 'machine', name: m.name, state: 'No data' }; });
+      arr = plantList().map(function (pl) {
+        var open = window.DB.of('snag').filter(function (s) { return s.place === pl.id && s.state !== 'Closed'; }).length;
+        return { id: pl.id, type: 'machine', name: pl.name, state: [open ? open + ' open' : '', punchlistLine(pl.id)].filter(Boolean).join(' · ') };
+      });
     } else if (folderId === 'readings') {
       arr = window.PROPERTY.meters.map(function (m) { return { id: m.id, type: 'meter', name: m.name, state: 'Due ' + m.due }; });
     } else if (folderId === 'team') {
@@ -940,12 +976,6 @@ window.SCREENS = (function () {
         { id: 'turnover-verify', type: 'turnover', name: 'Waiting for your Check or Close', state: toVerify + ' waiting' },
         { id: 'turnover-memo',   type: 'turnover', name: 'Latest memos',            state: window.DB.of('memo').filter(function (m) { return m.state === 'Posted'; }).length + ' posted' }
       ];
-    } else if (folderId === 'plant') {
-      // Plant Supervisor's Plant folder — the machine list plus any reading/memo tied to a machine.
-      arr = window.PROPERTY.machines.map(function (m) {
-        var openSnag = window.DB.of('snag').find(function (s) { return s.place === m.id && s.state !== 'Closed'; });
-        return { id: m.id, type: 'machine', name: m.name, state: openSnag ? openSnag.state + ' · ' + openSnag.problem : 'Running' };
-      });
     } else if (folderId === 'readings') {
       arr = window.PROPERTY.meters.map(function (m) {
         var reading = window.DB.of('reading').filter(function (r) { return r.meter === m.id; }).slice(-1)[0];
@@ -979,7 +1009,9 @@ window.SCREENS = (function () {
               r.state || '';
     // Stub rows (machines/meters/turnover) have no record card to open — show a disabled arrow.
     var hasRecord = ['snag','test','room','area','permit','file','post','purchase','memo','decision'].indexOf(r.type) >= 0;
-    var btn = hasRecord ?
+    var btn = r.type === 'machine' ?
+      '<button class="row-arrow" data-go="place" data-id="' + r.id + '" data-folder="plant" aria-label="Open ' + esc(label) + '">' + iconSvg('arrow') + '</button>' :
+      hasRecord ?
       '<button class="row-arrow" data-go="record" data-id="' + r.id + '">' + iconSvg('arrow') + '</button>' :
       '<span class="row-arrow row-arrow--stub" aria-hidden="true">' + iconSvg('arrow') + '</span>';
     return '<li class="list-row"><div class="row-text"><div class="row-label">' + esc(label) + '</div><div class="row-sub">' + esc(sub) + '</div></div>' + btn + '</li>';
@@ -992,7 +1024,7 @@ window.SCREENS = (function () {
     if (!r || !window.ACCESS.sees(p, r)) return noAccess();
     var buttons = recordButtons(r, p);
     var hist = (r.history || []).slice(-6).reverse().map(function (h) {
-      var who = ((window.DB.personById(h.by) || {}).name || h.by || '-') + (h.via ? ' (App Owner)' : '');
+      var who = ((window.DB.personById(h.by) || {}).name || h.by || '-') + (h.via ? ' (App Owner)' : '') + (h.same ? ' (same person)' : '');
       return '<li>' + esc(h.move || '') + ' → ' + esc(h.state || '-') + ' · ' + esc(who) + '</li>';
     }).join('');
     var sub = r.type === 'snag' ? (sysShort(r.system) + ' · ' + r.problem + (r.critical ? ' · Critical' : '')) :
@@ -1009,9 +1041,10 @@ window.SCREENS = (function () {
       '  </header>' +
       '  <div class="record-body">' +
       '    <div class="record-sub">' + esc(sub) + '</div>' +
-      '    <div class="record-state">' + (gated ? badge(standing(r)) + ' · ' : '') + esc(r.state) + '</div>' +
-      (r.type === 'room' ? roomPunchlistBlock(r, backPos, backFolder) : '') +
-      (r.photo ? '<figure class="record-photo"><img data-photo="' + esc(r.photo) + '" alt=""/></figure>' : '') +
+      '    <div class="record-state">' + (gated ? badge(standing(r)) + ' · ' : '') + esc(r.state) + (r.dueOn && gated && !window.GATES_LOGIC.done(r) ? ' · ' + dueText(r.due) : '') + '</div>' +
+      (r.type === 'room' || r.type === 'area' ? punchlistBlock(placeOf(r.id), backPos, backFolder) + openSnagsBlock(r.id, backPos) : '') +
+      (r.note ? '<p class="record-note">' + esc(r.note) + '</p>' : '') +
+      ((r.photo || r.photoAfter || r.copy) ? '<div class="record-photos">' + photoHtml(r.photo, 'Before') + photoHtml(r.photoAfter, 'After') + photoHtml(r.copy, 'Copy') + '</div>' : '') +
       '    <div class="record-actions">' + buttons + '</div>' +
       '    <h3>History</h3>' +
       '    <ul class="record-history">' + hist + '</ul>' +
@@ -1019,9 +1052,58 @@ window.SCREENS = (function () {
       '</div>';
   }
 
-  // ---- Punchlist block on the room record screen -------------------------
-  function roomPunchlistBlock(room, backPos, backFolder) {
-    var all = window.DB.of('punchlist').filter(function (p) { return p.roomId === room.id; });
+  // ---- Rooms by floor, for the owner --------------------------------------
+  var roomsFloor = null;
+  function roomsScreen(positionId) {
+    var floors = window.PROPERTY.floors;
+    if (roomsFloor === null) roomsFloor = String(window.PROPERTY.steps[0].floors[0]);
+    var list = roomsFloor === 'areas' ? window.DB.of('area') : window.DB.of('room').filter(function (r) { return String(r.floor) === roomsFloor; });
+    var openBy = {};
+    window.DB.of('snag').forEach(function (s) { if (s.state !== 'Closed') openBy[s.place] = Math.max(openBy[s.place] || 0, s.critical ? 2 : 1); });
+    var chip = function (id, label) { return '<button class="pl-chip' + (roomsFloor === id ? ' pl-chip--on' : '') + '" data-floor="' + id + '" aria-pressed="' + (roomsFloor === id) + '">' + label + '</button>'; };
+    return '<div class="screen folder-screen rooms-screen">' +
+      '  <header class="band band--dark"><button class="back" data-go="home" data-pos="' + esc(positionId) + '" aria-label="Back to home">←</button><h1>Rooms</h1><span class="sample-tag">Sample</span></header>' +
+      '  <div class="pl-chips">' + floors.map(function (f) { return chip(String(f), 'F' + f); }).join('') + chip('areas', 'Areas') + '</div>' +
+      '  <p class="rooms-count">' + list.filter(function (r) { return r.state === 'Released'; }).length + '/' + list.length + ' released</p>' +
+      '  <ul class="room-tiles">' + list.map(function (r) {
+        var o = openBy[r.id] || 0;
+        var says = o === 2 ? 'Critical' : o ? 'Snags' : r.state === 'Released' ? 'Released' : r.state === 'Ready for Inspection' ? 'Ready' : r.state === 'Repair In Progress' ? 'Fixing' : 'To inspect';
+        return '<li><button class="room-tile room-tile--' + (o === 2 ? 'critical' : o ? 'open' : r.state === 'Released' ? 'done' : 'todo') + '" data-go="record" data-id="' + r.id + '" data-folder="rooms"><b>' + esc(r.number || r.name) + '</b><span>' + says + '</span></button></li>';
+      }).join('') + '</ul>' +
+      '  <button class="report-fab" data-go="report">' + iconSvg('tool') + ' Report</button></div>';
+  }
+  function setFloor(id) { roomsFloor = id; }
+
+  // ---- One machine: its punchlist and its snags ---------------------------
+  function placeScreen(id, backPos, backFolder) {
+    var place = placeOf(id);
+    if (!window.ACCESS.seesPlace(window.DB.person(), place)) return noAccess();
+    if (place.record && place.set === place.record.type) return record(id, backPos, backFolder);
+    return '<div class="screen record-screen">' +
+      '  <header class="band band--dark"><button class="back" data-go="folder" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || 'plant') + '" aria-label="Back">←</button><h1>' + esc(place.name) + '</h1><span class="sample-tag">Sample</span></header>' +
+      '  <div class="record-body">' + punchlistBlock(place, backPos, backFolder || 'plant') + openSnagsBlock(id, backPos) + '</div>' +
+      '  <button class="report-fab" data-go="report">' + iconSvg('tool') + ' Report</button></div>';
+  }
+  function openSnagsBlock(id, backPos) {
+    var p = window.DB.person();
+    var open = window.DB.of('snag').filter(function (s) { return s.place === id && s.state !== 'Closed' && window.ACCESS.sees(p, s); });
+    if (!open.length) return '';
+    return '<h3>Open snags</h3><ul class="list list--flush">' + open.map(function (s) {
+      return '<li class="list-row"><div class="row-text"><div class="row-label">' + esc(s.problem) + '</div><div class="row-sub">' + esc((s.critical ? 'Critical · ' : '') + s.state) + '</div></div><button class="row-arrow" data-go="record" data-id="' + s.id + '" data-folder="snags" aria-label="Open ' + esc(s.problem) + '">' + iconSvg('arrow') + '</button></li>';
+    }).join('') + '</ul>';
+  }
+
+  // ---- Punchlist block on a room, area or machine -------------------------
+  // Build 5 called the place `roomId`; it is kept, so old punchlists still open.
+  function punchlistsOf(placeId) { return window.DB.of('punchlist').filter(function (p) { return p.roomId === placeId; }); }
+  function punchlistLine(placeId) {
+    var pl = punchlistsOf(placeId).pop();
+    if (!pl) return 'Not inspected';
+    var c = punchlistCounts(pl);
+    return pl.state === 'Complete' ? 'Inspected, ' + c.fail + ' fail' : c.verdicts + '/' + c.total + ' checked';
+  }
+  function punchlistBlock(place, backPos, backFolder) {
+    var all = punchlistsOf(place.id);
     var inProgress = all.find(function (p) { return p.state === 'In progress'; });
     var completed  = all.filter(function (p) { return p.state === 'Complete'; });
     var header = '<h3 class="pl-head">Pre-opening punchlist</h3>';
@@ -1033,14 +1115,14 @@ window.SCREENS = (function () {
         (counts.fail ? ' · ' + counts.fail + ' fail' : '') +
       '</a>';
     } else {
-      body = '<button class="action-btn pl-start" data-pl-start="' + esc(room.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '">Start punchlist</button>';
+      body = '<button class="action-btn pl-start" data-pl-start="' + esc(place.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '">Start punchlist</button>';
     }
     if (completed.length) {
       var past = completed.slice(-3).reverse().map(function (p) {
         var c = punchlistCounts(p);
         var who = ((window.PEOPLE.find(function (x) { return x.id === p.inspector; }) || {}).name) || p.inspector || '-';
         return '<li><a href="#!punchlist/' + esc(p.id) + '/' + esc(backPos || '') + '/' + esc(backFolder || '') + '">' +
-          who + ' · ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A' +
+          esc(who) + ' · ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A' +
         '</a></li>';
       }).join('');
       body += '<ul class="pl-history">' + past + '</ul>';
@@ -1049,97 +1131,117 @@ window.SCREENS = (function () {
   }
 
   function punchlistCounts(pl) {
-    var custom = pl.custom || [];
-    var total = window.PUNCHLIST_TEMPLATE.reduce(function (n, c) { return n + c.items.length; }, 0) + custom.length;
     var results = pl.results || {};
-    var pass = 0, fail = 0, na = 0;
-    Object.keys(results).forEach(function (k) {
-      var v = results[k] && results[k].verdict;
-      if (v === 'Pass') pass++;
-      else if (v === 'Fail') fail++;
-      else if (v === 'N/A') na++;
-    });
-    return { total: total, verdicts: pass + fail + na, pass: pass, fail: fail, na: na };
+    var n = { total: 0, verdicts: 0, pass: 0, fail: 0, na: 0 };
+    checksOf(pl).forEach(function (g) { g.items.forEach(function (it) {
+      var v = (results[it.key] || {}).verdict;
+      n.total++;
+      if (v) n.verdicts++;
+      if (v === 'Pass') n.pass++; else if (v === 'Fail') n.fail++; else if (v === 'N/A') n.na++;
+    }); });
+    return n;
   }
 
   // ---- Punchlist form screen ---------------------------------------------
+  var plGroup = {};                                  // the trade shown, per punchlist
+  function setGroup(id, group) { plGroup[id] = group; }
   function punchlistScreen(id, backPos, backFolder) {
     var pl = window.DB.byId(id);
-    var room = pl && window.DB.byId(pl.roomId);
-    if (!room || !window.ACCESS.sees(window.DB.person(), room)) return noAccess();
-    var inspector = (window.PEOPLE.find(function (x) { return x.id === pl.inspector; }) || {}).name || '-';
+    var place = pl && placeOf(pl.roomId);
+    if (!window.ACCESS.seesPlace(window.DB.person(), place)) return noAccess();
+    var isPlant = !(place.record && place.set === place.record.type);
     var c = punchlistCounts(pl);
     var isDone = pl.state === 'Complete';
     var canComplete = !isDone && c.verdicts === c.total;
-    var categories = window.PUNCHLIST_TEMPLATE.slice();
-    if ((pl.custom || []).length) categories = categories.concat([{ category: 'Custom', items: pl.custom, isCustom: true }]);
+    var groups = checksOf(pl);
+    var show = groups.some(function (g) { return g.group === plGroup[id]; }) ? plGroup[id] : 'All';
 
-    var catsHtml = categories.map(function (cat) {
-      var rows = cat.items.map(function (it) {
+    var chips = ['All'].concat(groups.map(function (g) { return g.group; })).map(function (name) {
+      var items = name === 'All' ? [] : groups.find(function (g) { return g.group === name; }).items;
+      var left = items.filter(function (it) { return !((pl.results || {})[it.key] || {}).verdict; }).length;
+      return '<button class="pl-chip' + (name === show ? ' pl-chip--on' : '') + '" data-pl-group="' + esc(name) + '" data-pl="' + esc(id) + '" aria-pressed="' + (name === show) + '">' + esc(name) + (left && !isDone ? ' ' + left : '') + '</button>';
+    }).join('');
+
+    var groupsHtml = groups.filter(function (g) { return show === 'All' || g.group === show; }).map(function (g) {
+      var rows = g.items.map(function (it) {
         var res = (pl.results || {})[it.key] || {};
         var v = res.verdict;
-        var sys = window.SYSTEMS[it.system] || {};
+        var dis = isDone ? ' disabled' : '';
+        var at = ' data-pl="' + esc(pl.id) + '" data-item="' + esc(it.key) + '"';
         var btn = function (label, cls) {
-          var active = (v === label) ? ' pl-v--on' : '';
-          var dis = isDone ? ' disabled' : '';
-          return '<button class="pl-v pl-v--' + cls + active + '" data-pl-verdict="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" data-value="' + label + '"' + dis + '>' + label + '</button>';
+          return '<button class="pl-v pl-v--' + cls + (v === label ? ' pl-v--on' : '') + '" data-pl-verdict="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" data-value="' + label + '" aria-pressed="' + (v === label) + '"' + dis + '>' + label + '</button>';
         };
-        var note = (v === 'Fail')
-          ? '<textarea class="pl-note" data-pl-note="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" placeholder="What is wrong?"' + (isDone ? ' disabled' : '') + '>' + esc(res.note || '') + '</textarea>'
-          + (res.snagId ? '<div class="pl-snagged">Snag created — <a href="#!record/' + esc(res.snagId) + '/' + esc(backPos || '') + '/snags">open</a></div>' : '')
+        var snag = res.snagId && window.DB.byId(res.snagId);
+        var reading = it.read && v && v !== 'N/A'
+          ? '<input class="pl-note pl-reading" data-pl-value' + at + ' aria-label="Reading, ' + esc(it.label) + '" placeholder="Reading and unit" value="' + esc(res.value || '') + '"' + dis + '/>' : '';
+        var fail = v === 'Fail'
+          ? '<textarea class="pl-note" data-pl-note="' + esc(pl.id) + '" data-item="' + esc(it.key) + '" aria-label="What is wrong, ' + esc(it.label) + '" placeholder="What is wrong?"' + dis + '>' + esc(res.note || '') + '</textarea>' +
+            (snag ? '<div class="pl-fail-row">' +
+              (isDone || snag.state === 'Closed' ? '' :
+                '<button class="pl-small" data-pl-photo="' + esc(snag.id) + '">' + (snag.photo ? 'Change photo' : 'Add photo') + '</button>' +
+                '<button class="pl-small' + (snag.critical ? ' pl-small--on' : '') + '" data-pl-critical="' + esc(snag.id) + '" aria-pressed="' + !!snag.critical + '">Critical</button>') +
+              '<a class="pl-small" href="#!record/' + esc(snag.id) + '/' + esc(backPos || '') + '/snags">Snag: ' + esc(snag.state) + '</a></div>' +
+              (snag.photo ? '<div class="pl-thumb">' + photoHtml(snag.photo, 'Before') + '</div>' : '') : '')
           : '';
         return '<li class="pl-item pl-item--' + (v ? v.toLowerCase().replace('/', '-') : 'open') + '">' +
-          '<div class="pl-item-row">' +
-            '<div class="pl-item-label"><b>' + esc(it.label) + '</b><span class="pl-item-sys">' + esc(sys.short || sys.name || '') + '</span></div>' +
-            '<div class="pl-v-group">' + btn('Pass','pass') + btn('Fail','fail') + btn('N/A','na') + '</div>' +
-          '</div>' +
-          note +
+          '<div class="pl-item-label"><b>' + esc(it.label) + '</b></div>' +
+          '<div class="pl-v-group">' + btn('Pass', 'pass') + btn('Fail', 'fail') + btn('N/A', 'na') + '</div>' +
+          reading + fail +
         '</li>';
       }).join('');
-      return '<section class="pl-cat">' +
-        '<h3 class="pl-cat-head">' + esc(cat.category) + '</h3>' +
-        '<ul class="pl-items">' + rows + '</ul>' +
-      '</section>';
+      return '<section class="pl-cat"><h2 class="pl-cat-head">' + esc(g.group) + '</h2><ul class="pl-items">' + rows + '</ul></section>';
     }).join('');
 
     var addRow = isDone ? '' :
       '<div class="pl-add">' +
-        '<input class="pl-add-input" placeholder="Add a checkpoint for this room" data-pl-add-input="' + esc(pl.id) + '"/>' +
-        '<button class="pl-add-btn" data-pl-add="' + esc(pl.id) + '">+</button>' +
+        '<input class="pl-add-input" placeholder="Add a check" aria-label="Add a check" data-pl-add-input="' + esc(pl.id) + '"/>' +
+        '<button class="pl-add-btn" data-pl-add="' + esc(pl.id) + '" aria-label="Add this check">+</button>' +
       '</div>';
 
     var completeBtn = isDone
-      ? '<div class="pl-complete-badge">Complete — ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A</div>'
-      : '<button class="pl-complete" data-pl-complete="' + esc(pl.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '"' + (canComplete ? '' : ' disabled') + '>Mark complete</button>';
+      ? '<div class="pl-complete-badge">Complete: ' + c.pass + ' pass · ' + c.fail + ' fail · ' + c.na + ' N/A</div>'
+      : '<button class="pl-complete" data-pl-complete="' + esc(pl.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '"' + (canComplete ? '' : ' disabled') + '>' + (canComplete ? 'Mark complete' : (c.total - c.verdicts) + ' left') + '</button>';
 
     return '' +
       '<div class="screen punchlist-screen">' +
       '  <header class="band band--dark">' +
-      '    <button class="back" data-go="record" data-id="' + esc(room.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '" aria-label="Back">←</button>' +
-      '    <h1>Room ' + esc(room.number) + ' punchlist</h1>' +
+      '    <button class="back" data-go="' + (isPlant ? 'place' : 'record') + '" data-id="' + esc(place.id) + '" data-pos="' + esc(backPos || '') + '" data-folder="' + esc(backFolder || '') + '" aria-label="Back">←</button>' +
+      '    <h1>' + esc(place.name) + '</h1>' +
       '    <span class="sample-tag">Sample</span>' +
       '  </header>' +
+      '  <div class="pl-chips">' + chips + '</div>' +
       '  <div class="pl-summary">' +
       '    <span class="pl-sum pl-sum--pass">' + c.pass + ' pass</span>' +
       '    <span class="pl-sum pl-sum--fail">' + c.fail + ' fail</span>' +
       '    <span class="pl-sum pl-sum--na">' + c.na + ' N/A</span>' +
       '    <span class="pl-sum pl-sum--open">' + (c.total - c.verdicts) + ' open</span>' +
-      '    <span class="pl-sum pl-sum--who">' + esc(inspector) + '</span>' +
       '  </div>' +
-      '  <div class="pl-body">' +
-      catsHtml +
-      addRow +
-      '  </div>' +
+      '  <div class="pl-body">' + groupsHtml + addRow + '</div>' +
       '  <div class="pl-footer">' + completeBtn + '</div>' +
       '</div>';
   }
+
+  // The open snags as a table another person can read or paste in a sheet.
+  function snagsCsv() {
+    var p = window.DB.person();
+    var cell = function (v) {
+      v = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;              // a sheet would run it as a formula
+      return '"' + v.replace(/"/g, '""') + '"';
+    };
+    var rows = window.DB.of('snag').filter(function (s) { return s.state !== 'Closed' && window.ACCESS.sees(p, s); }).map(function (s) {
+      return [s.id, placeLabel(s.place), (window.SYSTEMS[s.system] || {}).name || s.system, s.problem, s.note || '', s.critical ? 'Yes' : 'No', s.state, s.dueOn || ''];
+    });
+    return [['No', 'Place', 'System', 'Problem', 'Note', 'Critical', 'State', 'Due']].concat(rows).map(function (r) { return r.map(cell).join(','); }).join('\n');
+  }
+
   function recordButtons(r, p) {
     // Every button comes from the moves table — no button exists outside it.
     const btns = [];
     const entries = window.MOVES_BY_TYPE[r.type] || [];
     entries.forEach(function (m) {
       if (m.button === 'Report') return;              // report is the FAB, not a record-screen button
-      if (window.ACCESS.can(p, r, m.button)) btns.push(btnHtml(m.button, r.id));
+      if (window.ACCESS.moveFor(p, r, m.button) === m) btns.push(btnHtml(m.button, r.id));
     });
     // Can wait toggle (02 section 5) — never history, just a flag on the record.
     if (window.ACCESS.canDefer(p, r)) {
@@ -1165,7 +1267,7 @@ window.SCREENS = (function () {
     // Place list: rooms (grouped by floor) + public areas + machines
     var rooms = window.DB.of('room').map(function (r) { return { id: r.id, label: 'Room ' + r.number }; });
     var areas = window.DB.of('area').map(function (a) { return { id: a.id, label: a.name }; });
-    var machines = window.PROPERTY.machines.map(function (m) { return { id: m.id, label: m.name, system: m.system }; });
+    var machines = plantList().map(function (m) { return { id: m.id, label: m.name, system: m.system }; });
     var placeOpts = rooms.concat(areas).concat(machines).map(function (o) {
       return '<option value="' + o.id + '"' + (o.system ? ' data-system="' + o.system + '"' : '') + '>' + esc(o.label) + '</option>';
     }).join('');
@@ -1238,7 +1340,7 @@ window.SCREENS = (function () {
       '  <div class="floors-headline"><b>' + released + '/' + total + '</b> rooms released</div>' +
       '  <div class="floors-pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
       '  <div class="floors-list">' + grids + '</div>' +
-      '  <p class="floors-note">Sample footprint only. A real build does not put a hotel photo here (master prompt §9).</p>' +
+      '  <p class="floors-note">The drawing shows progress. It is not an engineering drawing.</p>' +
       '</div>';
   }
 
@@ -1246,10 +1348,11 @@ window.SCREENS = (function () {
     loginScreen: loginScreen,
     buildingScreen: buildingScreen, positionScreen: positionScreen,
     home: home, folder: folder, record: record, report: report,
-    floors: floors, punchlist: punchlistScreen,
+    floors: floors, punchlist: punchlistScreen, place: placeScreen, placeOf: placeOf, checksOf: checksOf,
+    setGroup: setGroup, setFloor: setFloor, snagsCsv: snagsCsv,
     POSITIONS: POSITIONS, personIn: personIn, positionLabel: positionLabel, noAccess: noAccess,
     // shared with owner.js
     ui: { esc: esc, iconSvg: iconSvg, folderTabs: folderTabs, nextRow: nextRow, renderNext: renderNext,
-          itemLabel: itemLabel, dayCount: dayCount, stepName: stepName }
+          itemLabel: itemLabel, dayCount: dayCount, stepName: stepName, stepCards: stepCards, punchlistLine: punchlistLine }
   };
 })();

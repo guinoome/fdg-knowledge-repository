@@ -6,6 +6,7 @@
   const toast = document.getElementById('toast');
 
   let currentRoute = { name: 'building' };
+  let booted = false;
 
   function parseHash() {
     var h = (location.hash || '#!building').replace(/^#!?/, '');
@@ -19,6 +20,7 @@
     if (parts[0] === 'record')   return { name: 'record', id: parts[1], position: parts[2], folder: parts[3] };
     if (parts[0] === 'report')   return { name: 'report', position: parts[1] };
     if (parts[0] === 'floors')   return { name: 'floors', position: parts[1] };
+    if (parts[0] === 'place')    return { name: 'place', id: parts[1], position: parts[2], folder: parts[3] };
     if (parts[0] === 'punchlist')return { name: 'punchlist', id: parts[1], position: parts[2], folder: parts[3] };
     return { name: 'building' };
   }
@@ -34,6 +36,7 @@
     else if (route.name === 'record') h += 'record/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     else if (route.name === 'report') h += 'report/' + (route.position || '');
     else if (route.name === 'floors') h += 'floors/' + (route.position || '');
+    else if (route.name === 'place') h += 'place/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     else if (route.name === 'punchlist') h += 'punchlist/' + route.id + '/' + (route.position || '') + '/' + (route.folder || '');
     if (location.hash !== h) location.hash = h; else render();
   }
@@ -50,6 +53,8 @@
   }
 
   function render() {
+    if (!booted) return;
+    window.DB.refreshDates();
     currentRoute = parseHash();
     // Slice 3 gate: if nobody is signed in, the login screen owns the
     // route regardless of what the hash says. No real auth, no token —
@@ -69,26 +74,37 @@
       case 'record':   html = window.SCREENS.record(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       case 'report':   html = window.SCREENS.report(currentRoute.position); break;
       case 'floors':   html = window.SCREENS.floors(currentRoute.position); break;
+      case 'place':    html = window.SCREENS.place(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       case 'punchlist':html = window.SCREENS.punchlist(currentRoute.id, currentRoute.position, currentRoute.folder); break;
       default: html = window.SCREENS.buildingScreen();
     }
     var viewing = currentRoute.name !== 'login' && window.DB.viewer();
     root.innerHTML = (viewing ? '<div class="view-bar"><span>Viewing as ' + escHtml(window.DB.person().name) + '</span><button data-owner="exit">Exit</button></div>' : '') + html;
     document.body.classList.toggle('viewing', !!viewing);
+    document.body.classList.toggle('inspecting', currentRoute.name === 'punchlist');
+    document.body.classList.toggle('real', window.DB.isReal());
+    showPhotos();
     document.body.classList.toggle('dark', ['building','position','home'].indexOf(currentRoute.name) >= 0 || !!document.querySelector('.band--dark'));
-    // Fill every <img data-photo> the new HTML brought in. A photo lives
-    // in IndexedDB now, so the src is resolved after render.
-    if (window.PHOTOS) window.PHOTOS.resolveAll(root);
   }
 
-  // The "Not saved" banner. One element in index.html, shown whenever the
-  // last write to IndexedDB failed, hidden when the next write succeeds.
-  function updateSaveBanner(ev) {
-    var el = document.getElementById('save-failed');
-    if (!el) return;
-    if (ev && !ev.ok) { el.hidden = false; }
-    else if (ev && ev.ok) { el.hidden = true; }
+  // Stored photos are files, not text in the page: fetch each one shown.
+  let shown = [];
+  function showPhotos() {
+    shown.forEach(function (u) { URL.revokeObjectURL(u); });
+    shown = [];
+    root.querySelectorAll('img[data-photo]').forEach(function (img) {
+      window.DB.photo(img.dataset.photo).then(function (file) {
+        if (!file) { img.alt = 'Photo missing'; return; }
+        if (!img.isConnected) return;
+        var url = URL.createObjectURL(file);
+        shown.push(url); img.src = url;
+      }).catch(function () { img.alt = 'Photo could not be read'; });
+    });
   }
+
+  // Says so only once the phone has really stored the change. A failed save
+  // is announced by DB.onFail, below.
+  function told(text) { return window.DB.flush().then(function (ok) { if (ok) showToast(text); return ok; }); }
 
   // ---- toast -----------------------------------------------------------
   function showToast(text) {
@@ -100,66 +116,40 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share]');
     if (!tgt) return;
+
+    if (tgt.dataset.floor) { window.SCREENS.setFloor(tgt.dataset.floor); render(); return; }
+    if (tgt.dataset.plGroup) { window.SCREENS.setGroup(tgt.dataset.pl, tgt.dataset.plGroup); render(); window.scrollTo(0, 0); return; }
+    if (tgt.dataset.share) { share(window.SCREENS.snagsCsv()); return; }
 
     if (tgt.hasAttribute('data-pl-start')) {
       e.preventDefault();
-      // New punchlist on this room, inspector = current sample person.
-      var roomId = tgt.dataset.plStart;
-      var pos = tgt.dataset.pos || '';
-      var fld = tgt.dataset.folder || '';
-      var inspectorId = (window.DB.person() || {}).id || null;
-      var pl = window.DB.create({
-        type: 'punchlist',
-        roomId: roomId,
-        inspector: inspectorId,
-        state: 'In progress',
-        results: {},
-        custom: []
+      startPunchlist(tgt.dataset.plStart, tgt.dataset.pos || '', tgt.dataset.folder || '');
+      return;
+    }
+
+    if (tgt.dataset.plPhoto) {
+      e.preventDefault();
+      var forSnag = tgt.dataset.plPhoto;
+      promptPhoto(function (photoId) {
+        var sn = window.DB.byId(forSnag);
+        window.DB.move(forSnag, { photo: photoId }, { move: 'Photo', by: me(), state: sn.state });
+        told('Photo saved');
       });
-      go({ name: 'punchlist', id: pl.id, position: pos, folder: fld });
+      return;
+    }
+
+    if (tgt.dataset.plCritical) {
+      e.preventDefault();
+      var cs = window.DB.byId(tgt.dataset.plCritical);
+      window.DB.move(cs.id, { critical: !cs.critical }, { move: cs.critical ? 'Not critical' : 'Critical', by: me(), state: cs.state });
       return;
     }
 
     if (tgt.hasAttribute('data-pl-verdict')) {
       e.preventDefault();
-      var pid = tgt.dataset.plVerdict;
-      var itemKey = tgt.dataset.item;
-      var verdict = tgt.dataset.value;
-      var pl = window.DB.byId(pid);
-      if (!pl || pl.state === 'Complete') return;
-      var results = Object.assign({}, pl.results || {});
-      var prev = results[itemKey] || {};
-      // Same button tapped again clears the verdict.
-      if (prev.verdict === verdict) {
-        delete results[itemKey];
-        window.DB.move(pid, { results: results }, { move: 'Clear', by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
-        return;
-      }
-      // Fail → create a snag the first time (reuse existing one on re-click).
-      var snagId = prev.snagId;
-      if (verdict === 'Fail' && !snagId) {
-        var item = lookupPunchlistItem(pl, itemKey);
-        var snag = window.DB.create({
-          type: 'snag',
-          place: pl.roomId,
-          system: (item && item.system) || 'sys-unknown',
-          problem: (item && item.label) || 'Punchlist fail',
-          critical: false,
-          state: 'New',
-          person: null,
-          due: 5,
-          reporter: (window.DB.person() || {}).id,
-          source: 'punchlist',
-          punchlistId: pid
-        });
-        snagId = snag.id;
-        showToast('Snag created');
-      }
-      results[itemKey] = Object.assign({}, prev, { verdict: verdict });
-      if (snagId) results[itemKey].snagId = snagId;
-      window.DB.move(pid, { results: results }, { move: verdict, by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
+      giveVerdict(tgt.dataset.plVerdict, tgt.dataset.item, tgt.dataset.value);
       return;
     }
 
@@ -184,10 +174,10 @@
       var pl3 = window.DB.byId(pid3);
       if (!pl3 || pl3.state === 'Complete') return;
       window.DB.move(pid3, { state: 'Complete', completedAt: new Date().toISOString() }, { move: 'Complete', by: (window.DB.person() || {}).id, state: 'Complete' });
-      showToast('Punchlist complete');
+      told('Punchlist complete');
       var pos3 = tgt.dataset.pos || '';
       var fld3 = tgt.dataset.folder || '';
-      go({ name: 'record', id: pl3.roomId, position: pos3, folder: fld3 });
+      go({ name: 'place', id: pl3.roomId, position: pos3, folder: fld3 });
       return;
     }
 
@@ -207,7 +197,7 @@
         location: where,
         state: 'Installed'
       });
-      showToast('Added "' + name + '"');
+      told('Added "' + name + '"');
       return;
     }
 
@@ -282,15 +272,9 @@
     }
 
     if (tgt.dataset.gate) {
-      // The App Owner has no work folders, so the gate just says how it stands.
-      if (window.ACCESS.runsApp(window.DB.person())) {
-        var says = tgt.getAttribute('aria-label');
-        showToast(says[0].toUpperCase() + says.slice(1));
-        return;
-      }
       // Build a quick folder navigation from a tapped gate
       var gid = tgt.dataset.gate;
-      var pos = currentRoute.position || 'chief-engineer';
+      var pos = currentRoute.position || (window.DB.person() || {}).position || 'chief-engineer';
       var map = { permits: 'permits', team: 'people', handover: 'files', fire: 'tests', power: 'tests', water: 'tests', cooling: 'tests', lifts: 'tests' };
       var folder = map[gid] || 'problems';
       // Chief has no tests folder; redirect to problems.
@@ -325,13 +309,80 @@
     showToast('Signed in as ' + nextPerson.name);
   }
 
+  function me() { return (window.DB.person() || {}).id || null; }
+
+  // ---- punchlist -------------------------------------------------------
+  function startPunchlist(placeId, pos, fld) {
+    var place = window.SCREENS.placeOf(placeId);
+    if (!window.ACCESS.seesPlace(window.DB.person(), place)) { showToast('Not allowed'); return; }
+    var begin = function (set) {
+      if (!set) return;
+      // Plant added on the drawing is asked for its type once.
+      if (!place.set && place.record) window.DB.move(placeId, { set: set }, { move: 'Type', by: me(), state: place.record.state });
+      var pl = window.DB.create({ type: 'punchlist', roomId: placeId, set: set, inspector: me(), state: 'In progress', results: {}, custom: [],
+        history: [{ at: new Date().toISOString(), move: 'Start', by: me(), state: 'In progress' }] });
+      go({ name: 'punchlist', id: pl.id, position: pos, folder: fld });
+    };
+    if (place.set) begin(place.set);
+    else openPanel('What is it?', ['pump', 'heatpump', 'electrical', 'firepump', 'lift'].map(function (k) { return { value: k, label: window.PUNCHLISTS[k].label }; }), begin);
+  }
+
+  function giveVerdict(pid, itemKey, verdict) {
+    var pl = window.DB.byId(pid);
+    if (!pl || pl.state === 'Complete') return;
+    var prev = (pl.results || {})[itemKey] || {};
+    var snag = prev.snagId && window.DB.byId(prev.snagId);
+    var next = prev.verdict === verdict ? null : verdict;            // the same button again clears the answer
+    var put = function () {
+      var results = Object.assign({}, pl.results || {}), now = Object.assign({}, prev);
+      if (next) now.verdict = next; else delete now.verdict;
+      if (next === 'Fail' && (!snag || snag.state === 'Closed')) now.snagId = failSnag(pl, itemKey).id;
+      results[itemKey] = now;
+      window.DB.move(pid, { results: results }, { move: next || 'Clear', by: me(), state: 'In progress', item: itemKey });
+      if (next === 'Fail' && now.snagId !== prev.snagId) told('Snag created');
+    };
+    // A failed check left a snag behind. Never leave it open unnoticed.
+    if (prev.verdict === 'Fail' && snag && snag.state !== 'Closed') {
+      openPanel('This check has an open snag', [{ value: 'close', label: 'Close it, marked by mistake' }, { value: 'keep', label: 'Keep the snag open' }], function (what) {
+        if (!what) return;
+        if (what === 'close') window.DB.move(snag.id, { state: 'Closed' }, { move: 'Not a snag', by: me(), state: 'Closed', reason: 'check marked by mistake' });
+        put();
+      });
+      return;
+    }
+    put();
+  }
+  function failSnag(pl, itemKey) {
+    var item = lookupPunchlistItem(pl, itemKey) || {};
+    var place = window.SCREENS.placeOf(pl.roomId) || {};
+    var critical = !!item.safety, room = place.record;
+    var snag = window.DB.create({
+      type: 'snag', place: pl.roomId, problem: item.label || 'Punchlist fail',
+      system: (item.system === 'own' ? place.system : item.system) || 'sys-unknown',
+      critical: critical, state: 'New', person: null, due: 5, reporter: me(),
+      source: 'punchlist', punchlistId: pl.id, ref: item.ref || null
+    });
+    reopenIfReleased(room, critical);
+    return snag;
+  }
+  // A critical snag takes the release of its room or area back.
+  function reopenIfReleased(place, critical) {
+    if (critical && place && (place.type === 'room' || place.type === 'area') && place.state === 'Released') {
+      window.DB.move(place.id, { state: 'Inspection Required' }, { move: 'Reopen', by: 'app', state: 'Inspection Required', reason: 'critical snag' });
+    }
+  }
+
+  function share(text) {
+    if (window.FBPOISNative) { window.FBPOISNative.share(text); return; }
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    navigator.clipboard.writeText(text).then(function () { showToast('Copied'); });
+  }
+
   function runMove(button, id) {
     const r = window.DB.byId(id);
     const p = window.DB.person();
     if (!r || !p) return;
-    if (!window.ACCESS.can(p, r, button)) { showToast('Not allowed'); return; }
-
-    var entry = (window.MOVES_BY_TYPE[r.type] || []).find(function (m) { return m.button === button; });
+    var entry = window.ACCESS.moveFor(p, r, button);
     if (!entry) { showToast('Not allowed'); return; }
 
     // Table-level guards (not in history): e.g. room moves refuse while an open critical snag exists.
@@ -356,10 +407,10 @@
           due: typeof values.due === 'number' ? values.due : (r.due || 0),
           history: []
         });
-        delete nt.photoAfter; delete nt.reading;
+        delete nt.photoAfter; delete nt.reading; delete nt.dueOn; delete nt.sample;
         var created = window.DB.create(nt);
         window.DB.move(created.id, { parentTest: r.id }, { move: 'Retest', by: p.id, state: 'Planned', reason: 'retest of ' + r.id });
-        showToast('Retest scheduled');
+        told('Retest scheduled');
         return;
       }
       // Normal path: patch the record + add one history line.
@@ -368,8 +419,10 @@
       if (button === 'Reassign' && values.person) patch.person = values.person;
       if (button === 'Ready' && r.type === 'test' && values.tester) patch.person = values.tester;
       var histLine = Object.assign({ move: button, by: p.id, state: entry.to }, needsForHistory(values));
+      // Two moves that need two people, both made by the owner working alone.
+      if (window.ACCESS.sameHand(p, r, entry)) histLine.same = true;
       window.DB.move(id, patch, histLine);
-      showToast(button);
+      told(button);
     });
   }
 
@@ -402,10 +455,7 @@
   }
 
   function askOne(n, record, done) {
-    // Cancelling the camera returns null; collectNeeds then cancels the
-    // whole move. Build 5 saved the fallback "stub.png" here, which the
-    // user never actually took — stage 1 removes it.
-    if (n.kind === 'photo') { window.PHOTOS.capture(function (v) { done(v); }); return; }
+    if (n.kind === 'photo') { openPanel(n.label, [{ value: 'yes', label: 'Take or pick a photo' }], function (v) { if (v) promptPhoto(done); else done(null); }); return; }
     if (n.kind === 'tech-of-dept') {
       var dept = window.ACCESS.deptOf(record);
       var techs = window.PEOPLE.filter(function (x) { return x.position === 'technician' && x.dept === dept && !x.closed; });
@@ -497,7 +547,7 @@
       return (m.button === 'Add' || m.button === 'Ask' || m.button === 'Post') && m.from === null;
     });
     if (!entry) { showToast('Not addable'); return; }
-    if (entry.who.indexOf(p.position) < 0 && entry.who.indexOf('*') < 0) { showToast('Not allowed'); return; }
+    if (!window.ACCESS.runsApp(p) && entry.who.indexOf(p.position) < 0 && entry.who.indexOf('*') < 0) { showToast('Not allowed'); return; }
     collectNeeds(entry.needs || [], { type: type }, function (values) {
       if (!values) return;
       var rec = Object.assign({ type: type, state: entry.to, by: p.id, due: typeof values.due === 'number' ? values.due : values.startDate || 0 }, values);
@@ -514,7 +564,7 @@
       // Named after the real button: "not by the requester" looks for it.
       rec.history = [{ at: new Date().toISOString(), move: entry.button, by: p.id, state: entry.to }];
       window.DB.create(rec);
-      showToast(entry.button + 'ed');
+      told({ Add: 'Added', Ask: 'Asked', Post: 'Posted' }[entry.button]);
     });
   }
 
@@ -524,14 +574,37 @@
     if (!r || !p) return;
     if (!window.ACCESS.canDefer(p, r)) { showToast('Not allowed'); return; }
     window.DB.move(id, { canWait: !r.canWait }, { move: r.canWait ? "Can't wait" : 'Can wait', by: p.id, state: r.state });
-    showToast(r.canWait ? "No longer waiting" : 'Marked can wait');
+    told(r.canWait ? 'Marked can wait' : 'No longer waiting');
   }
 
-  // Photo capture, shrink and storage live in src/photos.js. The report
-  // form and the collectNeeds panel both reach for PHOTOS.capture (prompts
-  // the camera) and PHOTOS.shrink (for a file already picked from the form
-  // input). A stored photo is a blob in IndexedDB; the record only carries
-  // its id, so saving one record no longer rewrites every other photo.
+  // Hands over the id of a photo that is stored with the next save. When the
+  // camera is cancelled nothing happens, so no step passes without a photo.
+  function promptPhoto(cb) {
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.capture = 'environment';
+    inp.onchange = function () {
+      var file = inp.files && inp.files[0];
+      if (file) shrink(file, function (small) { if (small) cb(window.DB.addPhoto(small)); });
+    };
+    inp.click();
+  }
+
+  // 1,280 px on the long side, as a file.
+  function shrink(file, cb) {
+    var url = URL.createObjectURL(file), img = new Image();
+    var end = function (out) { URL.revokeObjectURL(url); if (!out) showToast('That photo could not be read'); cb(out); };
+    img.onload = function () {
+      var scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(end, 'image/jpeg', 0.8);
+    };
+    img.onerror = function () { end(null); };
+    img.src = url;
+  }
 
   function submitReport(form) {
     var place = form.querySelector('#rp-place').value;
@@ -539,62 +612,36 @@
     var problem = (form.querySelector('input[name="rp-problem"]:checked') || {}).value;
     var critical = form.querySelector('#rp-critical').checked;
     var photoInput = form.querySelector('#rp-photo');
-    var errEl = form.querySelector('.form-error');
-    if (!errEl) {
-      errEl = document.createElement('p'); errEl.className = 'form-error';
-      form.insertBefore(errEl, form.firstChild);
-    }
-    errEl.textContent = '';
-    if (!place || !system || !problem) { errEl.textContent = 'Fill all fields'; return; }
+    if (!place || !system || !problem) { showToast('Fill all fields'); return; }
 
-    // Lock the Send button so a double tap does not create two reports.
-    var send = form.querySelector('.submit');
-    if (send) { send.disabled = true; send.textContent = 'Sending…'; }
-
-    function unlock() { if (send) { send.disabled = false; send.textContent = 'Send'; } }
-
-    function finish(photoId) {
+    var finish = function (photoId) {
       var p = window.DB.person();
       var sys = window.SYSTEMS[system] || {};
       var r = {
         type: 'snag',
-        place: place, system: system, problem: problem, critical: !!critical,
-        state: 'New', reporter: p ? p.id : null, due: 0,
-        photo: photoId || null, gate: sys.gate || null
+        place: place,
+        system: system,
+        problem: problem,
+        critical: !!critical,
+        state: 'New',
+        reporter: p ? p.id : null,
+        due: 0,
+        photo: photoId || null,
+        gate: sys.gate || null
       };
-      var rec = window.DB.create(r);
-      // If the place is a room and already Released, it reopens.
-      if (/^room-/.test(place)) {
-        var room = window.DB.byId(place);
-        if (room && room.state === 'Released' && critical) {
-          window.DB.move(place, { state: 'Inspection Required' }, { move: 'Reopen', by: 'app', state: 'Inspection Required', reason: 'critical snag' });
-        }
-      }
-      // Wait on the write before navigating; a failure keeps the form and
-      // its text, and never says "Reported".
-      (rec && rec.__save || Promise.resolve({ ok: true })).then(function (res) {
-        if (!res.ok) {
-          errEl.textContent = 'Not saved. Free some space, then try again.';
-          unlock();
-          return;
-        }
-        showToast('Reported');
-        go({ name: 'home', position: (p && p.position) || 'technician' });
+      // The form stays as it is until the phone has stored the snag.
+      skipRender = true;
+      window.DB.create(r);
+      reopenIfReleased(window.DB.byId(place), critical);
+      told('Reported').then(function (ok) {
+        skipRender = false;
+        if (ok) go({ name: 'home', position: (p && p.position) || 'technician' });
       });
-    }
+    };
 
     var file = photoInput.files && photoInput.files[0];
-    if (!file) { finish(null); return; }
-    window.PHOTOS.shrink(file).then(function (blob) {
-      var pid = window.PHOTOS.nextId();
-      return window.STORE.put('photos', { id: pid, blob: blob, at: new Date().toISOString() })
-        .then(function () { return pid; });
-    }).then(finish, function (err) {
-      console.warn('report photo save failed', err);
-      window.DB.markSaveFailed(err);
-      errEl.textContent = 'Not saved. Free some space, then try again.';
-      unlock();
-    });
+    if (file) shrink(file, function (small) { if (small) finish(window.DB.addPhoto(small)); });
+    else finish(null);
   }
 
   // ---- auto-fill system when a machine is picked -----------------------
@@ -619,6 +666,13 @@
   root.addEventListener('focusout', function (e) {
     var el = e.target;
     if (!el || !el.hasAttribute) return;
+    if (el.hasAttribute('data-pl-value')) {
+      var vpl = window.DB.byId(el.dataset.pl), vres = Object.assign({}, vpl.results), was = vres[el.dataset.item] || {};
+      if ((was.value || '') === el.value.trim()) return;
+      vres[el.dataset.item] = Object.assign({}, was, { value: el.value.trim() });
+      quietly(function () { window.DB.move(vpl.id, { results: vres }, { move: 'Reading', by: me(), state: vpl.state, item: el.dataset.item }); });
+      return;
+    }
     if (!el.hasAttribute('data-pl-note')) return;
     var pid = el.getAttribute('data-pl-note');
     var itemKey = el.getAttribute('data-item');
@@ -630,42 +684,48 @@
     results[itemKey] = Object.assign({}, cur, { note: el.value });
     // Leaving the note is often a tap on another button. Re-rendering here
     // would swap that button out before the tap lands, so save silently.
-    skipRender = true;
+    quietly(function () {
     // Also push the note onto the generated snag so it carries the detail.
     if (cur.snagId) {
       var snag = window.DB.byId(cur.snagId);
       if (snag) window.DB.move(snag.id, { note: el.value }, { move: 'Note', by: (window.DB.person() || {}).id, state: snag.state });
     }
     window.DB.move(pid, { results: results }, { move: 'Note', by: (window.DB.person() || {}).id, state: 'In progress', item: itemKey });
-    skipRender = false;
+    });
   });
+  // Save without drawing again, also when the save fails, so typed text stays.
+  function quietly(change) {
+    skipRender = true;
+    change();
+    window.DB.flush().then(function () { skipRender = false; });
+  }
 
   // Find the template or custom checkpoint a results key refers to.
   function lookupPunchlistItem(pl, key) {
     var found = null;
-    window.PUNCHLIST_TEMPLATE.forEach(function (cat) {
-      cat.items.forEach(function (it) { if (it.key === key) found = it; });
+    window.SCREENS.checksOf(pl).forEach(function (g) {
+      g.items.forEach(function (it) { if (it.key === key) found = it; });
     });
-    if (!found) (pl.custom || []).forEach(function (it) { if (it.key === key) found = it; });
     return found;
   }
 
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);
   window.DB.onChange(function () { if (!skipRender) render(); });
-  window.DB.onSave(updateSaveBanner);
-  // Wait for IndexedDB to open and the old localStorage copy to run (if
-  // any), then draw. Otherwise we would flash the login screen before the
-  // real signed-in account loads.
-  window.DB.ready.then(function () {
+  window.DB.onFail(function () { showToast('Not saved. Free some space, then try again'); });
+  // A new day changes what is late, also when the app was never closed.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && /^(home|building|folder)$/.test(currentRoute.name)) render();
+  });
+  window.DB.ready().then(function () {
+    booted = true;
     if (!location.hash) location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
     render();
-  }, function (e) {
-    console.error('DB.ready failed', e);
-    if (!location.hash) location.hash = '#!login';
-    render();
+  }).catch(function (e) {
+    console.error(e);
+    root.innerHTML = '<div class="screen"><header class="band"><h1>Records did not open</h1></header><p class="start-error">Nothing was deleted. Free some space on this phone, then close and open the app.</p></div>';
   });
 
   // For owner.js, comments.js and smoke tests
-  window.APP = { go: go, render: render, showToast: showToast, openPanel: openPanel, openInput: openInput };
+  window.APP = { go: go, render: render, showToast: showToast, told: told, openPanel: openPanel, openInput: openInput };
 })();

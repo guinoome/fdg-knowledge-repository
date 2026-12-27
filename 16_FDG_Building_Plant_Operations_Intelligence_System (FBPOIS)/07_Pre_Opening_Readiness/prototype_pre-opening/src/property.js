@@ -67,49 +67,191 @@ window.PROPERTY = {
   ]
 };
 
-// Pre-opening punchlist template: the standard checkpoints an inspector
-// walks through in each guest room before the room can be released.
-// Each item names a system so a Fail creates a snag routed to the right
-// department (sys-light → Maintenance, sys-ac → Maintenance, etc.) using
-// the existing SYSTEMS table. The "+" button on the punchlist form lets
-// the inspector add a one-off checkpoint for this room without editing
-// the template.
-window.PUNCHLIST_TEMPLATE = [
-  { category: 'Door and entry', items: [
-    { key: 'door-close',    label: 'Door closes and latches',       system: 'sys-door' },
-    { key: 'door-lock',     label: 'Lock and card reader work',     system: 'sys-door' },
-    { key: 'door-number',   label: 'Room number plate installed',   system: 'sys-finish' },
-    { key: 'door-peephole', label: 'Peephole clear',                system: 'sys-door' }
-  ]},
-  { category: 'Lights and power', items: [
-    { key: 'lights-all',    label: 'All lights work',               system: 'sys-light' },
-    { key: 'switches',      label: 'All switches work',             system: 'sys-light' },
-    { key: 'sockets',       label: 'All sockets work and plated',   system: 'sys-light' },
-    { key: 'bedside-lamp',  label: 'Bedside lamps work',            system: 'sys-light' }
-  ]},
-  { category: 'AC and cooling', items: [
-    { key: 'ac-cold',       label: 'AC blows cold on set',          system: 'sys-ac' },
-    { key: 'ac-controls',   label: 'AC controls respond',           system: 'sys-ac' },
-    { key: 'ac-quiet',      label: 'AC not noisy',                  system: 'sys-ac' },
-    { key: 'ac-no-leak',    label: 'AC not leaking',                system: 'sys-ac' }
-  ]},
-  { category: 'Plumbing', items: [
-    { key: 'hot-cold',      label: 'Hot and cold taps OK',          system: 'sys-plumbing' },
-    { key: 'shower',        label: 'Shower flow and drain OK',      system: 'sys-plumbing' },
-    { key: 'toilet-flush',  label: 'Toilet flushes cleanly',        system: 'sys-plumbing' },
-    { key: 'no-leak',       label: 'No visible leaks',              system: 'sys-plumbing' }
-  ]},
-  { category: 'Finishes', items: [
-    { key: 'paint',         label: 'Paint even, no touch-ups',      system: 'sys-finish' },
-    { key: 'floor-clean',   label: 'Floor clean, no bubbles',       system: 'sys-finish' },
-    { key: 'mirrors',       label: 'Mirrors clean, no chips',       system: 'sys-finish' }
-  ]},
-  { category: 'Fire and safety', items: [
-    { key: 'smoke-detector',label: 'Smoke detector tested',         system: 'sys-fire' },
-    { key: 'sprinkler',     label: 'Sprinkler head clear',          system: 'sys-fire' },
-    { key: 'fire-exit-sign',label: 'Fire exit map on door',         system: 'sys-fire' }
-  ]}
-];
+// Pre-opening punchlists. Checks are grouped by trade: mechanical, electrical,
+// plumbing, fire, data and locks, general. The functional checks marked with
+// `ref` are shortened from the hotel's pre-punchlist library (PPC-<ref>, Rev 0),
+// which holds the full wording. `system` decides who gets the snag when a check
+// fails. `safety` makes that snag critical at first; the inspector can change it.
+// `read` asks for a reading. The app sets no limits: they come from the approved
+// drawings, specification and test procedures.
+window.PUNCHLISTS = (function () {
+  const c = function (key, label, system, ref, flags) { return Object.assign({ key: key, label: label, system: system, ref: ref || null }, flags || {}); };
+  const SAFETY = { safety: true }, READ = { read: true };
+  return {
+    room: { label: 'Guest room', groups: [
+      { group: 'General', items: [
+        c('door-close',    'Door closes and latches',              'sys-door'),
+        c('door-lock',     'Lock and card reader work',            'sys-door'),
+        c('door-number',   'Room number plate installed',          'sys-finish'),
+        c('door-peephole', 'Peephole clear',                       'sys-door'),
+        c('paint',         'Paint even, no touch-ups',             'sys-finish'),
+        c('floor-clean',   'Floor clean, no bubbles',              'sys-finish'),
+        c('mirrors',       'Mirrors clean, no chips',              'sys-finish')
+      ]},
+      { group: 'Mechanical', items: [
+        c('ac-cold',       'AC blows cold on set',                 'sys-ac'),
+        c('ac-controls',   'AC controls respond',                  'sys-ac'),
+        c('ac-quiet',      'AC not noisy',                         'sys-ac'),
+        c('ac-no-leak',    'AC not leaking',                       'sys-ac'),
+        c('m-fan-speeds',  'Fan coil runs at every speed',         'sys-ac', 'GRM-016'),
+        c('m-condensate',  'Condensate drains in a water pour test', 'sys-ac', 'GRM-017'),
+        c('m-fresh-air',   'Fresh air reaches the room',           'sys-ac', 'GRM-019'),
+        c('m-exhaust',     'Bathroom exhaust fan extracts',        'sys-ac', 'GRB-016'),
+        c('m-access',      'Access panels open at valves and fan coil', 'sys-ac', 'GEN-014')
+      ]},
+      { group: 'Electrical', items: [
+        c('lights-all',    'All lights work',                      'sys-light'),
+        c('switches',      'All switches work',                    'sys-light'),
+        c('sockets',       'All sockets work and plated',          'sys-light'),
+        c('bedside-lamp',  'Bedside lamps work',                   'sys-light'),
+        c('e-keycard',     'Key card cuts and keeps the right circuits', 'sys-light', 'GRM-013'),
+        c('e-polarity',    'Socket and USB polarity correct',      'sys-light', 'GRM-014', SAFETY),
+        c('e-rcd',         'RCD trip and insulation tests recorded', 'sys-light', 'GRM-015', SAFETY),
+        c('e-bath',        'Bathroom lights, demister and shaver outlet work', 'sys-light', 'GRB-014'),
+        c('e-earth',       'Bathroom earthing tested',             'sys-light', 'GRB-015', SAFETY),
+        c('e-labels',      'Circuits labelled',                    'sys-light', 'GEN-016')
+      ]},
+      { group: 'Plumbing', items: [
+        c('hot-cold',      'Hot and cold taps OK',                 'sys-plumbing'),
+        c('shower',        'Shower flow and drain OK',             'sys-plumbing'),
+        c('toilet-flush',  'Toilet flushes cleanly',               'sys-plumbing'),
+        c('no-leak',       'No visible leaks',                     'sys-plumbing'),
+        c('p-flood',       'Flood test passed before tiling',      'sys-plumbing', 'GRB-001'),
+        c('p-pressure',    'Pipe pressure test passed before closing', 'sys-plumbing', 'GRB-002'),
+        c('p-leak15',      'No leak after 15 minutes of use',      'sys-plumbing', 'GRB-003'),
+        c('p-hot-time',    'Hot water reaches the furthest outlet', 'sys-plumbing', 'GRB-004', READ),
+        c('p-flow',        'Cold flow and pressure adequate',      'sys-plumbing', 'GRB-005', READ),
+        c('p-mixer',       'Mixer sides, limit and diverter correct', 'sys-plumbing', 'GRB-006'),
+        c('p-drain',       'Floor drain runs, no ponding',         'sys-plumbing', 'GRB-007')
+      ]},
+      { group: 'Fire', items: [
+        c('smoke-detector','Smoke detector tested',                'sys-fire', null, SAFETY),
+        c('sprinkler',     'Sprinkler head clear',                 'sys-fire', null, SAFETY),
+        c('fire-exit-sign','Fire exit map on door',                'sys-fire', null, SAFETY),
+        c('f-panel',       'Detector signal reaches the fire panel', 'sys-fire', 'GRM-020', SAFETY),
+        c('f-sounder',     'Alarm heard or seen in the room',      'sys-fire', 'GRM-022', SAFETY)
+      ]},
+      { group: 'Data and locks', items: [
+        c('d-lock',        'Deadbolt and privacy lock work',       'sys-door', 'GRM-024'),
+        c('d-tv',          'TV, data and phone tested',            'sys-light', 'GRM-025'),
+        c('d-panel',       'Room control panel responds',          'sys-light', 'GRM-026'),
+        c('d-cord',        'Bathroom emergency cord tested',       'sys-light', 'GRB-017', SAFETY)
+      ]}
+    ]},
+    area: { label: 'Public area', groups: [
+      { group: 'Mechanical', items: [
+        c('a-ac',          'Air conditioning steady, no drips',    'sys-chiller', 'PUB-007')
+      ]},
+      { group: 'Electrical', items: [
+        c('a-power',       'Permanent power on',                   'sys-power', 'GEN-015'),
+        c('a-lights',      'All lighting scenes work',             'sys-light', 'PUB-006'),
+        c('a-labels',      'Circuits labelled',                    'sys-light', 'GEN-016')
+      ]},
+      { group: 'Plumbing', items: [
+        c('a-water',       'Water points tested and leak-free',    'sys-plumbing', 'PUB-010')
+      ]},
+      { group: 'Fire', items: [
+        c('a-fire',        'Alarm and sprinklers tested',          'sys-fire', 'PUB-008', SAFETY),
+        c('a-exit',        'Emergency lights and exit signs on battery', 'sys-fire', 'COR-006', SAFETY),
+        c('a-hose',        'Hose reels and extinguishers in place', 'sys-fire', 'COR-008', SAFETY),
+        c('a-covered',     'Fire devices not covered or painted',  'sys-fire', 'GEN-017', SAFETY)
+      ]},
+      { group: 'Data and locks', items: [
+        c('a-data',        'CCTV, Wi-Fi and sound tested',         'sys-light', 'PUB-009')
+      ]}
+    ]},
+    pump: { label: 'Pump, tank or chiller', groups: [
+      { group: 'Mechanical', items: [
+        c('u-base',        'On its base, isolators set',           'own', 'MPR-001'),
+        c('u-precom',      'Rotation, alignment and flushing recorded', 'own', 'MPR-002'),
+        c('u-pressure',    'Pipework pressure test recorded',      'own', 'MPR-003'),
+        c('u-pipes',       'Pipes insulated and labelled',         'own', 'MPR-004'),
+        c('u-valves',      'Valves tagged, chart displayed',       'own', 'MPR-005'),
+        c('u-tag',         'Nameplate visible, asset tag on',      'own', 'MPR-006'),
+        c('u-gauges',      'Gauges installed and readable',        'own', 'MPR-007', READ),
+        c('u-start',       'Start-up test recorded',               'own', 'MPR-008')
+      ]},
+      { group: 'Electrical', items: [
+        c('u-panel',       'Panel labelled, interlocks tested',    'own', 'MPR-011', SAFETY)
+      ]},
+      { group: 'Plumbing', items: [
+        c('u-tank',        'Water tank cleaned, sample result attached', 'own', 'MPR-009')
+      ]},
+      { group: 'Data and locks', items: [
+        c('u-bms',         'BMS points reporting',                 'own', 'MPR-012')
+      ]}
+    ]},
+    heatpump: { label: 'Heat pump', groups: [
+      { group: 'Mechanical', items: [
+        c('h-base',        'On its plinth, isolators set',         'own', 'HPR-002'),
+        c('h-clear',       'Airflow and service space clear',      'own', 'HPR-003'),
+        c('h-gas',         'Refrigerant leak and pressure tests recorded', 'own', 'HPR-005'),
+        c('h-condensate',  'Condensate drains, no ponding',        'own', 'HPR-009'),
+        c('h-expansion',   'Expansion vessel pre-charge recorded', 'own', 'HPR-013', READ),
+        c('h-relief',      'Relief valves fitted, discharge safe', 'own', 'HPR-014', SAFETY),
+        c('h-flow',        'Flow switch stops the unit',           'own', 'HPR-016', SAFETY),
+        c('h-pumps',       'Pumps run, duty and standby change over', 'own', 'HPR-018'),
+        c('h-start',       'Maker start-up readings recorded',     'own', 'HPR-025', READ),
+        c('h-control',     'Setpoint, staging and defrost shown',  'own', 'HPR-026'),
+        c('h-noise',       'Noise and vibration acceptable',       'own', 'HPR-031', READ)
+      ]},
+      { group: 'Electrical', items: [
+        c('h-isolator',    'Lockable isolator and earthing done',  'own', 'HPR-022', SAFETY),
+        c('h-cables',      'Insulation, earth and phase rotation tested', 'own', 'HPR-023', SAFETY),
+        c('h-trips',       'Pressure, flow and phase trips tested', 'own', 'HPR-024', SAFETY)
+      ]},
+      { group: 'Plumbing', items: [
+        c('h-tank-temp',   'Tank outlet temperature held',         'own', 'HPR-028', READ),
+        c('h-disinfect',   'Anti-legionella cycle demonstrated',   'own', 'HPR-027', SAFETY)
+      ]},
+      { group: 'Data and locks', items: [
+        c('h-alarm',       'Fault alarm reaches a staffed point',  'own', 'HPR-030')
+      ]}
+    ]},
+    electrical: { label: 'Generator or panel', groups: [
+      { group: 'Electrical', items: [
+        c('g-torque',      'Terminations torqued, covers fitted',  'own', 'ELR-001', SAFETY),
+        c('g-tests',       'Insulation, earth and relay tests recorded', 'own', 'ELR-002', SAFETY),
+        c('g-labels',      'Single-line diagram and labels up',    'own', 'ELR-003'),
+        c('g-load',        'Load bank and fuel tests recorded',    'own', 'ELR-004'),
+        c('g-transfer',    'Automatic transfer works',             'own', 'ELR-004', SAFETY),
+        c('g-safety',      'Mats, danger signs and tools in place', 'own', 'ELR-006', SAFETY)
+      ]},
+      { group: 'Fire', items: [
+        c('g-fire',        'Fire detection tested',                'sys-fire', 'ELR-008', SAFETY)
+      ]}
+    ]},
+    firepump: { label: 'Fire pump', groups: [
+      { group: 'Fire', items: [
+        c('w-flow',        'Pumps acceptance-tested, flow recorded', 'own', 'FPR-001', { safety: true, read: true }),
+        c('w-water',       'Fire water stored, level shown',       'own', 'FPR-002', { safety: true, read: true }),
+        c('w-valves',      'Alarm and zone valves monitored',      'own', 'FPR-003', SAFETY),
+        c('w-hydro',       'Sprinkler pressure test certified',    'own', 'FPR-004', SAFETY),
+        c('w-signal',      'Pump signals reach the fire panel',    'own', 'FPR-005', SAFETY)
+      ]},
+      { group: 'Electrical', items: [
+        c('w-power',       'Protected supply, diesel and batteries ready', 'own', 'FPR-006', SAFETY)
+      ]}
+    ]},
+    lift: { label: 'Lift', groups: [
+      { group: 'Mechanical', items: [
+        c('l-level',       'Car stops level at every floor',       'own', 'LFT-002', { safety: true, read: true }),
+        c('l-doors',       'Doors reopen on contact',              'own', 'LFT-003', SAFETY),
+        c('l-pit',         'Machine room and pit clean, dry, lit', 'own', 'LFT-008')
+      ]},
+      { group: 'Electrical', items: [
+        c('l-power',       'Runs on emergency power as designed',  'own', 'LFT-006', SAFETY)
+      ]},
+      { group: 'Fire', items: [
+        c('l-recall',      'Fire recall works',                    'own', 'LFT-005', SAFETY)
+      ]},
+      { group: 'Data and locks', items: [
+        c('l-phone',       'Car phone reaches a person',           'own', 'LFT-004', SAFETY),
+        c('l-cert',        'Inspection certificate issued',        'own', 'LFT-007', SAFETY)
+      ]}
+    ]}
+  };
+})();
 
 // System → department → gate (from 02 section 2)
 window.SYSTEMS = {

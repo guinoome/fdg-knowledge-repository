@@ -25,6 +25,14 @@ window.MOVES = [
   { type: 'snag', button: 'Close',     from: ['Verified'],                        to: 'Closed',      who: ['duty-engineer','service-manager','area-manager'], needs: [], notBy: ['Done','Check'] },
   { type: 'snag', button: 'Not a snag',from: ['New'],                             to: 'Closed',      who: ['duty-engineer','service-manager'], needs: [{ field: 'reason', label: 'Why', kind: 'text' }], notBy: ['Report'] },
 
+  // -------- Snag, for the owner working alone (2026-12-27) ------------------
+  // The trade fixes, the owner verifies, so Fixed always names the trade.
+  { type: 'snag', button: 'Fixed',      from: ['New','Assigned','In Progress','Waiting'], to: 'Completed', who: ['app-owner'], needs: [{ field: 'fixedBy', label: 'Which trade fixed it', kind: 'one-of', options: ['Mechanical','Electrical','Plumbing','Fire','Data and locks','Doors','Finishes','Civil','Lifts','Other'] }, { field: 'photoAfter', label: 'Photo after', kind: 'photo' }] },
+  { type: 'snag', button: 'Verify',     from: ['Completed','Verified'], to: 'Closed',      who: ['app-owner'], needs: [] },
+  { type: 'snag', button: 'Return',     from: ['Completed','Verified'], to: 'In Progress', who: ['app-owner'], needs: [{ field: 'reason', label: 'Why', kind: 'text' }] },
+  { type: 'snag', button: 'Reopen',     from: ['Closed'],               to: 'In Progress', who: ['app-owner'], needs: [{ field: 'reason', label: 'Why', kind: 'text' }] },
+  { type: 'snag', button: 'Not a snag', from: ['New'],                  to: 'Closed',      who: ['app-owner'], needs: [{ field: 'reason', label: 'Why', kind: 'text' }] },
+
   // -------- Test -----------------------------------------------------------
   { type: 'test', button: 'Ready',   from: ['Planned'], to: 'Ready',    who: ['maintenance-supervisor','plant-supervisor','duty-engineer','service-manager'], needs: [{ field: 'tester', label: 'Who tests', kind: 'tech-of-dept' }] },
   { type: 'test', button: 'Passed',  from: ['Ready'],   to: 'Passed',   who: ['assigned','maintenance-supervisor','plant-supervisor'], needs: [{ field: 'reading', label: 'Reading', kind: 'text' }, { field: 'photoAfter', label: 'Photo', kind: 'photo' }] },

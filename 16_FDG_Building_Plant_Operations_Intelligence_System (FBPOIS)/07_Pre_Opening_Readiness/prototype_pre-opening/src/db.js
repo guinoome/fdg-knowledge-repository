@@ -1,219 +1,223 @@
-// Tiny reactive store. Records and photos live in IndexedDB (src/store.js);
-// each record and each photo is its own row, so saving one item no longer
-// rewrites everything. A failed write (quota, disabled storage) does not
-// lose what the user typed: the in-memory state keeps the change, every
-// listener still fires, and markSaveFailed raises a signal the UI picks up
-// to show "Not saved. Free some space, then try again."
-//
-// Nothing deleted. Every move saves a history entry.
+// Records and photos, kept on this phone in IndexedDB. Each record and each
+// photo is its own row, so saving one item never rewrites everything. Reads are
+// instant from memory. A change shows at once, is written behind it, and is
+// taken back if the phone could not store it. Every move saves a history entry.
 
 window.DB = (function () {
-  var KEY = 'fbpois.preopen.slice1.v2';   // the old localStorage blob (read-only now)
-  var SOURCE_VERSION = 2;                 // meta.sourceVersion after the stage-1 copy
-
-  var state = {
+  const NAME = 'fbpois-preopen';
+  // Build 5 and older kept everything here. It is copied over once, then left.
+  const OLD_KEY = 'fbpois.preopen.slice1.v2';
+  const PHOTO_FIELDS = ['photo', 'photoAfter', 'copy'];
+  const state = {
     records: [],
-    person: null,
-    account: null,
-    signedIn: false,
-    step: 'floors-2',
-    safety: null,
-    anchor: null,
-    accounts: {},
-    setup: {},
-    log: []
+    person: null,     // the sample person whose screens are open
+    account: null,    // who signed in; differs from person while the App Owner views as someone
+    signedIn: false,  // true once the login screen has been used (slice 3 gate)
+    step: 'floors-2', // which opening step the Chief/Area views are on
+    safety: null,     // active safety notice text (slice 5 real; slice 1 stub)
+    anchor: null,     // ISO date string of the sample's clock anchor (23 Dec 2026)
+    accounts: {},     // account changes made on this phone, by person id
+    setup: {},        // hotel name, first floors and last days typed on this phone
+    log: [],          // every account and settings change, oldest first
+    real: false       // true once the founder starts with his own hotel
   };
-  var listeners = new Set();
-  var saveListeners = new Set();
-  var saveFailed = null;   // null or { at, err }
-  var _nowOverride = null; // tests only
+  const listeners = new Set();
 
-  var SAMPLE_PEOPLE = window.PEOPLE;
-  var SAMPLE_NAME = window.PROPERTY.name;
-  var SAMPLE_FLOORS = window.PROPERTY.steps[0].floors;
+  const SAMPLE_PEOPLE = window.PEOPLE;
+  const SAMPLE_NAME = window.PROPERTY.name;
+  const SAMPLE_FLOORS = window.PROPERTY.steps[0].floors;
+  // A last day typed on this phone counts from the phone's real date. Without
+  // one, the sample keeps its fixed number of days so it never goes stale.
   window.PROPERTY.steps.forEach(function (s) {
     var sampleDays = s.daysFromToday;
     Object.defineProperty(s, 'daysFromToday', { get: function () {
       var day = (state.setup.days || {})[s.id];
-      return day ? daysUntilDay(day) : sampleDays;
+      return day ? daysUntil(day) : sampleDays;
     } });
   });
 
-  // ---- time helpers ------------------------------------------------------
-  // Asia/Manila is UTC+8 year-round. Lateness uses the phone's local day
-  // shifted into that zone, so a day typed as 5 January 2027 is late once
-  // Manila's clock passes midnight that day, whatever time zone the phone
-  // was bought in. Tests move the clock with DB._setNow("YYYY-MM-DD").
-  function now() { return _nowOverride ? new Date(_nowOverride) : new Date(); }
-  function todayDay() {
-    var d = now();
-    // Shift into UTC+8 by adjusting the Unix time, then take the UTC day.
-    var local = new Date(d.getTime() + (480 + d.getTimezoneOffset()) * 60000);
-    return local.toISOString().slice(0, 10);
-  }
-  function parseDay(s) { var p = String(s).split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
-  function daysUntilDay(dueOn) {
-    if (!dueOn) return 0;
-    var t = parseDay(todayDay());
-    var d = parseDay(dueOn);
-    return Math.round((d - t) / 864e5);
-  }
-  function addDays(day, delta) {
-    var t = new Date(parseDay(day) + delta * 864e5);
-    return t.toISOString().slice(0, 10);
-  }
-  // The number used by every "due in / late by" check. A record created on
-  // the phone stores dueOn (absolute, Asia/Manila), so lateness advances
-  // with the real clock. A sample record keeps `due` as a delta, so the
-  // sample "never goes stale" (02 section 6) wherever the clock is.
-  function daysFromToday(delta, record) {
-    if (record && record.dueOn) return daysUntilDay(record.dueOn);
-    return (typeof delta === 'number') ? delta : 0;
-  }
-  function today() {
-    var anchor = state.anchor || todayDay();
-    return new Date(anchor + 'T00:00:00');
-  }
-  function dateFromDelta(d) { var t = today(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + d); }
+  // ---- storage ------------------------------------------------------------
+  let idb = null;
+  const saved = {};          // record id -> text of the last stored version
+  let savedMeta = '';
+  const newPhotos = {};      // photo id -> file, until its record is stored
+  let pending = [];
+  const failListeners = new Set();
 
-  // ---- migration + load --------------------------------------------------
-  // On first start, copy the old localStorage blob into IndexedDB row by
-  // row. Legacy inline photos (data: URLs) are extracted into the photos
-  // store, and the record keeps only the new photo id. The old blob stays
-  // in place; running this twice does not double anything, because the
-  // meta row sourceVersion is set once and gates the copy.
-  function migrateFromLocalStorage() {
-    return window.STORE.get('meta', 'sourceVersion').then(function (row) {
-      var already = row && row.value >= SOURCE_VERSION;
-      var raw;
-      try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
-      if (!raw) {
-        if (!already) return window.STORE.put('meta', { key: 'sourceVersion', value: SOURCE_VERSION });
-        return null;
-      }
-      if (already) return null;   // already copied
-      var parsed; try { parsed = JSON.parse(raw); } catch (e) { parsed = {}; }
-      var records = (parsed.records || []).map(cleanIn);
-      var photoJobs = [];
-      records.forEach(function (r) {
-        ['photo', 'photoAfter', 'copy'].forEach(function (f) {
-          var v = r[f];
-          if (typeof v === 'string' && v.indexOf('data:') === 0) {
-            var id = window.PHOTOS.nextId();
-            photoJobs.push(window.PHOTOS.putDataUrl(id, v));
-            r[f] = id;
-          } else if (v === 'stub.png') {
-            r[f] = null;                    // the build-5 placeholder was never a real photo
-          }
-        });
-      });
-      return Promise.all(photoJobs).then(function () {
-        return Promise.all([
-          window.STORE.putAll('records', records),
-          window.STORE.put('meta', { key: 'settings', value: metaFrom(parsed) }),
-          window.STORE.put('meta', { key: 'sourceVersion', value: SOURCE_VERSION }),
-          window.STORE.put('meta', { key: 'migratedAt', value: new Date().toISOString() }),
-          window.STORE.put('meta', { key: 'migratedCount', value: records.length })
-        ]);
-      });
-    }).catch(function (e) { console.warn('migration failed', e); throw e; });
-  }
-  // Legacy records sometimes stored the fallback "stub.png" when the
-  // camera was cancelled. Treat that as no photo everywhere.
-  function cleanIn(r) {
-    if (r.photo === 'stub.png') r.photo = null;
-    if (r.photoAfter === 'stub.png') r.photoAfter = null;
-    if (r.history) r.history.forEach(function (h) {
-      if (h.photo === 'stub.png') h.photo = null;
-      if (h.photoAfter === 'stub.png') h.photoAfter = null;
+  function open() {
+    return new Promise(function (resolve, reject) {
+      const q = indexedDB.open(NAME, 1);
+      q.onupgradeneeded = function () {
+        q.result.createObjectStore('records', { keyPath: 'id' });
+        q.result.createObjectStore('photos');
+        q.result.createObjectStore('meta');
+      };
+      q.onsuccess = function () { resolve(q.result); };
+      q.onerror = function () { reject(q.error); };
+      q.onblocked = function () { reject(new Error('blocked')); };
     });
-    return r;
   }
-  function metaFrom(parsed) {
-    return {
-      person: parsed.person || null,
-      account: parsed.account || parsed.person || null,
-      signedIn: !!parsed.signedIn,
-      step: parsed.step || 'floors-2',
-      safety: parsed.safety || null,
-      anchor: parsed.anchor || null,
-      accounts: parsed.accounts || {},
-      setup: parsed.setup || {},
-      log: parsed.log || []
-    };
+  function read(store, key) {
+    return new Promise(function (resolve, reject) {
+      const s = idb.transaction(store).objectStore(store);
+      const q = key === undefined ? s.getAll() : s.get(key);
+      q.onsuccess = function () { resolve(q.result); };
+      q.onerror = function () { reject(q.error); };
+    });
   }
+  function metaText() { return JSON.stringify(Object.assign({}, state, { records: undefined })); }
+  function nextSeq() { return state.records.reduce(function (m, r) { return Math.max(m, r.seq || 0); }, 0) + 1; }
+  function photosOf(r) { return PHOTO_FIELDS.map(function (f) { return r[f]; }).filter(function (id) { return id && newPhotos[id]; }); }
 
-  function load() {
-    return migrateFromLocalStorage()
-      .then(function () {
-        return Promise.all([
-          window.STORE.getAll('records'),
-          window.STORE.get('meta', 'settings')
-        ]);
-      })
-      .then(function (results) {
-        var records = results[0], settings = results[1] && results[1].value;
-        state.records = records || [];
-        if (settings) {
-          state.person = settings.person;
-          state.account = settings.account;
-          state.signedIn = !!settings.signedIn;
-          state.step = settings.step || 'floors-2';
-          state.safety = settings.safety || null;
-          state.anchor = settings.anchor || null;
-          state.accounts = settings.accounts || {};
-          state.setup = settings.setup || {};
-          state.log = settings.log || [];
-        }
-        apply();
-        if (!state.records || state.records.length === 0) return reseed();
-        return null;
-      })
-      .catch(function (e) {
-        console.warn('db load failed', e);
-        // Still boot: show an empty hotel with the seed, do not crash.
-        state.records = JSON.parse(JSON.stringify(window.SEED || []));
-        state.anchor = todayDay();
-        apply();
+  // Writes the named records, their new photos and the settings together: all
+  // of it is stored, or none. replaceAll empties the store first.
+  function commit(ids, replaceAll) {
+    const texts = {}, photos = [], meta = metaText(), wasMeta = savedMeta;
+    const before = replaceAll ? Object.assign({}, saved) : null;
+    ids.forEach(function (id) {
+      const r = byId(id);
+      if (!r) return;
+      if (!r.seq) r.seq = nextSeq();                             // the store returns rows by id; lists keep this order
+      texts[id] = JSON.stringify(r);
+      photosOf(r).forEach(function (p) { photos.push(p); });
+    });
+    const p = new Promise(function (resolve) {
+      let tx;
+      const failed = function (e) { console.warn('save failed', e); undo(); resolve(false); };
+      try {
+        // strict: "saved" means on the phone's storage, not only in its memory
+        tx = idb.transaction(['records', 'photos', 'meta'], 'readwrite', { durability: 'strict' });
+        tx.oncomplete = function () {
+          if (replaceAll) Object.keys(saved).forEach(function (id) { delete saved[id]; });
+          Object.assign(saved, texts);
+          savedMeta = meta;
+          photos.forEach(function (id) { delete newPhotos[id]; });
+          resolve(true);
+        };
+        tx.onabort = function () { failed(tx.error); };
+        if (replaceAll) tx.objectStore('records').clear();
+        Object.keys(texts).forEach(function (id) { tx.objectStore('records').put(JSON.parse(texts[id])); });
+        photos.forEach(function (id) { tx.objectStore('photos').put(newPhotos[id], id); });
+        tx.objectStore('meta').put(meta, 'state');
+      } catch (e) {
+        if (tx) { try { tx.abort(); return; } catch (x) { /* already over */ } }
+        failed(e);
+      }
+    });
+    function undo() {
+      if (replaceAll) state.records = Object.keys(before).map(function (id) { return JSON.parse(before[id]); });
+      else Object.keys(texts).forEach(function (id) {
+        const at = state.records.findIndex(function (r) { return r.id === id; });
+        if (at < 0 || JSON.stringify(state.records[at]) !== texts[id]) return;  // changed again since
+        if (saved[id]) state.records[at] = JSON.parse(saved[id]); else state.records.splice(at, 1);
       });
+      photos.forEach(function (id) { delete newPhotos[id]; });
+      if (metaText() === meta && wasMeta) { Object.assign(state, JSON.parse(wasMeta)); apply(); }
+      refreshDates();
+      emit();
+      failListeners.forEach(function (fn) { fn(); });
+    }
+    pending.push(p);
+    p.then(function () { pending = pending.filter(function (x) { return x !== p; }); });
+    return p;
+  }
+  // True once everything changed so far is stored, false when any of it was not.
+  function flush() { return Promise.all(pending).then(function (r) { return r.every(Boolean); }); }
+  function onFail(fn) { failListeners.add(fn); }
+
+  function addPhoto(file) {
+    const id = 'ph-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    newPhotos[id] = file;
+    return id;
+  }
+  function photo(id) { return newPhotos[id] ? Promise.resolve(newPhotos[id]) : read('photos', id); }
+
+  function ready() {
+    return open().then(function (d) {
+      idb = d;
+      idb.onversionchange = function () { idb.close(); };
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+      return Promise.all([read('meta', 'state'), read('records')]);
+    }).then(function (got) {
+      if (got[0]) {
+        Object.assign(state, JSON.parse(got[0]));
+        state.records = got[1].sort(function (a, b) { return a.seq - b.seq; });
+        state.records.forEach(function (r) { saved[r.id] = JSON.stringify(r); });
+        savedMeta = got[0];
+        apply(); refreshDates(); trimOldCopy();
+        return true;
+      }
+      return bringOver();
+    });
+  }
+  // First start after build 5: copy its records, settings and photos across.
+  function bringOver() {
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem(OLD_KEY)); } catch (e) { console.warn('old data unreadable', e); }
+    if (!old || !old.records || !old.records.length) { apply(); reseed(); return flush().then(must); }
+    Object.keys(state).forEach(function (k) { if (old[k] !== undefined && old[k] !== null) state[k] = old[k]; });
+    state.account = state.account || state.person;
+    state.records.forEach(function (r) {
+      fixDate(r);
+      PHOTO_FIELDS.forEach(function (f) {
+        if (r[f] === 'stub.png') delete r[f];                    // build 5 stored this when no photo was taken
+        else if (/^data:/.test(r[f] || '')) r[f] = addPhoto(toFile(r[f]));
+      });
+    });
+    apply(); refreshDates();
+    const n = state.records.length, photos = Object.keys(newPhotos).length;
+    commit(state.records.map(function (r) { return r.id; }));
+    return flush().then(must).then(function () { return Promise.all([read('records'), read('photos')]); }).then(function (got) {
+      if (got[0].length !== n || got[1].length !== photos) throw new Error('copy incomplete');
+      return true;
+    });
+  }
+  function must(ok) { if (!ok) throw new Error('not saved'); return true; }
+  // The old copy stays as a safety net. From the second start its photos go,
+  // because they are stored twice and would leave no room for comments.
+  function trimOldCopy() {
+    try {
+      const raw = localStorage.getItem(OLD_KEY);
+      if (!raw || raw.indexOf('data:image') < 0) return;
+      localStorage.setItem(OLD_KEY, raw.replace(/"data:image[^"]*"/g, 'null'));
+    } catch (e) { console.warn('old copy left as it is', e); }
+  }
+  function toFile(dataUrl) {
+    const comma = dataUrl.indexOf(','), raw = atob(dataUrl.slice(comma + 1)), bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return new Blob([bytes], { type: (/^data:([^;,]+)/.exec(dataUrl) || [])[1] || 'image/jpeg' });
   }
 
-  // ---- in-memory writes + async flush ------------------------------------
-  function emit(ev) { listeners.forEach(function (fn) { try { fn(ev); } catch (e) { console.error(e); } }); }
-  function onChange(fn) { listeners.add(fn); return function () { listeners.delete(fn); }; }
-  function onSave(fn) { saveListeners.add(fn); return function () { saveListeners.delete(fn); }; }
-  function emitSave(ok, err) {
-    saveListeners.forEach(function (fn) { try { fn({ ok: ok, err: err || null }); } catch (e) { console.error(e); } });
+  // ---- dates --------------------------------------------------------------
+  // What a person enters is a real day (dueOn, YYYY-MM-DD) and `due` is the
+  // number of days left on the phone's calendar. Sample records have no dueOn,
+  // so the sample stays fresh. On the real hotel, an item without its own day
+  // is due on the last day of its opening step.
+  function dayAfter(n, from) {
+    const d = from ? new Date(from) : new Date();
+    d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  function markSaveFailed(err) {
-    saveFailed = { at: new Date().toISOString(), err: err };
-    emitSave(false, err);
+  function setDay(r, from) {
+    if (typeof r.due === 'number') r.dueOn = dayAfter(r.due, from);
+    if (typeof r.expiry === 'number') r.expiresOn = dayAfter(r.expiry, from);
   }
-  function clearSaveFailed() {
-    if (!saveFailed) return;
-    saveFailed = null;
-    emitSave(true);
+  // Old records hold only "in 5 days", counted from the day it was typed.
+  function fixDate(r) {
+    const typed = (r.history || []).filter(function (h, i) { return h.at !== 'seed' && (i === 0 || typeof h.due === 'number' || typeof h.expiry === 'number'); }).pop();
+    if (typed && !r.dueOn) setDay(r, typed.at);
   }
-  function getSaveFailed() { return saveFailed; }
-
-  // Save the settings bundle (person, step, setup…). Returns a Promise.
-  function saveMeta() {
-    return window.STORE.put('meta', { key: 'settings', value: {
-      person: state.person,
-      account: state.account,
-      signedIn: state.signedIn,
-      step: state.step,
-      safety: state.safety,
-      anchor: state.anchor,
-      accounts: state.accounts,
-      setup: state.setup,
-      log: state.log
-    } }).then(clearSaveFailed, function (err) { markSaveFailed(err); throw err; });
-  }
-  function putRecord(r) {
-    return window.STORE.put('records', r).then(clearSaveFailed, function (err) { markSaveFailed(err); throw err; });
+  function refreshDates() {
+    const steps = window.PROPERTY.steps, last = steps[steps.length - 1];
+    state.records.forEach(function (r) {
+      if (r.dueOn) r.due = daysUntil(r.dueOn);
+      else if (state.real && r.type !== 'snag') {
+        r.due = (r.canWait || (r.floor && steps[0].floors.indexOf(r.floor) < 0) ? last : steps[0]).daysFromToday;
+      }
+    });
   }
 
+  // Lay this phone's account and hotel changes over the sample.
   function apply() {
     var known = SAMPLE_PEOPLE.map(function (p) { return p.id; });
     window.PEOPLE = SAMPLE_PEOPLE.map(function (p) { return Object.assign({}, p, state.accounts[p.id]); })
@@ -224,19 +228,38 @@ window.DB = (function () {
     first.floors = state.setup.floors || SAMPLE_FLOORS;
     first.label = first.floors.length + (first.floors.length === 1 ? ' floor' : ' floors');
   }
-
   function reseed() {
+    // Clone SEED deeply so mutations don't poison the seed.
     state.records = JSON.parse(JSON.stringify(window.SEED));
-    state.anchor = todayDay();
+    state.anchor = dayAfter(0);
     state.safety = null;
-    // Replace the whole records store in one batch.
-    return window.STORE.clear('records').then(function () {
-      return window.STORE.putAll('records', state.records);
-    }).then(function () { return saveMeta(); })
-      .then(clearSaveFailed, function (err) { markSaveFailed(err); });
+    return commit(state.records.map(function (r) { return r.id; }), true);
   }
+  // The founder's own hotel: the building, its plant and the lists of tests and
+  // permits stay. Every sample result, snag, post, purchase and file goes.
+  function startReal() {
+    const at = new Date().toISOString(), first = { room: 'Inspection Required', area: 'Inspection Required', test: 'Planned', permit: 'To confirm', 'plant-item': 'Installed' };
+    const line = signed({ at: at, move: 'Add', by: state.person });
+    state.records = JSON.parse(JSON.stringify(window.SEED)).filter(function (r) { return first[r.type]; }).map(function (r) {
+      delete r.sample; delete r.canWait; delete r.person;
+      if (r.type !== 'plant-item') delete r.due;
+      r.state = first[r.type];
+      r.history = [Object.assign({ state: r.state }, line)];
+      return r;
+    });
+    state.real = true;
+    state.safety = null;
+    note('Started with the real hotel. Sample records removed');
+    refreshDates();
+    const ok = commit(state.records.map(function (r) { return r.id; }), true);
+    emit();
+    return ok;
+  }
+  function hasOwnDays() { return window.PROPERTY.steps.every(function (s) { return !!(state.setup.days || {})[s.id]; }); }
+  function isReal() { return !!state.real; }
+  function emit() { listeners.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+  function onChange(fn) { listeners.add(fn); return function () { listeners.delete(fn); }; }
 
-  // ---- public store API --------------------------------------------------
   function all() { return state.records.slice(); }
   function byId(id) { return state.records.find(function (r) { return r.id === id; }); }
   function of(type) { return state.records.filter(function (r) { return r.type === type; }); }
@@ -244,33 +267,41 @@ window.DB = (function () {
   function personById(id) { return window.PEOPLE.find(function (p) { return p.id === id; }) || null; }
   function person() { return personById(state.person); }
   function account() { return personById(state.account); }
+  // A closed account cannot be opened, and nobody walks into the App Owner's.
   function setPerson(id) {
     var p = personById(id);
     if (!p || p.closed || (p.position === 'app-owner' && state.account !== id)) return;
-    state.person = id; saveMeta(); emit();
+    state.person = id; commit([]); emit();
   }
+  // The App Owner, while looking through someone else's screens.
   function viewer() {
     var a = account();
     return a && a.position === 'app-owner' && a.id !== state.person ? a : null;
   }
+
+  // Slice 3 — sample sign-in. No real auth, no token: a role-picker that
+  // the app remembers. FSIS-0805 real-release gate still applies to any
+  // production deployment (JWT, session revocation, deletion, lockouts).
   function signIn(id) {
     var p = personById(id);
     if (!p || p.closed) return;
     state.person = id;
     state.account = id;
     state.signedIn = true;
-    saveMeta(); emit();
+    commit([]); emit();
   }
   function signOut() {
     state.person = null;
     state.account = null;
     state.signedIn = false;
-    saveMeta(); emit();
+    commit([]); emit();
   }
   function isSignedIn() {
     return state.signedIn && [account(), person()].every(function (p) { return p && !p.closed; });
   }
 
+  // ---- what only the App Owner changes ------------------------------------
+  // Each writes a line to the log. Access is decided in access.js, not here.
   function note(text, about) { state.log.push({ at: new Date().toISOString(), by: state.person, about: about || null, text: text }); }
   function log() { return state.log.slice(); }
   function setAccount(id, change, text) {
@@ -278,43 +309,48 @@ window.DB = (function () {
     state.accounts[id] = Object.assign({}, state.accounts[id], change);
     note(text, id);
     apply();
-    saveMeta(); emit();
-    return true;
+    refreshDates();
+    var ok = commit([]); emit();
+    return ok;
   }
   function setSetup(change, lines) {
     state.setup = Object.assign({}, state.setup, change);
     lines.forEach(function (t) { note(t); });
     apply();
-    saveMeta(); emit();
-    return true;
+    refreshDates();
+    var ok = commit([]); emit();
+    return ok;
   }
+  // Puts the sample back. The log stays, so it still shows what was undone.
   function restore(everything) {
     if (everything) { state.accounts = {}; state.setup = {}; state.step = 'floors-2'; apply(); }
     note(everything ? 'Everything restored to the sample' : 'Sample records restored');
-    return reseed().then(function () { emit(); });
+    var ok = reseed(); emit();
+    return ok;
   }
 
-  function setStep(id) { state.step = id; saveMeta(); emit(); }
+  function setStep(id) { state.step = id; commit([]); emit(); }
   function step() { return window.PROPERTY.steps.find(function (s) { return s.id === state.step; }) || window.PROPERTY.steps[0]; }
-  function setSafety(text) { state.safety = text || null; saveMeta(); emit(); }
+  function setSafety(text) { state.safety = text || null; commit([]); emit(); }
   function safety() { return state.safety; }
 
-  // create and move return the record synchronously (with id). The save
-  // happens in the background. A caller that wants to know the save
-  // outcome awaits record.__save: a Promise that resolves to { ok, err }.
-  // A failed save leaves the in-memory change in place — the user does
-  // not lose what they typed — and markSaveFailed raises the save banner.
+  // Move a record from one state to another, saving who/when/from/to/reason.
+  // A move made while viewing as someone also names the App Owner who made it.
   function move(id, patch, history) {
-    var r = byId(id);
-    if (!r) return null;
+    const r = byId(id);
+    if (!r) return false;
     Object.assign(r, patch);
+    if (typeof patch.due === 'number' || typeof patch.expiry === 'number') setDay(r);
     r.history = r.history || [];
     r.history.push(signed(Object.assign({ at: new Date().toISOString() }, history)));
-    emit();
-    attachSave(r);
-    return r;
+    refreshDates();
+    commit([id]); emit();
+    return true;
   }
-  function signed(line) { if (viewer()) line.via = state.account; return line; }
+  function signed(line) {
+    if (viewer()) line.via = state.account;
+    return line;
+  }
 
   function nextId(prefix) {
     var n = 1;
@@ -324,39 +360,33 @@ window.DB = (function () {
 
   function create(record) {
     record.id = record.id || nextId(record.type || 'rec');
-    record.sample = true;
-    // A user-typed `due` in days becomes an absolute dueOn, so the record
-    // ages against the phone's real clock from the moment it was created.
-    if (typeof record.due === 'number' && !record.dueOn) record.dueOn = addDays(todayDay(), record.due);
+    if (!state.real) record.sample = true;
+    if (!record.dueOn) setDay(record);
     record.history = record.history || [{ at: new Date().toISOString(), move: 'Report', by: record.reporter || state.person, state: record.state }];
     record.history.forEach(signed);
     state.records.push(record);
-    emit();
-    attachSave(record);
+    refreshDates();
+    commit([record.id]); emit();
     return record;
   }
-  function attachSave(r) {
-    var p = putRecord(r).then(
-      function () { return { ok: true, record: r }; },
-      function (err) { return { ok: false, err: err, record: r }; }
-    );
-    try { Object.defineProperty(r, '__save', { value: p, writable: true, enumerable: false, configurable: true }); } catch (e) {}
-  }
 
+  // Days left, kept up to date by refreshDates(). Nothing entered is not late.
+  function daysFromToday(delta) { return (typeof delta === 'number') ? delta : 0; }
+  // Whole days from the phone's own date to a typed day, 'YYYY-MM-DD'.
+  function daysUntil(day) {
+    var d = day.split('-').map(Number);
+    var now = new Date();
+    return Math.round((Date.UTC(d[0], d[1] - 1, d[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  }
+  // A step's last day as 'YYYY-MM-DD', on the phone's own calendar.
   function lastDay(s) {
-    var d = now();
-    return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + s.daysFromToday)).toISOString().slice(0, 10);
+    var now = new Date();
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + s.daysFromToday)).toISOString().slice(0, 10);
   }
-
-  // ---- tests only --------------------------------------------------------
-  function _setNow(iso) { _nowOverride = iso; }
-
-  // Public: a promise that resolves once IndexedDB is ready. app.js waits
-  // on this before the first render.
-  var ready = load();
 
   return {
-    ready: ready,
+    ready: ready, flush: flush, onFail: onFail, addPhoto: addPhoto, photo: photo,
+    refreshDates: refreshDates, startReal: startReal, isReal: isReal, hasOwnDays: hasOwnDays,
     all: all, byId: byId, of: of, move: move, create: create,
     person: person, setPerson: setPerson, personById: personById,
     account: account, viewer: viewer,
@@ -364,10 +394,6 @@ window.DB = (function () {
     log: log, setAccount: setAccount, setSetup: setSetup, restore: restore, lastDay: lastDay,
     step: step, setStep: setStep,
     safety: safety, setSafety: setSafety,
-    onChange: onChange, onSave: onSave,
-    markSaveFailed: markSaveFailed, clearSaveFailed: clearSaveFailed, getSaveFailed: getSaveFailed,
-    reseed: reseed,
-    today: today, todayDay: todayDay, dateFromDelta: dateFromDelta, daysFromToday: daysFromToday,
-    daysUntilDay: daysUntilDay, addDays: addDays, now: now, _setNow: _setNow
+    onChange: onChange, daysFromToday: daysFromToday
   };
 })();

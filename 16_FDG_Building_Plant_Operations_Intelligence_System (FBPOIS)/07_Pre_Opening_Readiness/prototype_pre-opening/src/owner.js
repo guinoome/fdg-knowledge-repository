@@ -1,6 +1,7 @@
-// The App Owner's own screens: the hotel's settings, who can sign in, and the
-// review comments. Everything is sample data on this phone. A real build needs
-// FSIS-0804 and FSIS-0805 first.
+// The owner's own screens: all the work of the hotel on one home, and the
+// hotel's settings, who can sign in, and the review comments. Everything stays
+// on this phone. Before other people or other hotels use it, a build needs
+// FSIS-0804 and FSIS-0805.
 
 window.OWNER = (function () {
   const ui = window.SCREENS.ui;
@@ -9,6 +10,8 @@ window.OWNER = (function () {
   const TEAM = { 'maintenance-supervisor': 'maintenance', 'plant-supervisor': 'operations' };
 
   function count(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  const PAGES = ['hotel', 'accounts', 'comments', 'changes', 'app'];
+  function has(id) { return PAGES.indexOf(id) >= 0; }
   function openTasks(id) {
     return window.DB.all().filter(function (r) {
       return (r.type === 'snag' || r.type === 'test') && r.person === id && !window.GATES_LOGIC.done(r);
@@ -26,6 +29,10 @@ window.OWNER = (function () {
     var step = window.DB.step();
     var me = window.DB.person();
     var comments = window.COMMENTS.list().length;
+    var open = window.DB.of('snag').filter(function (s) { return s.state !== 'Closed'; });
+    var problems = window.GATES_LOGIC.allBlockers().length;
+    var count_ = function (type, test) { return window.DB.of(type).filter(test).length; };
+    var tests = count_('test', function (r) { return r.state === 'Failed' || (r.state !== 'Accepted' && r.due < 0); });
     var rows = [];
     var add = function (label, sub, go) { rows.push(ui.nextRow({ label: label, sub: sub, go: go })); };
     window.PROPERTY.steps.forEach(function (s) {
@@ -38,11 +45,28 @@ window.OWNER = (function () {
       }
     });
     if (comments) add(count(comments, 'comment'), 'Ready to send', 'data-go="folder" data-folder="comments"');
-    window.DB.of('snag').forEach(function (s) {
-      if (s.reporter === me.id && s.state !== 'Closed') rows.push(ui.nextRow({ record: s, label: ui.itemLabel(s), sub: s.state }));
+    open.filter(function (s) { return s.state === 'Completed' || s.state === 'Verified'; }).forEach(function (s) {
+      rows.push(ui.nextRow({ record: s, label: ui.itemLabel(s), sub: 'Fixed', button: 'Verify' }));
+    });
+    window.DB.of('punchlist').filter(function (p) { return p.state === 'In progress'; }).forEach(function (p) {
+      add((window.SCREENS.placeOf(p.roomId) || {}).name || 'Punchlist', ui.punchlistLine(p.roomId), 'data-go="punchlist" data-id="' + esc(p.id) + '" data-pos="app-owner" data-folder="rooms"');
     });
     return '' +
-      '  <div class="big-stat" data-comments><b>' + ui.dayCount(step) + '</b><span>' + esc(window.PROPERTY.name) + ' · ' + esc(step.label) + '</span></div>' +
+      '  <div class="big-row chief-steps" data-comments>' + ui.stepCards(step) + '</div>' +
+      ui.folderTabs('owner', [
+        { id: 'rooms',    label: 'Rooms',    n: count_('room', function (r) { return r.state === 'Ready for Inspection'; }) },
+        { id: 'snags',    label: 'Snags',    n: open.length, state: open.some(function (s) { return s.critical; }) ? 'blocker' : open.length ? 'late' : '' },
+        { id: 'plant',    label: 'Plant' },
+        { id: 'tests',    label: 'Tests',    n: tests, state: tests ? 'late' : '' },
+        { id: 'problems', label: 'Problems', n: problems, state: problems ? 'blocker' : '' },
+        { id: 'summary',  label: 'Summary' },
+        { id: 'permits',    label: 'Permits' },
+        { id: 'files',      label: 'Files' },
+        { id: 'purchasing', label: 'Buying' }
+      ]) +
+      (rows.length ? ui.renderNext(rows.slice(0, 3).join(''), 'owner') : '') +
+      '  <div class="pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
+      '  <button class="floors-link" data-go="floors" data-pos="app-owner">All floors →</button>' +
       ui.folderTabs('owner', [
         { id: 'hotel',     label: 'Hotel' },
         { id: 'accounts',  label: 'People' },
@@ -50,8 +74,7 @@ window.OWNER = (function () {
         { id: 'comments',  label: 'Comments', n: comments, state: comments ? 'lime' : '' },
         { id: 'changes',   label: 'Changes' },
         { id: 'app',       label: 'App' }
-      ]) +
-      ui.renderNext(rows.slice(0, 3).join(''), 'owner');
+      ]);
   }
 
   function folder(id) {
@@ -82,7 +105,9 @@ window.OWNER = (function () {
       }).join('') +
       '  <p class="form-error" role="alert"></p>' +
       '  <button class="submit">Save</button>' +
-      '  <button type="button" class="action-btn action-btn--soft" data-owner="restore">Restore sample</button>' +
+      (window.DB.isReal() ? '  <p class="owner-note">These are your hotel’s own records. The sample was removed.</p>' :
+        '  <button type="button" class="action-btn" data-owner="real">Start with my hotel</button>' +
+        '  <button type="button" class="action-btn action-btn--soft" data-owner="restore">Restore sample</button>') +
       '</form>');
   }
 
@@ -148,12 +173,13 @@ window.OWNER = (function () {
       '<div class="record-body" data-release>' +
       (r ? '<dl class="facts"><div><dt>Version</dt><dd>' + esc(r.version) + '</dd></div><div><dt>Build</dt><dd>' + esc(r.build) + '</dd></div><div><dt>New</dt><dd>' + esc(r.notes) + '</dd></div></dl>' : '') +
       (window.FBPOISNative ? '<div class="record-actions"><button class="action-btn" data-owner="check">Check for update</button></div>' : '') +
-      '<p class="owner-note">Comments and changes stay on this phone. Only Send shares your comments.</p>' +
+      '<p class="owner-note">Records, photos and comments stay on this phone. There is no backup yet: if the phone is lost, they are lost. Share your snag list often.</p>' +
       '</div>');
   }
 
   // ---- actions ------------------------------------------------------------
-  function told(saved, text) { window.APP.showToast(saved ? text : 'Phone storage is full. Not saved'); }
+  // A failed save is announced by the store itself.
+  function told(saved, text) { saved.then(function (ok) { if (ok) window.APP.showToast(text); }); }
 
   function askPosition(done) {
     var options = window.SCREENS.POSITIONS.filter(function (x) { return x.id !== 'app-owner'; });
@@ -204,9 +230,17 @@ window.OWNER = (function () {
       { value: 'all', label: 'Records, hotel and people' }
     ], function (what) {
       if (!what) return;
-      window.DB.restore(what === 'all');
-      window.APP.showToast('Sample restored');
+      told(window.DB.restore(what === 'all'), 'Sample restored');
     });
+  }
+  function startReal() {
+    if (!window.DB.hasOwnDays()) { window.APP.showToast('Set both last days and tap Save first'); return; }
+    window.APP.openPanel('Start with ' + window.PROPERTY.name + '? Sample snags, people posts, purchases and files are removed for good. Your comments stay.',
+      [{ value: 'yes', label: 'Start with my hotel' }], function (yes) {
+        if (!yes) return;
+        told(window.DB.startReal(), 'Ready for your hotel');
+        window.APP.go({ name: 'home', position: 'app-owner' });
+      });
   }
 
   function saveHotel(form) {
@@ -243,7 +277,8 @@ window.OWNER = (function () {
     if (act === 'exit') { window.APP.go({ name: 'home', position: 'app-owner' }); return; }
     var me = window.DB.person();
     if (!window.ACCESS.runsApp(me)) return;
-    if (act === 'restore') restore();
+    if (act === 'restore' && !window.DB.isReal()) restore();
+    if (act === 'real' && !window.DB.isReal()) startReal();
     if (act === 'add') addPerson();
     if (act === 'send') window.COMMENTS.send();
     if (act === 'check') window.FBPOISNative.checkForUpdate();
@@ -261,5 +296,5 @@ window.OWNER = (function () {
     if (window.ACCESS.runsApp(window.DB.person())) saveHotel(e.target);
   });
 
-  return { home: home, folder: folder, person: person };
+  return { home: home, folder: folder, person: person, has: has };
 })();

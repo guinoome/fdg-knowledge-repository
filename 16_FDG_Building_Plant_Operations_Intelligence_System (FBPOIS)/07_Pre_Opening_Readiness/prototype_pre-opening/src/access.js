@@ -22,14 +22,13 @@ window.ACCESS = (function () {
     return null;
   }
 
-  // App Owner (added 2026-12-26): the founder, who runs the app itself. The pack
-  // names no such position, so unclear → no: accounts, settings and comments
-  // are theirs, the hotel's records are not. Like everyone, the App Owner can
-  // report a problem and follow what they reported. Decisions stay private.
+  // App Owner: the founder. On 2026-12-27 he said he owns the hotel, is the only
+  // user for now and must see everything. So this account sees every record and
+  // can make every move. The rules for the other positions are unchanged.
   const OWNER_FOLDERS = ['hotel', 'accounts', 'comments', 'changes', 'app'];
   function runsApp(person) { return !!person && person.position === 'app-owner'; }
   function opens(person, folderId) {
-    return !!person && runsApp(person) === (OWNER_FOLDERS.indexOf(folderId) >= 0);
+    return !!person && (runsApp(person) || OWNER_FOLDERS.indexOf(folderId) < 0);
   }
   // Nobody changes their own account, and there is one App Owner.
   function manages(person, target) {
@@ -38,6 +37,7 @@ window.ACCESS = (function () {
 
   function sees(person, record) {
     if (!person || !record) return false;
+    if (runsApp(person)) return true;
     // 1. safety notice: every person sees it (not a record here, handled in app).
     // 2. reported/asked: you see its state.
     if (record.reporter === person.id || record.by === person.id) return true;
@@ -76,33 +76,46 @@ window.ACCESS = (function () {
 
   // can(person, record, button) — reads the moves table in src/moves.js.
   // The only place that decides whether a button can fire (02 section 3).
-  function can(person, record, button) {
-    if (!person || !record) return false;
-    if (runsApp(person) && button !== 'Report') return false;
+  function can(person, record, button) { return !!moveFor(person, record, button); }
+  // The row of the moves table this person may use, or null.
+  function moveFor(person, record, button) {
+    if (!person || !record) return null;
+    var owner = runsApp(person);
     var p = person.position;
-    var hist = record.history || [];
     var entries = (window.MOVES_BY_TYPE[record.type] || []).filter(function (m) { return m.button === button; });
     for (var i = 0; i < entries.length; i++) {
       var m = entries[i];
       if (m.from !== null && m.from.indexOf(record.state) < 0) continue;
+      // One person fixes and verifies a snag in two moves of his own; the five
+      // moves meant for a team stay with the team.
+      if (owner && record.type === 'snag' && m.who.indexOf('app-owner') < 0 && m.who.indexOf('*') < 0) continue;
       // who
-      var okWho = m.who.some(function (w) {
+      var okWho = owner || m.who.some(function (w) {
         if (w === '*') return true;
         if (w === 'assigned') return record.person === person.id || record.reporter === person.id && button === 'Report';
         return w === p;
       });
       if (!okWho) continue;
       // notBy — the actor of any named prior move is shut out
-      if (m.notBy) {
-        var badActor = m.notBy.some(function (mv) {
-          var h = hist.slice().reverse().find(function (x) { return x.move === mv; });
-          return h && h.by === person.id;
-        });
-        if (badActor) continue;
-      }
-      return true;
+      if (!owner && sameHand(person, record, m)) continue;
+      return m;
     }
-    return false;
+    return null;
+  }
+  // True when this move needs a second person and this is the first one again.
+  function sameHand(person, record, m) {
+    return (m.notBy || []).some(function (mv) {
+      var h = (record.history || []).slice().reverse().find(function (x) { return x.move === mv; });
+      return h && h.by === person.id;
+    });
+  }
+  // A room, a public area, or a machine that is not a record of its own.
+  function seesPlace(person, place) {
+    if (!person || !place) return false;
+    if (runsApp(person) || ['chief-engineer', 'duty-engineer', 'service-manager'].indexOf(person.position) >= 0) return true;
+    if (place.record && (place.record.type === 'room' || place.record.type === 'area')) return sees(person, place.record);
+    var sys = window.SYSTEMS[place.system];
+    return !!person.dept && person.position !== 'technician' && (sys ? sys.dept : 'operations') === person.dept;
   }
 
   // Can wait moves an item to a later step. Only a position that already has a
@@ -110,8 +123,8 @@ window.ACCESS = (function () {
   function canDefer(person, record) {
     if (!person || !record) return false;
     return window.CAN_WAIT_TYPES.indexOf(record.type) >= 0 &&
-      (window.MOVES_BY_TYPE[record.type] || []).some(function (m) { return m.who.indexOf(person.position) >= 0; });
+      (runsApp(person) || (window.MOVES_BY_TYPE[record.type] || []).some(function (m) { return m.who.indexOf(person.position) >= 0; }));
   }
 
-  return { sees: sees, can: can, deptOf: deptOf, runsApp: runsApp, manages: manages, opens: opens, canDefer: canDefer };
+  return { sees: sees, can: can, moveFor: moveFor, sameHand: sameHand, seesPlace: seesPlace, deptOf: deptOf, runsApp: runsApp, manages: manages, opens: opens, canDefer: canDefer };
 })();
