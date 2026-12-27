@@ -856,9 +856,9 @@ These are additional objective profiles, not new calculators.
 
 ---
 
-# 24. Important Benchmark Limitation — Photonik Does Not Currently Generate SLD
+# 24. Benchmark Note — Photonik's Guide Describes Uploading an SLD
 
-Photonik's current design guide states that its handover workflow can upload an externally created SLD but does **not** generate an SLD internally.
+As recorded when this register was created (2026-10-04), Photonik's design guide says its handover workflow accepts an SLD made elsewhere and that Photonik does not produce the SLD itself.
 
 This is important because FDG already plans a generated SLD/3LD from the SolarElectricalGraph in:
 
@@ -989,3 +989,5 @@ Product claims and generic rule-of-thumb values remain external reference materi
 - [[13_FDG_Legal_Intelligence_System/15_Regulatory_Compliance_Intelligence_Module/FLIS-RCIM-1500 - FDG Regulatory Compliance Intelligence Module|FRCIM]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/00_Solar_Energy_Intelligence_Master_Index|Solar Energy Intelligence Master Index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

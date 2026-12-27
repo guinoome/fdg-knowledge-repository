@@ -1,0 +1,45 @@
+{
+ "model": "drainage-house.ifc",
+ "measured_by": "FDG script, from the centre lines in the model",
+ "pipes": [
+  {
+   "system": "Sanitary drain",
+   "size": "3\"",
+   "outside_mm": 88.9,
+   "pieces": 23,
+   "length_m": 13.27
+  },
+  {
+   "system": "Sanitary drain",
+   "size": "1-1/2\"",
+   "outside_mm": 48.3,
+   "pieces": 7,
+   "length_m": 3.16
+  },
+  {
+   "system": "Sanitary drain",
+   "size": "1-1/4\"",
+   "outside_mm": 42.2,
+   "pieces": 9,
+   "length_m": 4.9
+  },
+  {
+   "system": "Vent",
+   "size": "1-1/4\"",
+   "outside_mm": 42.2,
+   "pieces": 6,
+   "length_m": 1.56
+  }
+ ],
+ "total_pieces": 45,
+ "total_length_m": 22.89,
+ "fittings": 33,
+ "fixtures_and_equipment": [
+  "Bath tub",
+  "Bath tub",
+  "Lavatory",
+  "Lavatory",
+  "Water closet",
+  "Water closet"
+ ]
+}

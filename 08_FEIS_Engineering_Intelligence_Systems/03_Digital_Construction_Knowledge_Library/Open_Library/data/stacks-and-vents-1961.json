@@ -1,0 +1,440 @@
+{
+ "title": "Drainage stack flow, air flow and vent length: the public-domain original",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "Robert S. Wyly and Herbert N. Eaton, Capacities of Stacks in Sanitary Drainage Systems for Buildings, NBS Monograph 31 (1961)",
+ "read_from": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph31.pdf",
+ "rights": "Republished courtesy of the National Institute of Standards and Technology.",
+ "unit_help": "1 US gpm = 0.0630902 L/s; 1 in = 25.4 mm; 1 ft = 0.3048 m",
+ "which_table": "One or two storeys: short_stacks. Three storeys or more: stack_and_vent_table. The report counts branch intervals: a length of stack about one storey high, at least 8 ft (2.4 m), that takes the branches of one storey.",
+ "short_stacks": {
+  "where": "Monograph 31, Table A-7, printed page 51",
+  "for": "Stacks with one or two branch intervals, which means about one or two storeys",
+  "columns": "stack diameter in inches; most fixture units on the stack",
+  "rows": [
+   [
+    "1.25",
+    2
+   ],
+   [
+    "1.5",
+    4
+   ],
+   [
+    "2",
+    8
+   ],
+   [
+    "2.5",
+    20
+   ],
+   [
+    "3, soil",
+    30
+   ],
+   [
+    "3, waste",
+    48
+   ],
+   [
+    "4",
+    240
+   ],
+   [
+    "5",
+    540
+   ],
+   [
+    "6",
+    930
+   ],
+   [
+    "8",
+    2100
+   ],
+   [
+    "10",
+    3750
+   ],
+   [
+    "12",
+    5850
+   ],
+   [
+    "15",
+    10500
+   ]
+  ],
+  "note": "A 3 in soil stack may take not more than two water closets within each branch interval. The main table below is not meant for one- and two-storey stacks.",
+  "checked": "From 3 in up, each value is 1.5 times the limit of one horizontal branch in Table A-6, as equation A-3 says."
+ },
+ "stack_and_vent_table": {
+  "where": "Monograph 31, Table 14",
+  "for": "Stacks of three storeys or more",
+  "share_of_pipe_filled": [
+   0.15,
+   0.2,
+   0.25,
+   0.29,
+   0.3,
+   0.33
+  ],
+  "stacks_by_diameter_in_inches": {
+   "3": {
+    "water_us_gpm": [
+     22.0,
+     35.6,
+     51.6,
+     66.8,
+     70.0,
+     83.4
+    ],
+    "air_us_gpm": [
+     125,
+     142,
+     155,
+     162,
+     163,
+     167
+    ],
+    "fixture_units": [
+     null,
+     21,
+     53,
+     100,
+     110,
+     160
+    ],
+    "longest_vent_in_feet_by_vent_diameter_in_inches": {
+     "1.5": [
+      42,
+      32,
+      27,
+      25,
+      24,
+      23
+     ],
+     "2": [
+      145,
+      110,
+      94,
+      86,
+      85,
+      81
+     ],
+     "2.5": [
+      355,
+      270,
+      230,
+      210,
+      205,
+      200
+     ],
+     "3": [
+      1040,
+      805,
+      680,
+      620,
+      610,
+      585
+     ]
+    }
+   },
+   "4": {
+    "water_us_gpm": [
+     47.5,
+     76.7,
+     111,
+     144,
+     151,
+     180
+    ],
+    "air_us_gpm": [
+     269,
+     307,
+     334,
+     349,
+     352,
+     359
+    ],
+    "fixture_units": [
+     43,
+     140,
+     320,
+     530,
+     580,
+     850
+    ],
+    "longest_vent_in_feet_by_vent_diameter_in_inches": {
+     "2": [
+      35,
+      27,
+      23,
+      21,
+      20,
+      19
+     ],
+     "2.5": [
+      85,
+      65,
+      55,
+      50,
+      49,
+      47
+     ],
+     "3": [
+      250,
+      195,
+      165,
+      150,
+      147,
+      140
+     ],
+     "3.5": [
+      520,
+      400,
+      335,
+      310,
+      305,
+      290
+     ],
+     "4": [
+      975,
+      750,
+      635,
+      580,
+      570,
+      545
+     ]
+    }
+   },
+   "5": {
+    "water_us_gpm": [
+     86.1,
+     139,
+     202,
+     261,
+     273,
+     326
+    ],
+    "air_us_gpm": [
+     488,
+     556,
+     605,
+     633,
+     637,
+     651
+    ],
+    "fixture_units": [
+     190,
+     490,
+     940,
+     1400,
+     1500,
+     2000
+    ],
+    "longest_vent_in_feet_by_vent_diameter_in_inches": {
+     "2.5": [
+      28,
+      21,
+      18,
+      16,
+      16,
+      15
+     ],
+     "3": [
+      82,
+      63,
+      53,
+      49,
+      48,
+      46
+     ],
+     "3.5": [
+      170,
+      130,
+      110,
+      101,
+      99,
+      95
+     ],
+     "4": [
+      320,
+      245,
+      207,
+      189,
+      186,
+      179
+     ],
+     "5": [
+      985,
+      760,
+      640,
+      585,
+      575,
+      555
+     ]
+    }
+   },
+   "6": {
+    "water_us_gpm": [
+     140,
+     226,
+     328,
+     424,
+     444,
+     529
+    ],
+    "air_us_gpm": [
+     793,
+     904,
+     984,
+     1030,
+     1040,
+     1060
+    ],
+    "fixture_units": [
+     500,
+     1100,
+     2000,
+     2900,
+     3100,
+     3800
+    ],
+    "longest_vent_in_feet_by_vent_diameter_in_inches": {
+     "3": [
+      33,
+      26,
+      22,
+      20,
+      19,
+      19
+     ],
+     "3.5": [
+      69,
+      53,
+      45,
+      41,
+      40,
+      39
+     ],
+     "4": [
+      130,
+      100,
+      84,
+      77,
+      76,
+      73
+     ],
+     "5": [
+      400,
+      310,
+      260,
+      240,
+      235,
+      225
+     ],
+     "6": [
+      1000,
+      775,
+      655,
+      595,
+      590,
+      565
+     ]
+    }
+   }
+  },
+  "checked": "Read by eye from the scan, then recomputed from equations 53 and 56: water within 1.9%, air within 0.3%."
+ },
+ "friction_factor_by_stack_inches": {
+  "where": "Table 13",
+  "values": {
+   "3": 0.0367,
+   "4": 0.033,
+   "5": 0.0307,
+   "6": 0.0286,
+   "8": 0.026,
+   "10": 0.0242,
+   "12": 0.023,
+   "15": 0.0214
+  }
+ },
+ "entrance_length_to_take_off_in_feet": {
+  "where": "Table 15",
+  "columns": "by stack diameter, then vent diameter, in inches",
+  "values": {
+   "3": {
+    "1.5": 5,
+    "2": 7,
+    "2.5": 8,
+    "3": 10
+   },
+   "4": {
+    "2": 8,
+    "2.5": 9,
+    "3": 12,
+    "3.5": 13,
+    "4": 15
+   },
+   "5": {
+    "2.5": 10,
+    "3": 13,
+    "3.5": 14,
+    "4": 16,
+    "5": 21
+   },
+   "6": {
+    "3": 13,
+    "3.5": 15,
+    "4": 18,
+    "5": 22,
+    "6": 26
+   }
+  },
+  "how": "Take this length off the longest vent in the main table, because air also loses pressure where it enters the vent. Example: 4 in stack, one-quarter full, 3 in vent: 165 - 12 = 153 ft (46.6 m).",
+  "checked": "Recomputed from the entrance length in diameters and the actual inside diameter."
+ },
+ "entrance_length_in_vent_diameters": {
+  "where": "Table 15",
+  "values": {
+   "3": 40.9,
+   "4": 45.4,
+   "5": 48.9,
+   "6": 52.5,
+   "8": 57.7,
+   "10": 62.1,
+   "12": 65.3,
+   "15": 70.1
+  }
+ },
+ "loss_coefficients": {
+  "where": "Figure 40",
+  "values": {
+   "entrance, pipe sticking in": 0.8,
+   "entrance, sharp corner": 0.5,
+   "entrance, slightly rounded": 0.2,
+   "sudden widening d/D 0.5, 0.6, 0.7, 0.8, 0.9": [
+    0.56,
+    0.41,
+    0.26,
+    0.13,
+    0.05
+   ],
+   "sudden narrowing d/D 0.5, 0.6, 0.7, 0.8, 0.9": [
+    0.33,
+    0.28,
+    0.22,
+    0.13,
+    0.06
+   ],
+   "tee, straight through": 0.6,
+   "tee, end to side or side to end": 1.8,
+   "tee, side outlet reduced": 2.0,
+   "90 degree elbow, standard": 0.9,
+   "90 degree elbow, medium sweep": 0.75,
+   "45 degree elbow": 0.4
+  }
+ },
+ "warning": "Engineering background from 1961, not a plumbing code. The code in force sets stack and vent sizes for a permit."
+}

@@ -902,7 +902,7 @@ Treat as direct vendor evidence:
 - Philippines-facing positioning;
 - public workflows documented by Arka360.
 
-Treat as unverified marketing claims unless independently validated:
+FDG has not independently checked these vendor figures and does not use them:
 - accuracy percentages;
 - proposal-speed claims;
 - ROI improvement claims;
@@ -915,6 +915,8 @@ No marketing claim becomes an FDG engineering acceptance threshold.
 ---
 
 # 29. Official Sources Reviewed
+
+These pages were read for this register, created on 2026-10-04. The date of each visit was not recorded.
 
 Primary source:
 - https://arka360.com/solar-software-in-philippines
@@ -952,3 +954,5 @@ Official help/product documentation reviewed for incremental capabilities:
 - [[10_FDG_CORE_Intelligence/FDG-CORE-STD-008_EVIDENCE_AND_PROVENANCE_ENGINE_STANDARD|FDG CORE Evidence & Provenance]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/00_Solar_Energy_Intelligence_Master_Index|Solar Energy Intelligence Master Index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

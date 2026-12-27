@@ -88,14 +88,14 @@ KANNA's public MCP page says its integration allows AI clients such as Claude to
 
 **FDG extension:** build against FDG-owned, provider-neutral read/query and report-draft contracts. Start read-only. Any write action must be separately enumerated, least-privilege, tenant/property-scoped, server-authorized, idempotent and audit logged. Approval, closure, restriction release, financial commitment and safety decisions remain human-authorized. MCP is an optional transport; it is not the domain model, policy engine or source of engineering authority.
 
-## 3. KANNA limitations that should shape FDG design
+## 3. KANNA behaviour, as documented on 2026-11-08, that shapes FDG design
 
-1. **Required fields are advisory in KANNA Report.** Its help article says a user receives a warning, but can still save the report and submit an approval request with required fields incomplete. FDG must enforce critical acceptance conditions server-side.
+1. **Required fields in a report.** KANNA's help article says a user sees a warning about an empty required field and can still save the report and request approval. FDG's own rule: the server enforces critical acceptance conditions.
 2. **Feature availability depends on subscription.** KANNA's approval flow, custom reporting and company dashboard have plan-dependent availability; export is documented as a paid option. Confirm full lifecycle cost and contract scope before any adoption.
 3. **Offline mode has prerequisites and restrictions.** Advance download and pre-created forms are required under the documented workflow. Do not equate offline access with a fully offline-first architecture.
 4. **Photo provenance has an online dependency.** KANNA's server timestamp/photo verification does not operate offline; its own documentation describes imported photos as unmarked.
-5. **AI language coverage is unclear from the reviewed public page.** Do not assume local-language voice capture works for the target workforce.
-6. **MCP public documentation is not a complete integration contract.** The reviewed pages do not expose a sufficient tool schema, granular scopes, event/webhook contract, retention details, data-residency commitments or independently verified audit semantics. Obtain these from the vendor and test before relying on them.
+5. **AI languages.** The reviewed page does not say which languages the AI covers. Do not assume local-language voice capture works for the target workforce.
+6. **MCP details to ask for.** The public MCP pages read did not include everything FDG would need: tool schema, scopes, event or webhook contract, retention, data residency and audit details. Get these from the vendor and test before relying on them.
 7. **A generated report is not automatically an engineering acceptance record.** Workflow correctness, evidence quality, authority and technical verification must be separately modelled and enforced.
 
 ## 4. FDG current-state fit — reuse before creating
@@ -344,3 +344,5 @@ Existing FDG source-of-truth references consulted:
 - [Issue #11 — source-to-build drift and authority reconciliation](https://github.com/guinoome/fdg-knowledge-repository/issues/11)
 - [Draft PR #16 — proposed FMIS approval matrix revision](https://github.com/guinoome/fdg-knowledge-repository/pull/16)
 - [Draft PR #18 — fail-closed actorless terminal transitions](https://github.com/guinoome/fdg-knowledge-repository/pull/18)
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

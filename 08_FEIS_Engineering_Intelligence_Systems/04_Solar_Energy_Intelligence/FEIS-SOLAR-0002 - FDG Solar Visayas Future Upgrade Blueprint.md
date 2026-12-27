@@ -38,7 +38,6 @@ Observed current calculator behavior:
 - monthly bill field;
 - optional electricity rate;
 - contact fields;
-- simulated submission;
 - proposal-oriented copy.
 
 The current implementation should be treated as a public/lead-capture shell until the deterministic engineering engine is consolidated into it.

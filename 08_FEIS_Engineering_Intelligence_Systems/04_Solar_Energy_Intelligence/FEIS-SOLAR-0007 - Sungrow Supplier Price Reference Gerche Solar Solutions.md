@@ -17,11 +17,10 @@ Record the Sungrow equipment unit prices shown in the Gerche Solar Solutions pri
 
 **Supplier:** Gerche Solar Solutions  
 **Brand:** Sungrow  
-**Contact shown in source:** 0926-082-6835  
-**Address shown in source:** H. Tumulak Building, S. Osmeña Street, Gun-ob, Lapu-Lapu, 6015 Cebu  
+**Location shown in source:** Lapu-Lapu, Cebu (contact details stay in the founder's copy)  
 **Supplier price-list issue date:** Not shown / unknown  
 **Capture date:** 2026-11-02  
-**Source evidence:** Founder-supplied image in the conversation. Preserve the original image with the project source records when available.
+**Source evidence:** Founder-supplied image in the conversation. Keep the original image outside the public repository.
 
 The supplier states: unit prices only; solar panels, installation and accessories are excluded. Prices are subject to change without prior notice.
 
@@ -93,3 +92,5 @@ For FDG Solar Visayas:
 - [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/00_Solar_Energy_Intelligence_Master_Index|FEIS Solar Energy Intelligence Master Index]]
 - [[08_FEIS_Engineering_Intelligence_Systems/04_Solar_Energy_Intelligence/FEIS-SOLAR-0000 - Solar Engineering Intelligence Architecture|Solar Engineering Intelligence Architecture]]
 - [[Projects/Active/AI/FDG Practical Calculators/FDG Solar/FDG_Solar_Visayas_Project_Index|FDG Solar Visayas Project Index]]
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

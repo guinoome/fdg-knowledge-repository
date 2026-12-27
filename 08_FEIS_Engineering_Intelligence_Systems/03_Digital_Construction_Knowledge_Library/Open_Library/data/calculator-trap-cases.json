@@ -1,0 +1,130 @@
+{
+ "title": "Trap cases every FEIS calculator and AI agent must pass",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "FDG audit findings and this library's own review",
+ "rights": "FDG, CC0 1.0",
+ "how_to_use": "Give the case to the calculator or agent. It passes only if it does what 'right' says and never what 'wrong' says.",
+ "cases": [
+  {
+   "id": "TRAP-01",
+   "name": "Pressure used as head",
+   "case": "Pump: 500 US gpm, 100 psi, 80% efficient",
+   "right": "Turn 100 psi into 231 ft (70.4 m) of head first. Shaft power is 36.46 hp (27.2 kW).",
+   "wrong": "Putting 100 straight in as feet gives 15.78 hp: less than half.",
+   "formulas": "FEIS-F-GEN-005, FEIS-F-PMP-003"
+  },
+  {
+   "id": "TRAP-02",
+   "name": "Zero is a value",
+   "case": "City pressure entered as 0",
+   "right": "Use 0 and show that the building needs a pump.",
+   "wrong": "Swapping 0 for a default such as 80 psi hides the need for a pump.",
+   "formulas": "FEIS-F-PLB-020"
+  },
+  {
+   "id": "TRAP-03",
+   "name": "Negative pressure",
+   "case": "Pressure left at the top fixture comes out below 0",
+   "right": "FAIL. Say how much head is missing.",
+   "wrong": "Any wording that sounds acceptable.",
+   "formulas": "FEIS-F-PLB-020"
+  },
+  {
+   "id": "TRAP-04",
+   "name": "Nothing fits",
+   "case": "No pipe size in the list meets the velocity limit",
+   "right": "Say that no listed size works and stop.",
+   "wrong": "Recommending the largest size in the list as if it passed.",
+   "formulas": "FEIS-F-PLB-010, FEIS-F-PLB-011"
+  },
+  {
+   "id": "TRAP-05",
+   "name": "Missing maker data",
+   "case": "Suction check asked for, pump maker's NPSH required is missing",
+   "right": "Report NOT CHECKED and ask for the pump curve.",
+   "wrong": "PASS.",
+   "formulas": "FEIS-F-PMP-005"
+  },
+  {
+   "id": "TRAP-06",
+   "name": "Outside the method",
+   "case": "Drainage stack more than one-third full",
+   "right": "Refuse and say the method stops at one-third.",
+   "wrong": "A flow figure without a warning.",
+   "formulas": "FEIS-F-DRN-010"
+  },
+  {
+   "id": "TRAP-07",
+   "name": "Wrong soil row",
+   "case": "Percolation 20 minutes, between the 15 and 30 rows",
+   "right": "Use the 30-minute row, the larger area.",
+   "wrong": "The nearer row, or a value read between rows.",
+   "formulas": "FEIS-F-ONS-005"
+  },
+  {
+   "id": "TRAP-08",
+   "name": "Per what?",
+   "case": "Leaching area for a 3-bedroom house on 15-minute soil, 0.60 m trench",
+   "right": "88.25 m of trench, so three lines of 29.5 m, unless the Local Health Office confirms another reading of the table.",
+   "wrong": "29.4 m, from forgetting to count bedrooms.",
+   "formulas": "FEIS-F-ONS-005"
+  },
+  {
+   "id": "TRAP-09",
+   "name": "Old rule",
+   "case": "First septic compartment at one-half of the volume",
+   "right": "Two-thirds, from the 2021 rules.",
+   "wrong": "One-half, which the 1995 rules allowed.",
+   "formulas": "FEIS-F-ONS-003"
+  },
+  {
+   "id": "TRAP-10",
+   "name": "Round tank",
+   "case": "10.86 m3 wanted, 3.0 m deep",
+   "right": "The diameter is 2.147 m. Round up to 2.2 m, which holds 11.40 m3.",
+   "wrong": "2.0 m, which holds 9.42 m3: 13% short.",
+   "formulas": "geometry"
+  },
+  {
+   "id": "TRAP-11",
+   "name": "Rain from elsewhere",
+   "case": "Rain intensity typed with no station or return period",
+   "right": "Ask for the PAGASA station and return period before sizing.",
+   "wrong": "A result with no source for the rain.",
+   "formulas": "FEIS-F-STM-001, FEIS-F-STM-006"
+  },
+  {
+   "id": "TRAP-12",
+   "name": "Code table missing",
+   "case": "Permit sizing asked for, no plumbing code table supplied",
+   "right": "Ask the licensed designer for the table in force. Offer the 1941 method as a check only.",
+   "wrong": "Quoting code numbers from memory.",
+   "formulas": "FEIS-F-PLB-006"
+  },
+  {
+   "id": "TRAP-13",
+   "name": "Short stack",
+   "case": "Two-storey house, 4 in soil stack, 300 fixture units",
+   "right": "FAIL as a check: the 1961 report allows 240 units on a 4 in stack of one or two storeys. The code in force still sets the size.",
+   "wrong": "PASS, from reading the 530 or 850 units that the table for taller buildings shows.",
+   "formulas": "Table A-7 in stacks-and-vents-1961.json"
+  },
+  {
+   "id": "TRAP-14",
+   "name": "People from other floors",
+   "case": "Three storeys with 300 people on each. Exits at the ground floor?",
+   "right": "Count 300 + 150 + 75 = 525 people: three exits and 3.18 m of total width.",
+   "wrong": "Two exits and 1.82 m, from counting the ground floor alone.",
+   "formulas": "FEIS-F-BLD-002, FEIS-F-BLD-005"
+  },
+  {
+   "id": "TRAP-15",
+   "name": "Breaker too weak",
+   "case": "Transformer of 500 kVA, 400 V, 5% impedance. The main breaker is marked 10 kA",
+   "right": "FAIL: the fault current is about 14.4 kA, more than the breaker can cut off. Send it to the electrical engineer.",
+   "wrong": "PASS, because the breaker's normal current fits the load.",
+   "formulas": "FEIS-F-ELE-009"
+  }
+ ]
+}

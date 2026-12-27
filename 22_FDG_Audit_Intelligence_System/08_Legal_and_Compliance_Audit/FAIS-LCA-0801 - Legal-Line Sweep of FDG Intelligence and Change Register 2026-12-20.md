@@ -204,4 +204,6 @@ The reviewer did not check: the target files of 26 notes beyond the diff; the ci
 4. An FLIS wording pass over the competitor studies, among them KANNA, BuildWell, DizLog, CurTHOOK, PlanSwift and Bluebeam. The repository is public, so they are publications, and R5 now treats damaging public statements as check-first even when true. On 2026-12-21 a pattern search of every Markdown file found no line naming a competitor beside words such as fraud, illegal, misleading or unsafe; that does not replace the pass.
 5. Re-verify the labelled citations when FLIS next updates its regulatory register (FLIS-1300).
 
+**Update, 2026-12-27.** Items 3, 4 and 5 are done for the scope recorded in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]]. Its project changes are on a branch and wait for the founder's merge decision. Items 1 and 2 are still open.
+
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0800 - Legal and Compliance Audit|FAIS-LCA-0800]] → this document

@@ -2,7 +2,7 @@
 document_id: FEIS-QTO-RSCH-0003
 title: Bluebeam Revu Benchmark and Evidence Register
 status: Research Benchmark - Public Information Only - Not Build Authorization
-classification: External product benchmark (public-information reverse engineering)
+classification: External product benchmark (public-information functional analysis)
 owner: FEIS QTO and Drawing Measurement Intelligence
 created: 2026-12-16
 capture_date: 2026-12-16
@@ -16,7 +16,7 @@ change_policy: Additive only; no source code, assets or copy imported
 
 ## 1. Purpose, labels and boundary
 
-Labels: **[observed]** on a public Bluebeam page; **[inferred]** reasoned; **[unknown]** needs a trial, the product or the vendor. Vendor statements are claims. Public pages only; the site blocks plain HTTP fetches (HTTP 403), so pages were rendered in a browser (about 8 pages). The cookie banner was **not** accepted. No trial, no download, no account. Effort and token estimate for building something similar: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|FEIS-QTO-RSCH-0004]].
+Labels: **[observed]** on a public Bluebeam page; **[inferred]** reasoned; **[unknown]** needs a trial, the product or the vendor. Vendor statements are claims. Public pages only, about 8, rendered in a browser. Read these pages by hand. Its General Terms and Conditions of Use (read 2026-12-27) bar reverse engineering the software, and excessive or abusive automated use such as bots, crawlers and scrapers without written permission. The cookie banner was **not** accepted. No trial, no download, no account. Effort and token estimate for building something similar: [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/FEIS-QTO-RSCH-0004 - Takeoff and Markup Platform Build Effort and Token Estimate|FEIS-QTO-RSCH-0004]].
 
 ## 2. Product at a glance
 
@@ -27,7 +27,7 @@ Labels: **[observed]** on a public Bluebeam page; **[inferred]** reasoned; **[un
 | Audiences | architects, engineers, GCs, subcontractors, estimators, skilled trades, MEP, energy, public sector, infrastructure, mining, residential, enterprise | observed (navigation) |
 | Workflows | drawing & document management, design review & QA/QC, takeoffs & estimation, site logistics, RFIs, submittals, punch, closeout | observed |
 | Regions | about 15 country sites | observed |
-| Platform signals | an archived "Revu for Mac" EULA and a "Revu iPad end-of-life" page exist | observed; that Mac and iPad desktop editions were discontinued is **[inferred]** |
+| Platform signals | an archived "Revu for Mac" EULA and a "Revu iPad end-of-life" page exist | observed; FDG did not confirm the current status of those editions |
 
 ## 3. Pricing and packaging [observed: /pricing, per user per year]
 
@@ -99,3 +99,5 @@ A trial requires an account; **not done; needs the founder's approval.**
 https://www.bluebeam.com/ · `/pricing/` · `/bluebeam-max/` · `/workflows/takeoffs-and-estimation/` · `/product/security/` · `/product/integrations/` · `/product/collaboration-and-mobility/` · `/page-sitemap.xml`
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/08_FEIS_Engineering_Intelligence_Systems_Master_Index|FEIS]] → [[08_FEIS_Engineering_Intelligence_Systems/07_QTO_and_Drawing_Measurement_Intelligence/00_QTO_and_Drawing_Measurement_Intelligence_Master_Index|QTO master index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

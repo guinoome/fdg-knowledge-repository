@@ -600,3 +600,12 @@ Its defining control requirement is **disaster-resilient temporary policy restor
 The founder reports Huawei is currently working and Sungrow is upcoming. These are integration discovery targets; exact data scopes, write permissions and model-specific offline restoration remain subject to repository inspection, manufacturer evidence and acceptance testing.
 
 This extension preserves the existing solar calculation, design, proposal, commissioning and turnover architecture. Solar Tracker consumes shared FEIS / FDG CORE capabilities and links to canonical SolarProject and service records rather than creating competing engineering truths.
+
+## Legal line — 2026-12-27
+
+Added with the review recorded in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]]. R-numbers are the red lines in [[13_FDG_Legal_Intelligence_System/10_Legal_Risk_Intelligence/FLIS-1002 - Collaborator Legal Red Lines and Escalation Standard|FLIS-1002]]. Nothing else in this document changed.
+
+- **Who signs.** The electrical plans of a solar PV, battery or hybrid system are prepared by or under a professional electrical engineer, who signs and seals them. A construction permit comes before installation (RA 7920 §34). No other engineering licence covers sealing them (§31(a)) (R6).
+- **Who supervises.** Installation runs under a professional electrical engineer, a registered electrical engineer or a registered master electrician, and follows the Philippine Electrical Code (§34). Above 500 kVA or 600 V, a master electrician works under one of those engineers (§31(c)).
+- **Who may offer the design.** Offering electrical design, plans or estimates counts as practising (§§2(a)(2), 32(a)), so an offer names the professional electrical engineer responsible.
+- **What the app may say.** Until that engineer accepts a design, app outputs, proposals and marketing call it "preliminary" and never "certified", "approved" or "sealed" (R6, R7).

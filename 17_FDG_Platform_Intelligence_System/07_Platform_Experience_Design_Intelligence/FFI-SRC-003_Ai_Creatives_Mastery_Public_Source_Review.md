@@ -50,7 +50,7 @@ The public page displays:
 - a struck-through ₱19,897 reference price;
 - claims of 80% production-cost savings, commercial videos in 15 minutes, and freelance packages of ₱15,000–₱30,000.
 
-The displayed package references and headline offer do not provide enough detail to establish the exact entitlements at each price point. The page also does not supply independently auditable evidence for the view count, member count, savings, production time, client rates or earnings. Do not use these figures as FDG forecasts, benchmarks or customer promises.
+FDG could not tell from the page exactly what each price includes, and did not check the view count, member count, savings, production time, client rates or earnings. Do not use these figures as FDG forecasts, benchmarks or customer promises.
 
 ## 4. Useful ideas for FDG
 
@@ -138,3 +138,5 @@ Maturity: **SOURCE_REVIEWED** (public landing page only). No prototype, runtime 
 ## 9. Collaborator handover
 
 See [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Collaborator_Handover_2026-11-10|FFI Cross-Collaborator Handover — AI Creatives Mastery]] for role-specific review assignments and response requirements.
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

@@ -23,7 +23,7 @@ All below are publisher-controlled sources, accessed through web retrieval on th
 
 ## Observed advertisement coverage — concise extraction
 
-C01 [S1, syllabus]: Advertised topics span HVAC, fire protection, plumbing, electrical installation, structured cabling, Revit MEP, CAD, spreadsheets and site defects. HVAC includes equipment connections and balancing; fire coverage includes pumps and operating sequences; plumbing covers supply/drainage equipment. Electrical spans distribution and installation; ICT includes passive/active infrastructure. BIM topics include coordination, schedules, drawing outputs, automation and model-linked progress. Some sections describe planned teaching rather than verified available lessons.
+C01 [S1, syllabus]: Advertised topics span HVAC, fire protection, plumbing, electrical installation, structured cabling, Revit MEP, CAD, spreadsheets and site defects. HVAC includes equipment connections and balancing; fire coverage includes pumps and operating sequences; plumbing covers supply/drainage equipment. Electrical spans distribution and installation; ICT includes passive/active infrastructure. BIM topics include coordination, schedules, drawing outputs, automation and model-linked progress. FDG did not check which lessons are currently available.
 
 C02 [S1, FAQ/bonuses]: The page advertises 510-plus lectures, completion certificates, prerecorded learning, future additions, BMS reference sheets and CAD files. Its subscription wording conditions access on a valid subscription. These are marketing claims, not audited inventory or competence evidence.
 
@@ -40,9 +40,9 @@ C07 [S6, indexed offer]: An annual-access upsell is advertised. Current pricing 
 ## Evidence interpretation and unresolved issues
 
 - C01–C07 verify what public advertising says, not engineering correctness or delivery quality.
-- Counts, customer totals, salary/career outcomes and testimonials have no independent validation here.
+- FDG did not check counts, customer totals, salary or career outcomes, or testimonials.
 - Related pages and cached renderings differ. Access terms may reflect distinct offers or revisions, not necessarily an error. Preserve URL/date for each claim.
-- A completion certificate is not evidence of assessed practical competency, accreditation or professional authorization.
+- FDG did not assess what the completion certificate covers. For FDG's own work, a completion certificate alone is not proof of competence or of a licence.
 - No paid videos, editable source files, full assessments, internal software, backend architecture, security controls or performance data were inspected.
 - Course headings do not establish code editions, jurisdiction, calculation methods or acceptance thresholds.
 - The image-based method-statement catalog remains a specific extraction gap; no titles were invented.
@@ -60,3 +60,5 @@ Research stopped after the accessible related pages provided the relevant capabi
 The reviewed [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/00_Multidiscipline_Engineering_Intelligence_Master_Index|MDE index]] already prohibits creating a module merely because a course names a profession. [[08_FEIS_Engineering_Intelligence_Systems/05_Multidiscipline_Engineering_Intelligence/FEIS-MDE-0002 - Common Engineering Practice Workflow and Task Pack Standard|The common Task Pack standard]] already covers method statements, inspection, calculation, commissioning and turnover. Extend those capabilities by reference; do not establish a new MEP operating system.
 
 **Change record:** 2026-10-13 — added this evidence record and an original FDG applicability/validation package; linked from FREIS, FPJIS reference library and FEIS MDE. No engineering rule promoted, application built or product audited.
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

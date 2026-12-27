@@ -228,7 +228,7 @@ FEIS adds an evidence-gated automotive capability branch for cross-vehicle infot
 
 This additive branch extends FPJIS-FUTURE-0002, FPJIS-FUTURE-0004 and FPJIS-FUTURE-0005 without replacing them. It separates centre infotainment, driver cluster, camera, audio, accessory and vehicle-data interfaces. Compatibility remains specific to exact vehicle, head-unit hardware, OS and firmware. Read-only vehicle data is the default; this architecture authorizes no ECU, actuator, safety-controller or firmware writes.
 
-The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Reverse Engineering Dossier|Sharkware BYD Shark 6 benchmark]] is a public reference only, not proof of interoperability or build authorization.
+The [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FPJIS-FUTURE-0006 - Sharkware BYD Shark 6 Infotainment Benchmark and Public-Site Analysis|Sharkware BYD Shark 6 benchmark]] is a public reference only, not proof of interoperability or build authorization.
 
 ## Takeoff and markup platform benchmarks — 2026-12-16
 
@@ -243,3 +243,9 @@ Research evidence only; not FDG standards and not build authorization.
 - [[Projects/Active/FEIS-HVAC-MEP-Library/README|HVAC & MEP Library]] — the second section of the same app: 22 titles with 24 calculators, 6 trackers and 8 maintenance checklists.
 
 Status on 2026-12-28: app 0.3.0 is published as a preview, with 123 AI-checked practice questions. No licensed Master Plumber has approved a question, and no licensed engineer has reviewed the library. The Revised National Plumbing Code edition is unresolved, so code-provision questions are held back. Not an FDG standard, and not release authorization.
+
+## Open reference library — 2026-12-27
+
+Files FEIS may use freely, with their sources and licences: [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0002 - Open Reference Library Register and Licence Rules|register and licence rules]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0003 - Engineering Formula Library|133 formulas]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0004 - Drawing, CAD Part and Permit Sheet Reference|drawings, CAD parts and permit sheets]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0005 - AI Instruction and Skill Reference|AI instructions and skills]]
+
+Draft reference material only. No licensed professional has reviewed it, and it is not build authorization.

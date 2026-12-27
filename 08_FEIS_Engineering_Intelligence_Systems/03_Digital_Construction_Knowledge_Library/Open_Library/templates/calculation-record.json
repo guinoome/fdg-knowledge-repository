@@ -1,0 +1,136 @@
+{
+ "_about": "Example of a filled calculation record. Copy it, change every value, and keep the shape.",
+ "draft_line": "Draft for review by a PRC-licensed professional. Not for construction or filing until signed.",
+ "record_id": "CALC-P-007",
+ "project": "EXAMPLE, not a real project",
+ "question": "Is there enough pressure at the upstairs shower?",
+ "made_by": "feis-water-supply-designer",
+ "made_on": "2026-12-26",
+ "inputs": [
+  {
+   "name": "Supply pressure, busiest hour",
+   "symbol": "p1",
+   "value": 200.0,
+   "unit": "kPa",
+   "source": "site reading, 6:30 am, photo 14",
+   "supplied_by": "field runner"
+  },
+  {
+   "name": "Height of the meter",
+   "symbol": "z1",
+   "value": 0.0,
+   "unit": "m",
+   "source": "level mark",
+   "supplied_by": "field runner"
+  },
+  {
+   "name": "Height of the shower head",
+   "symbol": "z2",
+   "value": 4.5,
+   "unit": "m",
+   "source": "section A-A",
+   "supplied_by": "architect's plan"
+  },
+  {
+   "name": "Flow in the pipe",
+   "symbol": "Q",
+   "value": 0.25,
+   "unit": "L/s",
+   "source": "record CALC-P-004",
+   "supplied_by": "this project"
+  },
+  {
+   "name": "Pipe length with fittings",
+   "symbol": "L",
+   "value": 35.0,
+   "unit": "m",
+   "source": "25 m of pipe and 10 m for fittings",
+   "supplied_by": "sheet P-301"
+  },
+  {
+   "name": "Real inside diameter",
+   "symbol": "d",
+   "value": 20.0,
+   "unit": "mm",
+   "source": "pipe maker's table",
+   "supplied_by": "supplier"
+  },
+  {
+   "name": "Pipe smoothness",
+   "symbol": "C",
+   "value": 140,
+   "unit": "no unit",
+   "source": "assumption A-03: plastic pipe in use",
+   "supplied_by": "designer"
+  },
+  {
+   "name": "Loss in meter and backflow preventer",
+   "symbol": "dpm",
+   "value": 20.0,
+   "unit": "kPa",
+   "source": "maker's chart",
+   "supplied_by": "supplier"
+  },
+  {
+   "name": "Water density",
+   "symbol": "rho",
+   "value": 998.0,
+   "unit": "kg/m3",
+   "source": "20 degC",
+   "supplied_by": "FEIS-F-GEN-001"
+  }
+ ],
+ "steps": [
+  {
+   "formula": "FEIS-F-PLB-010",
+   "result": 0.796,
+   "unit": "m/s",
+   "meaning": "water speed"
+  },
+  {
+   "formula": "FEIS-F-PLB-012",
+   "result": 1.593,
+   "unit": "m",
+   "meaning": "friction loss"
+  },
+  {
+   "formula": "FEIS-F-PLB-020",
+   "result": 120.4,
+   "unit": "kPa",
+   "meaning": "pressure at the shower while water flows"
+  }
+ ],
+ "limit": {
+  "value": 100.0,
+  "unit": "kPa",
+  "source": "shower maker's sheet: least pressure while flowing",
+  "supplied_by": "supplier"
+ },
+ "result": "PASS",
+ "margin": "20.4 kPa above the limit",
+ "second_route": {
+  "formulas": [
+   "FEIS-F-GEN-006",
+   "FEIS-F-PLB-014",
+   "FEIS-F-PLB-013",
+   "FEIS-F-PLB-020"
+  ],
+  "friction_m": 1.557,
+  "pressure_kPa": 120.7,
+  "difference_in_friction_percent": -2.3,
+  "comment": "The two methods agree closely enough. Both give the same answer."
+ },
+ "assumptions": [
+  "A-03"
+ ],
+ "not_checked": [
+  "Pressure in the dry season"
+ ],
+ "goes_on_sheets": [
+  "P-301",
+  "P-501"
+ ],
+ "out_of_date": false,
+ "checked_by_agent": null,
+ "reviewed_by_professional": null
+}

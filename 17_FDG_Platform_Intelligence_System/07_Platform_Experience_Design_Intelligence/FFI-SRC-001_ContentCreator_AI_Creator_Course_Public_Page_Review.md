@@ -5,7 +5,6 @@ owner: FDG Filmmaking Intelligence / FEXIS
 status: Public landing-page review complete; paid curriculum not ingested
 reviewed: 2026-11-09
 source_url: https://www.contentcreator.com/ai-creator-course
-instructor_named_on_page: Anthony Gallo
 ---
 
 # FFI-SRC-001 — The AI Creator Course: Public Source Review
@@ -16,7 +15,7 @@ instructor_named_on_page: Anthony Gallo
 
 - Publisher/site: ContentCreator.com
 - Course: The AI Creator Course
-- Instructor named on public page: Anthony Gallo
+- Instructor: named on the public page
 - Canonical public page located: https://www.contentcreator.com/ai-creator-course
 - Review date: 2026-11-09
 - Source type: Commercial course landing page / public syllabus and promotional material
@@ -40,7 +39,7 @@ The public landing page advertises the following areas. This records publisher c
 | AI editing and enhancement | Podcast editing, captions, editing tools, audio enhancement and recovery | Post-production, accessibility and sound quality |
 | Reels/TikTok/Shorts bonus | Platform algorithm, hooks, repeatable formats, growth and monetization | Audience retention and FBIS outcome measurement |
 
-The public page contains a duplicated Phase 4 label for thumbnail engineering and content planning/scriptwriting. This is recorded as a page presentation inconsistency; do not infer a missing module or correct course sequence without the actual course curriculum.
+The page shows the label “Phase 4” twice, for thumbnail engineering and for content planning and scriptwriting. Do not infer a missing module or a course sequence without the actual curriculum.
 
 ## 3. Existing FDG knowledge comparison — preliminary
 
@@ -98,3 +97,5 @@ Then compare every extracted method against the existing FDG references above, p
 ## 8. Knowledge path
 
 [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Master_Index|Filmmaking Intelligence Master]] · [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Research_and_Learning_Standard|Research and Learning Standard]] · [[17_FDG_Platform_Intelligence_System/07_Platform_Experience_Design_Intelligence/FDG_Filmmaking_Intelligence_Collaborator_Handover_2026-11-09|Collaborator Handover]].
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

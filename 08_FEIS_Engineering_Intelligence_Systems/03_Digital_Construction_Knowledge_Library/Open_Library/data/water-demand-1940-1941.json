@@ -1,0 +1,432 @@
+{
+ "title": "Peak water demand by fixture units: the public-domain original",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "Roy B. Hunter, NBS reports BMS65 (1940) and BMS79 (1941)",
+ "read_from": [
+  "https://nvlpubs.nist.gov/nistpubs/Legacy/BMS/nbsbuildingmaterialsstructures65.pdf",
+  "https://nvlpubs.nist.gov/nistpubs/Legacy/BMS/nbsbuildingmaterialsstructures79.pdf"
+ ],
+ "rights": "Republished courtesy of the National Institute of Standards and Technology.",
+ "unit_help": "1 US gpm = 0.0630902 L/s",
+ "weights": {
+  "where": "BMS79, Table 6",
+  "columns": "fixture, use, weight for total supply",
+  "rows": [
+   [
+    "Toilet, flush valve",
+    "public",
+    10
+   ],
+   [
+    "Toilet, flush tank",
+    "public",
+    5
+   ],
+   [
+    "Pedestal urinal, flush valve",
+    "public",
+    10
+   ],
+   [
+    "Stall or wall urinal, flush valve",
+    "public",
+    5
+   ],
+   [
+    "Stall or wall urinal, flush tank",
+    "public",
+    3
+   ],
+   [
+    "Lavatory, faucet",
+    "public",
+    2
+   ],
+   [
+    "Bathtub, faucet",
+    "public",
+    4
+   ],
+   [
+    "Shower head, mixing valve",
+    "public",
+    4
+   ],
+   [
+    "Service sink, faucet",
+    "public",
+    3
+   ],
+   [
+    "Kitchen sink in a hotel or restaurant, faucet",
+    "public",
+    4
+   ],
+   [
+    "Toilet, flush valve",
+    "private",
+    6
+   ],
+   [
+    "Toilet, flush tank",
+    "private",
+    3
+   ],
+   [
+    "Lavatory, faucet",
+    "private",
+    1
+   ],
+   [
+    "Bathtub, faucet",
+    "private",
+    2
+   ],
+   [
+    "Shower head, mixing valve",
+    "private",
+    2
+   ],
+   [
+    "Bathroom group, flush valve",
+    "private",
+    8
+   ],
+   [
+    "Bathroom group, flush tank",
+    "private",
+    6
+   ],
+   [
+    "Separate shower, mixing valve",
+    "private",
+    2
+   ],
+   [
+    "Kitchen sink, faucet",
+    "private",
+    2
+   ],
+   [
+    "Laundry trays, 1 to 3, faucet",
+    "private",
+    3
+   ],
+   [
+    "Combination fixture, faucet",
+    "private",
+    3
+   ]
+  ],
+  "notes": [
+   "Hot or cold supply alone: three-quarters of the listed weight.",
+   "Water used without stopping (hoses, cooling) is worked out apart and added.",
+   "Fixture not listed: compare with one that uses water in a similar way."
+  ]
+ },
+ "fixture_basis": {
+  "where": "BMS65, Table 1",
+  "columns": "fixture; seconds or share of time in use; flow in US gpm",
+  "rows": [
+   [
+    "Flush valve",
+    "9 s in 300 s",
+    27
+   ],
+   [
+    "Flush tank",
+    "60 s in 300 s",
+    4
+   ],
+   [
+    "Bathtub",
+    "1/15 of the time",
+    8
+   ]
+  ]
+ },
+ "demand": {
+  "where": "BMS79 Figure 8 up to 225 units; BMS65 Figure 5 from 250",
+  "columns": "fixture units; US gpm, mostly flush valves; US gpm, mostly flush tanks",
+  "rows": [
+   [
+    8,
+    25.2,
+    5.8
+   ],
+   [
+    10,
+    26.7,
+    7.2
+   ],
+   [
+    12,
+    28.6,
+    8.7
+   ],
+   [
+    14,
+    30.3,
+    10.0
+   ],
+   [
+    16,
+    31.8,
+    11.3
+   ],
+   [
+    18,
+    33.4,
+    12.5
+   ],
+   [
+    20,
+    34.8,
+    13.8
+   ],
+   [
+    25,
+    38.0,
+    16.7
+   ],
+   [
+    30,
+    40.9,
+    19.5
+   ],
+   [
+    35,
+    43.6,
+    22.0
+   ],
+   [
+    40,
+    46.1,
+    24.3
+   ],
+   [
+    45,
+    48.6,
+    26.6
+   ],
+   [
+    50,
+    50.8,
+    28.7
+   ],
+   [
+    60,
+    54.8,
+    32.6
+   ],
+   [
+    70,
+    58.3,
+    35.7
+   ],
+   [
+    80,
+    61.6,
+    38.6
+   ],
+   [
+    90,
+    64.6,
+    41.2
+   ],
+   [
+    100,
+    67.6,
+    43.7
+   ],
+   [
+    120,
+    73.0,
+    48.4
+   ],
+   [
+    140,
+    77.9,
+    52.9
+   ],
+   [
+    160,
+    82.4,
+    57.2
+   ],
+   [
+    180,
+    86.8,
+    61.2
+   ],
+   [
+    200,
+    91.2,
+    65.0
+   ],
+   [
+    225,
+    96.1,
+    69.7
+   ],
+   [
+    250,
+    99.6,
+    74.9
+   ],
+   [
+    300,
+    108.6,
+    84.7
+   ],
+   [
+    350,
+    117.1,
+    94.8
+   ],
+   [
+    400,
+    125.0,
+    104.4
+   ],
+   [
+    450,
+    132.7,
+    114.1
+   ],
+   [
+    500,
+    140.0,
+    123.9
+   ],
+   [
+    550,
+    147.1,
+    133.6
+   ],
+   [
+    600,
+    154.2,
+    142.9
+   ],
+   [
+    650,
+    161.2,
+    152.0
+   ],
+   [
+    700,
+    168.0,
+    160.8
+   ],
+   [
+    750,
+    174.9,
+    169.4
+   ],
+   [
+    800,
+    180.9,
+    178.0
+   ],
+   [
+    850,
+    188.5,
+    185.4
+   ],
+   [
+    900,
+    195.1,
+    192.9
+   ],
+   [
+    950,
+    201.0,
+    200.7
+   ],
+   [
+    1000,
+    207.9,
+    207.9
+   ],
+   [
+    1100,
+    221,
+    221
+   ],
+   [
+    1200,
+    233,
+    233
+   ],
+   [
+    1300,
+    245,
+    245
+   ],
+   [
+    1325,
+    248,
+    248
+   ],
+   [
+    1400,
+    257,
+    257
+   ],
+   [
+    1500,
+    269,
+    269
+   ],
+   [
+    1600,
+    280,
+    280
+   ],
+   [
+    1800,
+    302,
+    302
+   ],
+   [
+    2000,
+    325,
+    325
+   ],
+   [
+    2200,
+    347,
+    347
+   ],
+   [
+    2400,
+    369,
+    369
+   ],
+   [
+    2600,
+    391,
+    391
+   ],
+   [
+    2800,
+    412,
+    412
+   ],
+   [
+    2950,
+    428,
+    428
+   ]
+  ],
+  "how_read": "Traced by FDG from the printed charts. The two charts agree within about 1% where they overlap. Against figures printed in the 1940 text the trace is between 4% low and 2% high. Add 5% when you use it.",
+  "above_1000": "One curve serves both kinds."
+ },
+ "flow_pressure": {
+  "where": "BMS79",
+  "values": "at least 15 psi (103 kPa) at flush valves, 8 to 10 psi (55 to 69 kPa) at faucets and flush tanks, while flowing"
+ },
+ "warning": "This is the 1941 method most plumbing codes grew from. It is not the table of the Philippine plumbing code or any other code. Use the code in force for a permit; use this as an independent check and for teaching. Today's low-flow fixtures use less water, so it tends to be high."
+}

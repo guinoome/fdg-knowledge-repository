@@ -20,7 +20,7 @@
 - [[Candidates/vault-is-not-a-build-directory|vault-is-not-a-build-directory]]
 - [[Candidates/WP-DRAFT-001_Graph_Linking_Phase1|WP-DRAFT-001 Graph Linking Phase1]]
 
-## Reverse-engineering benchmarks — 2026-12-14
+## Public-information product benchmarks — 2026-12-14
 
 - Candidate for review and promotion: reuse patterns from the dossiers — [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map]]
 

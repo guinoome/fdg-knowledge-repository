@@ -44,7 +44,7 @@ Two public construction-training examples reinforce the same market demand witho
 
 ## What Is Already Strong in FDG
 
-The existing FDG Construction Management architecture already exceeds a training-only product in lifecycle depth:
+FDG's existing Construction Management architecture already covers more of the project lifecycle than a training course is meant to:
 
 - bidding through turnover lifecycle
 - WBS / work package / BOQ foundation
@@ -146,3 +146,5 @@ Canonical operational record / output
 - [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0901 - Construction Manager Workbench Upgrade Blueprint|FEIS-CM-0901]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/02_Construction_Management/FEIS-CM-0000 - Construction Management Master Index|Construction Management]] → this benchmark
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

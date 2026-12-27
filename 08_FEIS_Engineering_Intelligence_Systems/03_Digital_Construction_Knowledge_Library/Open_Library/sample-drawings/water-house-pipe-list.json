@@ -1,0 +1,96 @@
+{
+ "model": "water-house.ifc",
+ "measured_by": "FDG script, from the centre lines in the model",
+ "pipes": [
+  {
+   "system": "Domestic cold water",
+   "size": "1\"",
+   "outside_mm": 28.6,
+   "pieces": 6,
+   "length_m": 4.81
+  },
+  {
+   "system": "Domestic cold water",
+   "size": "3/4\"",
+   "outside_mm": 22.2,
+   "pieces": 4,
+   "length_m": 3.9
+  },
+  {
+   "system": "Domestic cold water",
+   "size": "5/8\"",
+   "outside_mm": 19.1,
+   "pieces": 5,
+   "length_m": 3.14
+  },
+  {
+   "system": "Domestic cold water",
+   "size": "1/2\"",
+   "outside_mm": 15.9,
+   "pieces": 5,
+   "length_m": 5.98
+  },
+  {
+   "system": "Domestic cold water",
+   "size": "3/8\"",
+   "outside_mm": 12.7,
+   "pieces": 2,
+   "length_m": 1.86
+  },
+  {
+   "system": "Domestic hot water",
+   "size": "1\"",
+   "outside_mm": 28.6,
+   "pieces": 3,
+   "length_m": 2.22
+  },
+  {
+   "system": "Domestic hot water",
+   "size": "3/4\"",
+   "outside_mm": 22.2,
+   "pieces": 5,
+   "length_m": 5.44
+  },
+  {
+   "system": "Domestic hot water",
+   "size": "5/8\"",
+   "outside_mm": 19.1,
+   "pieces": 2,
+   "length_m": 0.39
+  },
+  {
+   "system": "Domestic hot water",
+   "size": "1/2\"",
+   "outside_mm": 15.9,
+   "pieces": 4,
+   "length_m": 3.89
+  },
+  {
+   "system": "Domestic hot water",
+   "size": "3/8\"",
+   "outside_mm": 12.7,
+   "pieces": 3,
+   "length_m": 3.09
+  },
+  {
+   "system": "Hot water return",
+   "size": "1/2\"",
+   "outside_mm": 15.9,
+   "pieces": 5,
+   "length_m": 8.54
+  }
+ ],
+ "total_pieces": 44,
+ "total_length_m": 43.27,
+ "fittings": 34,
+ "fixtures_and_equipment": [
+  "Bath tub",
+  "Kitchen sink",
+  "Laundry tub",
+  "Lavatory",
+  "Shower tray",
+  "Water closet",
+  "heater",
+  "tank"
+ ]
+}

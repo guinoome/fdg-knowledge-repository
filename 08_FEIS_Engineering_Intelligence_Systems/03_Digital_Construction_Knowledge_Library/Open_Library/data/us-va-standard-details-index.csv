@@ -1,0 +1,408 @@
+number,title,division,division_name,drawing_file_found,pdf_of_the_division
+SD000115-01,Architectural Abbreviations,00,General symbols,no,
+SD000115-02,Architectural Abbreviations,00,General symbols,no,
+SD000115-03,Architectural Abbreviations,00,General symbols,no,
+SD000115-04,Architectural Abbreviations,00,General symbols,no,
+SD000115-05,Architectural Abbreviations,00,General symbols,no,
+SD000115-06,Architectural Abbreviations,00,General symbols,no,
+SD000115-07,Architectural Abbreviations,00,General symbols,no,
+SD000115-08,Architectural Abbreviations,00,General symbols,no,
+SD000115-09,Architectural Abbreviations,00,General symbols,no,
+SD000115-10,Architectural Abbreviations,00,General symbols,no,
+SD000115-11,Architectural Abbreviations,00,General symbols,no,
+SD000115-12,Architectural Abbreviations,00,General symbols,no,
+SD000115-13,Architectural Abbreviations,00,General symbols,no,
+SD000115-14,Architectural Abbreviations,00,General symbols,no,
+SD000115-15,Architectural Abbreviations,00,General symbols,no,
+SD000115-16,Architectural Abbreviations,00,General symbols,no,
+SD000115-17,Architectural Abbreviations,00,General symbols,no,
+SD000115-18,Architectural Abbreviations,00,General symbols,no,
+SD000115-19,Architectural Abbreviations,00,General symbols,no,
+SD000115-20,Architectural Abbreviations,00,General symbols,no,
+SD000115-21,Architectural Abbreviations,00,General symbols,no,
+SD000115-22,Architectural Abbreviations,00,General symbols,no,
+SD000115-23,Architectural Abbreviations,00,General symbols,no,
+SD000115-24,Architectural Symbols,00,General symbols,no,
+SD000115-25,Architectural Symbols,00,General symbols,no,
+SD000115-26,Architectural Symbols,00,General symbols,no,
+SD001015-01,Ambulance Entrance Details for Head-In or Drive-Thru Unloading,00,General symbols,no,
+SD001015-02,Ambulance Entrance Details for Back-In Unloading,00,General symbols,no,
+SD001015-03,Ambulance Entrance Enclosure Back-up,00,General symbols,no,
+SD010000-01,Construction Sign,01,General requirements,SD010000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division01.pdf
+SD010000-02,Safety Sign,01,General requirements,SD010000-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division01.pdf
+SD055000-01,"Trapeze, Exercise Bar and Patient Helper Suspension",05,Metals,SD055000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division05.pdf
+SD055000-02,"Anchorage, Grab Bars and Cabinets",05,Metals,SD055000-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division05.pdf
+SD055100-01,Exit Stair Details,05,Metals,SD055100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division05.pdf
+SD062000-01,Kitchen Cabinet -Type 22F,06,Wood and plastics,no,
+SD062000-02,Kitchen Cabinet Assembly - Type 22G,06,Wood and plastics,no,
+SD078400-01,Pipe/Duct Penetration of Smoke/Fire Barriers,07,Thermal and moisture protection,SD078400-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division07.pdf
+SD080000-01,Door Schedule,08,Openings,SD080000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD080000-02,"Door Schedule, Legend, Notes, and Modifications",08,Openings,SD080000-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD081113-01,Partition Framing for Doors,08,Openings,SD081113-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD081113-02,Interior Door Frames,08,Openings,SD081113-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD081113-03,Lead Lined Door Type 15 and Frame,08,Openings,SD081113-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD081113-04,Observation Windows,08,Openings,SD081113-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD085659-01,Pharmacy Service Window and Package Transfer,08,Openings,SD085659-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division08.pdf
+SD101400-01,"Seals, Exterior",10,Specialties,SD101400-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD101400-02,Dedication Plaque,10,Specialties,SD101400-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD101400-03,Exterior Seals Detail,10,Specialties,SD101400-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD101400-04,Dedication Plaque Standard Detail,10,Specialties,SD101400-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD101400-05,Dedication Plaque Detail Notes,10,Specialties,SD101400-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102113-01,Toilet Stall Details,10,Specialties,SD102113-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102113-02,Entrance Screen for Wheelchair Toilet,10,Specialties,SD102113-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102600-01,Wall Guards,10,Specialties,SD102600-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102800-01,Patient Shower (Wheelchair Accessible),10,Specialties,SD102800-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102800-02,Up-Swinging Grab Bar,10,Specialties,SD102800-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102800-03,Lavatory Accessibility,10,Specialties,SD102800-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD102800-04,"Shelving Types 44, 45, and 45C",10,Specialties,SD102800-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division10.pdf
+SD114121-01,Support for Unit Cooler,11,Equipment,SD114121-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD114121-02,Notes for Air Cooled Refrigeration System,11,Equipment,SD114121-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD114121-03,Notes for Water Cooled Refrigeration System,11,Equipment,SD114121-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD115313-01,Perchloric acid duct fan,11,Equipment,SD115313-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD115313-02,H-3&H-7 Hood,11,Equipment,SD115313-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD115353-01,BSC (A1&A2) Exhaust,11,Equipment,SD115353-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD115353-02,BSC (B1&B2)Exhaust,11,Equipment,SD115353-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division11.pdf
+SD123100-01,Wall Cabinet Type 5B,12,Furnishings,SD123100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division12.pdf
+SD123100-02,Wardrobe Cabinet Type 5A,12,Furnishings,SD123100-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division12.pdf
+SD123570.21-01,"Medicine Cabinet Type 18C, Sizes 1, 2, 3, and 4",12,Furnishings,SD123570_21-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division12.pdf
+SD134900-01,Lead Lining in X-Ray Rooms,13,Special construction,SD134900-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD134900-02,Lead Sheet Thickness and Weights,13,Special construction,SD134900-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD134900-03,"DOD/VA Universal X-Ray, (R-F) Room",13,Special construction,SD134900-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD134900-04,Support System for Ceiling Mounted X-ray Equipment,13,Special construction,SD134900-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD134900-05,"DOD/VA Universal X-Ray, (R-F) Room Equipment Raceway Layout Scheme 1 and 2",13,Special construction,SD134900-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD134900-06,"DOD/VA Universal X-Ray, Ceiling Mounted X-Ray Equipment",13,Special construction,SD134900-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division13.pdf
+SD142100-01,"Hoistway Details: Passenger Elevator 4,000 lb Capacity (Two Speed Sliding Doors)",14,Conveying equipment,SD142100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-02,Entrance Details: Service and Passenger Electric Traction or Hydraulic Elevator (Two Speed,14,Conveying equipment,SD142100-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-03,"Service Elevator: 5,000 lb Capacity (Horizontal Sliding Center Opening Doors)",14,Conveying equipment,SD142100-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-04,Entrance Details: Service and Passenger Electric Traction or Hydraulic Elevator (Horizontal Sliding,14,Conveying equipment,SD142100-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-05,"Elevator Hoistway Vertical Dimensions: 4,000 lb Capacity",14,Conveying equipment,SD142100-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-06,"Elevator Hoistway Vertical Dimensions: 5,000 lb Capacity",14,Conveying equipment,SD142100-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-07,Passenger Elevator: (Horizontal Sliding Center Opening Doors),14,Conveying equipment,SD142100-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142100-08,Entrance Details: Service and Passenger Electric Traction or Hydraulic Elevator (w/Drywall Shaft and Horizontal Siding Center Opening Doors),14,Conveying equipment,SD142100-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD142400-01,Hydraulic Elevator: Plan and Section,14,Conveying equipment,SD142400-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division14.pdf
+SD220511-01,Pipe Penetration Through Walls Below Grade,22,Plumbing,SD220511-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-02,Plumbing Abbreviations,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-03,Plumbing Abbreviations,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-04,Plumbing Abbreviations,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-05,Drawing Symbols,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-06,Plumbing Piping Symbols,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-07,General Plumbing Symbols,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD220511-08,Plumbing Valve Symbols,22,Plumbing,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221100-01,Backflow Preventer Piping Detail,22,Plumbing,SD221100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221300-01,"Flushing Rim Floor Drain ""L"" Cystoscopy Room",22,Plumbing,SD221300-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221300-02,"Type ""W"" Hub Drain with Standpipe",22,Plumbing,SD221300-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221300-03,"Type ""C"" Floor Drain Detail",22,Plumbing,SD221300-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221300-04,"Type ""D"" Floor Drain Detail",22,Plumbing,SD221300-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD221300-05,"Type ""F"" Floor Drain Detail",22,Plumbing,SD221300-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD223500-01,Connections to Domestic Water Heater,22,Plumbing,SD223500-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD223500-02,Connections to Domestic Water Booster Heater,22,Plumbing,SD223500-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-01,P-104 Water Closet,22,Plumbing,SD224000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-02,P-107 Water Closet (Spinal Cord),22,Plumbing,SD224000-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-03,P-111 Water Closet (Gero-Psych),22,Plumbing,SD224000-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-04,P-112 Water Closet - (Gero-Psych) Sensor Operated,22,Plumbing,SD224000-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-05,P-113 Water Closet - Sensor Operated,22,Plumbing,SD224000-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-06,P-302 Patient Bathtub Rough-In,22,Plumbing,SD224000-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-07,Congregate Bath Tub Rough-In,22,Plumbing,SD224000-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-08,Wheelchair Lavatory Detail,22,Plumbing,SD224000-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-09,P-505 Clinic Service Sink Rough-In Detail,22,Plumbing,SD224000-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-10,P-519 Surgeons Scrub Sink - Single Compartment,22,Plumbing,SD224000-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-11,P-520 Surgeons Scrub Sink Detail,22,Plumbing,SD224000-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-12,Enema Sink Rough-In Detail,22,Plumbing,SD224000-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-13,P-701 Patient Shower,22,Plumbing,SD224000-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-14,P-703 Patient Shower,22,Plumbing,SD224000-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-15,P-711 Shower (Spinal Cord),22,Plumbing,SD224000-15.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-16,P-711 Shower (Spinal Cord)(Hand Held),22,Plumbing,SD224000-16.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-17,(P809) Dialysis Box Detail,22,Plumbing,SD224000-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-18,P-810 Steam and Water Mixing Valve Detail,22,Plumbing,SD224000-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-19,(ME-812) Autopsy Table Piping Detail,22,Plumbing,SD224000-19.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-20,Installation of Hanger Support Foot,22,Plumbing,SD224000-20.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-21,Installation of Hanger Rod Support Foot,22,Plumbing,SD224000-21.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD224000-22,Lavatory Mounting Detail,22,Plumbing,SD224000-22.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD226119.74-01,Dental Air Alarm Panel Schedule,22,Plumbing,SD226119_74-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD226200-01,Medical Gas Alarm Panel Schedule,22,Plumbing,SD226200-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD226219.74-01,Oral Evacuation System Piping Detail,22,Plumbing,SD226219_74-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD226300-01,Laboratory Gas Alarm Panel Schedule,22,Plumbing,SD226300-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD226719.16-01,Reverse Osmosis Package Detail,22,Plumbing,SD226719_16-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division22.pdf
+SD230511-01,Designer's Notes for Details and Schedules,23,"Heating, ventilating and air conditioning",SD230511-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-02,General Notes,23,"Heating, ventilating and air conditioning",SD230511-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-03,Abbreviations,23,"Heating, ventilating and air conditioning",SD230511-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-04,Abbreviations,23,"Heating, ventilating and air conditioning",SD230511-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-05,Abbreviations,23,"Heating, ventilating and air conditioning",SD230511-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-06,Abbreviations,23,"Heating, ventilating and air conditioning",SD230511-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-07,Abbreviations,23,"Heating, ventilating and air conditioning",SD230511-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-08,Drawing Symbols,23,"Heating, ventilating and air conditioning",SD230511-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-09,Ductwork Symbols,23,"Heating, ventilating and air conditioning",SD230511-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-10,Ductwork Symbols,23,"Heating, ventilating and air conditioning",SD230511-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-11,Ductwork Symbols,23,"Heating, ventilating and air conditioning",SD230511-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-12,Terminal Unit Symbols,23,"Heating, ventilating and air conditioning",SD230511-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-13,Air Terminal Symbols,23,"Heating, ventilating and air conditioning",SD230511-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-14,HVAC Piping Symbols,23,"Heating, ventilating and air conditioning",SD230511-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-15,HVAC Piping Symbols,23,"Heating, ventilating and air conditioning",SD230511-15.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-16,General Symbols,23,"Heating, ventilating and air conditioning",SD230511-16.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-17,Valve Symbols,23,"Heating, ventilating and air conditioning",SD230511-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-18,Controls Symbols,23,"Heating, ventilating and air conditioning",SD230511-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-19,Controls Symbols,23,"Heating, ventilating and air conditioning",SD230511-19.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-20,Controls Symbols,23,"Heating, ventilating and air conditioning",SD230511-20.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-21,Pipe Hangers,23,"Heating, ventilating and air conditioning",SD230511-21.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-22,Detail for Supporting Pipe on Roof,23,"Heating, ventilating and air conditioning",SD230511-22.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-23,"Small pipe anchor 1-1/2""-4""",23,"Heating, ventilating and air conditioning",SD230511-23.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-24,"Large pipe anchor 6""-18""",23,"Heating, ventilating and air conditioning",SD230511-24.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-25,Support/Anchor for Pipe Risers,23,"Heating, ventilating and air conditioning",SD230511-25.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-26,Support Anchor (Condenser Water or Chilled Water),23,"Heating, ventilating and air conditioning",SD230511-26.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-27,Pipe Trench in Building,23,"Heating, ventilating and air conditioning",SD230511-27.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-28,Anchor Installation - Steam/Condensate Piping in Trench,23,"Heating, ventilating and air conditioning",SD230511-28.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-29,"Piping Crossing A Seismic Joint Detail ""A""",23,"Heating, ventilating and air conditioning",SD230511-29.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-30,"Piping Crossing A Seismic Joint Detail ""B""",23,"Heating, ventilating and air conditioning",SD230511-30.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-31,"Piping Crossing A Seismic Joint Detail ""C""",23,"Heating, ventilating and air conditioning",SD230511-31.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-32,"Piping Crossing A Seismic Joint Detail ""D""",23,"Heating, ventilating and air conditioning",SD230511-32.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-33,"Piping Crossing A Seismic Joint Detail ""E""",23,"Heating, ventilating and air conditioning",SD230511-33.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230511-34,Forces and Moments on Boiler Steam Nozzles,23,"Heating, ventilating and air conditioning",SD230511-34.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230541-01,Vibration Isolation Bases,23,"Heating, ventilating and air conditioning",SD230541-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230541-02,Thrust Restraint for Fans,23,"Heating, ventilating and air conditioning",SD230541-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230541-03,Concrete Equipment Bases,23,"Heating, ventilating and air conditioning",SD230541-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230541-04,Seismic Bracing for Equipment,23,"Heating, ventilating and air conditioning",SD230541-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230541-05,Securing Hanger Rods in Concrete,23,"Heating, ventilating and air conditioning",SD230541-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230711-01,Fire Protection for Ceiling Outlets,23,"Heating, ventilating and air conditioning",no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230911-01,Steam Flow Meter Primary Element and Flow Transmitter Installation,23,"Heating, ventilating and air conditioning",SD230911-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230911-02,Water Meter Installation,23,"Heating, ventilating and air conditioning",SD230911-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230911-03,Burner Control Panel For Water Tube Boiler,23,"Heating, ventilating and air conditioning",SD230911-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230911-04,Boiler Plant Instrumentation Panel,23,"Heating, ventilating and air conditioning",SD230911-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-01,Air System for Airborne Infection Isolation Room (AII) (With Anteroom),23,"Heating, ventilating and air conditioning",SD230923-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-02,Air System for Airborne Infection Isolation Room (AII) (Without Anteroom),23,"Heating, ventilating and air conditioning",SD230923-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-03,HEPA Filter Controls For Autopsy Exhaust Systems,23,"Heating, ventilating and air conditioning",SD230923-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-04,VAV Air Handling Unit With Min OSA Control Diagram,23,"Heating, ventilating and air conditioning",SD230923-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-05,Sequence of Operation For VAV Air Handling Unit with Min OSA,23,"Heating, ventilating and air conditioning",SD230923-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-06,Points list for VAV Air Handling Units with Min OSA,23,"Heating, ventilating and air conditioning",SD230923-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-07,Emergency Generator Room Controls,23,"Heating, ventilating and air conditioning",SD230923-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-08,Hoistway Vent Damper (HVD) Controls,23,"Heating, ventilating and air conditioning",no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-09,Smoke Damper Control Diagram,23,"Heating, ventilating and air conditioning",no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-10,Steam Meter Detail,23,"Heating, ventilating and air conditioning",SD230923-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-17,Air System for Protective Environment Room (PE) (With Anteroom),23,"Heating, ventilating and air conditioning",SD230923-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-18,Air System for Protective Environment Room (PE) (Without Anteroom),23,"Heating, ventilating and air conditioning",SD230923-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-19,Air System for Combination Airborne Infection Isolation (AII)/ Protective Environment (PE) Room,23,"Heating, ventilating and air conditioning",SD230923-19.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD230923-20,Air System for Combination Airborne Infection Isolation (AII)/ Protective Environment (PE) Room,23,"Heating, ventilating and air conditioning",SD230923-20.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD231000-01,"Underground Fuel Oil Storage Tank 8,000 Gallons and Larger",23,"Heating, ventilating and air conditioning",SD231000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-01,Steam Trap Assembly and Steam Line Drip Pocket,23,"Heating, ventilating and air conditioning",SD232111-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-02,Safety Valve Steam,23,"Heating, ventilating and air conditioning",SD232111-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-03,Standard Steam Boiler Plant Piping Diagram,23,"Heating, ventilating and air conditioning",SD232111-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-04,Basic Flow Diagram - Condensate and Boiler Feedwater,23,"Heating, ventilating and air conditioning",SD232111-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-05,Condensate Storage and Transfer Flow Diagram,23,"Heating, ventilating and air conditioning",SD232111-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-06,Feedwater Deaerator Flow Diagram,23,"Heating, ventilating and air conditioning",SD232111-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-07,Boiler Feedwater Pumps Flow Diagram,23,"Heating, ventilating and air conditioning",SD232111-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-08,Boiler Flow Diagram,23,"Heating, ventilating and air conditioning",SD232111-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232111-09,High and Medium Pressure Steam Trap Discharge Into Pumped Condensate Return Line,23,"Heating, ventilating and air conditioning",SD232111-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-01,Waterflow Measuring Device Detail,23,"Heating, ventilating and air conditioning",SD232113-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-02,Installation of Thermometer Wells,23,"Heating, ventilating and air conditioning",SD232113-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-03,"Tubing, Piping, and Conduit Passing Through Pre-Fab Insulated Wall Panels",23,"Heating, ventilating and air conditioning",SD232113-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-04,Horizontal Expansion Tank - Piping Connections,23,"Heating, ventilating and air conditioning",SD232113-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-05,Floor Mounted Expansion Tank - Piping Connections,23,"Heating, ventilating and air conditioning",SD232113-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-06,Indirect Glycol Make-Up System (Piping and Control),23,"Heating, ventilating and air conditioning",SD232113-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-07,Drain Valve and Air Vent Connections (Hydronic Systems),23,"Heating, ventilating and air conditioning",SD232113-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-08,Air Handling Unit Drain Trap Detail,23,"Heating, ventilating and air conditioning",SD232113-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-09,Expansion Loop Detail,23,"Heating, ventilating and air conditioning",SD232113-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-10,Dual Heat Exchanger Controls (Heating System),23,"Heating, ventilating and air conditioning",SD232113-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-11,Heat Exchanger Steam to Hot Water,23,"Heating, ventilating and air conditioning",SD232113-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-12,Terminal Unit Water Coils - Piping Connections,23,"Heating, ventilating and air conditioning",SD232113-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-13,Pitot Test Connections,23,"Heating, ventilating and air conditioning",SD232113-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232113-14,Mobile Indirect Glycol Make-up System (Piping and Controls),23,"Heating, ventilating and air conditioning",SD232113-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-01,In-Line Pumps - Connections,23,"Heating, ventilating and air conditioning",SD232123-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-02,Single Suction Floor - Mounted Pumps Connections with Flexible Connectors,23,"Heating, ventilating and air conditioning",SD232123-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-03,Single Suction Floor Mounted Pumps - Connection with Mechanical Couplings,23,"Heating, ventilating and air conditioning",SD232123-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-04,Double Suction Floor Mounted Pumps - Connections with Flexible Connector,23,"Heating, ventilating and air conditioning",SD232123-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-05,Double Suction Floor Mounted Pumps - Connections with Mechanical Couplings,23,"Heating, ventilating and air conditioning",SD232123-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-06,Horizontal Split Case Pump - Flexible Connectors,23,"Heating, ventilating and air conditioning",SD232123-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232123-07,Condensate Pumps - Piping Connections,23,"Heating, ventilating and air conditioning",SD232123-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-01,Steam Pressure Reducing Station - Double Valve (1/3 AND 2/3),23,"Heating, ventilating and air conditioning",SD232213-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-02,Inverted Bucket Steam Trap Assembly,23,"Heating, ventilating and air conditioning",SD232213-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-03,Float and Thermostatic Steam Trap Assembly,23,"Heating, ventilating and air conditioning",SD232213-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-04,Thermostatic Steam Trap Assembly,23,"Heating, ventilating and air conditioning",SD232213-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-05,End of Steam Line Drip Trap,23,"Heating, ventilating and air conditioning",SD232213-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-06,Typical Connections to Flash Tank,23,"Heating, ventilating and air conditioning",SD232213-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-07,Steam Humidifier - Piping Connections (Multiple Dispersion Tubes),23,"Heating, ventilating and air conditioning",SD232213-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-08,Steam Humidifier Controls,23,"Heating, ventilating and air conditioning",SD232213-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-09,Condensate Return Piping Around Openings,23,"Heating, ventilating and air conditioning",SD232213-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-10,Clean Steam Generator Detail,23,"Heating, ventilating and air conditioning",SD232213-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232213-11,Steam Safety Valve,23,"Heating, ventilating and air conditioning",SD232213-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232500-01,Water Filter - Closed Loop Hydronic System,23,"Heating, ventilating and air conditioning",SD232500-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232500-02,Water Treatment - Closed Systems,23,"Heating, ventilating and air conditioning",SD232500-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232500-03,Water Treatment System - Cooling Tower,23,"Heating, ventilating and air conditioning",SD232500-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD232500-04,Sidestream Solids Separator,23,"Heating, ventilating and air conditioning",SD232500-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-01,Ductwork Square Vane Elbows,23,"Heating, ventilating and air conditioning",SD233100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-02,Ductwork Radius Elbows,23,"Heating, ventilating and air conditioning",SD233100-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-03,Ductwork Transitions (with Equipment Mounted in Duct),23,"Heating, ventilating and air conditioning",SD233100-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-04,Supply Ductwork Take-Offs,23,"Heating, ventilating and air conditioning",SD233100-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-05,Supply Duct Takeoff - Air Terminal Units,23,"Heating, ventilating and air conditioning",SD233100-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-06,Alternate Supply Duct Takeoff - Air Terminal Units,23,"Heating, ventilating and air conditioning",SD233100-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-07,Exhaust or Return Branch Ductwork,23,"Heating, ventilating and air conditioning",SD233100-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-08,Volume Damper Detail,23,"Heating, ventilating and air conditioning",SD233100-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-09,Access Panel and Door Detail,23,"Heating, ventilating and air conditioning",SD233100-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-10,"Access Section, Round/Oval Duct",23,"Heating, ventilating and air conditioning",SD233100-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-11,Flexible Duct Connections,23,"Heating, ventilating and air conditioning",SD233100-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-12,Section Thru Fire Damper Installation,23,"Heating, ventilating and air conditioning",SD233100-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-13,Flat Oval Duct Hangers / Reinforcement,23,"Heating, ventilating and air conditioning",SD233100-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-14,Round Duct Hangers,23,"Heating, ventilating and air conditioning",SD233100-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-15,Duct Riser Supports,23,"Heating, ventilating and air conditioning",SD233100-15.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-16,Exhaust Stack Detail,23,"Heating, ventilating and air conditioning",SD233100-16.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-17,Exhaust Ductwork – Glasswasher,23,"Heating, ventilating and air conditioning",SD233100-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-18,Ductwork Connection - Film Processor,23,"Heating, ventilating and air conditioning",SD233100-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-19,Hood Type A,23,"Heating, ventilating and air conditioning",SD233100-19.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-20,Hood Type B,23,"Heating, ventilating and air conditioning",SD233100-20.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-22,Exhaust Ductwork – Cagewasher,23,"Heating, ventilating and air conditioning",SD233100-22.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-23,Outside Air Intake for Air Handler Unit,23,"Heating, ventilating and air conditioning",SD233100-23.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-24,Flexible Air Duct Connector,23,"Heating, ventilating and air conditioning",SD233100-24.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-25,Supply Duct Detail - Operating Room,23,"Heating, ventilating and air conditioning",SD233100-25.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-26,Linear slot diffuser,23,"Heating, ventilating and air conditioning",SD233100-26.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-27,Operating Room HVAC System (Typical),23,"Heating, ventilating and air conditioning",SD233100-27.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-28,HEPA Filter Sizing Chart 7 Surgical Room Section A-A,23,"Heating, ventilating and air conditioning",SD233100-28.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233100-29,Duct Mounted Humidifier,23,"Heating, ventilating and air conditioning",SD233100-29.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233400-01,Power Type Roof Ventilator,23,"Heating, ventilating and air conditioning",SD233400-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233400-02,Low Silhouette Exhaust or Intake Hood,23,"Heating, ventilating and air conditioning",SD233400-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-01,CV Air Terminal Unit Control Diagram,23,"Heating, ventilating and air conditioning",SD233600-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-02,VAV Air Terminal unit control diagram,23,"Heating, ventilating and air conditioning",SD233600-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-03,Fan Powered Air Terminal Unit Control Diagram,23,"Heating, ventilating and air conditioning",SD233600-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-04,Duct Connection - Air Terminal Units,23,"Heating, ventilating and air conditioning",SD233600-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-05,"Air Terminal Units with HEPA Filter BMT Suite, Positive Isolation Rooms",23,"Heating, ventilating and air conditioning",SD233600-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD233600-06,Air Terminal Units with HEPA Filter Operating And Cystoscopy Rooms,23,"Heating, ventilating and air conditioning",SD233600-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-01,Flash Tank,23,"Heating, ventilating and air conditioning",SD235011-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-02,"Chemical Feed System, Pumped Type",23,"Heating, ventilating and air conditioning",SD235011-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-03,Compressed Air System Standard Piping Diagram,23,"Heating, ventilating and air conditioning",SD235011-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-04,Steam Turbine Drive,23,"Heating, ventilating and air conditioning",SD235011-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-05,Boiler Blowoff Tank,23,"Heating, ventilating and air conditioning",SD235011-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-06,Water Sample Coolers - Boiler Water and Feedwater,23,"Heating, ventilating and air conditioning",SD235011-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-07,Continuous Blowdown Heat Recovery Standard Piping Diagram,23,"Heating, ventilating and air conditioning",SD235011-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-08,Boiler Chemical Feed System - Shot Type,23,"Heating, ventilating and air conditioning",no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-09,Typical Drain for Air Compressor and Dryer,23,"Heating, ventilating and air conditioning",SD235011-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235011-10,Anchoring Equipment Packaged Boiler and Deaerator and Condensate Storage Tanks,23,"Heating, ventilating and air conditioning",SD235011-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235233-01,Water Tube Boiler,23,"Heating, ventilating and air conditioning",SD235233-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235233-02,Access Platform Arrangement For Water Tube Boiler,23,"Heating, ventilating and air conditioning",SD235233-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235239-01,Fire Tube Boiler,23,"Heating, ventilating and air conditioning",SD235239-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235239-02,Access Platform Arrangement For Fire Tube Boiler,23,"Heating, ventilating and air conditioning",SD235239-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235239-03,Natural Gas and Liquefied Petroleum Gas Burner and Igniter Fuel Standard Piping Diagram,23,"Heating, ventilating and air conditioning",SD235239-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD235239-04,"No. 2, 5 & 6 Burner Fuel Oil Systems Standard Piping Diagram",23,"Heating, ventilating and air conditioning",SD235239-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD236400-01,Air cooled chiller - piping connections,23,"Heating, ventilating and air conditioning",SD236400-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD236400-02,Water cooled chiller - piping connections,23,"Heating, ventilating and air conditioning",SD236400-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD236500-01,Multiple Cell Cooling Tower - Piping Connections,23,"Heating, ventilating and air conditioning",SD236500-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD237200-01,Run around Heat Recovery Coil Detail,23,"Heating, ventilating and air conditioning",SD237200-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD237300-01,Access Door Swing Detail for Air Handling units,23,"Heating, ventilating and air conditioning",SD237300-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD237300-02,Integral Face and bypass steam coil detail,23,"Heating, ventilating and air conditioning",SD237300-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-01,Cooling Only Fan Coil Unit Controls,23,"Heating, ventilating and air conditioning",SD238200-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-02,Heating Only Fan Coil Unit Controls,23,"Heating, ventilating and air conditioning",SD238200-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-03,Four Pipe Fan Coil Unit Controls,23,"Heating, ventilating and air conditioning",SD238200-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-04,Hot Water Cabinet Unit Controls,23,"Heating, ventilating and air conditioning",SD238200-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-05,Hydronic Radiant Ceiling Panels - Piping Connections,23,"Heating, ventilating and air conditioning",SD238200-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-06,Unit Heaters (Hot Water) - Piping Connections,23,"Heating, ventilating and air conditioning",SD238200-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-07,Unit Heaters (Steam) - Piping Connections,23,"Heating, ventilating and air conditioning",SD238200-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-08,Convector Steam Detail,23,"Heating, ventilating and air conditioning",SD238200-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-09,Fan Coil Unit -Horizontal Exposed,23,"Heating, ventilating and air conditioning",SD238200-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238200-10,Fan Coil Unit -Horizontal Concealed,23,"Heating, ventilating and air conditioning",SD238200-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238216-01,Water Coils - Piping Connections,23,"Heating, ventilating and air conditioning",SD238216-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238216-02,Preheat Coil (Hot Water) - Piping Connections,23,"Heating, ventilating and air conditioning",SD238216-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD238216-03,Steam Coil - Piping Connections,23,"Heating, ventilating and air conditioning",SD238216-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division23.pdf
+SD260511-01,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-02,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-03,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-04,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-05,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-06,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-07,Electrical Abbreviations,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-08,Electrical Symbols - Diagram,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-09,Electrical Symbols - Diagram,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-10,Electrical Symbols - Diagram,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-11,Electrical Symbols - Power Plan,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-12,Electrical Symbols - Power Plan,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-13,Electrical Symbols - Power Plan,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-14,Electrical Symbols - Power Plan,26,Electrical,SD260511-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-15,Electrical Symbols - Lighting Plan,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-16,Electrical Symbols - Lighting Plan,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260511-17,Electrical General and Demolition Notes,26,Electrical,no,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260526-01,Grounding Bar Detail,26,Electrical,SD260526-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260533-01,Conduit Expansion Joint Crossing Detail - Flexible Conduit,26,Electrical,SD260533-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260533-02,Conduit Expansion Joint Crossing Detail - Expansion Fitting,26,Electrical,SD260533-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260533-03,Conduit Trapeze Mounting Detail,26,Electrical,SD260533-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260533-04,Roof Conduit Support Detail,26,Electrical,SD260533-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260533-05,Conduit Roof Penetration Detail,26,Electrical,SD260533-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260539-01,Floor Slab Penetration Detail,26,Electrical,SD260539-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260541-01,Power Manhole Details,26,Electrical,SD260541-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260541-02,Duct Bank Details,26,Electrical,SD260541-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260541-03,Manhole Grounding Detail,26,Electrical,SD260541-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260541-04,Underground Concrete Pullbox - Installation in Turf Areas,26,Electrical,SD260541-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD260541-05,Underground Concrete Pullbox - Installation in Paved Areas,26,Electrical,SD260541-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD262726-01,Receptacle Roof Mounting Detail,26,Electrical,SD262726-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD263213-01,Emergency Generator Exhaust,26,Electrical,SD263213-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-01,Luminaire Mounting - Gypboard Ceiling,26,Electrical,SD265100-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-02,Luminaire Mounting - Lay-In Ceiling,26,Electrical,SD265100-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-03,Downlight Mounting - Gypboard Ceiling,26,Electrical,SD265100-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-04,Downlight Mounting - Lay-In Ceiling,26,Electrical,SD265100-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-05,Exit Sign Mounting - Gypboard Ceiling,26,Electrical,SD265100-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265100-06,Exit Sign Mounting - Lay-In Ceiling,26,Electrical,SD265100-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265600-01,Pole Base Detail (Paved Areas),26,Electrical,SD265600-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265600-02,Pole Base Detail (Turf Areas),26,Electrical,SD265600-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265600-03,Pole Base Detail (Turf Areas),26,Electrical,SD265600-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265600-04,Bollard Base Detail (Paved Areas),26,Electrical,SD265600-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD265600-05,Bollard Base Detail,26,Electrical,SD265600-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division26.pdf
+SD270511-01,Communication Abbreviations,27,Communications,SD270511-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-02,Communication Abbreviations,27,Communications,SD270511-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-03,Communication Abbreviations,27,Communications,SD270511-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-04,Communication Abbreviations,27,Communications,SD270511-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-05,Communication Abbreviations,27,Communications,SD270511-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-06,Communication Symbols,27,Communications,SD270511-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-07,Communication Symbols,27,Communications,SD270511-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD270511-08,Communication Symbols,27,Communications,SD270511-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD275223-01,I.V. Track Grounding Details,27,Communications,SD275223-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division27.pdf
+SD280511-01,Electronic Safety and Security Abbreviations,28,Electronic safety and security,SD280511-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-02,Electronic Safety and Security Abbreviations,28,Electronic safety and security,SD280511-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-03,Electronic Safety and Security Abbreviations,28,Electronic safety and security,SD280511-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-04,Electronic Safety and Security Abbreviations,28,Electronic safety and security,SD280511-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-05,Electronic Safety and Security Abbreviations,28,Electronic safety and security,SD280511-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-06,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-07,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-08,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-09,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-10,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-11,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD280511-12,Electronic Safety and Security Symbols,28,Electronic safety and security,SD280511-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division28.pdf
+SD320000-01,Site Abbreviations,32,Exterior improvements,SD320000-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-02,Site Abbreviations,32,Exterior improvements,SD320000-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-03,Site Abbreviations,32,Exterior improvements,SD320000-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-04,Site Abbreviations,32,Exterior improvements,SD320000-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-05,Site Abbreviations,32,Exterior improvements,SD320000-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-06,Site Abbreviations,32,Exterior improvements,SD320000-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-07,Site Abbreviations,32,Exterior improvements,SD320000-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-08,Site Abbreviations,32,Exterior improvements,SD320000-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-09,Site Abbreviations,32,Exterior improvements,SD320000-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-10,Site Abbreviations,32,Exterior improvements,SD320000-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-11,Site Abbreviations,32,Exterior improvements,SD320000-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-12,Site Abbreviations,32,Exterior improvements,SD320000-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-13,Site Abbreviations,32,Exterior improvements,SD320000-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-14,Site Abbreviations,32,Exterior improvements,SD320000-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-15,Site Symbols - General,32,Exterior improvements,SD320000-15.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-16,"Site Symbols - Concrete/Mansonary, Metals, and Earthwork",32,Exterior improvements,SD320000-16.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-17,Site Symbols - Utilities,32,Exterior improvements,SD320000-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320000-18,Site Symbols - Utilities,32,Exterior improvements,SD320000-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-01,Ramp for Disabled Persons,32,Exterior improvements,SD320523-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-02,Curb Ramp,32,Exterior improvements,SD320523-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-03,Mountable Curb and Gutter,32,Exterior improvements,SD320523-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-04,Concrete Post Barricade,32,Exterior improvements,SD320523-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-05,Removable Post Barricade (1),32,Exterior improvements,SD320523-05.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-06,Removable Post Barricade (2),32,Exterior improvements,SD320523-06.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-07,Sidewalk Scupper - Type 1,32,Exterior improvements,SD320523-07.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-08,Sidewalk Scupper - Type 2,32,Exterior improvements,SD320523-08.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-09,Sidewalk Scupper - Type 3,32,Exterior improvements,SD320523-09.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-10,Curb Access Ramp (1),32,Exterior improvements,SD320523-10.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-11,Curb Access Ramp (2),32,Exterior improvements,SD320523-11.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-12,Curb Access Ramp - Limited Right of Way (3),32,Exterior improvements,SD320523-12.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-13,Curb Access Ramp - Alternatives (2),32,Exterior improvements,SD320523-13.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-14,Curb Access Ramp - Alternatives (4),32,Exterior improvements,SD320523-14.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-15,Curb Access Ramp - At Disabled Parking Stalls (5),32,Exterior improvements,SD320523-15.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-16,Concrete Header,32,Exterior improvements,SD320523-16.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-17,Concrete Vertical Curb and Terminal Section,32,Exterior improvements,SD320523-17.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-18,Concrete Sidewalk,32,Exterior improvements,SD320523-18.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-19,Sign Post Detail - Square Tube Foundation,32,Exterior improvements,SD320523-19.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD320523-20,Truncated Dome Tactile - Warning Strip,32,Exterior improvements,SD320523-20.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321216-01,Utility Trench Pavement Patch (Notes),32,Exterior improvements,SD321216-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321216-02,Type 1 Utility Trench Patch,32,Exterior improvements,SD321216-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321216-03,Type 2 Utility Trench Patch,32,Exterior improvements,SD321216-03.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321216-04,Type 3 Utility Trench Patch,32,Exterior improvements,SD321216-04.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321723-01,Parking Stall Layout,32,Exterior improvements,SD321723-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD321723-02,Combination Curb-Wheel Stop,32,Exterior improvements,SD321723-02.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division32.pdf
+SD336300-01,Concrete Steam Manhole with Typical Piping,33,Utilities,SD336300-01.dwg,https://www.wbdg.org/FFC/VA/VACAD/vadetails_division33.pdf

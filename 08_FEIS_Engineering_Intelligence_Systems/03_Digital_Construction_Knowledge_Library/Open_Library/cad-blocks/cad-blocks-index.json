@@ -1,0 +1,5276 @@
+{
+ "title": "FEIS open CAD block index",
+ "units": "mm",
+ "license": "CC0-1.0",
+ "source": "https://github.com/getcadcraft/library",
+ "commit": "663ab8af165362074721dcd5dd9c66f263426ac5",
+ "note": "Fixture and appliance sizes are common North American sizes. Check the size sold in the Philippines before using one in a design.",
+ "groups": [
+  {
+   "id": "plumbing",
+   "title": "Plumbing fixtures and equipment",
+   "blocks": 27,
+   "library": "libraries/fdg-blocks-plumbing.dxf"
+  },
+  {
+   "id": "mechanical-electrical",
+   "title": "Mechanical and electrical",
+   "blocks": 8,
+   "library": "libraries/fdg-blocks-mechanical-electrical.dxf"
+  },
+  {
+   "id": "appliances",
+   "title": "Appliances",
+   "blocks": 29,
+   "library": "libraries/fdg-blocks-appliances.dxf"
+  },
+  {
+   "id": "casework",
+   "title": "Cabinets",
+   "blocks": 36,
+   "library": "libraries/fdg-blocks-casework.dxf"
+  },
+  {
+   "id": "furniture",
+   "title": "Furniture",
+   "blocks": 18,
+   "library": "libraries/fdg-blocks-furniture.dxf"
+  },
+  {
+   "id": "site",
+   "title": "Site, vehicles, planting and people",
+   "blocks": 30,
+   "library": "libraries/fdg-blocks-site.dxf"
+  },
+  {
+   "id": "standard-parts",
+   "title": "Bolts, nuts, bearings, keys, pins and gears",
+   "blocks": 111,
+   "library": "libraries/fdg-blocks-standard-parts.dxf"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "car-sedan",
+   "name": "Car, sedan",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 4700,
+   "plan_depth_mm": 1820,
+   "height_mm": 1450,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/car-sedan.dxf",
+   "svg": "svg/car-sedan.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/car-sedan",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "car-suv",
+   "name": "Car, SUV",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 4800,
+   "plan_depth_mm": 1900,
+   "height_mm": 1750,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/car-suv.dxf",
+   "svg": "svg/car-suv.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/car-suv",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "child-standing",
+   "name": "Child, standing",
+   "group": "site",
+   "category": "people/entourage",
+   "plan_width_mm": 342.9,
+   "plan_depth_mm": 171.4,
+   "height_mm": 1200,
+   "layers": [
+    "ENTOURAGE"
+   ],
+   "ifc": null,
+   "dxf": "dxf/child-standing.dxf",
+   "svg": "svg/child-standing.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/child-standing",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "flowers-purple",
+   "name": "Flowering ground cover, purple",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 574.9,
+   "plan_depth_mm": 565.8,
+   "height_mm": 192,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/flowers-purple.dxf",
+   "svg": "svg/flowers-purple.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/flowers-purple",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "flowers-yellow",
+   "name": "Flowering ground cover, yellow",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 573.7,
+   "plan_depth_mm": 562.6,
+   "height_mm": 192,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/flowers-yellow.dxf",
+   "svg": "svg/flowers-yellow.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/flowers-yellow",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "grass-tuft",
+   "name": "Grass tuft",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 210,
+   "plan_depth_mm": 210,
+   "height_mm": 350,
+   "layers": [
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/grass-tuft.dxf",
+   "svg": "svg/grass-tuft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/grass-tuft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hedge-2000",
+   "name": "Hedge, 2 m long",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 2000,
+   "plan_depth_mm": 600,
+   "height_mm": 1200,
+   "layers": [
+    "PLANTING"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hedge-2000.dxf",
+   "svg": "svg/hedge-2000.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/hedge-2000",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "person-standing",
+   "name": "Person, standing",
+   "group": "site",
+   "category": "people/entourage",
+   "plan_width_mm": 500.0,
+   "plan_depth_mm": 250.0,
+   "height_mm": 1750,
+   "layers": [
+    "ENTOURAGE"
+   ],
+   "ifc": null,
+   "dxf": "dxf/person-standing.dxf",
+   "svg": "svg/person-standing.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/person-standing",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "person-standing-2",
+   "name": "Person, standing (light clothes)",
+   "group": "site",
+   "category": "people/entourage",
+   "plan_width_mm": 471.4,
+   "plan_depth_mm": 235.7,
+   "height_mm": 1650,
+   "layers": [
+    "ENTOURAGE"
+   ],
+   "ifc": null,
+   "dxf": "dxf/person-standing-2.dxf",
+   "svg": "svg/person-standing-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/person-standing-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "person-walking",
+   "name": "Person, walking",
+   "group": "site",
+   "category": "people/entourage",
+   "plan_width_mm": 500.0,
+   "plan_depth_mm": 250.0,
+   "height_mm": 1750,
+   "layers": [
+    "ENTOURAGE"
+   ],
+   "ifc": null,
+   "dxf": "dxf/person-walking.dxf",
+   "svg": "svg/person-walking.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/person-walking",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plant-potted",
+   "name": "Potted plant",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 629.2,
+   "plan_depth_mm": 596.1,
+   "height_mm": 1100,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plant-potted.dxf",
+   "svg": "svg/plant-potted.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/plant-potted",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "rock-large",
+   "name": "Rock, large",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 1293.3,
+   "plan_depth_mm": 1113.8,
+   "height_mm": 900,
+   "layers": [
+    "PLANTING"
+   ],
+   "ifc": null,
+   "dxf": "dxf/rock-large.dxf",
+   "svg": "svg/rock-large.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/rock-large",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "rock-small",
+   "name": "Rock, small",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 459.7,
+   "plan_depth_mm": 382.8,
+   "height_mm": 300,
+   "layers": [
+    "PLANTING"
+   ],
+   "ifc": null,
+   "dxf": "dxf/rock-small.dxf",
+   "svg": "svg/rock-small.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/rock-small",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "shrub-round-1200",
+   "name": "Round shrub, 1.2 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 1141.2,
+   "plan_depth_mm": 1193.8,
+   "height_mm": 1000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/shrub-round-1200.dxf",
+   "svg": "svg/shrub-round-1200.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/shrub-round-1200",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "shrub-small-600",
+   "name": "Small shrub, 0.6 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 615.5,
+   "plan_depth_mm": 584.2,
+   "height_mm": 550,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/shrub-small-600.dxf",
+   "svg": "svg/shrub-small-600.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/shrub-small-600",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-birch-9m",
+   "name": "Birch, 9 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 4573.5,
+   "plan_depth_mm": 4377.6,
+   "height_mm": 9000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-birch-9m.dxf",
+   "svg": "svg/tree-birch-9m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-birch-9m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-columnar-7m",
+   "name": "Columnar tree, 7 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 1536.3,
+   "plan_depth_mm": 1583.0,
+   "height_mm": 7000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-columnar-7m.dxf",
+   "svg": "svg/tree-columnar-7m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-columnar-7m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-conifer-8m",
+   "name": "Conifer, 8 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 3248.8,
+   "plan_depth_mm": 3136.9,
+   "height_mm": 8000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-conifer-8m.dxf",
+   "svg": "svg/tree-conifer-8m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-conifer-8m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-deciduous-10m",
+   "name": "Deciduous tree, 10 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 7784.0,
+   "plan_depth_mm": 7875.9,
+   "height_mm": 10000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-deciduous-10m.dxf",
+   "svg": "svg/tree-deciduous-10m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-deciduous-10m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-deciduous-6m",
+   "name": "Deciduous tree, 6 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 4581.0,
+   "plan_depth_mm": 4531.4,
+   "height_mm": 6000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-deciduous-6m.dxf",
+   "svg": "svg/tree-deciduous-6m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-deciduous-6m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-ornamental-4m",
+   "name": "Ornamental tree, 4 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 2855.5,
+   "plan_depth_mm": 2892.1,
+   "height_mm": 4000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-ornamental-4m.dxf",
+   "svg": "svg/tree-ornamental-4m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-ornamental-4m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tree-palm-8m",
+   "name": "Palm, 8 m",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 4893,
+   "plan_depth_mm": 5047.5,
+   "height_mm": 8000,
+   "layers": [
+    "PLANTING",
+    "PLANTING-DETAIL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/tree-palm-8m.dxf",
+   "svg": "svg/tree-palm-8m.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/entourage/tree-palm-8m",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "air-conditioner-condenser-outdoor-3-ton-29-in-square",
+   "name": "Air conditioner condenser, outdoor, 3 ton, 29\" square",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 736.6,
+   "plan_depth_mm": 736.6,
+   "height_mm": 901.9,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcCondenser",
+   "dxf": "dxf/air-conditioner-condenser-outdoor-3-ton-29-in-square.dxf",
+   "svg": "svg/air-conditioner-condenser-outdoor-3-ton-29-in-square.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/air-conditioner-condenser-outdoor-3-ton-29-in-square",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bar-sink-round-15-in-stainless",
+   "name": "Bar sink, round, 15\", stainless",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 401.4,
+   "plan_depth_mm": 401.4,
+   "height_mm": 180.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bar-sink-round-15-in-stainless.dxf",
+   "svg": "svg/bar-sink-round-15-in-stainless.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bar-sink-round-15-in-stainless",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-exhaust-fan-ceiling-14-in-grille-110-cfm",
+   "name": "Bathroom exhaust fan, ceiling, 14\" grille, 110 CFM",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 355.6,
+   "plan_depth_mm": 355.6,
+   "height_mm": 307.3,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcFan",
+   "dxf": "dxf/bathroom-exhaust-fan-ceiling-14-in-grille-110-cfm.dxf",
+   "svg": "svg/bathroom-exhaust-fan-ceiling-14-in-grille-110-cfm.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bathroom-exhaust-fan-ceiling-14-in-grille-110-cfm",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathtub-clawfoot-rolled-rim-66-in",
+   "name": "Bathtub, clawfoot, rolled rim, 66\"",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 1735.0,
+   "plan_depth_mm": 788.6,
+   "height_mm": 751.8,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathtub-clawfoot-rolled-rim-66-in.dxf",
+   "svg": "svg/bathtub-clawfoot-rolled-rim-66-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bathtub-clawfoot-rolled-rim-66-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathtub-drop-in-oval-60-in-x-32-in-in-a-66-in-x-36-in-surround",
+   "name": "Bathtub, drop-in, oval, 60\" × 32\" in a 66\" × 36\" surround",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 1676.4,
+   "plan_depth_mm": 914.4,
+   "height_mm": 634.8,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathtub-drop-in-oval-60-in-x-32-in-in-a-66-in-x-36-in-surround.dxf",
+   "svg": "svg/bathtub-drop-in-oval-60-in-x-32-in-in-a-66-in-x-36-in-surround.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bathtub-drop-in-oval-60-in-x-32-in-in-a-66-in-x-36-in-surround",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathtub-freestanding-oval-67-in-with-floor-mounted-filler",
+   "name": "Bathtub, freestanding, oval, 67\" with floor-mounted filler",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 1935.5,
+   "plan_depth_mm": 787.4,
+   "height_mm": 941.1,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathtub-freestanding-oval-67-in-with-floor-mounted-filler.dxf",
+   "svg": "svg/bathtub-freestanding-oval-67-in-with-floor-mounted-filler.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bathtub-freestanding-oval-67-in-with-floor-mounted-filler",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bicycle-road-700c-wheels",
+   "name": "Bicycle, road, 700c wheels",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 600,
+   "plan_depth_mm": 1720,
+   "height_mm": 908,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/bicycle-road-700c-wheels.dxf",
+   "svg": "svg/bicycle-road-700c-wheels.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bicycle-road-700c-wheels",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bidet-floor-mounted-with-faucet",
+   "name": "Bidet, floor-mounted, with faucet",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 365.8,
+   "plan_depth_mm": 584.2,
+   "height_mm": 504.2,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bidet-floor-mounted-with-faucet.dxf",
+   "svg": "svg/bidet-floor-mounted-with-faucet.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/bidet-floor-mounted-with-faucet",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "boiler-wall-hung-condensing-gas-17-in-x-28-in",
+   "name": "Boiler, wall-hung, condensing gas, 17\" × 28\"",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 431.8,
+   "plan_depth_mm": 304.8,
+   "height_mm": 965.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBoiler",
+   "dxf": "dxf/boiler-wall-hung-condensing-gas-17-in-x-28-in.dxf",
+   "svg": "svg/boiler-wall-hung-condensing-gas-17-in-x-28-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/boiler-wall-hung-condensing-gas-17-in-x-28-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "car-hatchback-compact-13-6-ft",
+   "name": "Car, hatchback, compact, 13.6 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 1780,
+   "plan_depth_mm": 4150,
+   "height_mm": 1482,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/car-hatchback-compact-13-6-ft.dxf",
+   "svg": "svg/car-hatchback-compact-13-6-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/car-hatchback-compact-13-6-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "car-minivan-17-ft",
+   "name": "Car, minivan, 17 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 1990,
+   "plan_depth_mm": 5170,
+   "height_mm": 1782,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/car-minivan-17-ft.dxf",
+   "svg": "svg/car-minivan-17-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/car-minivan-17-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "car-sedan-four-door-15-7-ft",
+   "name": "Car, sedan, four-door, 15.7 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 1850,
+   "plan_depth_mm": 4790,
+   "height_mm": 1451.8,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/car-sedan-four-door-15-7-ft.dxf",
+   "svg": "svg/car-sedan-four-door-15-7-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/car-sedan-four-door-15-7-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "car-suv-midsize-16-1-ft",
+   "name": "Car, SUV, midsize, 16.1 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 1930,
+   "plan_depth_mm": 4900,
+   "height_mm": 1722,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/car-suv-midsize-16-1-ft.dxf",
+   "svg": "svg/car-suv-midsize-16-1-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/car-suv-midsize-16-1-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "ceiling-fan-52-in-five-blades-with-light",
+   "name": "Ceiling fan, 52\", five blades, with light",
+   "group": "mechanical-electrical",
+   "category": "electrical/fixtures",
+   "plan_width_mm": 1320.8,
+   "plan_depth_mm": 1320.8,
+   "height_mm": 457.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcFan",
+   "dxf": "dxf/ceiling-fan-52-in-five-blades-with-light.dxf",
+   "svg": "svg/ceiling-fan-52-in-five-blades-with-light.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/ceiling-fan-52-in-five-blades-with-light",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "cooktop-gas-36-in-five-burners",
+   "name": "Cooktop, gas, 36\", five burners",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 533.4,
+   "height_mm": 79.4,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/cooktop-gas-36-in-five-burners.dxf",
+   "svg": "svg/cooktop-gas-36-in-five-burners.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/cooktop-gas-36-in-five-burners",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "cooktop-induction-30-in-four-zones",
+   "name": "Cooktop, induction, 30\", four zones",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 533.4,
+   "height_mm": 16.5,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/cooktop-induction-30-in-four-zones.dxf",
+   "svg": "svg/cooktop-induction-30-in-four-zones.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/cooktop-induction-30-in-four-zones",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "electrical-panel-main-breaker-200-a-surface-mounted",
+   "name": "Electrical panel, main breaker, 200 A, surface-mounted",
+   "group": "mechanical-electrical",
+   "category": "electrical/equipment",
+   "plan_width_mm": 362,
+   "plan_depth_mm": 95.2,
+   "height_mm": 777.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricDistributionBoard",
+   "dxf": "dxf/electrical-panel-main-breaker-200-a-surface-mounted.dxf",
+   "svg": "svg/electrical-panel-main-breaker-200-a-surface-mounted.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/electrical-panel-main-breaker-200-a-surface-mounted",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "fire-pit-round-36-in-stone-ring-with-steel-bowl",
+   "name": "Fire pit, round, 36\", stone ring with steel bowl",
+   "group": "site",
+   "category": "site/landscape",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 914.4,
+   "height_mm": 403.1,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBuildingElementProxy",
+   "dxf": "dxf/fire-pit-round-36-in-stone-ring-with-steel-bowl.dxf",
+   "svg": "svg/fire-pit-round-36-in-stone-ring-with-steel-bowl.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/fire-pit-round-36-in-stone-ring-with-steel-bowl",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "fireplace-gas-direct-vent-36-in-glass-front-with-surround",
+   "name": "Fireplace, gas, direct-vent, 36\" glass front with surround",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 1473.2,
+   "plan_depth_mm": 487.7,
+   "height_mm": 1524,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSpaceHeater",
+   "dxf": "dxf/fireplace-gas-direct-vent-36-in-glass-front-with-surround.dxf",
+   "svg": "svg/fireplace-gas-direct-vent-36-in-glass-front-with-surround.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/fireplace-gas-direct-vent-36-in-glass-front-with-surround",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "fireplace-masonry-wood-burning-72-in-brick-breast-with-hearth",
+   "name": "Fireplace, masonry, wood-burning, 72\" brick breast with hearth",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 2133.6,
+   "plan_depth_mm": 863.6,
+   "height_mm": 2438.9,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBuildingElementProxy",
+   "dxf": "dxf/fireplace-masonry-wood-burning-72-in-brick-breast-with-hearth.dxf",
+   "svg": "svg/fireplace-masonry-wood-burning-72-in-brick-breast-with-hearth.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/fireplace-masonry-wood-burning-72-in-brick-breast-with-hearth",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "freezer-chest-48-in-15-cubic-feet",
+   "name": "Freezer, chest, 48\", 15 cubic feet",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 1219.2,
+   "plan_depth_mm": 711.2,
+   "height_mm": 876.3,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/freezer-chest-48-in-15-cubic-feet.dxf",
+   "svg": "svg/freezer-chest-48-in-15-cubic-feet.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/freezer-chest-48-in-15-cubic-feet",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "furnace-gas-upflow-80-mbh-with-supply-plenum",
+   "name": "Furnace, gas, upflow, 80 MBH, with supply plenum",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 444.5,
+   "plan_depth_mm": 736.6,
+   "height_mm": 1524,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSpaceHeater",
+   "dxf": "dxf/furnace-gas-upflow-80-mbh-with-supply-plenum.dxf",
+   "svg": "svg/furnace-gas-upflow-80-mbh-with-supply-plenum.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/furnace-gas-upflow-80-mbh-with-supply-plenum",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "garbage-disposer-continuous-feed-1-2-hp",
+   "name": "Garbage disposer, continuous feed, ½ hp",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 177.8,
+   "plan_depth_mm": 177.8,
+   "height_mm": 342.9,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/garbage-disposer-continuous-feed-1-2-hp.dxf",
+   "svg": "svg/garbage-disposer-continuous-feed-1-2-hp.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/garbage-disposer-continuous-feed-1-2-hp",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "kitchen-faucet-pull-down-single-lever",
+   "name": "Kitchen faucet, pull-down, single lever",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 76.2,
+   "plan_depth_mm": 203.2,
+   "height_mm": 317.5,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/kitchen-faucet-pull-down-single-lever.dxf",
+   "svg": "svg/kitchen-faucet-pull-down-single-lever.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/kitchen-faucet-pull-down-single-lever",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "kitchen-sink-farmhouse-apron-front-33-in-single-bowl",
+   "name": "Kitchen sink, farmhouse apron-front, 33\", single bowl",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 579.2,
+   "height_mm": 254,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/kitchen-sink-farmhouse-apron-front-33-in-single-bowl.dxf",
+   "svg": "svg/kitchen-sink-farmhouse-apron-front-33-in-single-bowl.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/kitchen-sink-farmhouse-apron-front-33-in-single-bowl",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "lavatory-wall-hung-20-in-with-faucet-and-trap",
+   "name": "Lavatory, wall-hung, 20\" with faucet and trap",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 508,
+   "plan_depth_mm": 457.2,
+   "height_mm": 513.1,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/lavatory-wall-hung-20-in-with-faucet-and-trap.dxf",
+   "svg": "svg/lavatory-wall-hung-20-in-with-faucet-and-trap.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/lavatory-wall-hung-20-in-with-faucet-and-trap",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "microwave-oven-countertop-24-in",
+   "name": "Microwave oven, countertop, 24\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 457.2,
+   "height_mm": 355.6,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/microwave-oven-countertop-24-in.dxf",
+   "svg": "svg/microwave-oven-countertop-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/microwave-oven-countertop-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "mini-split-heat-pump-indoor-wall-unit-36-in-x-12-in",
+   "name": "Mini-split heat pump, indoor wall unit, 36\" × 12\"",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 254,
+   "height_mm": 317.5,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcUnitaryEquipment",
+   "dxf": "dxf/mini-split-heat-pump-indoor-wall-unit-36-in-x-12-in.dxf",
+   "svg": "svg/mini-split-heat-pump-indoor-wall-unit-36-in-x-12-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/mini-split-heat-pump-indoor-wall-unit-36-in-x-12-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "motorcycle-standard-8-ft",
+   "name": "Motorcycle, standard, 8 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 780,
+   "plan_depth_mm": 2110,
+   "height_mm": 1134.7,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/motorcycle-standard-8-ft.dxf",
+   "svg": "svg/motorcycle-standard-8-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/motorcycle-standard-8-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "radiator-hydronic-panel-36-in-x-24-in",
+   "name": "Radiator, hydronic panel, 36\" × 24\"",
+   "group": "mechanical-electrical",
+   "category": "mechanical/equipment",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 114.3,
+   "height_mm": 713.7,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSpaceHeater",
+   "dxf": "dxf/radiator-hydronic-panel-36-in-x-24-in.dxf",
+   "svg": "svg/radiator-hydronic-panel-36-in-x-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/radiator-hydronic-panel-36-in-x-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-hood-island-canopy-36-in",
+   "name": "Range hood, island canopy, 36\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 685.8,
+   "height_mm": 612.1,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcFan",
+   "dxf": "dxf/range-hood-island-canopy-36-in.dxf",
+   "svg": "svg/range-hood-island-canopy-36-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/range-hood-island-canopy-36-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-hood-under-cabinet-30-in",
+   "name": "Range hood, under-cabinet, 30\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 444.5,
+   "height_mm": 151.1,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcFan",
+   "dxf": "dxf/range-hood-under-cabinet-30-in.dxf",
+   "svg": "svg/range-hood-under-cabinet-30-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/range-hood-under-cabinet-30-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "refrigerator-side-by-side-36-in-stainless-water-and-ice",
+   "name": "Refrigerator, side-by-side, 36\", stainless, water and ice",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 762,
+   "height_mm": 1765.3,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/refrigerator-side-by-side-36-in-stainless-water-and-ice.dxf",
+   "svg": "svg/refrigerator-side-by-side-36-in-stainless-water-and-ice.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/refrigerator-side-by-side-36-in-stainless-water-and-ice",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "refrigerator-top-freezer-30-in-white",
+   "name": "Refrigerator, top-freezer, 30\", white",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 762,
+   "height_mm": 1676.4,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/refrigerator-top-freezer-30-in-white.dxf",
+   "svg": "svg/refrigerator-top-freezer-30-in-white.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/refrigerator-top-freezer-30-in-white",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "refrigerator-undercounter-24-in",
+   "name": "Refrigerator, undercounter, 24\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 863.6,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/refrigerator-undercounter-24-in.dxf",
+   "svg": "svg/refrigerator-undercounter-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/refrigerator-undercounter-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "shower-corner-quarter-round-38-in-x-38-in-with-glass-screen-and-head",
+   "name": "Shower, corner, quarter-round, 38\" × 38\" with glass screen and head",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 965.2,
+   "plan_depth_mm": 965.2,
+   "height_mm": 1905,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/shower-corner-quarter-round-38-in-x-38-in-with-glass-screen-and-head.dxf",
+   "svg": "svg/shower-corner-quarter-round-38-in-x-38-in-with-glass-screen-and-head.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/shower-corner-quarter-round-38-in-x-38-in-with-glass-screen-and-head",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spa-hot-tub-7-ft-square-seats-six",
+   "name": "Spa (hot tub), 7 ft square, seats six",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 2133.6,
+   "plan_depth_mm": 2133.6,
+   "height_mm": 919.5,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/spa-hot-tub-7-ft-square-seats-six.dxf",
+   "svg": "svg/spa-hot-tub-7-ft-square-seats-six.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/spa-hot-tub-7-ft-square-seats-six",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "stove-pellet-freestanding-22-in",
+   "name": "Stove, pellet, freestanding, 22\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 558.8,
+   "plan_depth_mm": 642.6,
+   "height_mm": 878.8,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSpaceHeater",
+   "dxf": "dxf/stove-pellet-freestanding-22-in.dxf",
+   "svg": "svg/stove-pellet-freestanding-22-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/stove-pellet-freestanding-22-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "stove-wood-burning-freestanding-cast-iron-24-in",
+   "name": "Stove, wood-burning, freestanding, cast iron, 24\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 475,
+   "height_mm": 2438.4,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSpaceHeater",
+   "dxf": "dxf/stove-wood-burning-freestanding-cast-iron-24-in.dxf",
+   "svg": "svg/stove-wood-burning-freestanding-cast-iron-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/stove-wood-burning-freestanding-cast-iron-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "toilet-one-piece-skirted-elongated-bowl",
+   "name": "Toilet, one-piece, skirted, elongated bowl",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 477.6,
+   "plan_depth_mm": 711.2,
+   "height_mm": 712.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/toilet-one-piece-skirted-elongated-bowl.dxf",
+   "svg": "svg/toilet-one-piece-skirted-elongated-bowl.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/toilet-one-piece-skirted-elongated-bowl",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "toilet-two-piece-elongated-bowl-with-tank",
+   "name": "Toilet, two-piece, elongated bowl with tank",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 482.6,
+   "plan_depth_mm": 723.9,
+   "height_mm": 754.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/toilet-two-piece-elongated-bowl-with-tank.dxf",
+   "svg": "svg/toilet-two-piece-elongated-bowl-with-tank.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/toilet-two-piece-elongated-bowl-with-tank",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "toilet-two-piece-round-front-bowl-with-tank",
+   "name": "Toilet, two-piece, round-front bowl with tank",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 482.6,
+   "plan_depth_mm": 647.7,
+   "height_mm": 754.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/toilet-two-piece-round-front-bowl-with-tank.dxf",
+   "svg": "svg/toilet-two-piece-round-front-bowl-with-tank.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/toilet-two-piece-round-front-bowl-with-tank",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "toilet-wall-hung-elongated-bowl-with-flush-plate",
+   "name": "Toilet, wall-hung, elongated bowl with flush plate",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 365.8,
+   "plan_depth_mm": 558.8,
+   "height_mm": 980.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/toilet-wall-hung-elongated-bowl-with-flush-plate.dxf",
+   "svg": "svg/toilet-wall-hung-elongated-bowl-with-flush-plate.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/toilet-wall-hung-elongated-bowl-with-flush-plate",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "truck-pickup-crew-cab-19-4-ft",
+   "name": "Truck, pickup, crew cab, 19.4 ft",
+   "group": "site",
+   "category": "site/vehicles",
+   "plan_width_mm": 2030,
+   "plan_depth_mm": 5900,
+   "height_mm": 1951.6,
+   "layers": [
+    "VEHICLE",
+    "VEHICLE-DETAIL"
+   ],
+   "ifc": "IfcTransportElement",
+   "dxf": "dxf/truck-pickup-crew-cab-19-4-ft.dxf",
+   "svg": "svg/truck-pickup-crew-cab-19-4-ft.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/truck-pickup-crew-cab-19-4-ft",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "vessel-sink-round-16-in-with-tall-faucet",
+   "name": "Vessel sink, round, 16\" with tall faucet",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 406.4,
+   "plan_depth_mm": 464.9,
+   "height_mm": 304.8,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "FIXTURE-ABOVE",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/vessel-sink-round-16-in-with-tall-faucet.dxf",
+   "svg": "svg/vessel-sink-round-16-in-with-tall-faucet.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/vessel-sink-round-16-in-with-tall-faucet",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-oven-double-30-in",
+   "name": "Wall oven, double, 30\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 751.8,
+   "plan_depth_mm": 609.6,
+   "height_mm": 1280.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/wall-oven-double-30-in.dxf",
+   "svg": "svg/wall-oven-double-30-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/wall-oven-double-30-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-oven-single-30-in",
+   "name": "Wall oven, single, 30\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 751.8,
+   "plan_depth_mm": 609.6,
+   "height_mm": 723.9,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/wall-oven-single-30-in.dxf",
+   "svg": "svg/wall-oven-single-30-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/wall-oven-single-30-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "washer-and-dryer-stacked-front-loading-27-in",
+   "name": "Washer and dryer, stacked, front-loading, 27\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 685.8,
+   "plan_depth_mm": 762,
+   "height_mm": 1661.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/washer-and-dryer-stacked-front-loading-27-in.dxf",
+   "svg": "svg/washer-and-dryer-stacked-front-loading-27-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/washer-and-dryer-stacked-front-loading-27-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "washing-machine-top-loading-27-in",
+   "name": "Washing machine, top-loading, 27\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 685.8,
+   "plan_depth_mm": 685.8,
+   "height_mm": 1094.7,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/washing-machine-top-loading-27-in.dxf",
+   "svg": "svg/washing-machine-top-loading-27-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/washing-machine-top-loading-27-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "water-heater-heat-pump-50-gal-24-in-x-74-in",
+   "name": "Water heater, heat pump, 50 gal, 24\" × 74\"",
+   "group": "plumbing",
+   "category": "plumbing/equipment",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 1981.2,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBoiler",
+   "dxf": "dxf/water-heater-heat-pump-50-gal-24-in-x-74-in.dxf",
+   "svg": "svg/water-heater-heat-pump-50-gal-24-in-x-74-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/water-heater-heat-pump-50-gal-24-in-x-74-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "water-heater-tankless-gas-wall-hung-14-in-x-20-in",
+   "name": "Water heater, tankless, gas, wall-hung, 14\" × 20\"",
+   "group": "plumbing",
+   "category": "plumbing/equipment",
+   "plan_width_mm": 355.6,
+   "plan_depth_mm": 228.6,
+   "height_mm": 690.9,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBoiler",
+   "dxf": "dxf/water-heater-tankless-gas-wall-hung-14-in-x-20-in.dxf",
+   "svg": "svg/water-heater-tankless-gas-wall-hung-14-in-x-20-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/water-heater-tankless-gas-wall-hung-14-in-x-20-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "water-softener-two-tank-32-000-grain",
+   "name": "Water softener, two-tank, 32,000 grain",
+   "group": "plumbing",
+   "category": "plumbing/equipment",
+   "plan_width_mm": 729.0,
+   "plan_depth_mm": 584.2,
+   "height_mm": 1411,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBuildingElementProxy",
+   "dxf": "dxf/water-softener-two-tank-32-000-grain.dxf",
+   "svg": "svg/water-softener-two-tank-32-000-grain.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/water-softener-two-tank-32-000-grain",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wine-cooler-undercounter-24-in",
+   "name": "Wine cooler, undercounter, 24\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 863.6,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/wine-cooler-undercounter-24-in.dxf",
+   "svg": "svg/wine-cooler-undercounter-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/home/wine-cooler-undercounter-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "armchair-34-in",
+   "name": "Armchair 34\"",
+   "group": "furniture",
+   "category": "furniture/seating",
+   "plan_width_mm": 863.6,
+   "plan_depth_mm": 914.4,
+   "height_mm": 863.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/armchair-34-in.dxf",
+   "svg": "svg/armchair-34-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/armchair-34-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-12-in-b12",
+   "name": "Base cabinet 12\" (B12)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 304.8,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-12-in-b12.dxf",
+   "svg": "svg/base-cabinet-12-in-b12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-12-in-b12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-15-in-b15",
+   "name": "Base cabinet 15\" (B15)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 381.0,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-15-in-b15.dxf",
+   "svg": "svg/base-cabinet-15-in-b15.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-15-in-b15",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-18-in-b18",
+   "name": "Base cabinet 18\" (B18)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 457.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-18-in-b18.dxf",
+   "svg": "svg/base-cabinet-18-in-b18.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-18-in-b18",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-21-in-b21",
+   "name": "Base cabinet 21\" (B21)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 533.4,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-21-in-b21.dxf",
+   "svg": "svg/base-cabinet-21-in-b21.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-21-in-b21",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-24-in-b24",
+   "name": "Base cabinet 24\" (B24)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-24-in-b24.dxf",
+   "svg": "svg/base-cabinet-24-in-b24.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-24-in-b24",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-30-in-b30",
+   "name": "Base cabinet 30\" (B30)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-30-in-b30.dxf",
+   "svg": "svg/base-cabinet-30-in-b30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-30-in-b30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-33-in-b33",
+   "name": "Base cabinet 33\" (B33)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-33-in-b33.dxf",
+   "svg": "svg/base-cabinet-33-in-b33.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-33-in-b33",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "base-cabinet-36-in-b36",
+   "name": "Base cabinet 36\" (B36)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/base-cabinet-36-in-b36.dxf",
+   "svg": "svg/base-cabinet-36-in-b36.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/base-cabinet-36-in-b36",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-vanity-24-in-v2421",
+   "name": "Bathroom vanity 24\" (V2421)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 635.0,
+   "plan_depth_mm": 558.8,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "FIXTURE",
+    "FIXTURE-DETAIL"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathroom-vanity-24-in-v2421.dxf",
+   "svg": "svg/bathroom-vanity-24-in-v2421.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathroom-vanity-24-in-v2421",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-vanity-30-in-v3021",
+   "name": "Bathroom vanity 30\" (V3021)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 787.4,
+   "plan_depth_mm": 558.8,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "FIXTURE",
+    "FIXTURE-DETAIL"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathroom-vanity-30-in-v3021.dxf",
+   "svg": "svg/bathroom-vanity-30-in-v3021.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathroom-vanity-30-in-v3021",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-vanity-36-in-v3621",
+   "name": "Bathroom vanity 36\" (V3621)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 939.8,
+   "plan_depth_mm": 558.8,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "FIXTURE",
+    "FIXTURE-DETAIL"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathroom-vanity-36-in-v3621.dxf",
+   "svg": "svg/bathroom-vanity-36-in-v3621.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathroom-vanity-36-in-v3621",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-vanity-48-in-v4821",
+   "name": "Bathroom vanity 48\" (V4821)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 1244.6,
+   "plan_depth_mm": 558.8,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "FIXTURE",
+    "FIXTURE-DETAIL"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathroom-vanity-48-in-v4821.dxf",
+   "svg": "svg/bathroom-vanity-48-in-v4821.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathroom-vanity-48-in-v4821",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathroom-vanity-60-in-with-two-sinks-vd6021",
+   "name": "Bathroom vanity 60\" with two sinks (VD6021)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 1549.4,
+   "plan_depth_mm": 558.8,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "FIXTURE",
+    "FIXTURE-DETAIL"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathroom-vanity-60-in-with-two-sinks-vd6021.dxf",
+   "svg": "svg/bathroom-vanity-60-in-with-two-sinks-vd6021.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathroom-vanity-60-in-with-two-sinks-vd6021",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bathtub-60-in-x-30-in-alcove",
+   "name": "Bathtub 60\" × 30\" (alcove)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 762,
+   "height_mm": 508,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/bathtub-60-in-x-30-in-alcove.dxf",
+   "svg": "svg/bathtub-60-in-x-30-in-alcove.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bathtub-60-in-x-30-in-alcove",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "blind-corner-base-cabinet-42-in-bbc42",
+   "name": "Blind corner base cabinet 42\" (BBC42)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 1066.8,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/blind-corner-base-cabinet-42-in-bbc42.dxf",
+   "svg": "svg/blind-corner-base-cabinet-42-in-bbc42.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/blind-corner-base-cabinet-42-in-bbc42",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "bookcase-36-in",
+   "name": "Bookcase 36\"",
+   "group": "furniture",
+   "category": "furniture/storage",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 304.8,
+   "height_mm": 1828.8,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/bookcase-36-in.dxf",
+   "svg": "svg/bookcase-36-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/bookcase-36-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "clothes-dryer-27-in-front-loading",
+   "name": "Clothes dryer 27\" (front-loading)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 685.8,
+   "plan_depth_mm": 787.4,
+   "height_mm": 990.6,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/clothes-dryer-27-in-front-loading.dxf",
+   "svg": "svg/clothes-dryer-27-in-front-loading.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/clothes-dryer-27-in-front-loading",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "coffee-table-48-in-x-24-in",
+   "name": "Coffee table 48\" × 24\"",
+   "group": "furniture",
+   "category": "furniture/tables",
+   "plan_width_mm": 1219.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 457.2,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/coffee-table-48-in-x-24-in.dxf",
+   "svg": "svg/coffee-table-48-in-x-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/coffee-table-48-in-x-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "corner-wall-cabinet-24-in-x-30-in-wc2430",
+   "name": "Corner wall cabinet 24\" × 30\" (WC2430)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/corner-wall-cabinet-24-in-x-30-in-wc2430.dxf",
+   "svg": "svg/corner-wall-cabinet-24-in-x-30-in-wc2430.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/corner-wall-cabinet-24-in-x-30-in-wc2430",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "desk-48-in-x-24-in",
+   "name": "Desk 48\" × 24\"",
+   "group": "furniture",
+   "category": "furniture/desks",
+   "plan_width_mm": 1219.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 762,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/desk-48-in-x-24-in.dxf",
+   "svg": "svg/desk-48-in-x-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/desk-48-in-x-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "dining-chair",
+   "name": "Dining chair",
+   "group": "furniture",
+   "category": "furniture/seating",
+   "plan_width_mm": 457.2,
+   "plan_depth_mm": 533.4,
+   "height_mm": 863.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/dining-chair.dxf",
+   "svg": "svg/dining-chair.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/dining-chair",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "dining-table-60-in-x-36-in",
+   "name": "Dining table 60\" × 36\"",
+   "group": "furniture",
+   "category": "furniture/tables",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 914.4,
+   "height_mm": 762,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/dining-table-60-in-x-36-in.dxf",
+   "svg": "svg/dining-table-60-in-x-36-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/dining-table-60-in-x-36-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "dining-table-84-in-x-40-in",
+   "name": "Dining table 84\" × 40\"",
+   "group": "furniture",
+   "category": "furniture/tables",
+   "plan_width_mm": 2133.6,
+   "plan_depth_mm": 1016,
+   "height_mm": 762,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/dining-table-84-in-x-40-in.dxf",
+   "svg": "svg/dining-table-84-in-x-40-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/dining-table-84-in-x-40-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "dishwasher-24-in-built-in",
+   "name": "Dishwasher 24\" (built-in)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/dishwasher-24-in-built-in.dxf",
+   "svg": "svg/dishwasher-24-in-built-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/dishwasher-24-in-built-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "dresser-60-in",
+   "name": "Dresser 60\"",
+   "group": "furniture",
+   "category": "furniture/storage",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 457.2,
+   "height_mm": 812.8,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/dresser-60-in.dxf",
+   "svg": "svg/dresser-60-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/dresser-60-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "end-table-24-in-x-24-in",
+   "name": "End table 24\" × 24\"",
+   "group": "furniture",
+   "category": "furniture/tables",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 609.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/end-table-24-in-x-24-in.dxf",
+   "svg": "svg/end-table-24-in-x-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/end-table-24-in-x-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "full-bed-54-in-x-75-in",
+   "name": "Full bed 54\" × 75\"",
+   "group": "furniture",
+   "category": "furniture/beds",
+   "plan_width_mm": 1473.2,
+   "plan_depth_mm": 2057.4,
+   "height_mm": 1219.2,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/full-bed-54-in-x-75-in.dxf",
+   "svg": "svg/full-bed-54-in-x-75-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/full-bed-54-in-x-75-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "king-bed-76-in-x-80-in",
+   "name": "King bed 76\" × 80\"",
+   "group": "furniture",
+   "category": "furniture/beds",
+   "plan_width_mm": 2032,
+   "plan_depth_mm": 2184.4,
+   "height_mm": 1219.2,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/king-bed-76-in-x-80-in.dxf",
+   "svg": "svg/king-bed-76-in-x-80-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/king-bed-76-in-x-80-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "kitchen-sink-25-in-single-bowl-drop-in",
+   "name": "Kitchen sink 25\" (single bowl, drop-in)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 635.0,
+   "plan_depth_mm": 558.8,
+   "height_mm": 914.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/kitchen-sink-25-in-single-bowl-drop-in.dxf",
+   "svg": "svg/kitchen-sink-25-in-single-bowl-drop-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/kitchen-sink-25-in-single-bowl-drop-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "kitchen-sink-33-in-double-bowl-drop-in",
+   "name": "Kitchen sink 33\" (double bowl, drop-in)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 558.8,
+   "height_mm": 914.4,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/kitchen-sink-33-in-double-bowl-drop-in.dxf",
+   "svg": "svg/kitchen-sink-33-in-double-bowl-drop-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/kitchen-sink-33-in-double-bowl-drop-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "laundry-sink-24-in-utility-tub",
+   "name": "Laundry sink 24\" (utility tub)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 558.8,
+   "height_mm": 863.6,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/laundry-sink-24-in-utility-tub.dxf",
+   "svg": "svg/laundry-sink-24-in-utility-tub.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/laundry-sink-24-in-utility-tub",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "lazy-susan-corner-base-cabinet-36-in-ls36",
+   "name": "Lazy susan corner base cabinet 36\" (LS36)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 914.4,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/lazy-susan-corner-base-cabinet-36-in-ls36.dxf",
+   "svg": "svg/lazy-susan-corner-base-cabinet-36-in-ls36.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/lazy-susan-corner-base-cabinet-36-in-ls36",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "loveseat-60-in",
+   "name": "Loveseat 60\"",
+   "group": "furniture",
+   "category": "furniture/seating",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 914.4,
+   "height_mm": 863.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/loveseat-60-in.dxf",
+   "svg": "svg/loveseat-60-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/loveseat-60-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "media-console-60-in",
+   "name": "Media console 60\"",
+   "group": "furniture",
+   "category": "furniture/storage",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 457.2,
+   "height_mm": 609.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/media-console-60-in.dxf",
+   "svg": "svg/media-console-60-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/media-console-60-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "nightstand-24-in",
+   "name": "Nightstand 24\"",
+   "group": "furniture",
+   "category": "furniture/storage",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 406.4,
+   "height_mm": 660.4,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/nightstand-24-in.dxf",
+   "svg": "svg/nightstand-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/nightstand-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "oven-cabinet-30-in-x-84-in-ov3084",
+   "name": "Oven cabinet 30\" × 84\" (OV3084)",
+   "group": "casework",
+   "category": "casework/tall",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 609.6,
+   "height_mm": 2133.6,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/oven-cabinet-30-in-x-84-in-ov3084.dxf",
+   "svg": "svg/oven-cabinet-30-in-x-84-in-ov3084.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/oven-cabinet-30-in-x-84-in-ov3084",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "over-the-range-microwave-30-in",
+   "name": "Over-the-range microwave 30\"",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 381,
+   "height_mm": 431.8,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/over-the-range-microwave-30-in.dxf",
+   "svg": "svg/over-the-range-microwave-30-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/over-the-range-microwave-30-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "pedestal-lavatory-24-in",
+   "name": "Pedestal lavatory 24\"",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 482.6,
+   "height_mm": 863.6,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/pedestal-lavatory-24-in.dxf",
+   "svg": "svg/pedestal-lavatory-24-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/pedestal-lavatory-24-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "queen-bed-60-in-x-80-in",
+   "name": "Queen bed 60\" × 80\"",
+   "group": "furniture",
+   "category": "furniture/beds",
+   "plan_width_mm": 1625.6,
+   "plan_depth_mm": 2184.4,
+   "height_mm": 1219.2,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/queen-bed-60-in-x-80-in.dxf",
+   "svg": "svg/queen-bed-60-in-x-80-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/queen-bed-60-in-x-80-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-30-in-freestanding",
+   "name": "Range 30\" (freestanding)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 660.4,
+   "height_mm": 1066.8,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/range-30-in-freestanding.dxf",
+   "svg": "svg/range-30-in-freestanding.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/range-30-in-freestanding",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-36-in-freestanding",
+   "name": "Range 36\" (freestanding)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 660.4,
+   "height_mm": 1066.8,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/range-36-in-freestanding.dxf",
+   "svg": "svg/range-36-in-freestanding.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/range-36-in-freestanding",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-hood-30-in-wall-chimney",
+   "name": "Range hood 30\" (wall chimney)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 508,
+   "height_mm": 762,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/range-hood-30-in-wall-chimney.dxf",
+   "svg": "svg/range-hood-30-in-wall-chimney.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/range-hood-30-in-wall-chimney",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "range-hood-36-in-wall-chimney",
+   "name": "Range hood 36\" (wall chimney)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 508,
+   "height_mm": 762,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/range-hood-36-in-wall-chimney.dxf",
+   "svg": "svg/range-hood-36-in-wall-chimney.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/range-hood-36-in-wall-chimney",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "refrigerator-33-in-french-door",
+   "name": "Refrigerator 33\" (French door)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 762,
+   "height_mm": 1778,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/refrigerator-33-in-french-door.dxf",
+   "svg": "svg/refrigerator-33-in-french-door.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/refrigerator-33-in-french-door",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "refrigerator-36-in-french-door",
+   "name": "Refrigerator 36\" (French door)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 762,
+   "height_mm": 1778,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/refrigerator-36-in-french-door.dxf",
+   "svg": "svg/refrigerator-36-in-french-door.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/refrigerator-36-in-french-door",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "round-dining-table-48-in",
+   "name": "Round dining table 48\"",
+   "group": "furniture",
+   "category": "furniture/tables",
+   "plan_width_mm": 1219.2,
+   "plan_depth_mm": 1219.2,
+   "height_mm": 762,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/round-dining-table-48-in.dxf",
+   "svg": "svg/round-dining-table-48-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/round-dining-table-48-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "shower-36-in-x-36-in-base-and-glass",
+   "name": "Shower 36\" × 36\" (base and glass)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 914.4,
+   "height_mm": 1981.2,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/shower-36-in-x-36-in-base-and-glass.dxf",
+   "svg": "svg/shower-36-in-x-36-in-base-and-glass.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/shower-36-in-x-36-in-base-and-glass",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "shower-60-in-x-32-in-base-and-glass",
+   "name": "Shower 60\" × 32\" (base and glass)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 1524,
+   "plan_depth_mm": 812.8,
+   "height_mm": 1981.2,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/shower-60-in-x-32-in-base-and-glass.dxf",
+   "svg": "svg/shower-60-in-x-32-in-base-and-glass.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/shower-60-in-x-32-in-base-and-glass",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "sink-base-cabinet-30-in-sb30",
+   "name": "Sink base cabinet 30\" (SB30)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/sink-base-cabinet-30-in-sb30.dxf",
+   "svg": "svg/sink-base-cabinet-30-in-sb30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/sink-base-cabinet-30-in-sb30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "sink-base-cabinet-33-in-sb33",
+   "name": "Sink base cabinet 33\" (SB33)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/sink-base-cabinet-33-in-sb33.dxf",
+   "svg": "svg/sink-base-cabinet-33-in-sb33.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/sink-base-cabinet-33-in-sb33",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "sink-base-cabinet-36-in-sb36",
+   "name": "Sink base cabinet 36\" (SB36)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/sink-base-cabinet-36-in-sb36.dxf",
+   "svg": "svg/sink-base-cabinet-36-in-sb36.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/sink-base-cabinet-36-in-sb36",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "sofa-84-in",
+   "name": "Sofa 84\"",
+   "group": "furniture",
+   "category": "furniture/seating",
+   "plan_width_mm": 2133.6,
+   "plan_depth_mm": 914.4,
+   "height_mm": 863.6,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/sofa-84-in.dxf",
+   "svg": "svg/sofa-84-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/sofa-84-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tall-pantry-cabinet-18-in-x-84-in-u1884",
+   "name": "Tall pantry cabinet 18\" × 84\" (U1884)",
+   "group": "casework",
+   "category": "casework/tall",
+   "plan_width_mm": 457.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 2133.6,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/tall-pantry-cabinet-18-in-x-84-in-u1884.dxf",
+   "svg": "svg/tall-pantry-cabinet-18-in-x-84-in-u1884.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/tall-pantry-cabinet-18-in-x-84-in-u1884",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tall-pantry-cabinet-24-in-x-84-in-u2484",
+   "name": "Tall pantry cabinet 24\" × 84\" (U2484)",
+   "group": "casework",
+   "category": "casework/tall",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 2133.6,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/tall-pantry-cabinet-24-in-x-84-in-u2484.dxf",
+   "svg": "svg/tall-pantry-cabinet-24-in-x-84-in-u2484.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/tall-pantry-cabinet-24-in-x-84-in-u2484",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "tall-pantry-cabinet-24-in-x-90-in-u2490",
+   "name": "Tall pantry cabinet 24\" × 90\" (U2490)",
+   "group": "casework",
+   "category": "casework/tall",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 2286,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/tall-pantry-cabinet-24-in-x-90-in-u2490.dxf",
+   "svg": "svg/tall-pantry-cabinet-24-in-x-90-in-u2490.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/tall-pantry-cabinet-24-in-x-90-in-u2490",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "three-drawer-base-cabinet-18-in-db18",
+   "name": "Three-drawer base cabinet 18\" (DB18)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 457.2,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/three-drawer-base-cabinet-18-in-db18.dxf",
+   "svg": "svg/three-drawer-base-cabinet-18-in-db18.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/three-drawer-base-cabinet-18-in-db18",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "three-drawer-base-cabinet-24-in-db24",
+   "name": "Three-drawer base cabinet 24\" (DB24)",
+   "group": "casework",
+   "category": "casework/base",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 609.6,
+   "height_mm": 876.3,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/three-drawer-base-cabinet-24-in-db24.dxf",
+   "svg": "svg/three-drawer-base-cabinet-24-in-db24.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/three-drawer-base-cabinet-24-in-db24",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "toilet-elongated-bowl",
+   "name": "Toilet (elongated bowl)",
+   "group": "plumbing",
+   "category": "plumbing/fixtures",
+   "plan_width_mm": 508,
+   "plan_depth_mm": 723.9,
+   "height_mm": 762,
+   "layers": [
+    "FIXTURE",
+    "FIXTURE-DETAIL",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcSanitaryTerminal",
+   "dxf": "dxf/toilet-elongated-bowl.dxf",
+   "svg": "svg/toilet-elongated-bowl.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/toilet-elongated-bowl",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "twin-bed-38-in-x-75-in",
+   "name": "Twin bed 38\" × 75\"",
+   "group": "furniture",
+   "category": "furniture/beds",
+   "plan_width_mm": 1066.8,
+   "plan_depth_mm": 2057.4,
+   "height_mm": 1219.2,
+   "layers": [
+    "FURNITURE",
+    "FURNITURE-DETAIL"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/twin-bed-38-in-x-75-in.dxf",
+   "svg": "svg/twin-bed-38-in-x-75-in.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/twin-bed-38-in-x-75-in",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-12-in-x-30-in-w1230",
+   "name": "Wall cabinet 12\" × 30\" (W1230)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 304.8,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-12-in-x-30-in-w1230.dxf",
+   "svg": "svg/wall-cabinet-12-in-x-30-in-w1230.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-12-in-x-30-in-w1230",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-15-in-x-30-in-w1530",
+   "name": "Wall cabinet 15\" × 30\" (W1530)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 381.0,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-15-in-x-30-in-w1530.dxf",
+   "svg": "svg/wall-cabinet-15-in-x-30-in-w1530.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-15-in-x-30-in-w1530",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-18-in-x-30-in-w1830",
+   "name": "Wall cabinet 18\" × 30\" (W1830)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 457.2,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-18-in-x-30-in-w1830.dxf",
+   "svg": "svg/wall-cabinet-18-in-x-30-in-w1830.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-18-in-x-30-in-w1830",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-21-in-x-30-in-w2130",
+   "name": "Wall cabinet 21\" × 30\" (W2130)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 533.4,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-21-in-x-30-in-w2130.dxf",
+   "svg": "svg/wall-cabinet-21-in-x-30-in-w2130.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-21-in-x-30-in-w2130",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-24-in-x-30-in-w2430",
+   "name": "Wall cabinet 24\" × 30\" (W2430)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 609.6,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-24-in-x-30-in-w2430.dxf",
+   "svg": "svg/wall-cabinet-24-in-x-30-in-w2430.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-24-in-x-30-in-w2430",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-30-in-x-15-in-w3015",
+   "name": "Wall cabinet 30\" × 15\" (W3015)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 304.8,
+   "height_mm": 381,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-30-in-x-15-in-w3015.dxf",
+   "svg": "svg/wall-cabinet-30-in-x-15-in-w3015.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-30-in-x-15-in-w3015",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-30-in-x-30-in-w3030",
+   "name": "Wall cabinet 30\" × 30\" (W3030)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 762,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-30-in-x-30-in-w3030.dxf",
+   "svg": "svg/wall-cabinet-30-in-x-30-in-w3030.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-30-in-x-30-in-w3030",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-33-in-x-30-in-w3330",
+   "name": "Wall cabinet 33\" × 30\" (W3330)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 838.2,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-33-in-x-30-in-w3330.dxf",
+   "svg": "svg/wall-cabinet-33-in-x-30-in-w3330.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-33-in-x-30-in-w3330",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-36-in-x-12-in-w3612",
+   "name": "Wall cabinet 36\" × 12\" (W3612)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 304.8,
+   "height_mm": 304.8,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-36-in-x-12-in-w3612.dxf",
+   "svg": "svg/wall-cabinet-36-in-x-12-in-w3612.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-36-in-x-12-in-w3612",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-36-in-x-15-in-w3615",
+   "name": "Wall cabinet 36\" × 15\" (W3615)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 304.8,
+   "height_mm": 381,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-36-in-x-15-in-w3615.dxf",
+   "svg": "svg/wall-cabinet-36-in-x-15-in-w3615.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-36-in-x-15-in-w3615",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "wall-cabinet-36-in-x-30-in-w3630",
+   "name": "Wall cabinet 36\" × 30\" (W3630)",
+   "group": "casework",
+   "category": "casework/wall",
+   "plan_width_mm": 914.4,
+   "plan_depth_mm": 304.8,
+   "height_mm": 762,
+   "layers": [
+    "CASEWORK",
+    "CASEWORK-DETAIL",
+    "CASEWORK-ABOVE",
+    "CASEWORK-CENTER"
+   ],
+   "ifc": "IfcFurniture",
+   "dxf": "dxf/wall-cabinet-36-in-x-30-in-w3630.dxf",
+   "svg": "svg/wall-cabinet-36-in-x-30-in-w3630.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/wall-cabinet-36-in-x-30-in-w3630",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "washing-machine-27-in-front-loading",
+   "name": "Washing machine 27\" (front-loading)",
+   "group": "appliances",
+   "category": "appliances/residential",
+   "plan_width_mm": 685.8,
+   "plan_depth_mm": 787.4,
+   "height_mm": 990.6,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcElectricAppliance",
+   "dxf": "dxf/washing-machine-27-in-front-loading.dxf",
+   "svg": "svg/washing-machine-27-in-front-loading.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/washing-machine-27-in-front-loading",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "water-heater-50-gal-tank",
+   "name": "Water heater 50 gal (tank)",
+   "group": "plumbing",
+   "category": "plumbing/equipment",
+   "plan_width_mm": 558.8,
+   "plan_depth_mm": 558.8,
+   "height_mm": 1676.4,
+   "layers": [
+    "EQUIP",
+    "EQUIP-DETAIL",
+    "EQUIP-ABOVE",
+    "SWING",
+    "CLEARANCE"
+   ],
+   "ifc": "IfcBuildingElementProxy",
+   "dxf": "dxf/water-heater-50-gal-tank.dxf",
+   "svg": "svg/water-heater-50-gal-tank.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/residential/water-heater-50-gal-tank",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6000-10-x-26-x-8",
+   "name": "Deep groove ball bearing 6000 (10 × 26 × 8)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 32,
+   "plan_depth_mm": 32,
+   "height_mm": 8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6000-10-x-26-x-8.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6000-10-x-26-x-8.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6000-10-x-26-x-8",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6001-12-x-28-x-8",
+   "name": "Deep groove ball bearing 6001 (12 × 28 × 8)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 34,
+   "plan_depth_mm": 34,
+   "height_mm": 8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6001-12-x-28-x-8.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6001-12-x-28-x-8.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6001-12-x-28-x-8",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6002-15-x-32-x-9",
+   "name": "Deep groove ball bearing 6002 (15 × 32 × 9)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 38,
+   "plan_depth_mm": 38,
+   "height_mm": 9,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6002-15-x-32-x-9.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6002-15-x-32-x-9.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6002-15-x-32-x-9",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6003-17-x-35-x-10",
+   "name": "Deep groove ball bearing 6003 (17 × 35 × 10)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.0,
+   "plan_depth_mm": 41.0,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6003-17-x-35-x-10.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6003-17-x-35-x-10.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6003-17-x-35-x-10",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6004-20-x-42-x-12",
+   "name": "Deep groove ball bearing 6004 (20 × 42 × 12)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 48,
+   "plan_depth_mm": 48,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6004-20-x-42-x-12.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6004-20-x-42-x-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6004-20-x-42-x-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6005-25-x-47-x-12",
+   "name": "Deep groove ball bearing 6005 (25 × 47 × 12)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 53.0,
+   "plan_depth_mm": 53.0,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6005-25-x-47-x-12.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6005-25-x-47-x-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6005-25-x-47-x-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6006-30-x-55-x-13",
+   "name": "Deep groove ball bearing 6006 (30 × 55 × 13)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 61.0,
+   "plan_depth_mm": 61.0,
+   "height_mm": 13,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6006-30-x-55-x-13.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6006-30-x-55-x-13.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6006-30-x-55-x-13",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6007-35-x-62-x-14",
+   "name": "Deep groove ball bearing 6007 (35 × 62 × 14)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 68,
+   "plan_depth_mm": 68,
+   "height_mm": 14,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6007-35-x-62-x-14.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6007-35-x-62-x-14.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6007-35-x-62-x-14",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6008-40-x-68-x-15",
+   "name": "Deep groove ball bearing 6008 (40 × 68 × 15)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 74,
+   "plan_depth_mm": 74,
+   "height_mm": 15,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6008-40-x-68-x-15.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6008-40-x-68-x-15.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6008-40-x-68-x-15",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6009-45-x-75-x-16",
+   "name": "Deep groove ball bearing 6009 (45 × 75 × 16)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 81.0,
+   "plan_depth_mm": 81.0,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6009-45-x-75-x-16.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6009-45-x-75-x-16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6009-45-x-75-x-16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6010-50-x-80-x-16",
+   "name": "Deep groove ball bearing 6010 (50 × 80 × 16)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 86,
+   "plan_depth_mm": 86,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6010-50-x-80-x-16.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6010-50-x-80-x-16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6010-50-x-80-x-16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6200-10-x-30-x-9",
+   "name": "Deep groove ball bearing 6200 (10 × 30 × 9)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 36,
+   "plan_depth_mm": 36,
+   "height_mm": 9,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6200-10-x-30-x-9.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6200-10-x-30-x-9.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6200-10-x-30-x-9",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6201-12-x-32-x-10",
+   "name": "Deep groove ball bearing 6201 (12 × 32 × 10)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 38,
+   "plan_depth_mm": 38,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6201-12-x-32-x-10.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6201-12-x-32-x-10.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6201-12-x-32-x-10",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6202-15-x-35-x-11",
+   "name": "Deep groove ball bearing 6202 (15 × 35 × 11)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.0,
+   "plan_depth_mm": 41.0,
+   "height_mm": 11,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6202-15-x-35-x-11.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6202-15-x-35-x-11.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6202-15-x-35-x-11",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6203-17-x-40-x-12",
+   "name": "Deep groove ball bearing 6203 (17 × 40 × 12)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 46,
+   "plan_depth_mm": 46,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6203-17-x-40-x-12.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6203-17-x-40-x-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6203-17-x-40-x-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6204-20-x-47-x-14",
+   "name": "Deep groove ball bearing 6204 (20 × 47 × 14)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 53.0,
+   "plan_depth_mm": 53.0,
+   "height_mm": 14,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6204-20-x-47-x-14.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6204-20-x-47-x-14.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6204-20-x-47-x-14",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6205-25-x-52-x-15",
+   "name": "Deep groove ball bearing 6205 (25 × 52 × 15)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 58,
+   "plan_depth_mm": 58,
+   "height_mm": 15,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6205-25-x-52-x-15.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6205-25-x-52-x-15.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6205-25-x-52-x-15",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6206-30-x-62-x-16",
+   "name": "Deep groove ball bearing 6206 (30 × 62 × 16)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 68,
+   "plan_depth_mm": 68,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6206-30-x-62-x-16.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6206-30-x-62-x-16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6206-30-x-62-x-16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6207-35-x-72-x-17",
+   "name": "Deep groove ball bearing 6207 (35 × 72 × 17)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 78,
+   "plan_depth_mm": 78,
+   "height_mm": 17,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6207-35-x-72-x-17.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6207-35-x-72-x-17.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6207-35-x-72-x-17",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6208-40-x-80-x-18",
+   "name": "Deep groove ball bearing 6208 (40 × 80 × 18)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 86,
+   "plan_depth_mm": 86,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6208-40-x-80-x-18.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6208-40-x-80-x-18.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6208-40-x-80-x-18",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6209-45-x-85-x-19",
+   "name": "Deep groove ball bearing 6209 (45 × 85 × 19)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 91.0,
+   "plan_depth_mm": 91.0,
+   "height_mm": 19,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6209-45-x-85-x-19.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6209-45-x-85-x-19.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6209-45-x-85-x-19",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6210-50-x-90-x-20",
+   "name": "Deep groove ball bearing 6210 (50 × 90 × 20)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 96,
+   "plan_depth_mm": 96,
+   "height_mm": 20,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6210-50-x-90-x-20.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6210-50-x-90-x-20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6210-50-x-90-x-20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6300-10-x-35-x-11",
+   "name": "Deep groove ball bearing 6300 (10 × 35 × 11)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.0,
+   "plan_depth_mm": 41.0,
+   "height_mm": 11,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6300-10-x-35-x-11.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6300-10-x-35-x-11.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6300-10-x-35-x-11",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6301-12-x-37-x-12",
+   "name": "Deep groove ball bearing 6301 (12 × 37 × 12)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 43.0,
+   "plan_depth_mm": 43.0,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6301-12-x-37-x-12.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6301-12-x-37-x-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6301-12-x-37-x-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6302-15-x-42-x-13",
+   "name": "Deep groove ball bearing 6302 (15 × 42 × 13)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 48,
+   "plan_depth_mm": 48,
+   "height_mm": 13,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6302-15-x-42-x-13.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6302-15-x-42-x-13.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6302-15-x-42-x-13",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6303-17-x-47-x-14",
+   "name": "Deep groove ball bearing 6303 (17 × 47 × 14)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 53.0,
+   "plan_depth_mm": 53.0,
+   "height_mm": 14,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6303-17-x-47-x-14.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6303-17-x-47-x-14.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6303-17-x-47-x-14",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6304-20-x-52-x-15",
+   "name": "Deep groove ball bearing 6304 (20 × 52 × 15)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 58,
+   "plan_depth_mm": 58,
+   "height_mm": 15,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6304-20-x-52-x-15.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6304-20-x-52-x-15.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6304-20-x-52-x-15",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6305-25-x-62-x-17",
+   "name": "Deep groove ball bearing 6305 (25 × 62 × 17)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 68,
+   "plan_depth_mm": 68,
+   "height_mm": 17,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6305-25-x-62-x-17.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6305-25-x-62-x-17.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6305-25-x-62-x-17",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6306-30-x-72-x-19",
+   "name": "Deep groove ball bearing 6306 (30 × 72 × 19)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 78,
+   "plan_depth_mm": 78,
+   "height_mm": 19,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6306-30-x-72-x-19.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6306-30-x-72-x-19.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6306-30-x-72-x-19",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6307-35-x-80-x-21",
+   "name": "Deep groove ball bearing 6307 (35 × 80 × 21)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 86,
+   "plan_depth_mm": 86,
+   "height_mm": 21,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6307-35-x-80-x-21.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6307-35-x-80-x-21.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6307-35-x-80-x-21",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6308-40-x-90-x-23",
+   "name": "Deep groove ball bearing 6308 (40 × 90 × 23)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 96,
+   "plan_depth_mm": 96,
+   "height_mm": 23,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6308-40-x-90-x-23.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6308-40-x-90-x-23.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6308-40-x-90-x-23",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6309-45-x-100-x-25",
+   "name": "Deep groove ball bearing 6309 (45 × 100 × 25)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 106,
+   "plan_depth_mm": 106,
+   "height_mm": 25,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6309-45-x-100-x-25.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6309-45-x-100-x-25.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6309-45-x-100-x-25",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "deep-groove-ball-bearing-6310-50-x-110-x-27",
+   "name": "Deep groove ball bearing 6310 (50 × 110 × 27)",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 116,
+   "plan_depth_mm": 116,
+   "height_mm": 27,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/deep-groove-ball-bearing-6310-50-x-110-x-27.dxf",
+   "svg": "svg/deep-groove-ball-bearing-6310-50-x-110-x-27.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/deep-groove-ball-bearing-6310-50-x-110-x-27",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-1-2-13-unc-x-2-in-asme-b18-2-1",
+   "name": "Hex bolt 1/2-13 UNC × 2 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 22.0,
+   "plan_depth_mm": 65.5,
+   "height_mm": 19,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-1-2-13-unc-x-2-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-1-2-13-unc-x-2-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-1-2-13-unc-x-2-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-1-4-20-unc-x-1-in-asme-b18-2-1",
+   "name": "Hex bolt 1/4-20 UNC × 1 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 12.8,
+   "plan_depth_mm": 35.8,
+   "height_mm": 11.1,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-1-4-20-unc-x-1-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-1-4-20-unc-x-1-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-1-4-20-unc-x-1-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-1-8-unc-x-4-in-asme-b18-2-1",
+   "name": "Hex bolt 1-8 UNC × 4 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 44.0,
+   "plan_depth_mm": 124.7,
+   "height_mm": 38.1,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-1-8-unc-x-4-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-1-8-unc-x-4-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-1-8-unc-x-4-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-3-4-10-unc-x-3-in-asme-b18-2-1",
+   "name": "Hex bolt 3/4-10 UNC × 3 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 33.0,
+   "plan_depth_mm": 94.9,
+   "height_mm": 28.6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-3-4-10-unc-x-3-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-3-4-10-unc-x-3-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-3-4-10-unc-x-3-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-3-8-16-unc-x-1-1-2-in-asme-b18-2-1",
+   "name": "Hex bolt 3/8-16 UNC × 1-1/2 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 16.5,
+   "plan_depth_mm": 50.5,
+   "height_mm": 14.3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-3-8-16-unc-x-1-1-2-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-3-8-16-unc-x-1-1-2-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-3-8-16-unc-x-1-1-2-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-5-8-11-unc-x-2-1-2-in-asme-b18-2-1",
+   "name": "Hex bolt 5/8-11 UNC × 2-1/2 in, ASME B18.2.1",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 27.5,
+   "plan_depth_mm": 80.2,
+   "height_mm": 23.8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-5-8-11-unc-x-2-1-2-in-asme-b18-2-1.dxf",
+   "svg": "svg/hex-bolt-5-8-11-unc-x-2-1-2-in-asme-b18-2-1.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-5-8-11-unc-x-2-1-2-in-asme-b18-2-1",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-iso-4014-m10-x-80",
+   "name": "Hex bolt ISO 4014 M10 × 80",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18.5,
+   "plan_depth_mm": 92.4,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-iso-4014-m10-x-80.dxf",
+   "svg": "svg/hex-bolt-iso-4014-m10-x-80.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-iso-4014-m10-x-80",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-iso-4014-m12-x-100",
+   "name": "Hex bolt ISO 4014 M12 × 100",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 20.8,
+   "plan_depth_mm": 113.5,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-iso-4014-m12-x-100.dxf",
+   "svg": "svg/hex-bolt-iso-4014-m12-x-100.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-iso-4014-m12-x-100",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-iso-4014-m16-x-120",
+   "name": "Hex bolt ISO 4014 M16 × 120",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 27.7,
+   "plan_depth_mm": 136,
+   "height_mm": 24,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-iso-4014-m16-x-120.dxf",
+   "svg": "svg/hex-bolt-iso-4014-m16-x-120.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-iso-4014-m16-x-120",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-iso-4014-m20-x-150",
+   "name": "Hex bolt ISO 4014 M20 × 150",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 34.6,
+   "plan_depth_mm": 168.5,
+   "height_mm": 30,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-iso-4014-m20-x-150.dxf",
+   "svg": "svg/hex-bolt-iso-4014-m20-x-150.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-iso-4014-m20-x-150",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-bolt-iso-4014-m24-x-200",
+   "name": "Hex bolt ISO 4014 M24 × 200",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.6,
+   "plan_depth_mm": 221,
+   "height_mm": 36,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-bolt-iso-4014-m24-x-200.dxf",
+   "svg": "svg/hex-bolt-iso-4014-m24-x-200.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-bolt-iso-4014-m24-x-200",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m10-x-30",
+   "name": "Hex head screw ISO 4017 M10 × 30",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18.5,
+   "plan_depth_mm": 42.4,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m10-x-30.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m10-x-30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m10-x-30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m10-x-60",
+   "name": "Hex head screw ISO 4017 M10 × 60",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18.5,
+   "plan_depth_mm": 72.4,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m10-x-60.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m10-x-60.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m10-x-60",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m12-x-40",
+   "name": "Hex head screw ISO 4017 M12 × 40",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 20.8,
+   "plan_depth_mm": 53.5,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m12-x-40.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m12-x-40.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m12-x-40",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m12-x-80",
+   "name": "Hex head screw ISO 4017 M12 × 80",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 20.8,
+   "plan_depth_mm": 93.5,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m12-x-80.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m12-x-80.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m12-x-80",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m16-x-100",
+   "name": "Hex head screw ISO 4017 M16 × 100",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 27.7,
+   "plan_depth_mm": 116,
+   "height_mm": 24,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m16-x-100.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m16-x-100.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m16-x-100",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m16-x-50",
+   "name": "Hex head screw ISO 4017 M16 × 50",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 27.7,
+   "plan_depth_mm": 66,
+   "height_mm": 24,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m16-x-50.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m16-x-50.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m16-x-50",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m20-x-120",
+   "name": "Hex head screw ISO 4017 M20 × 120",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 34.6,
+   "plan_depth_mm": 138.5,
+   "height_mm": 30,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m20-x-120.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m20-x-120.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m20-x-120",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m20-x-60",
+   "name": "Hex head screw ISO 4017 M20 × 60",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 34.6,
+   "plan_depth_mm": 78.5,
+   "height_mm": 30,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m20-x-60.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m20-x-60.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m20-x-60",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m24-x-150",
+   "name": "Hex head screw ISO 4017 M24 × 150",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.6,
+   "plan_depth_mm": 171,
+   "height_mm": 36,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m24-x-150.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m24-x-150.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m24-x-150",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m24-x-80",
+   "name": "Hex head screw ISO 4017 M24 × 80",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 41.6,
+   "plan_depth_mm": 101,
+   "height_mm": 36,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m24-x-80.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m24-x-80.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m24-x-80",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m6-x-20",
+   "name": "Hex head screw ISO 4017 M6 × 20",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 11.5,
+   "plan_depth_mm": 30,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m6-x-20.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m6-x-20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m6-x-20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m6-x-40",
+   "name": "Hex head screw ISO 4017 M6 × 40",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 11.5,
+   "plan_depth_mm": 50,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m6-x-40.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m6-x-40.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m6-x-40",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m8-x-25",
+   "name": "Hex head screw ISO 4017 M8 × 25",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 15.0,
+   "plan_depth_mm": 36.3,
+   "height_mm": 13,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m8-x-25.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m8-x-25.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m8-x-25",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-head-screw-iso-4017-m8-x-50",
+   "name": "Hex head screw ISO 4017 M8 × 50",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 15.0,
+   "plan_depth_mm": 61.3,
+   "height_mm": 13,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-head-screw-iso-4017-m8-x-50.dxf",
+   "svg": "svg/hex-head-screw-iso-4017-m8-x-50.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-head-screw-iso-4017-m8-x-50",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-1-2-13-unc-asme-b18-2-2",
+   "name": "Hex nut 1/2-13 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 28.0,
+   "plan_depth_mm": 28.0,
+   "height_mm": 11.1,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-1-2-13-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-1-2-13-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-1-2-13-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-1-4-20-unc-asme-b18-2-2",
+   "name": "Hex nut 1/4-20 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18.8,
+   "plan_depth_mm": 18.8,
+   "height_mm": 5.6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-1-4-20-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-1-4-20-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-1-4-20-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-1-8-unc-asme-b18-2-2",
+   "name": "Hex nut 1-8 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 50.0,
+   "plan_depth_mm": 50.0,
+   "height_mm": 21.8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-1-8-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-1-8-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-1-8-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-3-4-10-unc-asme-b18-2-2",
+   "name": "Hex nut 3/4-10 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 39.0,
+   "plan_depth_mm": 39.0,
+   "height_mm": 16.3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-3-4-10-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-3-4-10-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-3-4-10-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-3-8-16-unc-asme-b18-2-2",
+   "name": "Hex nut 3/8-16 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 22.5,
+   "plan_depth_mm": 22.5,
+   "height_mm": 8.3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-3-8-16-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-3-8-16-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-3-8-16-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-5-16-18-unc-asme-b18-2-2",
+   "name": "Hex nut 5/16-18 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 20.7,
+   "plan_depth_mm": 20.7,
+   "height_mm": 6.7,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-5-16-18-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-5-16-18-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-5-16-18-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-5-8-11-unc-asme-b18-2-2",
+   "name": "Hex nut 5/8-11 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 33.5,
+   "plan_depth_mm": 33.5,
+   "height_mm": 13.9,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-5-8-11-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-5-8-11-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-5-8-11-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-7-16-14-unc-asme-b18-2-2",
+   "name": "Hex nut 7/16-14 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 24.3,
+   "plan_depth_mm": 24.3,
+   "height_mm": 9.5,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-7-16-14-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-7-16-14-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-7-16-14-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-7-8-9-unc-asme-b18-2-2",
+   "name": "Hex nut 7/8-9 UNC, ASME B18.2.2",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 44.5,
+   "plan_depth_mm": 44.5,
+   "height_mm": 19,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-7-8-9-unc-asme-b18-2-2.dxf",
+   "svg": "svg/hex-nut-7-8-9-unc-asme-b18-2-2.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-7-8-9-unc-asme-b18-2-2",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m10",
+   "name": "Hex nut ISO 4032 M10",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 24.5,
+   "plan_depth_mm": 24.5,
+   "height_mm": 8.4,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m10.dxf",
+   "svg": "svg/hex-nut-iso-4032-m10.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m10",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m12",
+   "name": "Hex nut ISO 4032 M12",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 26.8,
+   "plan_depth_mm": 26.8,
+   "height_mm": 10.8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m12.dxf",
+   "svg": "svg/hex-nut-iso-4032-m12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m16",
+   "name": "Hex nut ISO 4032 M16",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 33.7,
+   "plan_depth_mm": 33.7,
+   "height_mm": 14.8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m16.dxf",
+   "svg": "svg/hex-nut-iso-4032-m16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m20",
+   "name": "Hex nut ISO 4032 M20",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 40.6,
+   "plan_depth_mm": 40.6,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m20.dxf",
+   "svg": "svg/hex-nut-iso-4032-m20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m24",
+   "name": "Hex nut ISO 4032 M24",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 47.6,
+   "plan_depth_mm": 47.6,
+   "height_mm": 21.5,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m24.dxf",
+   "svg": "svg/hex-nut-iso-4032-m24.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m24",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m30",
+   "name": "Hex nut ISO 4032 M30",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 59.1,
+   "plan_depth_mm": 59.1,
+   "height_mm": 25.6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m30.dxf",
+   "svg": "svg/hex-nut-iso-4032-m30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m36",
+   "name": "Hex nut ISO 4032 M36",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 69.5,
+   "plan_depth_mm": 69.5,
+   "height_mm": 31,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m36.dxf",
+   "svg": "svg/hex-nut-iso-4032-m36.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m36",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m6",
+   "name": "Hex nut ISO 4032 M6",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 17.5,
+   "plan_depth_mm": 17.5,
+   "height_mm": 5.2,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m6.dxf",
+   "svg": "svg/hex-nut-iso-4032-m6.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m6",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "hex-nut-iso-4032-m8",
+   "name": "Hex nut ISO 4032 M8",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 21.0,
+   "plan_depth_mm": 21.0,
+   "height_mm": 6.8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/hex-nut-iso-4032-m8.dxf",
+   "svg": "svg/hex-nut-iso-4032-m8.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/hex-nut-iso-4032-m8",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-10-x-8-x-40",
+   "name": "Parallel key DIN 6885-1 A 10 × 8 × 40",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 46,
+   "plan_depth_mm": 10,
+   "height_mm": 8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-10-x-8-x-40.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-10-x-8-x-40.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-10-x-8-x-40",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-12-x-8-x-50",
+   "name": "Parallel key DIN 6885-1 A 12 × 8 × 50",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 56,
+   "plan_depth_mm": 12,
+   "height_mm": 8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-12-x-8-x-50.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-12-x-8-x-50.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-12-x-8-x-50",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-14-x-9-x-56",
+   "name": "Parallel key DIN 6885-1 A 14 × 9 × 56",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 62,
+   "plan_depth_mm": 14,
+   "height_mm": 9,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-14-x-9-x-56.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-14-x-9-x-56.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-14-x-9-x-56",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-16-x-10-x-63",
+   "name": "Parallel key DIN 6885-1 A 16 × 10 × 63",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 69.0,
+   "plan_depth_mm": 16,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-16-x-10-x-63.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-16-x-10-x-63.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-16-x-10-x-63",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-18-x-11-x-70",
+   "name": "Parallel key DIN 6885-1 A 18 × 11 × 70",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 76,
+   "plan_depth_mm": 18,
+   "height_mm": 11,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-18-x-11-x-70.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-18-x-11-x-70.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-18-x-11-x-70",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-2-x-2-x-8",
+   "name": "Parallel key DIN 6885-1 A 2 × 2 × 8",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 14,
+   "plan_depth_mm": 2,
+   "height_mm": 2,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-2-x-2-x-8.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-2-x-2-x-8.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-2-x-2-x-8",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-20-x-12-x-80",
+   "name": "Parallel key DIN 6885-1 A 20 × 12 × 80",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 86,
+   "plan_depth_mm": 20,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-20-x-12-x-80.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-20-x-12-x-80.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-20-x-12-x-80",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-22-x-14-x-90",
+   "name": "Parallel key DIN 6885-1 A 22 × 14 × 90",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 96,
+   "plan_depth_mm": 22,
+   "height_mm": 14,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-22-x-14-x-90.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-22-x-14-x-90.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-22-x-14-x-90",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-25-x-14-x-100",
+   "name": "Parallel key DIN 6885-1 A 25 × 14 × 100",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 106,
+   "plan_depth_mm": 25.0,
+   "height_mm": 14,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-25-x-14-x-100.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-25-x-14-x-100.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-25-x-14-x-100",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-28-x-16-x-110",
+   "name": "Parallel key DIN 6885-1 A 28 × 16 × 110",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 116,
+   "plan_depth_mm": 28,
+   "height_mm": 16,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-28-x-16-x-110.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-28-x-16-x-110.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-28-x-16-x-110",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-3-x-3-x-12",
+   "name": "Parallel key DIN 6885-1 A 3 × 3 × 12",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18,
+   "plan_depth_mm": 3.0,
+   "height_mm": 3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-3-x-3-x-12.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-3-x-3-x-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-3-x-3-x-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-32-x-18-x-125",
+   "name": "Parallel key DIN 6885-1 A 32 × 18 × 125",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 131.0,
+   "plan_depth_mm": 32,
+   "height_mm": 18,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-32-x-18-x-125.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-32-x-18-x-125.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-32-x-18-x-125",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-4-x-4-x-16",
+   "name": "Parallel key DIN 6885-1 A 4 × 4 × 16",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 22,
+   "plan_depth_mm": 4,
+   "height_mm": 4,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-4-x-4-x-16.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-4-x-4-x-16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-4-x-4-x-16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-5-x-5-x-20",
+   "name": "Parallel key DIN 6885-1 A 5 × 5 × 20",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 26,
+   "plan_depth_mm": 5.0,
+   "height_mm": 5,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-5-x-5-x-20.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-5-x-5-x-20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-5-x-5-x-20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-6-x-6-x-25",
+   "name": "Parallel key DIN 6885-1 A 6 × 6 × 25",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 31.0,
+   "plan_depth_mm": 6,
+   "height_mm": 6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-6-x-6-x-25.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-6-x-6-x-25.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-6-x-6-x-25",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-key-din-6885-1-a-8-x-7-x-32",
+   "name": "Parallel key DIN 6885-1 A 8 × 7 × 32",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 38,
+   "plan_depth_mm": 8,
+   "height_mm": 7,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-key-din-6885-1-a-8-x-7-x-32.dxf",
+   "svg": "svg/parallel-key-din-6885-1-a-8-x-7-x-32.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-key-din-6885-1-a-8-x-7-x-32",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-pin-iso-2338-10-x-50",
+   "name": "Parallel pin ISO 2338 10 × 50",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 56,
+   "plan_depth_mm": 10,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-pin-iso-2338-10-x-50.dxf",
+   "svg": "svg/parallel-pin-iso-2338-10-x-50.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-pin-iso-2338-10-x-50",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-pin-iso-2338-12-x-60",
+   "name": "Parallel pin ISO 2338 12 × 60",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 66,
+   "plan_depth_mm": 12,
+   "height_mm": 12,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-pin-iso-2338-12-x-60.dxf",
+   "svg": "svg/parallel-pin-iso-2338-12-x-60.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-pin-iso-2338-12-x-60",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-pin-iso-2338-4-x-20",
+   "name": "Parallel pin ISO 2338 4 × 20",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 26,
+   "plan_depth_mm": 4,
+   "height_mm": 4,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-pin-iso-2338-4-x-20.dxf",
+   "svg": "svg/parallel-pin-iso-2338-4-x-20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-pin-iso-2338-4-x-20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-pin-iso-2338-6-x-30",
+   "name": "Parallel pin ISO 2338 6 × 30",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 36,
+   "plan_depth_mm": 6,
+   "height_mm": 6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-pin-iso-2338-6-x-30.dxf",
+   "svg": "svg/parallel-pin-iso-2338-6-x-30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-pin-iso-2338-6-x-30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "parallel-pin-iso-2338-8-x-40",
+   "name": "Parallel pin ISO 2338 8 × 40",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 46,
+   "plan_depth_mm": 8,
+   "height_mm": 8,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/parallel-pin-iso-2338-8-x-40.dxf",
+   "svg": "svg/parallel-pin-iso-2338-8-x-40.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/parallel-pin-iso-2338-8-x-40",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-10",
+   "name": "Plain washer ISO 7089 10",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 26,
+   "plan_depth_mm": 26,
+   "height_mm": 2,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-10.dxf",
+   "svg": "svg/plain-washer-iso-7089-10.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-10",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-12",
+   "name": "Plain washer ISO 7089 12",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 30,
+   "plan_depth_mm": 30,
+   "height_mm": 2.5,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-12.dxf",
+   "svg": "svg/plain-washer-iso-7089-12.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-12",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-16",
+   "name": "Plain washer ISO 7089 16",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 36,
+   "plan_depth_mm": 36,
+   "height_mm": 3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-16.dxf",
+   "svg": "svg/plain-washer-iso-7089-16.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-16",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-20",
+   "name": "Plain washer ISO 7089 20",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 43.0,
+   "plan_depth_mm": 43.0,
+   "height_mm": 3,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-20.dxf",
+   "svg": "svg/plain-washer-iso-7089-20.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-20",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-24",
+   "name": "Plain washer ISO 7089 24",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 50,
+   "plan_depth_mm": 50,
+   "height_mm": 4,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-24.dxf",
+   "svg": "svg/plain-washer-iso-7089-24.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-24",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-30",
+   "name": "Plain washer ISO 7089 30",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 62,
+   "plan_depth_mm": 62,
+   "height_mm": 4,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-30.dxf",
+   "svg": "svg/plain-washer-iso-7089-30.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-30",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-36",
+   "name": "Plain washer ISO 7089 36",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 72,
+   "plan_depth_mm": 72,
+   "height_mm": 5,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-36.dxf",
+   "svg": "svg/plain-washer-iso-7089-36.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-36",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-6",
+   "name": "Plain washer ISO 7089 6",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 18,
+   "plan_depth_mm": 18,
+   "height_mm": 1.6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-6.dxf",
+   "svg": "svg/plain-washer-iso-7089-6.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-6",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "plain-washer-iso-7089-8",
+   "name": "Plain washer ISO 7089 8",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 22,
+   "plan_depth_mm": 22,
+   "height_mm": 1.6,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/plain-washer-iso-7089-8.dxf",
+   "svg": "svg/plain-washer-iso-7089-8.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/plain-washer-iso-7089-8",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spur-gear-m-1-z-20-10-wide-iso-53-iso-54",
+   "name": "Spur gear m 1, z 20, 10 wide, ISO 53 / ISO 54",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 28,
+   "plan_depth_mm": 28,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/spur-gear-m-1-z-20-10-wide-iso-53-iso-54.dxf",
+   "svg": "svg/spur-gear-m-1-z-20-10-wide-iso-53-iso-54.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/spur-gear-m-1-z-20-10-wide-iso-53-iso-54",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spur-gear-m-1-z-40-10-wide-iso-53-iso-54",
+   "name": "Spur gear m 1, z 40, 10 wide, ISO 53 / ISO 54",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 48,
+   "plan_depth_mm": 48,
+   "height_mm": 10,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/spur-gear-m-1-z-40-10-wide-iso-53-iso-54.dxf",
+   "svg": "svg/spur-gear-m-1-z-40-10-wide-iso-53-iso-54.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/spur-gear-m-1-z-40-10-wide-iso-53-iso-54",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spur-gear-m-2-z-20-20-wide-iso-53-iso-54",
+   "name": "Spur gear m 2, z 20, 20 wide, ISO 53 / ISO 54",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 50,
+   "plan_depth_mm": 50,
+   "height_mm": 20,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/spur-gear-m-2-z-20-20-wide-iso-53-iso-54.dxf",
+   "svg": "svg/spur-gear-m-2-z-20-20-wide-iso-53-iso-54.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/spur-gear-m-2-z-20-20-wide-iso-53-iso-54",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spur-gear-m-2-z-40-20-wide-iso-53-iso-54",
+   "name": "Spur gear m 2, z 40, 20 wide, ISO 53 / ISO 54",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 90,
+   "plan_depth_mm": 90,
+   "height_mm": 20,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/spur-gear-m-2-z-40-20-wide-iso-53-iso-54.dxf",
+   "svg": "svg/spur-gear-m-2-z-40-20-wide-iso-53-iso-54.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/spur-gear-m-2-z-40-20-wide-iso-53-iso-54",
+   "license": "CC0-1.0"
+  },
+  {
+   "id": "spur-gear-m-3-z-30-30-wide-iso-53-iso-54",
+   "name": "Spur gear m 3, z 30, 30 wide, ISO 53 / ISO 54",
+   "group": "standard-parts",
+   "category": "details/generic",
+   "plan_width_mm": 102,
+   "plan_depth_mm": 102,
+   "height_mm": 30,
+   "layers": [
+    "PART",
+    "PART-THIN",
+    "PART-CENTER",
+    "PART-HIDDEN",
+    "PART-FILL"
+   ],
+   "ifc": null,
+   "dxf": "dxf/spur-gear-m-3-z-30-30-wide-iso-53-iso-54.dxf",
+   "svg": "svg/spur-gear-m-3-z-30-30-wide-iso-53-iso-54.svg",
+   "source": "https://github.com/getcadcraft/library/tree/663ab8af165362074721dcd5dd9c66f263426ac5/items/standard-parts/spur-gear-m-3-z-30-30-wide-iso-53-iso-54",
+   "license": "CC0-1.0"
+  }
+ ]
+}

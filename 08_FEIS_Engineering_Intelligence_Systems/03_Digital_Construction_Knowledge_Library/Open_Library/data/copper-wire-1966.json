@@ -1,0 +1,54 @@
+{
+ "title": "Bare annealed copper wire at 20 degC",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "NBS Handbook 100, Copper Wire Tables (1966)",
+ "read_from": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf",
+ "rights": "Facts only, with credit to the National Institute of Standards and Technology.",
+ "columns": "AWG size; area mm2; ohm per km",
+ "rows": [
+  [
+   2,
+   33.62,
+   0.5128
+  ],
+  [
+   4,
+   21.15,
+   0.8152
+  ],
+  [
+   6,
+   13.3,
+   1.297
+  ],
+  [
+   8,
+   8.367,
+   2.061
+  ],
+  [
+   10,
+   5.261,
+   3.277
+  ],
+  [
+   12,
+   3.31,
+   5.21
+  ],
+  [
+   14,
+   2.08,
+   8.28
+  ]
+ ],
+ "constants": {
+  "resistivity_ohm_mm2_per_m_at_20C": 0.017241,
+  "change_per_degC": 0.00393,
+  "expansion_per_degC": 1.7e-05,
+  "density_g_per_cm3": 8.89
+ },
+ "checked": "Each row recomputed from the wire-gauge definition: within 0.3%.",
+ "warning": "Solid wire resistance only. Ampacity, breaker size and wire type come from the Philippine Electrical Code and a licensed electrical engineer."
+}

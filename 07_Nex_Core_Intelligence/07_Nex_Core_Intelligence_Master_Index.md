@@ -226,8 +226,8 @@ This pack converts the six capability areas into repeatable pass/fail cases so d
 
 - [[07_Nex_Core_Intelligence/NEX_ZERO_NEW_RECURRING_COST_RUNTIME_IMPLEMENTATION_PACKAGE_2026-11-01|Baby Nex Zero-New-Recurring-Cost Runtime Implementation Package]] — compiles the proposed zero-new-recurring-cost execution path, reuse/extend decisions, scheduler/orchestrator/model alternatives, persistence/recovery design, controlled learning loop, authority boundaries and test gates. Native Windows Task Scheduler + Python + SQLite is the first prototype baseline; Dagu/Pynenc remain evaluation candidates. No deployment, benchmark or acceptance pass is claimed.
 
-## Reverse-engineering benchmarks — 2026-12-14
+## Public-information product benchmarks — 2026-12-14
 
-- Reverse-engineering method for external products (observed / inferred / unknown; no cloning; approval gates): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map §5]]
+- Public-information method for studying external products (observed / inferred / unknown; no cloning; approval gates): [[11_FDG_Business_Intelligence_System/13_Case_Studies/FBIS-CASE-RE-0001 - Post-FBPOIS Reuse Map from BuildWell and DizLog|Post-FBPOIS reuse map §5]]
 
 Research evidence only; not FDG standards and not build authorization.

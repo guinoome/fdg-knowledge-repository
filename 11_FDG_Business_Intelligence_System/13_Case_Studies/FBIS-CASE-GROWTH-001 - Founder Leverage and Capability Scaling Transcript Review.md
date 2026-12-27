@@ -21,13 +21,13 @@ supersedes: None
 
 **Source reviewed in full:** 817-line user-supplied transcript, opening “No matter how much money you make today” and ending with an invitation to watch another video. Transcript includes promotional examples, transcription artifacts, and references to Grockbot/Grockpot, Apex, Vega, Plaud/Plaude, Granola, Claude Code, a book and outside businesses. There is no supplied original video URL or financial statements. The transcript does **not** independently establish that those products work as described, that depicted results are representative, or that FDG has customers.
 
-**Material ambiguity:** Speaker starts by describing four bands as “personal income,” then calls a later band “revenue.” Amounts (0–100K, 100–300K, 300K–1 million, 1–3 million+) have no reliable, stable accounting unit/currency in the transcript. **Never interpret them as PHP FDG targets, audited income bands, required milestones, or forecasts.** The framework is a sequence of limiting constraints, not economics.
+**Units:** The transcript uses both “personal income” and “revenue” for its four bands (0–100K, 100–300K, 300K–1 million, 1–3 million+) and gives no clear currency. **Never interpret them as PHP FDG targets, audited income bands, required milestones, or forecasts.** The framework is a sequence of limiting constraints, not economics.
 
-### Source claims that are *not* verified facts for FDG
+### Speaker's statements FDG did not check
 
-- “10 times easier” from AI; examples of millionaire exits, companies, coaching populations, 400+ weekly pieces of content, a friend immediately regaining ~20 hours/week, $100–$200 monthly automation cost, dozens of AI tools in two days, 40,000 hackathon teams, exponential growth and awards. Treat as speaker-reported anecdotes/marketing statements, not procurement inputs, promised productivity, expected margins or evidence of customer demand.
+- “10 times easier” from AI; examples of millionaire exits, companies, coaching populations, 400+ weekly pieces of content, a friend immediately regaining ~20 hours/week, $100–$200 monthly automation cost, dozens of AI tools in two days, 40,000 hackathon teams, exponential growth and awards. FDG did not check these statements and does not use them for procurement, productivity, margins or customer demand.
 - Vendor descriptions including Apex, Vega, Grockbot/Grockpot, Plaud, Granola and Claude Code are illustrations, **not approved architectural dependencies, verified security controls or mandated FDG providers**.
-- Public sharing of skill-development deadlines or public demonstrations is a speaker's accountability tactic; FDG publication remains subject to project/client approval, intellectual-property and confidentiality controls.
+- Public sharing of skill-development deadlines or public demonstrations is an accountability method the speaker recommends; FDG publication remains subject to project/client approval, intellectual-property and confidentiality controls.
 
 ## 2. Four barriers as the speaker presents them
 
@@ -104,3 +104,5 @@ The strongest transferable proposition is **skills → market evidence → worki
 ## 8. Result and change history
 
 2026-10-16 — Entire submitted transcript reviewed; translated into candidate FDG organizational leverage and commercialization patterns. No interviews, sales, funds, deployments, app builds, access changes, active agent, or revenue outcomes were performed or observed for this case.
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

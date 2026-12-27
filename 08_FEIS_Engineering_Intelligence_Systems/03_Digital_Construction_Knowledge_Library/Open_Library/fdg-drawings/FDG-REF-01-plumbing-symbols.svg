@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1136" width="1600" height="1136" role="img"><title>Plumbing symbols and legend</title><rect width="1600" height="1136" fill="#fff"/>
+<path d="M7.97,1128.08 L1592.03,1128.08 L1592.03,7.92 L7.97,7.92 Z" fill="none" stroke="#777" stroke-width="0.7"/>
+<path d="M83.4,1090.36 L1554.32,1090.36 L1554.32,45.64 L83.4,45.64 Z" fill="none" stroke="#111" stroke-width="2.2"/>
+<path d="M83.4,939.5 L1554.32,939.5" fill="none" stroke="#111" stroke-width="2.2"/>
+<path d="M441.7,1090.36 L441.7,939.5" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M686.85,1090.36 L686.85,939.5" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1007.44,1090.36 L1007.44,939.5" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1290.31,1090.36 L1290.31,939.5" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1441.17,1090.36 L1441.17,939.5" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="89.06" y="952.75" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">PREPARED, SIGNED AND SEALED BY</text>
+<path d="M94.71,1004.87 L430.39,1004.87" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="262.55" y="1014.98" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="middle">Name and signature of licensed professional</text>
+<text xml:space="preserve" x="94.71" y="1036.30" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">PRC No.</text>
+<path d="M134.99,1037.81 L251.24,1037.81" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="273.86" y="1036.30" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Valid until</text>
+<path d="M332.85,1037.81 L430.39,1037.81" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="94.71" y="1057.68" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">PTR No.</text>
+<path d="M134.99,1059.19 L251.24,1059.19" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="273.86" y="1057.68" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Date issued</text>
+<path d="M332.85,1059.19 L430.39,1059.19" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="94.71" y="1079.05" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Issued at</text>
+<path d="M144.35,1080.56 L251.24,1080.56" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="273.86" y="1079.05" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">TIN</text>
+<path d="M295.44,1080.56 L430.39,1080.56" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="447.36" y="952.75" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">OWNER</text>
+<path d="M453.01,1024.99 L675.54,1024.99" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="564.28" y="1035.09" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="middle">Name and signature</text>
+<text xml:space="preserve" x="453.01" y="1076.53" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Address:</text>
+<text xml:space="preserve" x="692.51" y="952.75" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">PROJECT AND LOCATION</text>
+<text xml:space="preserve" x="1013.09" y="952.75" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">SHEET CONTENTS</text>
+<text xml:space="preserve" x="1446.83" y="952.75" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">SHEET NO.</text>
+<text xml:space="preserve" x="698.17" y="987.27" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">FEIS open reference library</text>
+<text xml:space="preserve" x="698.17" y="1076.53" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Reference drawing, no site</text>
+<text xml:space="preserve" x="1018.75" y="987.27" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Plumbing symbols and legend</text>
+<text xml:space="preserve" x="1497.74" y="1038.24" font-size="14.44" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">FDG-REF-01</text>
+<text xml:space="preserve" x="1295.96" y="960.62" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Drawn</text>
+<text xml:space="preserve" x="1435.51" y="960.62" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="end">FDG, AI-assisted</text>
+<path d="M1290.31,969.67 L1441.17,969.67" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="1295.96" y="990.79" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Checked</text>
+<text xml:space="preserve" x="1435.51" y="990.79" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="end"></text>
+<path d="M1290.31,999.85 L1441.17,999.85" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="1295.96" y="1020.97" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Scale</text>
+<text xml:space="preserve" x="1435.51" y="1020.97" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="end">1:1</text>
+<path d="M1290.31,1030.02 L1441.17,1030.02" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="1295.96" y="1051.14" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Date</text>
+<text xml:space="preserve" x="1435.51" y="1051.14" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="end">27 Dec 2026</text>
+<path d="M1290.31,1060.19 L1441.17,1060.19" fill="none" stroke="#777" stroke-width="0.7"/>
+<text xml:space="preserve" x="1295.96" y="1081.31" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">Revision</text>
+<text xml:space="preserve" x="1435.51" y="1081.31" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="end">0</text>
+<text xml:space="preserve" x="818.86" y="64.56" font-size="14.36" font-family="Arial,Helvetica,sans-serif" fill="#d11" text-anchor="middle">Draft for review by a PRC-licensed professional. Not for construction or filing until signed.</text>
+<text xml:space="preserve" x="83.4" y="1102.85" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">FDG title strip. Compare with the model in Figure III.2 of the National Building Code rules before filing. Free to reuse, CC0 1.0.</text>
+<text xml:space="preserve" x="102.26" y="105.98" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pipe lines</text>
+<path d="M102.26,111.64 L434.16,111.64" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M106.03,149.35 L146.01,149.35" fill="none" stroke="#1b4fd6" stroke-width="1.1"/>
+<path d="M171.65,149.35 L211.63,149.35" fill="none" stroke="#1b4fd6" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="153.78" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#1b4fd6" text-anchor="middle">CW</text>
+<text xml:space="preserve" x="226.72" y="147.09" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Cold water</text>
+<text xml:space="preserve" x="226.72" y="160.67" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-CW</text>
+<path d="M106.03,190.84 L146.01,190.84" fill="none" stroke="#d11" stroke-width="1.1"/>
+<path d="M171.65,190.84 L211.63,190.84" fill="none" stroke="#d11" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="195.27" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#d11" text-anchor="middle">HW</text>
+<text xml:space="preserve" x="226.72" y="188.58" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Hot water</text>
+<text xml:space="preserve" x="226.72" y="202.16" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-HW</text>
+<path d="M106.03,232.33 L146.01,232.33" fill="none" stroke="#d11" stroke-width="1.1" stroke-dasharray="6 4"/>
+<path d="M171.65,232.33 L211.63,232.33" fill="none" stroke="#d11" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="158.83" y="236.76" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#d11" text-anchor="middle">HWR</text>
+<text xml:space="preserve" x="226.72" y="230.07" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Hot water return</text>
+<text xml:space="preserve" x="226.72" y="243.64" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-HWR</text>
+<path d="M106.03,273.82 L146.01,273.82" fill="none" stroke="#c2560c" stroke-width="2.2"/>
+<path d="M171.65,273.82 L211.63,273.82" fill="none" stroke="#c2560c" stroke-width="2.2"/>
+<text xml:space="preserve" x="158.83" y="278.25" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#c2560c" text-anchor="middle">S</text>
+<text xml:space="preserve" x="226.72" y="271.55" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Soil pipe (toilet waste)</text>
+<text xml:space="preserve" x="226.72" y="285.13" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-SOIL</text>
+<path d="M106.03,315.3 L146.01,315.3" fill="none" stroke="#c2560c" stroke-width="1.1"/>
+<path d="M171.65,315.3 L211.63,315.3" fill="none" stroke="#c2560c" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="319.73" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#c2560c" text-anchor="middle">W</text>
+<text xml:space="preserve" x="226.72" y="313.04" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Waste pipe (no toilet waste)</text>
+<text xml:space="preserve" x="226.72" y="326.62" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-WASTE</text>
+<path d="M106.03,356.79 L146.01,356.79" fill="none" stroke="#0a7a2f" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M171.65,356.79 L211.63,356.79" fill="none" stroke="#0a7a2f" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="158.83" y="361.22" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#0a7a2f" text-anchor="middle">V</text>
+<text xml:space="preserve" x="226.72" y="354.53" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Vent pipe</text>
+<text xml:space="preserve" x="226.72" y="368.11" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-VENT</text>
+<path d="M106.03,398.28 L146.01,398.28" fill="none" stroke="#0a7f99" stroke-width="1.1"/>
+<path d="M171.65,398.28 L211.63,398.28" fill="none" stroke="#0a7f99" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="402.71" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#0a7f99" text-anchor="middle">SD</text>
+<text xml:space="preserve" x="226.72" y="396.02" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Rainwater drain</text>
+<text xml:space="preserve" x="226.72" y="409.59" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-STORM</text>
+<path d="M106.03,439.77 L146.01,439.77" fill="none" stroke="#1b4fd6" stroke-width="1.1"/>
+<path d="M171.65,439.77 L211.63,439.77" fill="none" stroke="#1b4fd6" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="444.20" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#1b4fd6" text-anchor="middle">PD</text>
+<text xml:space="preserve" x="226.72" y="437.50" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pump discharge</text>
+<text xml:space="preserve" x="226.72" y="451.08" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-L-PD</text>
+<text xml:space="preserve" x="102.26" y="503.88" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Equipment</text>
+<path d="M102.26,509.54 L434.16,509.54" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M136.2,547.26 L149.03,547.26" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="158.83" cy="547.26" r="9.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M158.83,537.45 L181.46,537.45" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M155.06,541.6 L155.06,552.91 L165.24,547.26 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="226.72" y="544.99" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pump</text>
+<text xml:space="preserve" x="226.72" y="558.57" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-E-PUMP</text>
+<path d="M158.83,619.52 L158.83,611.98" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M149.78,606.7 L149.78,587.08 A10.72 10.72 0 0 1 167.88,587.08 L167.88,606.7 A10.72 10.72 0 0 1 149.78,606.7 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M167.9,593.86 L167.07,593.1 L166.19,592.42 L165.24,591.82 L164.25,591.3 L163.22,590.87 L162.15,590.54 L161.06,590.3 L159.95,590.15 L158.83,590.1 L157.71,590.15 L156.6,590.3 L155.51,590.54 L154.45,590.87 L153.41,591.3 L152.42,591.82 L151.48,592.42 L150.59,593.1 L149.76,593.86" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="605.31" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">PT</text>
+<text xml:space="preserve" x="226.72" y="598.55" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pressure tank</text>
+<text xml:space="preserve" x="226.72" y="612.13" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-E-PTANK</text>
+<circle cx="158.83" cy="654.37" r="12.82" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="658.43" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">WH</text>
+<text xml:space="preserve" x="226.72" y="652.11" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Water heater</text>
+<text xml:space="preserve" x="226.72" y="665.68" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-E-WH</text>
+<path d="M139.97,720.75 L177.69,720.75 L177.69,695.1 L139.97,695.1 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="158.83" y="711.99" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">TANK</text>
+<text xml:space="preserve" x="226.72" y="705.66" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Water tank</text>
+<text xml:space="preserve" x="226.72" y="719.24" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-E-TANK</text>
+<text xml:space="preserve" x="464.33" y="105.98" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Valves</text>
+<path d="M464.33,111.64 L796.23,111.64" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M498.27,149.35 L511.47,149.35" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,149.35 L543.53,149.35" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,142.94 L511.47,155.77 L530.33,142.94 L530.33,155.77 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="147.09" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Gate valve</text>
+<text xml:space="preserve" x="588.79" y="160.67" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-GATE</text>
+<path d="M498.27,202.91 L511.47,202.91" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,202.91 L543.53,202.91" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,196.5 L511.47,209.32 L530.33,196.5 L530.33,209.32 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="520.9" cy="202.91" r="3.39" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="520.9" cy="202.91" r="1.70" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="200.65" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Globe valve</text>
+<text xml:space="preserve" x="588.79" y="214.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-GLOBE</text>
+<path d="M498.27,256.47 L511.47,256.47" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,256.47 L543.53,256.47" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,250.06 L511.47,262.88 L530.33,250.06 L530.33,262.88 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="520.9" cy="256.47" r="4.53" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="254.20" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Ball valve</text>
+<text xml:space="preserve" x="588.79" y="267.78" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-BALL</text>
+<path d="M498.27,310.02 L511.47,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,310.02 L543.53,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,316.44 L511.47,303.61" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,316.44 L530.33,303.61" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,303.61 L530.33,316.44" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,316.44 L525.05,315.87" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,316.44 L527.5,311.91" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="307.76" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Check valve (flow to the right)</text>
+<text xml:space="preserve" x="588.79" y="321.34" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-CHECK</text>
+<path d="M498.27,363.58 L543.53,363.58" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M516.38,370.37 L525.43,356.79" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="520.9" cy="363.58" r="1.89" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M513.36,370.37 L513.36,356.79" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M528.45,370.37 L528.45,356.79" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="361.32" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Butterfly valve</text>
+<text xml:space="preserve" x="588.79" y="374.90" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-BFLY</text>
+<path d="M506.38,409.03 L519.58,409.03" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M519.58,402.62 L519.58,415.44 L529.01,409.03 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M522.6,418.46 L535.42,418.46 L529.01,409.03 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M529.01,418.46 L529.01,431.66" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="414.87" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Angle valve</text>
+<text xml:space="preserve" x="588.79" y="428.45" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-ANGLE</text>
+<path d="M498.27,481.07 L511.47,481.07" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,481.07 L543.53,481.07" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,474.65 L511.47,487.48 L530.33,474.65 L530.33,487.48 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M520.9,481.07 L520.9,472.01" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M526.56,472.01 L526.54,471.52 L526.47,471.03 L526.37,470.55 L526.22,470.08 L526.03,469.62 L525.8,469.18 L525.54,468.77 L525.24,468.38 L524.9,468.01 L524.54,467.68 L524.15,467.38 L523.73,467.11 L523.29,466.89 L522.84,466.7 L522.37,466.55 L521.89,466.44 L521.4,466.38 L520.9,466.36 L520.41,466.38 L519.92,466.44 L519.44,466.55 L518.97,466.7 L518.51,466.89 L518.07,467.11 L517.66,467.38 L517.27,467.68 L516.9,468.01 L516.57,468.38 L516.27,468.77 L516.0,469.18 L515.78,469.62 L515.59,470.08 L515.44,470.55 L515.33,471.03 L515.27,471.52 L515.25,472.01" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M515.25,472.01 L526.56,472.01" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="520.9" y="460.70" font-size="9.23" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">PRV</text>
+<text xml:space="preserve" x="588.79" y="468.43" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pressure-reducing valve</text>
+<text xml:space="preserve" x="588.79" y="482.01" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-PRV</text>
+<path d="M512.79,542.73 L512.79,529.53" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M506.38,529.53 L519.21,529.53 L512.79,520.1 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M522.22,513.69 L522.22,526.51 L512.79,520.1 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M522.22,520.1 L535.42,520.1" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M512.79,520.1 L512.79,515.58 L509.4,514.07 L516.19,511.8 L509.4,509.54 L516.19,507.28 L512.79,505.77" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="521.99" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Relief valve</text>
+<text xml:space="preserve" x="588.79" y="535.56" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-RELIEF</text>
+<path d="M497.8,586.39 L511.0,586.39" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M529.86,586.39 L543.06,586.39" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.0,579.97 L511.0,592.8 L529.86,579.97 L529.86,592.8 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M520.43,586.39 L534.01,572.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="538.16" cy="568.66" r="5.85" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="575.54" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Float valve</text>
+<text xml:space="preserve" x="588.79" y="589.12" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-FLOAT</text>
+<path d="M498.27,638.34 L511.47,638.34" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M530.33,638.34 L543.53,638.34" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M511.47,631.93 L511.47,644.75 L530.33,631.93 L530.33,644.75 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M520.9,638.34 L520.9,629.29" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M515.25,629.29 L526.56,629.29 L526.56,617.97 L515.25,617.97 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="520.9" y="626.77" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">S</text>
+<text xml:space="preserve" x="588.79" y="629.10" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Solenoid valve</text>
+<text xml:space="preserve" x="588.79" y="642.68" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-SOL</text>
+<path d="M498.27,684.92 L505.06,684.92" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M536.74,684.92 L543.53,684.92" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M505.06,691.71 L536.74,691.71 L536.74,678.13 L505.06,678.13 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="520.9" y="688.43" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">BFP</text>
+<text xml:space="preserve" x="588.79" y="682.66" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Backflow preventer</text>
+<text xml:space="preserve" x="588.79" y="696.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-BFP</text>
+<path d="M498.27,731.88 L543.53,731.88" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M517.13,731.88 L528.45,743.19" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M525.43,731.88 L532.59,739.04" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M526.56,745.08 L534.48,737.16" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="588.79" y="736.21" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Y strainer</text>
+<text xml:space="preserve" x="588.79" y="749.79" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-V-STRAIN</text>
+<text xml:space="preserve" x="826.4" y="105.98" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Fittings and devices</text>
+<path d="M826.4,111.64 L1158.3,111.64" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M860.35,149.35 L873.17,149.35" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M892.78,149.35 L905.6,149.35" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="882.97" cy="149.35" r="9.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="882.97" y="153.23" font-size="10.77" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">WM</text>
+<text xml:space="preserve" x="950.86" y="147.09" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Water meter</text>
+<text xml:space="preserve" x="950.86" y="160.67" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-METER</text>
+<path d="M860.35,213.85 L905.6,213.85" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M882.97,213.85 L882.97,206.31" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="882.97" cy="199.14" r="7.17" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M882.97,199.14 L886.75,194.99" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="200.65" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pressure gauge</text>
+<text xml:space="preserve" x="950.86" y="214.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-GAUGE</text>
+<path d="M860.35,256.47 L905.6,256.47" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M879.96,262.5 L879.96,250.43" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M882.97,262.5 L882.97,250.43" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M885.99,262.5 L885.99,250.43" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="254.20" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Union</text>
+<text xml:space="preserve" x="950.86" y="267.78" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-UNION</text>
+<path d="M860.35,310.02 L871.66,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M894.29,310.02 L905.6,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M877.32,310.02 L877.31,309.78 L877.27,309.53 L877.22,309.29 L877.15,309.06 L877.05,308.83 L876.94,308.61 L876.81,308.4 L876.66,308.21 L876.49,308.02 L876.31,307.86 L876.11,307.71 L875.9,307.57 L875.68,307.46 L875.46,307.37 L875.22,307.29 L874.98,307.24 L874.74,307.21 L874.49,307.2 L874.24,307.21 L874.0,307.24 L873.76,307.29 L873.52,307.37 L873.29,307.46 L873.07,307.57 L872.87,307.71 L872.67,307.86 L872.49,308.02 L872.32,308.21 L872.17,308.4 L872.04,308.61 L871.93,308.83 L871.83,309.06 L871.76,309.29 L871.7,309.53 L871.67,309.78 L871.66,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M877.32,310.02 L877.33,310.27 L877.36,310.52 L877.41,310.76 L877.49,310.99 L877.58,311.22 L877.7,311.44 L877.83,311.65 L877.98,311.84 L878.15,312.02 L878.33,312.19 L878.52,312.34 L878.73,312.47 L878.95,312.59 L879.18,312.68 L879.41,312.76 L879.65,312.81 L879.9,312.84 L880.15,312.85 L880.39,312.84 L880.64,312.81 L880.88,312.76 L881.11,312.68 L881.34,312.59 L881.56,312.47 L881.77,312.34 L881.96,312.19 L882.15,312.02 L882.31,311.84 L882.46,311.65 L882.6,311.44 L882.71,311.22 L882.8,310.99 L882.88,310.76 L882.93,310.52 L882.96,310.27 L882.97,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M888.63,310.02 L888.62,309.78 L888.59,309.53 L888.54,309.29 L888.46,309.06 L888.37,308.83 L888.25,308.61 L888.12,308.4 L887.97,308.21 L887.8,308.02 L887.62,307.86 L887.43,307.71 L887.22,307.57 L887.0,307.46 L886.77,307.37 L886.54,307.29 L886.29,307.24 L886.05,307.21 L885.8,307.2 L885.56,307.21 L885.31,307.24 L885.07,307.29 L884.84,307.37 L884.61,307.46 L884.39,307.57 L884.18,307.71 L883.99,307.86 L883.8,308.02 L883.64,308.21 L883.49,308.4 L883.35,308.61 L883.24,308.83 L883.15,309.06 L883.07,309.29 L883.02,309.53 L882.99,309.78 L882.97,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M888.63,310.02 L888.64,310.27 L888.68,310.52 L888.73,310.76 L888.8,310.99 L888.9,311.22 L889.01,311.44 L889.14,311.65 L889.29,311.84 L889.46,312.02 L889.64,312.19 L889.84,312.34 L890.05,312.47 L890.27,312.59 L890.49,312.68 L890.73,312.76 L890.97,312.81 L891.21,312.84 L891.46,312.85 L891.71,312.84 L891.95,312.81 L892.19,312.76 L892.43,312.68 L892.66,312.59 L892.88,312.47 L893.08,312.34 L893.28,312.19 L893.46,312.02 L893.63,311.84 L893.78,311.65 L893.91,311.44 L894.02,311.22 L894.12,310.99 L894.19,310.76 L894.25,310.52 L894.28,310.27 L894.29,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="307.76" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Flexible connector</text>
+<text xml:space="preserve" x="950.86" y="321.34" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-FLEX</text>
+<path d="M860.35,363.58 L876.94,363.58" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M889.01,363.58 L905.6,363.58" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M876.94,356.79 L876.94,370.37 L889.01,366.97 L889.01,360.19 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="361.32" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Reducer</text>
+<text xml:space="preserve" x="950.86" y="374.90" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-REDUCE</text>
+<path d="M868.64,417.14 L891.27,417.14" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M891.27,423.17 L891.27,411.1" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M891.27,423.17 L891.8,423.15 L892.32,423.08 L892.83,422.97 L893.34,422.81 L893.82,422.61 L894.29,422.36 L894.73,422.08 L895.15,421.76 L895.54,421.4 L895.89,421.02 L896.22,420.6 L896.5,420.15 L896.74,419.69 L896.94,419.2 L897.1,418.7 L897.22,418.18 L897.28,417.66 L897.31,417.14 L897.28,416.61 L897.22,416.09 L897.1,415.57 L896.94,415.07 L896.74,414.59 L896.5,414.12 L896.22,413.68 L895.89,413.26 L895.54,412.87 L895.15,412.51 L894.73,412.19 L894.29,411.91 L893.82,411.67 L893.34,411.47 L892.83,411.31 L892.32,411.19 L891.8,411.13 L891.27,411.1" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="414.87" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Cap or plug</text>
+<text xml:space="preserve" x="950.86" y="428.45" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-CAP</text>
+<path d="M868.64,470.69 L885.24,470.69" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="891.27" cy="470.69" r="6.03" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="891.27" cy="470.69" r="1.89" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="468.43" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pipe turning up</text>
+<text xml:space="preserve" x="950.86" y="482.01" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-UP</text>
+<path d="M868.64,524.25 L891.27,524.25" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M891.27,530.28 L891.8,530.26 L892.32,530.19 L892.83,530.08 L893.34,529.92 L893.82,529.72 L894.29,529.48 L894.73,529.19 L895.15,528.87 L895.54,528.52 L895.89,528.13 L896.22,527.71 L896.5,527.27 L896.74,526.8 L896.94,526.31 L897.1,525.81 L897.22,525.3 L897.28,524.78 L897.31,524.25 L897.28,523.72 L897.22,523.2 L897.1,522.69 L896.94,522.19 L896.74,521.7 L896.5,521.23 L896.22,520.79 L895.89,520.37 L895.54,519.98 L895.15,519.63 L894.73,519.31 L894.29,519.02 L893.82,518.78 L893.34,518.58 L892.83,518.42 L892.32,518.31 L891.8,518.24 L891.27,518.22" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M891.27,530.28 L891.27,518.22" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="521.99" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Pipe turning down</text>
+<text xml:space="preserve" x="950.86" y="535.56" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-DOWN</text>
+<path d="M860.35,577.81 L876.94,577.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M889.01,577.81 L905.6,577.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="882.97" cy="577.81" r="6.03" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="882.97" cy="577.81" r="1.89" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="575.54" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Branch going up</text>
+<text xml:space="preserve" x="950.86" y="589.12" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-TEEUP</text>
+<path d="M860.35,631.36 L905.6,631.36" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="882.97" cy="631.36" r="6.03" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="629.10" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Branch going down</text>
+<text xml:space="preserve" x="950.86" y="642.68" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-TEEDN</text>
+<path d="M867.13,688.88 L889.76,688.88" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M889.76,694.54 L889.76,683.22" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M889.76,686.62 L898.82,686.62 L898.82,697.18" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M889.76,691.14 L894.29,691.14 L894.29,697.18" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="885.99" y="679.83" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">HB</text>
+<text xml:space="preserve" x="950.86" y="682.66" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Hose bibb</text>
+<text xml:space="preserve" x="950.86" y="696.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-BIBB</text>
+<path d="M860.35,749.04 L905.6,749.04" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M882.97,749.04 L882.97,743.0" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M878.83,743.0 L887.12,743.0 L887.12,727.92 L878.83,727.92 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M878.83,736.21 L887.12,736.21" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="950.86" y="736.21" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Water-hammer arrester</text>
+<text xml:space="preserve" x="950.86" y="749.79" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-F-ARREST</text>
+<text xml:space="preserve" x="1188.47" y="105.98" font-size="16.41" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Drainage</text>
+<path d="M1188.47,111.64 L1520.37,111.64" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1226.19,134.27 L1226.19,156.9" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1226.19,156.9 L1226.22,157.56 L1226.3,158.21 L1226.45,158.85 L1226.64,159.48 L1226.9,160.09 L1227.2,160.67 L1227.55,161.22 L1227.95,161.75 L1228.4,162.23 L1228.88,162.68 L1229.41,163.08 L1229.96,163.43 L1230.54,163.73 L1231.15,163.99 L1231.78,164.18 L1232.42,164.33 L1233.07,164.41 L1233.73,164.44 L1234.39,164.41 L1235.04,164.33 L1235.68,164.18 L1236.31,163.99 L1236.92,163.73 L1237.5,163.43 L1238.06,163.08 L1238.58,162.68 L1239.07,162.23 L1239.51,161.75 L1239.91,161.22 L1240.26,160.67 L1240.57,160.09 L1240.82,159.48 L1241.02,158.85 L1241.16,158.21 L1241.25,157.56 L1241.27,156.9" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1241.27,156.9 L1241.27,151.62" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1246.56,146.34 L1246.09,146.36 L1245.64,146.42 L1245.19,146.52 L1244.75,146.66 L1244.32,146.83 L1243.92,147.04 L1243.53,147.29 L1243.16,147.57 L1242.82,147.88 L1242.51,148.22 L1242.23,148.59 L1241.98,148.98 L1241.77,149.39 L1241.59,149.81 L1241.45,150.25 L1241.36,150.7 L1241.29,151.16 L1241.27,151.62" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1246.56,146.34 L1263.9,146.34" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1312.93" y="147.09" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">P-trap (side view)</text>
+<text xml:space="preserve" x="1312.93" y="160.67" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-TRAP</text>
+<path d="M1229.29,212.72 L1248.9,212.72 L1248.9,193.1 L1229.29,193.1 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="1239.09" cy="202.91" r="6.79" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1233.22,206.31 L1244.97,206.31" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1232.31,202.91 L1245.88,202.91" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1233.22,199.52 L1244.97,199.52" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1251.92" y="206.42" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">FD</text>
+<text xml:space="preserve" x="1312.93" y="200.65" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Floor drain</text>
+<text xml:space="preserve" x="1312.93" y="214.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-FD</text>
+<circle cx="1236.87" cy="256.47" r="8.30" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1233.1,260.24 L1240.65,260.24 L1240.65,252.7 L1233.1,252.7 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1248.19" y="259.98" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">FCO</text>
+<text xml:space="preserve" x="1312.93" y="254.20" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Floor cleanout</text>
+<text xml:space="preserve" x="1312.93" y="267.78" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-FCO</text>
+<path d="M1222.54,310.02 L1245.17,310.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1245.17,303.99 L1245.17,316.06 L1251.21,313.8 L1251.21,306.25 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1254.22" y="313.53" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">WCO</text>
+<text xml:space="preserve" x="1312.93" y="307.76" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Wall cleanout</text>
+<text xml:space="preserve" x="1312.93" y="321.34" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-WCO</text>
+<circle cx="1239.09" cy="363.58" r="9.81" fill="none" stroke="#111" stroke-width="1.1"/>
+<circle cx="1239.09" cy="363.58" r="4.15" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1243.24,363.58 L1248.9,363.58" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1242.03,360.65 L1246.03,356.65" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1239.09,359.43 L1239.09,353.77" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1236.16,360.65 L1232.16,356.65" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1234.95,363.58 L1229.29,363.58" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1236.16,366.51 L1232.16,370.51" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1239.09,367.73 L1239.09,373.39" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1242.03,366.51 L1246.03,370.51" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1251.92" y="367.09" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">RD</text>
+<text xml:space="preserve" x="1312.93" y="361.32" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Roof drain</text>
+<text xml:space="preserve" x="1312.93" y="374.90" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-RD</text>
+<path d="M1240.83,434.11 L1240.83,400.16" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1227.63,419.02 L1254.03,419.02" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1235.55,400.16 L1246.11,400.16" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1249.13" y="410.46" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">VTR</text>
+<text xml:space="preserve" x="1312.93" y="414.87" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Vent through roof</text>
+<text xml:space="preserve" x="1312.93" y="428.45" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-VTR</text>
+<path d="M1232.98,482.76 L1257.12,482.76 L1257.12,458.62 L1232.98,458.62 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1235.62,480.12 L1254.48,480.12 L1254.48,461.26 L1235.62,461.26 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1245.05" y="474.38" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">CB</text>
+<text xml:space="preserve" x="1312.93" y="468.43" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Catch basin</text>
+<text xml:space="preserve" x="1312.93" y="482.01" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-CB</text>
+<circle cx="1245.05" cy="524.25" r="12.82" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1245.05" y="528.31" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">MH</text>
+<text xml:space="preserve" x="1312.93" y="521.99" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Manhole</text>
+<text xml:space="preserve" x="1312.93" y="535.56" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-MH</text>
+<path d="M1229.21,587.61 L1260.89,587.61 L1260.89,568.0 L1229.21,568.0 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1249.57,587.61 L1249.57,568.0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1239.39" y="581.50" font-size="10.26" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">GT</text>
+<text xml:space="preserve" x="1312.93" y="575.54" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Grease trap</text>
+<text xml:space="preserve" x="1312.93" y="589.12" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-GT</text>
+<path d="M1222.42,641.17 L1267.68,641.17 L1267.68,621.56 L1222.42,621.56 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1252.59,641.17 L1252.59,621.56" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1237.5" y="635.42" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">ST</text>
+<text xml:space="preserve" x="1312.93" y="629.10" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Septic tank (first part two-thirds)</text>
+<text xml:space="preserve" x="1312.93" y="642.68" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-ST</text>
+<path d="M1229.96,688.69 L1252.59,688.69" fill="none" stroke="#111" stroke-width="1.1"/>
+<path d="M1252.59,685.3 L1260.13,688.69 L1252.59,692.08 Z" fill="none" stroke="#111" stroke-width="1.1"/>
+<text xml:space="preserve" x="1241.27" y="684.92" font-size="9.75" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="middle">2%</text>
+<text xml:space="preserve" x="1312.93" y="682.66" font-size="12.31" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Direction and slope of flow</text>
+<text xml:space="preserve" x="1312.93" y="696.23" font-size="8.72" font-family="Arial,Helvetica,sans-serif" fill="#777" text-anchor="start">P-D-SLOPE</text>
+<text xml:space="preserve" x="102.26" y="894.24" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Each symbol is a named block. Insert it at the plot scale: 50 for a 1:50 sheet, 100 for 1:100.</text>
+<text xml:space="preserve" x="102.26" y="907.93" font-size="11.28" font-family="Arial,Helvetica,sans-serif" fill="#111" text-anchor="start">Common drafting symbols drawn by FDG. They are not an official Philippine set: put this legend on every plumbing sheet that uses them.</text>
+</svg>

@@ -41,9 +41,9 @@ Observed ad IDs:
 
 This verifies that the named commercial offer/ad campaign exists in Meta's public advertising system.
 
-### Not verified
+### Not checked
 
-The landing page itself could not be retrieved from the current browsing environment. Therefore FDG shall **not** claim to have verified:
+FDG could not open the landing page, so this register says nothing about:
 
 - exact product contents;
 - number of templates/checklists;
@@ -51,11 +51,11 @@ The landing page itself could not be retrieved from the current browsing environ
 - included files;
 - maintenance formulas;
 - warranties;
-- claimed productivity savings;
-- author credentials;
-- customer counts;
-- CMMS functionality;
-- legal/compliance claims.
+- productivity savings;
+- the author;
+- customer numbers;
+- CMMS functions;
+- legal or compliance points.
 
 No detailed feature in this research pack is attributed to the vendor unless independently visible through a retrievable public source.
 
@@ -187,7 +187,7 @@ and
 
 A packaged "maintenance-ready" kit can be commercially attractive because customers often need structure before they need a full CMMS.
 
-FDG should not copy an unverifiable third-party kit.
+FDG did not review the kit's contents and will not copy it.
 
 Instead, future FDG offerings may project governed knowledge into:
 
@@ -243,3 +243,5 @@ This research **extends**:
 It does not supersede them.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/06_Maintenance_and_Reliability_Intelligence/00_Maintenance_and_Reliability_Intelligence_Master_Index|Maintenance & Reliability Intelligence Master Index]] → this document
+
+> **Wording reviewed 2026-12-27.** Statements about named companies and people were checked against the FDG legal line and reworded where needed. The change list is in [[22_FDG_Audit_Intelligence_System/08_Legal_and_Compliance_Audit/FAIS-LCA-0802 - Named-Company Study Wording and Project Claims Review 2026-12-27|FAIS-LCA-0802]].

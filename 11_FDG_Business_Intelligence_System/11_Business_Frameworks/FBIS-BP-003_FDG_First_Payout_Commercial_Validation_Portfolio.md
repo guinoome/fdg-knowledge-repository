@@ -19,6 +19,8 @@ classification: Internal commercial strategy
 
 For this experiment, freeze new major software/platform development unless a paid pilot exposes a workflow limitation that cannot reasonably be handled using existing FDG capability.
 
+**Reaffirmed by the founder, 2026-12-27.** The freeze stays. The Master Plumber Reviewer app, which was already under way, is finished first.
+
 Commercial sequence:
 
 ```text

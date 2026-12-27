@@ -1,0 +1,4 @@
+number,level,sheet_or_record,place,what_is_wrong,source,what_must_happen,raised_by,raised_on,reply,replied_by,checked_by,state
+EXAMPLE-1,A,P-302,"shower, second floor",The shower trap has no vent.,"feis-03, step 4",Add a vent before the drain turns down.,checker,2026-12-26,,,,open
+EXAMPLE-2,B,P-402,septic tank,The first compartment is half of the tank.,PH-SAN-012,Make it two-thirds of the volume and redraw.,checker,2026-12-26,Changed. See revision 1.,designer,checker,closed
+EXAMPLE-3,C,P-101,kitchen,The cold pipe crosses the window twice.,layout,Run it under the counter if the designer agrees.,checker,2026-12-26,,,,open

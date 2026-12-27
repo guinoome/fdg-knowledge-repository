@@ -1,0 +1,824 @@
+{
+ "title": "Philippine sanitation rules: sewers, septic tanks and leaching fields",
+ "status": "DRAFT reference data. Not reviewed by a licensed professional. Check the official text before any real use.",
+ "prepared": "2026-12-27",
+ "source": "Revised Implementing Rules and Regulations of Chapter XVII of PD 856, signed 27 May 2021, issued with DOH Department Circular 2021-0240 (9 June 2021)",
+ "read_from": "Unofficial copy: https://legaldex.com/laws/revised-implementing-rules-and-regulations-of-chapter-xvii-of-the",
+ "get_the_official_text_from": "Department of Health, doh.gov.ph",
+ "rights": "Official text: no copyright (RA 8293, sections 175 and 176)",
+ "replaces": "The 1995 rules, which allowed a first compartment of one-half to two-thirds. The copy read has no clause that names and repeals them; ask the DOH if a project still cites 1995.",
+ "rules": [
+  {
+   "id": "PH-SAN-001",
+   "topic": "House sewer",
+   "rule": "Smallest pipe size",
+   "kind": "min",
+   "value": 100,
+   "unit": "mm",
+   "where": "3.1.1",
+   "official_words": "Minimum size shall not be less than 100 mm."
+  },
+  {
+   "id": "PH-SAN-002",
+   "topic": "House sewer",
+   "rule": "Normal slope",
+   "kind": "min",
+   "value": 2,
+   "unit": "%",
+   "where": "Annex A, 1",
+   "official_words": "uniform slope of not less than 1:50 (2%)"
+  },
+  {
+   "id": "PH-SAN-003",
+   "topic": "House sewer",
+   "rule": "Slope allowed for 100 mm or larger where 2% is not practicable",
+   "kind": "min",
+   "value": 1,
+   "unit": "%",
+   "where": "Annex A, 1",
+   "official_words": "100 mm diameter or larger may have a slope of not less than 1:100 (1%)"
+  },
+  {
+   "id": "PH-SAN-004",
+   "topic": "House sewer",
+   "rule": "Water test needed when the sewer is this close to a well, spring or drinking-water source",
+   "kind": "within",
+   "value": 25,
+   "unit": "m",
+   "where": "Annex A, 2",
+   "official_words": "Whenever the house sewer is located within 25 meters of a well or spring or any drinking water source"
+  },
+  {
+   "id": "PH-SAN-005",
+   "topic": "House sewer",
+   "rule": "The test: 10 ft (about 3 m) head of water, held for 15 minutes. An air or smoke test may be used when water is not available",
+   "kind": "test",
+   "value": [
+    3.048,
+    15
+   ],
+   "unit": "m head, minutes",
+   "where": "Annex A, 2",
+   "official_words": "ten (10) foot head of water test for fifteen minutes ... When water is not available ... the air or smoke test may be used"
+  },
+  {
+   "id": "PH-SAN-006",
+   "topic": "House sewer",
+   "rule": "Laid on a firm bed for its whole length",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "Annex A, 3",
+   "official_words": "shall be laid on a firm bed throughout its entire length"
+  },
+  {
+   "id": "PH-SAN-007",
+   "topic": "House sewer",
+   "rule": "Pipe not approved for use inside a building: distance from the building",
+   "kind": "min",
+   "value": 0.6,
+   "unit": "m",
+   "where": "Annex A, 4",
+   "official_words": "shall not be installed under or within 0.60 m. (2 ft.) of any building"
+  },
+  {
+   "id": "PH-SAN-008",
+   "topic": "House sewer",
+   "rule": "Pipe not approved for use inside a building: depth below ground",
+   "kind": "min",
+   "value": 0.3,
+   "unit": "m",
+   "where": "Annex A, 4",
+   "official_words": "nor less than 0.30 m. (1 ft.) below the surface of the ground"
+  },
+  {
+   "id": "PH-SAN-009",
+   "topic": "House sewer",
+   "rule": "Shared trench, non-metallic sewer: bottom of the water pipe above the top of the sewer",
+   "kind": "min",
+   "value": 0.3,
+   "unit": "m",
+   "where": "Annex A, 5a",
+   "official_words": "The bottom of the water piping at all points shall be at least 30 cm. (1 ft.) above the top of the sewer pipeline."
+  },
+  {
+   "id": "PH-SAN-010",
+   "topic": "House sewer",
+   "rule": "Shared trench, non-metallic sewer: water pipe rests on a solid shelf at one side",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "Annex A, 5b",
+   "official_words": "The water piping shall rest on a solid shelf at one side of the common trench."
+  },
+  {
+   "id": "PH-SAN-011",
+   "topic": "Septic tank",
+   "rule": "Number of compartments",
+   "kind": "min",
+   "value": 2,
+   "unit": "compartments",
+   "where": "3.3.1",
+   "official_words": "must have a minimum of two compartments"
+  },
+  {
+   "id": "PH-SAN-012",
+   "topic": "Septic tank",
+   "rule": "First compartment, share of the total volume",
+   "kind": "equal",
+   "value": "2/3",
+   "unit": "of total volume",
+   "where": "3.3.1",
+   "official_words": "The first compartment shall have a capacity of two-thirds of the total volume of the tank."
+  },
+  {
+   "id": "PH-SAN-013",
+   "topic": "Septic tank",
+   "rule": "Watertight concrete; blocks only if waterproofed",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "3.3.2",
+   "official_words": "It shall be watertight and built of concrete, whether precast or poured in place."
+  },
+  {
+   "id": "PH-SAN-014",
+   "topic": "Septic tank",
+   "rule": "Not under any building; distance from water sources set by the Registered Sanitary Engineer of the Local Health Office",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "3.3.3",
+   "official_words": "It shall not be constructed under any building ... Registered Sanitary Engineer of the Local Health Office"
+  },
+  {
+   "id": "PH-SAN-015",
+   "topic": "Septic tank",
+   "rule": "No roof, foundation or area drains, no cistern overflow",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "3.3.4",
+   "official_words": "Roof drains, foundation drains, area drains, or cistern overflows must not enter the septic tank"
+  },
+  {
+   "id": "PH-SAN-016",
+   "topic": "Septic tank",
+   "rule": "Capacity, inlet, outlet, manholes and proportions follow DOH AO 2019-0047",
+   "kind": "see",
+   "value": null,
+   "unit": "",
+   "where": "3.3.5",
+   "official_words": "are stipulated in the DOH AO No. 2019-0047"
+  },
+  {
+   "id": "PH-SAN-017",
+   "topic": "Septic tank",
+   "rule": "Single dwelling tank: most persons",
+   "kind": "max",
+   "value": 10,
+   "unit": "persons",
+   "where": "3.3.6 a",
+   "official_words": "a maximum of 10 persons or 1.89 m 3 of sewage per day"
+  },
+  {
+   "id": "PH-SAN-018",
+   "topic": "Septic tank",
+   "rule": "Single dwelling tank: most sewage",
+   "kind": "max",
+   "value": 1.89,
+   "unit": "m3/day",
+   "where": "3.3.6 a",
+   "official_words": "a maximum of 10 persons or 1.89 m 3 of sewage per day"
+  },
+  {
+   "id": "PH-SAN-019",
+   "topic": "Septic tank",
+   "rule": "Communal tank: persons",
+   "kind": "range",
+   "value": [
+    11,
+    100
+   ],
+   "unit": "persons",
+   "where": "3.3.6 b",
+   "official_words": "a minimum of 11 persons and a maximum of 100 persons or 18.92 m 3 of sewage per day"
+  },
+  {
+   "id": "PH-SAN-020",
+   "topic": "Septic tank",
+   "rule": "Communal tank: most sewage",
+   "kind": "max",
+   "value": 18.92,
+   "unit": "m3/day",
+   "where": "3.3.6 b",
+   "official_words": "a maximum of 100 persons or 18.92 m 3 of sewage per day"
+  },
+  {
+   "id": "PH-SAN-021",
+   "topic": "Public sewer",
+   "rule": "Connect when a sewer is available within this distance",
+   "kind": "within",
+   "value": 100,
+   "unit": "m",
+   "where": "4.1.1 a (i)",
+   "official_words": "All houses, buildings, and other establishments within 100-meter radius shall be connected to the sewer in areas where the sewerage system is available."
+  },
+  {
+   "id": "PH-SAN-022",
+   "topic": "Drainage",
+   "rule": "Rainwater must not enter the sanitary sewer",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "5.2.2 b",
+   "official_words": "Rainwater/runoff shall not be discharged or allowed to enter the sanitary sewer system."
+  },
+  {
+   "id": "PH-SAN-023",
+   "topic": "Drainage",
+   "rule": "Wastewater must not enter the storm drain",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "5.2.1 b",
+   "official_words": "or which allows discharge of wastewater shall not be allowed"
+  },
+  {
+   "id": "PH-SAN-024",
+   "topic": "Drainage",
+   "rule": "Drainage pipes and sewerage of any premises, and the connection to a public system, follow the National Plumbing Code of the Philippines",
+   "kind": "see",
+   "value": null,
+   "unit": "",
+   "where": "5.2.1 e",
+   "official_words": "The drainage pipe installation and sewerage system of any premises and/or connection with any public disposal system shall conform to the National Plumbing Code of the Philippines."
+  },
+  {
+   "id": "PH-SAN-025",
+   "topic": "Effluent",
+   "rule": "Septic effluent goes to a soil absorption field or gets further treatment",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "8.1.1 b",
+   "official_words": "shall be discharged into a subsurface soil or absorption field, where applicable, or shall be treated further"
+  },
+  {
+   "id": "PH-SAN-026",
+   "topic": "Effluent",
+   "rule": "Treated effluent may enter a drain only if it meets the DENR standard, DAO 2016-08",
+   "kind": "only if",
+   "value": null,
+   "unit": "",
+   "where": "8.1.1 c",
+   "official_words": "if it conforms to the effluent quality standards prescribed by the DENR in DAO 2016-08"
+  },
+  {
+   "id": "PH-SAN-027",
+   "topic": "Effluent",
+   "rule": "No oil, grease, industrial waste or toxic chemicals in a leaching field",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "8.1.1 e",
+   "official_words": "Oils, greases, industrial/commercial liquid wastes, toxic chemicals, and wastewater shall not be discharged to a (leaching field)"
+  },
+  {
+   "id": "PH-SAN-028",
+   "topic": "Leaching field",
+   "rule": "Trench width; wider than this it is a leaching bed",
+   "kind": "range",
+   "value": [
+    0.45,
+    0.9
+   ],
+   "unit": "m",
+   "where": "Annex B, 1a and 1b",
+   "official_words": "trenches 0.45 m.-0.90 m. wide is considered to be a leaching tile field ... trenches more than 0.90 meter (36 inches) wide is considered to be a leaching bed"
+  },
+  {
+   "id": "PH-SAN-029",
+   "topic": "Leaching field",
+   "rule": "Only the trench bottom counts as absorption area",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "Annex B, 1c",
+   "official_words": "Only the trench bottom area is to be calculated as the absorption area."
+  },
+  {
+   "id": "PH-SAN-030",
+   "topic": "Leaching field",
+   "rule": "Not in swampy ground or where ponding or floods are likely",
+   "kind": "must not",
+   "value": null,
+   "unit": "",
+   "where": "Annex B, 1e (i)",
+   "official_words": "In swampy area or where ponding or flooding is likely to occur."
+  },
+  {
+   "id": "PH-SAN-031",
+   "topic": "Leaching field",
+   "rule": "Slowest soil allowed: minutes for water to fall 25 mm",
+   "kind": "max",
+   "value": 60,
+   "unit": "minutes",
+   "where": "Annex B, 1e (ii)",
+   "official_words": "Where the percolation rate exceeds 60 mins. per 2.5 cm. (1 in.) of water fall"
+  },
+  {
+   "id": "PH-SAN-032",
+   "topic": "Leaching field",
+   "rule": "Depth to groundwater or rock below the bottom",
+   "kind": "min",
+   "value": 1.2,
+   "unit": "m",
+   "where": "Annex B, 1e (iii)",
+   "official_words": "less than 1.2 m (4 ft.) below the bottom of the device"
+  },
+  {
+   "id": "PH-SAN-033",
+   "topic": "Leaching field",
+   "rule": "Area of the holes, share of the pipe's cross-section",
+   "kind": "min",
+   "value": 150,
+   "unit": "%",
+   "where": "Annex B, 2a",
+   "official_words": "Total area of perforations shall be at least 150% of the cross-sectional area of the pipe."
+  },
+  {
+   "id": "PH-SAN-034",
+   "topic": "Leaching field",
+   "rule": "Drain line size",
+   "kind": "min",
+   "value": 100,
+   "unit": "mm",
+   "where": "Annex B, 2b",
+   "official_words": "The drain lines shall have a minimum diameter of 100mm."
+  },
+  {
+   "id": "PH-SAN-035",
+   "topic": "Leaching field",
+   "rule": "Trench centre to centre",
+   "kind": "min",
+   "value": 1.8,
+   "unit": "m",
+   "where": "Annex B, 2c",
+   "official_words": "the minimum distance between centerline of trenches shall be at least 1.80 m. (6 ft.)"
+  },
+  {
+   "id": "PH-SAN-036",
+   "topic": "Leaching field",
+   "rule": "Gravel or stone depth: total, above the pipe, below the pipe",
+   "kind": "min",
+   "value": [
+    0.3,
+    0.05,
+    0.15
+   ],
+   "unit": "m",
+   "where": "Annex B, 2f",
+   "official_words": "a minimum depth of 30.0 cm. (12 in.) of clean gravel, stone or slag fill, extending at least 5.0 cm. (2 in.) above and 15 cm. (6 in.) below the drain lines"
+  },
+  {
+   "id": "PH-SAN-037",
+   "topic": "Leaching field",
+   "rule": "Stone size",
+   "kind": "range",
+   "value": [
+    20,
+    65
+   ],
+   "unit": "mm",
+   "where": "Annex B, 2f",
+   "official_words": "The filter material shall be 2 cm. to 6.5 cm."
+  },
+  {
+   "id": "PH-SAN-038",
+   "topic": "Leaching field",
+   "rule": "Trench depth",
+   "kind": "range",
+   "value": [
+    0.45,
+    0.75
+   ],
+   "unit": "m",
+   "where": "Annex B, 2g",
+   "official_words": "shall have a minimum depth of 45 cm. (18 in.) but not more than 75 cm. (30 in.)"
+  },
+  {
+   "id": "PH-SAN-039",
+   "topic": "Leaching field",
+   "rule": "Two or more lines need a distribution box; inlet above the outlets by",
+   "kind": "min",
+   "value": 25,
+   "unit": "mm",
+   "where": "Annex B, 2i",
+   "official_words": "Where two or more drain lines are installed, an approved distribution box ... the invert of the inlet shall be at least 2.5 cm. above the outlets"
+  },
+  {
+   "id": "PH-SAN-040",
+   "topic": "Leaching field",
+   "rule": "Length of each line",
+   "kind": "max",
+   "value": 30.0,
+   "unit": "m",
+   "where": "Annex B, 2m",
+   "official_words": "Maximum length of each line 30.0 m"
+  },
+  {
+   "id": "PH-SAN-041",
+   "topic": "Leaching field",
+   "rule": "Clear distance between trench walls: 0.90 m, plus 0.6 m for the extra 0.3 m of depth. The copy does not say where the extra depth starts. Trenches may be 0.45 to 0.75 m deep, so FDG reads it as 0.90 m at 0.45 m deep, 1.20 m at 0.60 m and 1.50 m at 0.75 m. Confirm with the Local Health Office",
+   "kind": "min",
+   "value": 0.9,
+   "unit": "m",
+   "where": "Annex B, 2m",
+   "official_words": "Minimum spacing side wall to side wall 0.90 m plus 0.6 m. for the additional 0.3 m of depth"
+  },
+  {
+   "id": "PH-SAN-042",
+   "topic": "Leaching field",
+   "rule": "Soil cover over the lines",
+   "kind": "min",
+   "value": 0.3,
+   "unit": "m",
+   "where": "Annex B, 2m",
+   "official_words": "Minimum depth of earth cover over lines 0.30 m"
+  },
+  {
+   "id": "PH-SAN-043",
+   "topic": "Leaching field",
+   "rule": "Fall of the lines",
+   "kind": "range",
+   "value": [
+    0.25,
+    0.5
+   ],
+   "unit": "%",
+   "where": "Annex B, 2m",
+   "official_words": "Maximum grade of lines 0.5% ... Minimum grade of lines 0.25%"
+  },
+  {
+   "id": "PH-SAN-044",
+   "topic": "Leaching field",
+   "rule": "Distance from a well, spring or other drinking-water source",
+   "kind": "min",
+   "value": 25,
+   "unit": "m",
+   "where": "Annex B, 3",
+   "official_words": "not less than twenty-five (25) meters (80 ft.) from any well, spring, cistern, or other source of drinking water supply"
+  },
+  {
+   "id": "PH-SAN-045",
+   "topic": "Leaching field",
+   "rule": "Distance from an occupied building",
+   "kind": "min",
+   "value": 3,
+   "unit": "m",
+   "where": "Annex B, 3",
+   "official_words": "not less than 3 m. (10 ft.) from an occupied building"
+  },
+  {
+   "id": "PH-SAN-046",
+   "topic": "Leaching field",
+   "rule": "Distance from any lot line",
+   "kind": "min",
+   "value": 1.5,
+   "unit": "m",
+   "where": "Annex B, 3",
+   "official_words": "1.5 m. (5 ft.) from any lot line"
+  },
+  {
+   "id": "PH-SAN-047",
+   "topic": "Clearance needed",
+   "rule": "Soil faster than 1 inch a minute, or slower than 1 inch in 30 minutes",
+   "kind": "ask first",
+   "value": [
+    1,
+    30
+   ],
+   "unit": "minutes per inch",
+   "where": "10.5.1",
+   "official_words": "faster than one inch per minute or slower than one inch in 30 minutes"
+  },
+  {
+   "id": "PH-SAN-048",
+   "topic": "Clearance needed",
+   "rule": "Groundwater nearer to the surface than",
+   "kind": "ask first",
+   "value": 4.5,
+   "unit": "m",
+   "where": "10.5.2",
+   "official_words": "Groundwater level less than 4.5 meter below ground surface"
+  },
+  {
+   "id": "PH-SAN-049",
+   "topic": "Clearance needed",
+   "rule": "Bedrock nearer to the surface than",
+   "kind": "ask first",
+   "value": 2,
+   "unit": "m",
+   "where": "10.5.3",
+   "official_words": "Ledge rock/bedrock less than 2 meter below ground surface"
+  },
+  {
+   "id": "PH-SAN-050",
+   "topic": "Clearance needed",
+   "rule": "Ground steeper than",
+   "kind": "ask first",
+   "value": 25,
+   "unit": "%",
+   "where": "10.5.4",
+   "official_words": "Soils with slopes exceeding 25 percent"
+  },
+  {
+   "id": "PH-SAN-051",
+   "topic": "Clearance needed",
+   "rule": "Inside the drawdown area of a public well pumping more than",
+   "kind": "ask first",
+   "value": 1,
+   "unit": "m3/minute",
+   "where": "10.5.5",
+   "official_words": "with a withdrawal rate in excess of 1 m 3 per minute"
+  },
+  {
+   "id": "PH-SAN-052",
+   "topic": "Permit",
+   "rule": "Local Health Office approves the plan and specifications before construction",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "8.1.1",
+   "official_words": "shall be provided with a plan and specifications for excreta or sewage disposal system approved by the Local Health Office prior to construction"
+  },
+  {
+   "id": "PH-SAN-053",
+   "topic": "Permit",
+   "rule": "Building Official sends every sanitary or plumbing permit application to the Local Health Office",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "10.2.1",
+   "official_words": "shall refer all applications for Sanitary/Plumbing Permit to the Local Health Office for checking of sanitary facilities prior to the issuance of the building permit"
+  },
+  {
+   "id": "PH-SAN-054",
+   "topic": "Permit",
+   "rule": "Registered Sanitary Engineer signs before the Occupancy Permit",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "10.2.1",
+   "official_words": "shall be signed by the Registered Sanitary Engineer before the issuance of the Occupancy Permit"
+  },
+  {
+   "id": "PH-SAN-055",
+   "topic": "Permit",
+   "rule": "Owner, operator or agent applies to the Local Health Office for the Sanitary/Plumbing Permit before work starts",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "10.2.2",
+   "official_words": "shall file an application for a Sanitary/Plumbing Permit to the Local Health Office ... prior to start of work"
+  },
+  {
+   "id": "PH-SAN-056",
+   "topic": "Permit",
+   "rule": "No sewage may be discharged until the Local Health Office approves an operational permit",
+   "kind": "must",
+   "value": null,
+   "unit": "",
+   "where": "10.3.1",
+   "official_words": "unless an application for an operational permit has been approved by the Local Health Office"
+  }
+ ],
+ "trench_bottom_area": {
+  "where": "Annex B, 1d",
+  "columns": "minutes for water to fall 25.4 mm; soil; area in m2",
+  "rows": [
+   [
+    1,
+    "good",
+    6.5
+   ],
+   [
+    5,
+    "good",
+    11.61
+   ],
+   [
+    10,
+    "good",
+    15.33
+   ],
+   [
+    15,
+    "fair",
+    17.65
+   ],
+   [
+    30,
+    "fair",
+    23.22
+   ],
+   [
+    45,
+    "poor",
+    27.87
+   ],
+   [
+    60,
+    "poor",
+    30.66
+   ]
+  ],
+  "warning": "UNIT TO CONFIRM. The copy says the areas are 'for residences', but not whether each one is per bedroom or for the whole house. The US Department of Agriculture guide of 1963 (Agriculture Information Bulletin 274, Table 3) prints the same figures as square feet PER BEDROOM and says to provide for at least 2 bedrooms. FEIS uses per bedroom until the Local Health Office or DOH confirms another reading in writing."
+ },
+ "sewage_flow": {
+  "where": "Table 1, Quantities of Sewage Flow",
+  "rows": [
+   {
+    "use": "Small dwellings and cottages",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Large dwellings with numerous fixtures",
+    "litres_per_day_low": 284.25,
+    "litres_per_day_high": 379,
+    "per": "person"
+   },
+   {
+    "use": "Multiple family residence",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Rooming houses",
+    "litres_per_day_low": 151.6,
+    "litres_per_day_high": 151.6,
+    "per": "person"
+   },
+   {
+    "use": "Boarding houses",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Hotels and motels",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Restaurants (toilet and kitchen wastes per meal per person)",
+    "litres_per_day_low": 26.53,
+    "litres_per_day_high": 37.9,
+    "per": "meal"
+   },
+   {
+    "use": "Restaurants (kitchen wastes per meal served)",
+    "litres_per_day_low": 9.475,
+    "litres_per_day_high": 11.37,
+    "per": "meal"
+   },
+   {
+    "use": "Kitchen wastes at hotels, camps, boarding houses, etc.,serving 3 meals/day",
+    "litres_per_day_low": 26.53,
+    "litres_per_day_high": 37.9,
+    "per": "person"
+   },
+   {
+    "use": "Tourist camps or trailer parks",
+    "litres_per_day_low": 132.65,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Resort camps (night and day) with limited plumbing",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Luxury camps",
+    "litres_per_day_low": 284.25,
+    "litres_per_day_high": 379,
+    "per": "person"
+   },
+   {
+    "use": "Work or construction camps (semi-permanent)",
+    "litres_per_day_low": 189.5,
+    "litres_per_day_high": 189.5,
+    "per": "person"
+   },
+   {
+    "use": "Day school without cafeterias, gymnasium or showers",
+    "litres_per_day_low": 30.32,
+    "litres_per_day_high": 30.32,
+    "per": "person",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment."
+   },
+   {
+    "use": "Day school with cafeterias but no gyms or showers",
+    "litres_per_day_low": 45.48,
+    "litres_per_day_high": 45.48,
+    "per": "person",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment. The quantity is estimated from the number of meals served or 80% of enrolment."
+   },
+   {
+    "use": "Day school with cafeterias but no gyms and showers",
+    "litres_per_day_low": 75.8,
+    "litres_per_day_high": 75.8,
+    "per": "person",
+    "note": "Row label in the copy repeats the row above; the quantity note mentions people using gyms and showers. Read it as a day school WITH gyms and showers after checking the official text."
+   },
+   {
+    "use": "Boarding schools",
+    "litres_per_day_low": 284.25,
+    "litres_per_day_high": 379,
+    "per": "person"
+   },
+   {
+    "use": "Day workers at schools and offices",
+    "litres_per_day_low": 56.85,
+    "litres_per_day_high": 56.85,
+    "per": "person"
+   },
+   {
+    "use": "Hospitals",
+    "litres_per_day_low": 568.5,
+    "litres_per_day_high": 947.5,
+    "per": "bed",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment."
+   },
+   {
+    "use": "Public institutions other than hospitals",
+    "litres_per_day_low": 284.25,
+    "litres_per_day_high": 473.75,
+    "per": "person"
+   },
+   {
+    "use": "Factories (Gal./person/shift, exclusive of industrial wastes)",
+    "litres_per_day_low": 56.85,
+    "litres_per_day_high": 132.65,
+    "per": "person per shift"
+   },
+   {
+    "use": "Public picnic parks (toilet wastes only)",
+    "litres_per_day_low": 18.95,
+    "litres_per_day_high": 18.95,
+    "per": "person"
+   },
+   {
+    "use": "Picnic parks, with bathhouse, showers and flush toilets",
+    "litres_per_day_low": 37.9,
+    "litres_per_day_high": 37.9,
+    "per": "person"
+   },
+   {
+    "use": "Swimming pools and bathing places",
+    "litres_per_day_low": 37.9,
+    "litres_per_day_high": 37.9,
+    "per": "person",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment."
+   },
+   {
+    "use": "Luxury residences and estates",
+    "litres_per_day_low": 379,
+    "litres_per_day_high": 568.5,
+    "per": "person"
+   },
+   {
+    "use": "Country clubs per resident members",
+    "litres_per_day_low": 94.75,
+    "litres_per_day_high": 189.5,
+    "per": "resident member",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment."
+   },
+   {
+    "use": "Country clubs per member present",
+    "litres_per_day_low": 94.75,
+    "litres_per_day_high": 189.5,
+    "per": "member present",
+    "leaching_field": "not recommended",
+    "note": "Marked in the table: subsurface drain fields not recommended for secondary treatment."
+   }
+  ]
+ },
+ "slips_in_the_copy": [
+  "Section 3.1.3 is printed as 3.13.",
+  "Annex B 2b gives a fall of 1 cm in 60 minutes, which is not a slope. Use the 0.25% to 0.5% in the table of 2m.",
+  "Annex B 2j prints 1:2000 as 0.0005%; 1:2000 is 0.05%."
+ ]
+}
