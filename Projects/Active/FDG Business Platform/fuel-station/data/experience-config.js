@@ -5,13 +5,13 @@ export const experienceConfig = {
     url: "#",
   },
   tenant: {
-    name: "NJ Gas Station",
+    name: "FDG Demo Station",
     location: "Habay",
     experienceProfile: "Community Fuel Premium",
   },
   evidence: {
     label: "Workbook-backed prototype",
-    source: "NJ Gas Station Online.xlsx",
+    source: "Station workbook",
     latestVerifiedDate: "2025-04-29",
   },
   capabilityState: {

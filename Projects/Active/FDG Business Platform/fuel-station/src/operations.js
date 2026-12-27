@@ -1,4 +1,4 @@
-import { products } from "../data/nj-gas-station.js";
+import { products } from "../data/demo-station.js";
 import { addAudit } from "./store.js";
 
 export const money = (n) => Math.round((n + Number.EPSILON) * 100) / 100;

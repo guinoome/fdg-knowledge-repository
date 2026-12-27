@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { integrationMap, latestAcceptedTotalizers, products, sourceExceptions, verifiedHistory } from "../data/nj-gas-station.js";
+import { integrationMap, latestAcceptedTotalizers, products, sourceExceptions, verifiedHistory } from "../data/demo-station.js";
 import { experienceConfig } from "../data/experience-config.js";
 import { latestTotalizerRecord, reportCsv } from "../src/store.js";
 

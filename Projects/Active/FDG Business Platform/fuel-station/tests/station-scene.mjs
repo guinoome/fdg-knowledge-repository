@@ -3,7 +3,7 @@ import { stationOverview, sceneDetail } from "../src/station-scene.js";
 import { views, salesExplorer } from "../src/views.js";
 import { loadState } from "../src/store.js";
 import { localDate } from "../src/format.js";
-import { products } from "../data/nj-gas-station.js";
+import { products } from "../data/demo-station.js";
 globalThis.localStorage = {getItem:()=>null};
 const state=loadState();
 const empty=stationOverview(state);

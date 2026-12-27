@@ -1,4 +1,4 @@
-import { products } from "../data/nj-gas-station.js";
+import { products } from "../data/demo-station.js";
 import { peso, number, escapeHtml, localDate } from "./format.js";
 import { capacity, activeBuyingPrice } from "./operations.js";
 

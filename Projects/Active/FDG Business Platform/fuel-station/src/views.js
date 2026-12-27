@@ -1,4 +1,4 @@
-import { products, safetyChecklist, sourceExceptions, verifiedHistory } from "../data/nj-gas-station.js";
+import { products, safetyChecklist, sourceExceptions, verifiedHistory } from "../data/demo-station.js";
 import { reportInputs } from "./report-inputs.js";
 import { utilityRatesView } from "./utility-rates.js";
 import { salesPeriod } from "./sales-period.js";
