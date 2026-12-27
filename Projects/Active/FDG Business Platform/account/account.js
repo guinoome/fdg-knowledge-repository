@@ -95,7 +95,7 @@ bind('profile-form', async form => {
   const result = existing.data ? await client.from('fdg_client_profiles').update({ display_name: row.display_name }).eq('user_id',id).select('user_id') : await client.from('fdg_client_profiles').insert(row).select('user_id');
   if (user?.id !== id) return;
   if (!result.error && result.data?.length) profileDirty = false;
-  message(result.error || !result.data?.length ? 'Not saved. Your session may have expired; sign in again.' : 'Profile saved securely.');
+  message(result.error || !result.data?.length ? 'Not saved. Your session may have expired; sign in again.' : 'Profile saved.');
 });
 bind('recovery-form', async form => {
   if (!emailRedirect) return message(unsupportedEmailOrigin);

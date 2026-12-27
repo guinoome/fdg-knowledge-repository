@@ -90,16 +90,16 @@ function homeView(state) {
         <button class="landing-menu" type="button" data-landing-menu aria-expanded="false" aria-label="Open menu">${icon("menu")}</button>
       </header>
       <div class="landing-hero-copy">
-        <p class="landing-eyebrow">Business platforms built for real operations</p>
+        <p class="landing-eyebrow">Business platforms for real operations, starting with fuel</p>
         <h1 id="landing-title">One Platform.<br>Many Businesses.<br><em>Brighter Tomorrows.</em></h1>
-        <p>Run each business with workflows made for its industry, while one FDG account keeps every module and branch within reach.</p>
+        <p>Fuel Operations is the first working prototype. The other platforms are roadmap previews, planned to share one FDG account across your modules and branches.</p>
         <div class="landing-hero-actions"><button class="landing-button landing-button-primary" data-scroll="landing-platforms">Explore Platforms ${icon("arrow")}</button><a class="landing-button landing-button-glass" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial</a></div>
       </div>
       <div class="landing-proof" aria-label="FDG platform facts">
         <span><b>One account</b><small>Across your businesses</small></span>
-        <span><b>Multi-branch ready</b><small>Add locations as you grow</small></span>
-        <span><b>7-day free trial</b><small>For every module</small></span>
-        <span><b>Starts at ₱500</b><small>Per module or branch</small></span>
+        <span><b>Plans per branch</b><small>Network views are on the roadmap</small></span>
+        <span><b>7-day free trial</b><small>Fuel Operations first</small></span>
+        <span><b>₱500 a month</b><small>Planned price, per module per branch</small></span>
       </div>
       <button class="landing-scroll-cue" data-scroll="landing-platforms"><span>Discover Our Business Platforms</span><i aria-hidden="true"></i></button>
     </section>
@@ -117,7 +117,7 @@ function homeView(state) {
 
     <section class="landing-how" aria-labelledby="landing-how-title"><div class="landing-section-heading"><p>Simple to begin</p><h2 id="landing-how-title">Discover. Activate. Operate.</h2></div><ol><li><b>1</b><h3>Choose a platform</h3><p>Find the business workflow that fits the operation.</p></li><li><b>2</b><h3>Start the free trial</h3><p>Create an FDG account and define the first branch.</p></li><li><b>3</b><h3>Open the workspace</h3><p>Work inside a focused, domain-native operating environment.</p></li></ol></section>
 
-    <section class="landing-final-cta"><p>Build what’s next.</p><h2>Start with one platform. Keep every opportunity open.</h2><div><a class="landing-button landing-button-primary" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial ${icon("arrow")}</a><a class="landing-button landing-button-glass" href="/account/">Log In</a></div><small>Fuel Operations is the first connected workspace. Other modules are clearly marked as roadmap previews.</small></section>
+    <section class="landing-final-cta"><p>Build what’s next.</p><h2>Start with one platform. Keep every opportunity open.</h2><div><a class="landing-button landing-button-primary" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial ${icon("arrow")}</a><a class="landing-button landing-button-glass" href="/account/">Log In</a></div><small>The trial covers Fuel Operations; the other modules are roadmap previews. After 7 days the planned price is ₱500 per module per branch each month, paid manually with no automatic debit. Billing is in test mode, so no real charges are made.</small></section>
   </main>`;
 }
 
@@ -127,7 +127,7 @@ function discoverView(state) {
   return `<main class="page-shell"><header class="page-intro"><div><p>Choose the work you need now</p><h1>Find your next operating platform.</h1><span>Every vertical keeps its own workflows. Your account keeps the portfolio connected.</span></div><button class="button button-dark" data-route="platforms">My Platforms ${icon("arrow")}</button></header>
     <section class="catalog-controls"><label class="search-control">${icon("discover")}<input id="catalog-search" type="search" value="${escapeHtml(state.catalogQuery)}" placeholder="Search a business, workflow, or outcome" aria-label="Search platforms"></label>${categoryRail(state, true)}</section>
     <section class="catalog-list" aria-live="polite">${modules.length ? modules.map(moduleRow).join("") : `<div class="empty-state"><h2>No platform matches that search.</h2><p>Try a broader business type or clear the search.</p><button class="button button-dark" data-clear-search>Clear search</button></div>`}</section>
-    <p class="pricing-disclaimer">All displayed prices are illustrative configuration values for this prototype, not a commercial offer.</p>
+    <p class="pricing-disclaimer">Prices shown are the planned entry price of ₱500 per module per branch each month. Billing is in test mode: this page is not yet an offer to sell, and no real charges are made.</p>
   </main>`;
 }
 
