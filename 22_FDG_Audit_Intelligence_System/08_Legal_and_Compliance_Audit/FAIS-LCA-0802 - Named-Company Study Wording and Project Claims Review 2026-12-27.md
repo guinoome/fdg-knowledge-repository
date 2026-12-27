@@ -3,8 +3,8 @@ document_id: FAIS-LCA-0802
 title: Named-Company Study Wording and Project Claims Review 2026-12-27
 system: FAIS
 owner_domain: FAIS Legal and Compliance Audit (FAIS-LCA-0800)
-date: 2026-12-21 (reading); 2026-12-27 (terms and law read, wording edited, tested and reviewed); 2026-12-28 (review fixes)
-status: Done for the scope in §2 and §6. Study wording and law citations are on main. Project wording is on a branch and waits for the founder's merge decision. No lawyer has reviewed this work.
+date: 2026-12-21 (reading); 2026-12-27 (terms and law read, wording edited, tested and reviewed); 2026-12-28 (review fixes; project branch merged)
+status: Done for the scope in §2 and §6. Study wording, law citations and project wording are on main. No lawyer has reviewed this work.
 production_change_authorized: false
 record_label: TOP-TIER ALTERNATE (Opus 5.6). Independent review in §8.
 ---
@@ -96,13 +96,13 @@ Three companion records were brought into line with their studies. The course ha
 
 FAIS-LCA-0800, FAIS-LCA-0801 §9 and FAIS-MANIFEST gain pointers to this page.
 
-### 3.5 Projects: 28 files, on a branch and not merged
+### 3.5 Projects: 28 files, merged on 2026-12-28
 
-Branch `legal-line/projects-claims-2026-12-21`, four commits.
+Branch `legal-line/projects-claims-2026-12-21`, four commits. The founder approved the merge on 2026-12-28.
 
 | Area | What changed |
 |---|---|
-| FDG Business Platform | Trial, price and plan wording says what is open today and what is planned. The account page says what is stored and which services hold it. A notices file covers the nine open-source packages in the sign-in code. Figures from the supplied workbook are labelled with that source. The landing-page decision record gains a proposed amendment, which waits for the same merge decision |
+| FDG Business Platform | Trial, price and plan wording says what is open today and what is planned. The account page says what is stored and which services hold it. A notices file covers the nine open-source packages in the sign-in code. Figures from the supplied workbook are labelled with that source. The landing-page decision record gains an amendment, approved with the same merge |
 | FDG-FP HydroCal | Described as a prototype calculation aid. Fixed "OK" and "Per Code" tags replaced by labels for what the tool computes. Limits and standpipe values are labelled as the tool's own. The PDF ends in a review record, not a certification. No formula changed |
 | FDG Solar marketing drafts | AI images are labelled as illustrations. Savings statements are conditional. The 450 V limit is given as FDG's own design standard |
 | FDG Solar upgrade handover | A release rule for the public calculator. The component description lists its fields and what is not built yet |
@@ -186,7 +186,7 @@ The reviewer confirmed the file, study and finding totals, the law paraphrases i
 
 ## 9. Next permitted actions
 
-1. **Founder:** merge the project branch, or not. A merge also starts the GitHub Pages workflow, because it changes the fuel-station folder.
+1. **Done on 2026-12-28:** the project branch is merged, with the founder's approval. The merge also starts the GitHub Pages workflow, which cannot publish anything while Pages is off.
 2. **Lawyer:** review FLIS-1002 v1.2.
 3. **Next study that names a company:** follow the wording rules in [[20_FPJIS_FDG_Project_Intelligence_System/24_Reference_Library/FREIS/FREIS_Mandate_and_Method|FREIS_Mandate_and_Method]].
 
