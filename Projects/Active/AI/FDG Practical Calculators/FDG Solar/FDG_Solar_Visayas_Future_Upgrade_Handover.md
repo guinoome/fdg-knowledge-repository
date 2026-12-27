@@ -53,19 +53,12 @@ Observed current calculation surface:
 
 src/components/sections/Calculator.tsx
 
-The reviewed component currently:
+The reviewed component:
 - accepts average monthly bill;
 - accepts optional ₱/kWh rate;
-- collects name/phone/email;
-- simulates an API/webhook delay;
-- displays proposal-request success.
+- collects name/phone/email.
 
-The component copy promises:
-- exact system sizing;
-- monthly/annual savings;
-- BOM estimate.
-
-The reviewed file itself does not contain the advanced FDG solar calculation logic already developed conceptually in prior work.
+It did not yet run the calculation kernel developed in prior work. The release rule for the public calculator, below, covers its form and its wording.
 
 ## Implication
 

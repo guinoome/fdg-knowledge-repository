@@ -84,21 +84,21 @@ function homeView(state) {
         <nav class="landing-nav" aria-label="Landing navigation">
           <a href="#home">Home</a><button data-scroll="landing-platforms">Platforms</button><a href="#discover">Solutions</a><a href="#discover">Pricing</a><a href="#resources">Resources</a>
           <a class="landing-nav-login" href="/account/">Log In</a>
-          <a class="landing-nav-trial" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial</a>
+          <a class="landing-nav-trial" href="/account/?mode=signup">Create an account</a>
         </nav>
-        <div class="landing-header-actions"><a href="/account/">Log In</a><a class="landing-trial-link" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial</a></div>
+        <div class="landing-header-actions"><a href="/account/">Log In</a><a class="landing-trial-link" href="/account/?mode=signup">Create an account</a></div>
         <button class="landing-menu" type="button" data-landing-menu aria-expanded="false" aria-label="Open menu">${icon("menu")}</button>
       </header>
       <div class="landing-hero-copy">
         <p class="landing-eyebrow">Business platforms for real operations, starting with fuel</p>
         <h1 id="landing-title">One Platform.<br>Many Businesses.<br><em>Brighter Tomorrows.</em></h1>
         <p>Fuel Operations is the first working prototype. The other platforms are roadmap previews, planned to share one FDG account across your modules and branches.</p>
-        <div class="landing-hero-actions"><button class="landing-button landing-button-primary" data-scroll="landing-platforms">Explore Platforms ${icon("arrow")}</button><a class="landing-button landing-button-glass" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial</a></div>
+        <div class="landing-hero-actions"><button class="landing-button landing-button-primary" data-scroll="landing-platforms">Explore Platforms ${icon("arrow")}</button><a class="landing-button landing-button-glass" href="/account/?mode=signup">Create an account</a></div>
       </div>
       <div class="landing-proof" aria-label="FDG platform facts">
         <span><b>One account</b><small>Across your businesses</small></span>
         <span><b>Plans per branch</b><small>Network views are on the roadmap</small></span>
-        <span><b>7-day free trial</b><small>Fuel Operations first</small></span>
+        <span><b>7-day trial</b><small>Planned, Fuel Operations first</small></span>
         <span><b>₱500 a month</b><small>Planned price, per module per branch</small></span>
       </div>
       <button class="landing-scroll-cue" data-scroll="landing-platforms"><span>Discover Our Business Platforms</span><i aria-hidden="true"></i></button>
@@ -115,9 +115,9 @@ function homeView(state) {
       <ol class="landing-growth-path"><li><b>01</b>One business</li><li><b>02</b>Multiple branches</li><li><b>03</b>More modules</li><li><b>04</b>Independent plans</li></ol>
     </section>
 
-    <section class="landing-how" aria-labelledby="landing-how-title"><div class="landing-section-heading"><p>Simple to begin</p><h2 id="landing-how-title">Discover. Activate. Operate.</h2></div><ol><li><b>1</b><h3>Choose a platform</h3><p>Find the business workflow that fits the operation.</p></li><li><b>2</b><h3>Start the free trial</h3><p>Create an FDG account and define the first branch.</p></li><li><b>3</b><h3>Open the workspace</h3><p>Work inside a focused, domain-native operating environment.</p></li></ol></section>
+    <section class="landing-how" aria-labelledby="landing-how-title"><div class="landing-section-heading"><p>How it will work</p><h2 id="landing-how-title">Discover. Activate. Operate.</h2></div><ol><li><b>1</b><h3>Choose a platform</h3><p>Find the business workflow that fits the operation.</p></li><li><b>2</b><h3>Start the trial</h3><p>Create an FDG account and define the first branch.</p></li><li><b>3</b><h3>Open the workspace</h3><p>Work inside a focused, domain-native operating environment.</p></li></ol></section>
 
-    <section class="landing-final-cta"><p>Build what’s next.</p><h2>Start with one platform. Keep every opportunity open.</h2><div><a class="landing-button landing-button-primary" href="/account/?mode=signup&amp;intent=trial">Start Free 7-Day Trial ${icon("arrow")}</a><a class="landing-button landing-button-glass" href="/account/">Log In</a></div><small>The trial covers Fuel Operations; the other modules are roadmap previews. After 7 days the planned price is ₱500 per module per branch each month, paid manually with no automatic debit. Billing is in test mode, so no real charges are made.</small></section>
+    <section class="landing-final-cta"><p>Build what’s next.</p><h2>Start with one platform. Keep every opportunity open.</h2><div><a class="landing-button landing-button-primary" href="/account/?mode=signup">Create an account ${icon("arrow")}</a><a class="landing-button landing-button-glass" href="/account/">Log In</a></div><small>Planned: a 7-day trial, then ₱500 per module per branch each month, paid manually with no automatic debit. No live workspace or paid plan is open yet.</small></section>
   </main>`;
 }
 
@@ -127,7 +127,7 @@ function discoverView(state) {
   return `<main class="page-shell"><header class="page-intro"><div><p>Choose the work you need now</p><h1>Find your next operating platform.</h1><span>Every vertical keeps its own workflows. Your account keeps the portfolio connected.</span></div><button class="button button-dark" data-route="platforms">My Platforms ${icon("arrow")}</button></header>
     <section class="catalog-controls"><label class="search-control">${icon("discover")}<input id="catalog-search" type="search" value="${escapeHtml(state.catalogQuery)}" placeholder="Search a business, workflow, or outcome" aria-label="Search platforms"></label>${categoryRail(state, true)}</section>
     <section class="catalog-list" aria-live="polite">${modules.length ? modules.map(moduleRow).join("") : `<div class="empty-state"><h2>No platform matches that search.</h2><p>Try a broader business type or clear the search.</p><button class="button button-dark" data-clear-search>Clear search</button></div>`}</section>
-    <p class="pricing-disclaimer">Prices shown are the planned entry price of ₱500 per module per branch each month. Billing is in test mode: this page is not yet an offer to sell, and no real charges are made.</p>
+    <p class="pricing-disclaimer">Prices shown are the planned entry price of ₱500 per module per branch each month. No paid plan is open yet: this page is not an offer to sell, and nothing is charged.</p>
   </main>`;
 }
 

@@ -1392,7 +1392,7 @@ const App = {
     }
     if(calcs.hydraulic){
       const h = calcs.hydraulic;
-      items.push({label:'Pipe Velocity', val:`${fmt(h.velocity,1)} ft/s`, pass:h.velOk, note:`Max ${h.maxVel} ft/s allowed`});
+      items.push({label:'Pipe Velocity', val:`${fmt(h.velocity,1)} ft/s`, pass:h.velOk, note:`This tool's limit: ${h.maxVel} ft/s`});
     }
     if(calcs.firePump){
       const fp = calcs.firePump;
@@ -1932,7 +1932,7 @@ const Hydraulic = {
         <div class="step">V = ${Q} / ((π/4 × (${D}/12)²) × 448.831)</div>
         <div class="answer">V = ${fmt(velocity)} ft/s ${velOk?`<span class="tag tag-pass">PASS ≤ ${maxVel} ft/s</span>`:`<span class="tag tag-fail">FAIL > ${maxVel} ft/s</span>`}</div>
         <div class="answer">Residual Pressure at End: ${fmt(residualP)} psi</div>
-        ${!velOk?`<div class="remark">⚠️ Velocity exceeds allowable limit per ${code?.name||'NFPA 13'}. Increase pipe diameter.</div>`:'<div class="remark">Velocity is within the limit entered above. Check pressure and the other results separately.</div>'}
+        ${!velOk?`<div class="remark">⚠️ Velocity is above this tool's limit for the selected code. Increase the pipe diameter.</div>`:'<div class="remark">Velocity is within this tool\'s limit for the selected code. Check pressure and the other results separately.</div>'}
       </div>`;
     toast('✅ Hydraulic calculation complete','success');
   }
@@ -2033,7 +2033,7 @@ const Standpipe = {
         <div class="formula">Total Required Pressure = Residual + Elevation</div>
         <div class="answer">P_total = ${req.pressure} + ${fmt(elevPressure)} = ${fmt(totalPressure)} psi</div>
         <div class="step">Total Hose Valves = ${floors} floors × ${valvesPerFloor} valves × ${risers} risers = ${totalValves} valves</div>
-        <div class="remark">✅ Per NFPA 14 requirements for Class ${cls} standpipe systems. Minimum riser: ${req.pipeSize}" nominal.</div>
+        <div class="remark">Values this tool uses for a Class ${cls} standpipe. Minimum riser: ${req.pipeSize}" nominal. Check them against the NFPA 14 edition that applies.</div>
       </div>`;
     toast('✅ Standpipe calculation complete','success');
   }
@@ -2083,7 +2083,7 @@ const FirePump = {
         <div class="step">NPSH_A = (14.7 + ${suction} − 0.5 − 2) × 2.31</div>
         <div class="answer">NPSH_A = ${fmt(npshA,1)} ft ${npshA>10?'<span class="tag tag-info">Compare with the pump NPSHr</span>':'<span class="tag tag-fail">LOW — Verify NPSH</span>'}</div>
         <div class="step">Shutoff Head (approx): ${fmt(shutoffH,0)} psi (140% of rated)</div>
-        <div class="remark">Pump type: ${type==='electric'?'Electric Motor Drive':'Diesel Engine Drive'}. Nearest standard motor: ${stdHp} HP. Confirm the selection against NFPA 20 and the manufacturer's data.</div>
+        <div class="remark">Pump type: ${type==='electric'?'Electric Motor Drive':'Diesel Engine Drive'}. Next standard motor size: ${stdHp} HP. Confirm the selection against NFPA 20 and the manufacturer's data.</div>
       </div>`;
 
     // Pump curve chart
@@ -2114,7 +2114,7 @@ const FirePump = {
     const jHP = Eng.stdMotorHP(jBHP*1.15);
     showModal('🔸 Jockey Pump Sizing',`
       <div class="calc-block">
-        <div class="formula">Jockey Pump Design Per NFPA 20</div>
+        <div class="formula">Jockey pump estimate used by this tool</div>
         <div class="formula">Flow = max(1% of Main Flow, 5 GPM min)</div>
         <div class="step">Q_j = max(${mainFlow}×0.01, 5) = ${fmt(jFlow,1)} GPM</div>
         <div class="formula">Head = Main Head × 1.1 + 5 psi</div>
