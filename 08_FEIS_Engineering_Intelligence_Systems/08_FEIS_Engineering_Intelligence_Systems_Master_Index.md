@@ -241,3 +241,13 @@ Research evidence only; not FDG standards and not build authorization.
 Files FEIS may use freely, with their sources and licences: [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0002 - Open Reference Library Register and Licence Rules|register and licence rules]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0003 - Engineering Formula Library|133 formulas]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0004 - Drawing, CAD Part and Permit Sheet Reference|drawings, CAD parts and permit sheets]] · [[08_FEIS_Engineering_Intelligence_Systems/03_Digital_Construction_Knowledge_Library/FEIS-DCKL-0005 - AI Instruction and Skill Reference|AI instructions and skills]]
 
 Draft reference material only. No licensed professional has reviewed it, and it is not build authorization.
+
+---
+
+## Live Building Systems Simulator Plan — 2026-12-28
+
+- [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001 Live Building Systems Simulator: build plan]]
+
+Founder request of 2026-12-28: a live, interactive simulation of pumps, piping, ducts and air conditioning, starting with the systems most buildings have. The plan covers the four screens, the rules, the test answers and the first build card. It is the bounded Phase 1 pilot of [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0000 - Computational Engineering Simulation and Validation Architecture|CESV]].
+
+**Status boundary:** PROPOSED. No app code exists, no engineer has reviewed the formulas, and building waits for the founder’s start because the software freeze still stands.

@@ -278,3 +278,7 @@ The source-derived mechanical workflow themes in [[FEIS-MECH-RSCH-0001 - AI-Assi
 Reuse CESV for typed problem definition, calculation/simulation orchestration, result semantics, verification, validation, uncertainty and benchmark interfaces. Mechanical-domain collaborators should additionally examine requirements decomposition, failure-hypothesis workflows, constrained CAD automation, drawing pre-checks, sensor-to-physics interpretation and engineering-change impact.
 
 The collaborator execution brief is [[FEIS-MECH-0900 - AI-Assisted Mechanical Engineering Collaborator Handover]]. The source reference does not qualify a solver, approve a benchmark, establish an engineering method or authorize an autonomous engineering decision.
+
+## Phase 1 pilot proposed — 2026-12-28
+
+[[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001 Live Building Systems Simulator: build plan]] proposes the first small deterministic pilot: pumps, pipes, ducts and room cooling in one linked model, with test answers worked out twice. Status: PROPOSED, no code, engineer’s review pending.
