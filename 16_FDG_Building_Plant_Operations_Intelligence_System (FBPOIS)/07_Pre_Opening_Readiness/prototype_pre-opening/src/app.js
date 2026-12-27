@@ -76,6 +76,18 @@
     root.innerHTML = (viewing ? '<div class="view-bar"><span>Viewing as ' + escHtml(window.DB.person().name) + '</span><button data-owner="exit">Exit</button></div>' : '') + html;
     document.body.classList.toggle('viewing', !!viewing);
     document.body.classList.toggle('dark', ['building','position','home'].indexOf(currentRoute.name) >= 0 || !!document.querySelector('.band--dark'));
+    // Fill every <img data-photo> the new HTML brought in. A photo lives
+    // in IndexedDB now, so the src is resolved after render.
+    if (window.PHOTOS) window.PHOTOS.resolveAll(root);
+  }
+
+  // The "Not saved" banner. One element in index.html, shown whenever the
+  // last write to IndexedDB failed, hidden when the next write succeeds.
+  function updateSaveBanner(ev) {
+    var el = document.getElementById('save-failed');
+    if (!el) return;
+    if (ev && !ev.ok) { el.hidden = false; }
+    else if (ev && ev.ok) { el.hidden = true; }
   }
 
   // ---- toast -----------------------------------------------------------
@@ -390,7 +402,10 @@
   }
 
   function askOne(n, record, done) {
-    if (n.kind === 'photo') { promptPhoto(function (v) { done(v || 'stub.png'); }); return; }
+    // Cancelling the camera returns null; collectNeeds then cancels the
+    // whole move. Build 5 saved the fallback "stub.png" here, which the
+    // user never actually took — stage 1 removes it.
+    if (n.kind === 'photo') { window.PHOTOS.capture(function (v) { done(v); }); return; }
     if (n.kind === 'tech-of-dept') {
       var dept = window.ACCESS.deptOf(record);
       var techs = window.PEOPLE.filter(function (x) { return x.position === 'technician' && x.dept === dept && !x.closed; });
@@ -512,38 +527,11 @@
     showToast(r.canWait ? "No longer waiting" : 'Marked can wait');
   }
 
-  function promptPhoto(cb) {
-    // Create a hidden file input to capture a photo
-    var inp = document.createElement('input');
-    inp.type = 'file';
-    inp.accept = 'image/*';
-    inp.capture = 'environment';
-    inp.onchange = function () {
-      var file = inp.files && inp.files[0];
-      if (!file) return cb(null);
-      shrinkToDataUrl(file, cb);
-    };
-    inp.click();
-    // If the user cancels, Done is not pressed again automatically.
-  }
-
-  function shrinkToDataUrl(file, cb) {
-    var reader = new FileReader();
-    reader.onload = function () {
-      var img = new Image();
-      img.onload = function () {
-        var W = 640;
-        var scale = Math.min(1, W / img.width);
-        var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        try { cb(c.toDataURL('image/jpeg', 0.8)); } catch (e) { cb(reader.result); }
-      };
-      img.onerror = function () { cb(reader.result); };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
+  // Photo capture, shrink and storage live in src/photos.js. The report
+  // form and the collectNeeds panel both reach for PHOTOS.capture (prompts
+  // the camera) and PHOTOS.shrink (for a file already picked from the form
+  // input). A stored photo is a blob in IndexedDB; the record only carries
+  // its id, so saving one record no longer rewrites every other photo.
 
   function submitReport(form) {
     var place = form.querySelector('#rp-place').value;
@@ -551,38 +539,62 @@
     var problem = (form.querySelector('input[name="rp-problem"]:checked') || {}).value;
     var critical = form.querySelector('#rp-critical').checked;
     var photoInput = form.querySelector('#rp-photo');
-    if (!place || !system || !problem) { showToast('Fill all fields'); return; }
+    var errEl = form.querySelector('.form-error');
+    if (!errEl) {
+      errEl = document.createElement('p'); errEl.className = 'form-error';
+      form.insertBefore(errEl, form.firstChild);
+    }
+    errEl.textContent = '';
+    if (!place || !system || !problem) { errEl.textContent = 'Fill all fields'; return; }
 
-    var finish = function (photoDataUrl) {
+    // Lock the Send button so a double tap does not create two reports.
+    var send = form.querySelector('.submit');
+    if (send) { send.disabled = true; send.textContent = 'Sending…'; }
+
+    function unlock() { if (send) { send.disabled = false; send.textContent = 'Send'; } }
+
+    function finish(photoId) {
       var p = window.DB.person();
       var sys = window.SYSTEMS[system] || {};
       var r = {
         type: 'snag',
-        place: place,
-        system: system,
-        problem: problem,
-        critical: !!critical,
-        state: 'New',
-        reporter: p ? p.id : null,
-        due: 0,
-        photo: photoDataUrl || null,
-        gate: sys.gate || null
+        place: place, system: system, problem: problem, critical: !!critical,
+        state: 'New', reporter: p ? p.id : null, due: 0,
+        photo: photoId || null, gate: sys.gate || null
       };
-      window.DB.create(r);
-      // If the place is a room and already Released, it reopens
+      var rec = window.DB.create(r);
+      // If the place is a room and already Released, it reopens.
       if (/^room-/.test(place)) {
         var room = window.DB.byId(place);
         if (room && room.state === 'Released' && critical) {
           window.DB.move(place, { state: 'Inspection Required' }, { move: 'Reopen', by: 'app', state: 'Inspection Required', reason: 'critical snag' });
         }
       }
-      showToast('Reported');
-      go({ name: 'home', position: (p && p.position) || 'technician' });
-    };
+      // Wait on the write before navigating; a failure keeps the form and
+      // its text, and never says "Reported".
+      (rec && rec.__save || Promise.resolve({ ok: true })).then(function (res) {
+        if (!res.ok) {
+          errEl.textContent = 'Not saved. Free some space, then try again.';
+          unlock();
+          return;
+        }
+        showToast('Reported');
+        go({ name: 'home', position: (p && p.position) || 'technician' });
+      });
+    }
 
     var file = photoInput.files && photoInput.files[0];
-    if (file) shrinkToDataUrl(file, finish);
-    else finish(null);
+    if (!file) { finish(null); return; }
+    window.PHOTOS.shrink(file).then(function (blob) {
+      var pid = window.PHOTOS.nextId();
+      return window.STORE.put('photos', { id: pid, blob: blob, at: new Date().toISOString() })
+        .then(function () { return pid; });
+    }).then(finish, function (err) {
+      console.warn('report photo save failed', err);
+      window.DB.markSaveFailed(err);
+      errEl.textContent = 'Not saved. Free some space, then try again.';
+      unlock();
+    });
   }
 
   // ---- auto-fill system when a machine is picked -----------------------
@@ -641,8 +653,18 @@
   // ---- boot ------------------------------------------------------------
   window.addEventListener('hashchange', render);
   window.DB.onChange(function () { if (!skipRender) render(); });
-  if (!location.hash) location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
-  render();
+  window.DB.onSave(updateSaveBanner);
+  // Wait for IndexedDB to open and the old localStorage copy to run (if
+  // any), then draw. Otherwise we would flash the login screen before the
+  // real signed-in account loads.
+  window.DB.ready.then(function () {
+    if (!location.hash) location.hash = !window.DB.isSignedIn() ? '#!login' : window.ACCESS.runsApp(window.DB.account()) ? '#!home/app-owner' : '#!building';
+    render();
+  }, function (e) {
+    console.error('DB.ready failed', e);
+    if (!location.hash) location.hash = '#!login';
+    render();
+  });
 
   // For owner.js, comments.js and smoke tests
   window.APP = { go: go, render: render, showToast: showToast, openPanel: openPanel, openInput: openInput };

@@ -13,10 +13,15 @@
   <noscript>This prototype needs JavaScript.</noscript>
   <main id="app" aria-live="polite"></main>
   <div id="toast" role="status" aria-live="polite"></div>
+  <div id="save-failed" role="status" aria-live="polite" hidden>
+    <p>Not saved. Free some space, then try again.</p>
+  </div>
 
-  <!-- order matters: constants first, data, rules, screens, boot -->
+  <!-- order matters: constants first, data, storage, rules, screens, boot -->
   <script src="src/property.js"></script>
   <script src="src/seed.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/photos.js"></script>
   <script src="src/db.js"></script>
   <script src="src/moves.js"></script>
   <script src="src/access.js"></script>

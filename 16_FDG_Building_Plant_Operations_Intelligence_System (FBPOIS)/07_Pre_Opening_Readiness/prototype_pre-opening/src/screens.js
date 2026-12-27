@@ -1011,7 +1011,7 @@ window.SCREENS = (function () {
       '    <div class="record-sub">' + esc(sub) + '</div>' +
       '    <div class="record-state">' + (gated ? badge(standing(r)) + ' · ' : '') + esc(r.state) + '</div>' +
       (r.type === 'room' ? roomPunchlistBlock(r, backPos, backFolder) : '') +
-      (r.photo ? '<figure class="record-photo"><img src="' + r.photo + '" alt=""/></figure>' : '') +
+      (r.photo ? '<figure class="record-photo"><img data-photo="' + esc(r.photo) + '" alt=""/></figure>' : '') +
       '    <div class="record-actions">' + buttons + '</div>' +
       '    <h3>History</h3>' +
       '    <ul class="record-history">' + hist + '</ul>' +

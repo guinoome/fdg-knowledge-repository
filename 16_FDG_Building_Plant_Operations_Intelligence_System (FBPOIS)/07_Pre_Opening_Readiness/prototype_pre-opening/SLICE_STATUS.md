@@ -1,8 +1,21 @@
 # FBPOIS pre-opening prototype — slice status
 
-As of 2026-12-26. Source of record: `src/*.js`, `index.html`, `styles.css` in this folder.
+As of 2026-12-27. Source of record: `src/*.js`, `index.html`, `styles.css` in this folder.
+
+## Founder decisions, 2026-12-27
+
+> **Founder decisions, 2026-12-27.** (1) Users are hidden for now: one person sees and does everything; the user code stays, switched off. (2) The app has three sections, built in this order: Pre-opening (construction progress and punchlisting), Operations, Maintenance. (3) The theme changes from green to red. The interactive building stays. Source: Claude chat, 27 December 2026.
+
+Scope the founder authorized on the branch `claude/project-thread-e3769a`: stages 1–4 with sample data, pushing each finished stage to that branch. Not authorized: a merge to `main`, a new APK on anyone's phone, or real hotel records.
 
 ## Done
+
+### Stage 1 — Safe records (founder stages, 2026-12-27)
+IndexedDB replaces the full-blob localStorage write. Each record and each photo is its own row, so a save of one item no longer rewrites every other photo. Photos are shrunk to 1 280 px on the long side and stored as JPEG blobs, resolved for `<img>` tags at render time. `src/db.js` `daysFromToday` now takes a record and returns real days until `dueOn`, so an item created with "due in 5 days" ages against the phone's own clock (Asia/Manila, UTC+8, no DST). A failed write (quota, disabled storage) does not lose what the user typed: the in-memory state keeps the change, every listener still fires, and a sticky "Not saved. Free some space, then try again." banner (`#save-failed` in `index.html`, styled in `styles.css`) comes up and clears on the next successful write. The migration reads the old `fbpois.preopen.slice1.v2` once, extracts any inline data-URL photo into the photos store, and sets the `stub.png` placeholder (build 5's camera-cancel bug) to null. The old blob is left in place.
+
+Tests U01, U03, U04 and U06 (and a round-trip for U02) run from `tests_u1.html`, which exercises `DB._setNow`, forces a save failure, seeds the old blob to check the carry-over, and simulates a camera cancel. All six auto checks pass on Chrome at 2026-12-27. U02 (photo on reload) and U05 (comments survive an update) are the manual phone steps the master prompt lists.
+
+Build 6 (`app-bundle.json` version `2026-12-27.1`). `prototype_android/make_bundle.py` globs `src/*.js`, so the new `store.js` and `photos.js` are included without a change to the script.
 
 ### Slice 1 — the headline screens + T06 flow
 Building → Position → per-position Home → Folders → Record card → Report FAB. Hash router, localStorage store, moves table, 10 opening-gate calc, SVG building drawing. All 10 sample gate counts match 02§6.

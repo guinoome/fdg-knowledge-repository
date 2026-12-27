@@ -1,7 +1,7 @@
 {
- "build": 5,
- "version": "2026-12-26.7",
- "notes": "New App Owner account: hotel settings, people, view as any position, comments and changes. It replaces the Hotel Owner sign-in.",
+ "build": 6,
+ "version": "2026-12-27.1",
+ "notes": "Stage 1: real dates (Asia/Manila), photos in IndexedDB, failed-save banner, old data carried over.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -9,7 +9,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "00153b96c87d087c73c131203638b0d94530f809bc9a94d07e6fd16311a5326a"
+   "sha256": "a05470540e127c570e70614d12640e6e22c75af7a4de03ea0b8cbe07e29d0e00"
   },
   {
    "path": "src/access.js",
@@ -17,7 +17,7 @@
   },
   {
    "path": "src/app.js",
-   "sha256": "39a73cc48f78a128549b92f55bc0a19e4c14a7b23f52309c2f79a2b89ae91748"
+   "sha256": "5384b3edcdffc7b30edb984386d4bb6338a9d2e26e9830e71ae57c57a4973fbb"
   },
   {
    "path": "src/building.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "src/db.js",
-   "sha256": "528437a72c94c6c1ad2833de20991b3cc3a8b8a844e4eeb91651f9220f412075"
+   "sha256": "dc988a67bd3927dca28dd1ab45641dbb8d96af9382bdd5ed753644de8a2b7bca"
   },
   {
    "path": "src/gates.js",
@@ -44,20 +44,28 @@
    "sha256": "0cb4c65fa42383be005a12f0a72d14424d06295049724276d0202b151d830b4c"
   },
   {
+   "path": "src/photos.js",
+   "sha256": "d58359194084c45c7b07d93df61cbaeabf38d7400d84b84b66125b0f4d426114"
+  },
+  {
    "path": "src/property.js",
    "sha256": "a9b26908e4305305e7772444d85abdab8560cf9223846bbea5483db13b2697a2"
   },
   {
    "path": "src/screens.js",
-   "sha256": "9fd038e54c8fc085bb680ef7b57ef75f7de4136411962e7a163c7d4bba0bd526"
+   "sha256": "b10cc2ddf11aa66e9babd009827ec982361d65d9765bb7979ffbc42bb98d052b"
   },
   {
    "path": "src/seed.js",
    "sha256": "fd7021b22a11c8cc336bb7162ae60e853fb22f3d3c638fb88bd3db0faa1959d5"
   },
   {
+   "path": "src/store.js",
+   "sha256": "b7f4465956f7c78ec51e879b5fb250307c40962662be0ee550d6d712340adebe"
+  },
+  {
    "path": "styles.css",
-   "sha256": "df48f7eb6a6c3757757b947d6ebb6e4caf7105ff1bc91e8710639a9097297cc5"
+   "sha256": "c6c7f0af376b6ba14ec54a1f3193445ac00d19b5d1cc3c84197e3a1d1e22db2f"
   }
  ]
 }

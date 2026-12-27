@@ -366,6 +366,17 @@ button { font-family: inherit; }
 .floor-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; margin-top: 6px; }
 .form-error { margin: 0; color: #a3161c; font-weight: 600; }
 .form-error:empty { display: none; }
+
+/* Not-saved banner: one element in index.html, shown by DB.onSave when the
+   last write to IndexedDB failed, hidden when the next write succeeds. */
+#save-failed {
+  position: fixed; left: 10px; right: 10px; top: 10px; z-index: 50;
+  background: #a3161c; color: #fff; border-radius: 10px;
+  padding: 10px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-weight: 600; text-align: center;
+}
+#save-failed[hidden] { display: none; }
+#save-failed p { margin: 0; }
 .view-bar {
   position: sticky; top: 0; z-index: 11; min-height: 48px; padding: 0 6px 0 16px;
   display: flex; align-items: center; justify-content: space-between;
