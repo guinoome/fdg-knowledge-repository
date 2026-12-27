@@ -44,7 +44,7 @@ Links go to each platform's own authoritative entry point — FPIS does not dupl
 | FBPOIS | Building Plant Operations | [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/00_Architecture/FBPOIS-ARCH-0001 - Vision & Scope\|FBPOIS Vision & Scope]] | Local-first build in progress |
 | — FWIS | Facility Workspace | [[Projects/Active/FWIS/README\|FWIS README]] | Production, 457/458 assertions passing |
 | — FDG Business Platform | Business ecosystem and portfolio experience | [[Projects/Active/FDG Business Platform/README\|FDG Business Platform]] | Unified hub prototype; Fuel Operations connected; production identity and payments deferred |
-| — Fuel Station Operations | Fuel-retail experience validation | [[Projects/Active/FDG Business Platform/fuel-station/README\|NJ Gas Station — Habay prototype]] | Local functional prototype; production controls deferred |
+| — Fuel Station Operations | Fuel-retail experience validation | [[Projects/Active/FDG Business Platform/fuel-station/README\|FDG Demo Station — Habay prototype]] | Local functional prototype; production controls deferred |
 | FBIS | Business Intelligence | [[11_FDG_Business_Intelligence_System/11_FDG_Business_Intelligence_System_Master_Index\|FBIS Master Index]] | Canonical 18-domain knowledge architecture under migration review |
 | FSIS | Security Intelligence | [[12_FDG_Security_Intelligence_System/00_FSIS_Home/FSIS-0001 - FSIS Home\|FSIS Home]] | Fully specified, not yet built |
 | FEIS / FEIP | Engineering Intelligence | [[08_FEIS_Engineering_Intelligence_Systems/FEIP-STD-001_PLATFORM_ARCHITECTURE_AND_MODULE_DESIGN_STANDARD\|FEIP Architecture Standard]] | Specified, not yet built |

@@ -37,7 +37,7 @@ All canonical folders above are domains of ONE FBIS. None is an independent inte
 
 ## Active Validation Project
 
-- [[Projects/Active/FDG Business Platform/fuel-station/README|FDG Fuel Station Operations]] — exercises the candidate common business data seams for product, price, sale, cost, stock movement, margin, cash reconciliation, and evidence status using NJ Gas Station — Habay data.
+- [[Projects/Active/FDG Business Platform/fuel-station/README|FDG Fuel Station Operations]] — exercises the candidate common business data seams for product, price, sale, cost, stock movement, margin, cash reconciliation, and evidence status using FDG Demo Station — Habay data.
 
 ## Structural Integrity
 - Exactly one FBIS system-level Master Index.

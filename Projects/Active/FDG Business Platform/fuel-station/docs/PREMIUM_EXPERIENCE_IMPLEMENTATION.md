@@ -17,7 +17,7 @@ Preserve the verified workbook model, closeout, delivery, wet-stock, pricing, re
 ## Allowed first-viewport copy
 
 - FDG Business Platform
-- NJ Gas Station — Habay
+- FDG Demo Station — Habay
 - Know every liter. Close every shift. Grow with confidence.
 - See fuel, stock, deliveries, safety, and profit in one operating picture—grounded in records you can verify.
 - Explore the working demo
