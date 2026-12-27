@@ -1,5 +1,25 @@
 # FBPOIS pre-opening prototype — slice status
 
+## Stage 3 of the update, 2026-12-27: trimmed building, Progress vs Punchlist, five construction stages
+
+Done in this stage:
+
+- **Solo building is trimmed.** The Cooling strip, the lift shaft, the Power/Water/Fire basement cells and the Permits/Team/Handover right-side slips are gone from the drawing — they live in the nine-cell grid underneath (file 2 §2). What stays: the roof-deck plant row with its "+", 15 guest-floor rows with per-floor count on the right, podium (L4, L3, GF) with its "+" affordance, and a public-area band. The new drawing is `BUILDING.soloBuilding({step, view})`; `BUILDING.fullBuilding` is unchanged so the SHOW_USERS=true position homes still see their picture (U19).
+- **Progress vs Punchlist is a real switch now, not a navigation stub.** One tap on the home flips `data-view` on `.home-solo` and re-renders without touching the hash. A module-level `soloView` holds the state; `window.SCREENS.setSoloView` calls `window.APP.render`. The switch doesn't move the user off the home, so the Back button never fights the toggle (U15).
+- **Progress view** colours each floor by its construction stage, out of five: Services in, Closed up, Finishes, Fittings, Clean, plus "Not built" for floors still bare. Colours come from file 2 §4: `#2C171B · #5A3036 · #8A7A76 · #8CC4E8 · #F0A63A · #FFE9BF` (U17). Per-floor count on the right reads "released / total" (sample 5-6 are Clean and almost ready; 19 is still Not built).
+- **Punchlist view** colours each room by its state: `Not built #2C171B`, `Inspect #8A7A76`, `Open #F0A63A`, `Verify #8CC4E8`, `Clear #FFE9BF`, and `Safety #FF4B4B with a white outline`. Safety is a stop sign per room; it never draws as a bare red dot (file 2 §4; U18). Mapping from existing room state: Released → Clear; Ready for Inspection → Verify; Repair In Progress → Open; otherwise Inspect. A room with an open critical snag always wins Safety, whatever the state field says.
+- **Five construction stages** are published as `window.STAGES`. The six-state punchlist palette is `window.PUNCH_STATES`. `PROPERTY.floorStages` maps each floor to a stage index; `PROPERTY.stageOf(floor)` is the lookup. The 2-step date model stays in `PROPERTY.steps` and still drives the date tiles and the gate calculations — construction stages are a separate per-floor axis, not a replacement (U20).
+- **Legend changes with the view.** Progress shows the six stage swatches; Punchlist shows the six punchlist swatches with the white stop sign for Safety.
+
+Checked with `verify/stage3_test.py` in desktop Chromium. Stage-1 and stage-2 tests still pass. The nine-cell grid still reaches every build-5 scope (stage-2 U10). No literal from the forbidden green/teal list is in the source (U11).
+
+Not done, carried into stage 4:
+- Tapping a room on the Punchlist view should open its record or its punchlist. Today it is read-only.
+- The Progress view's released-room tint (lit) sits on top of the stage colour; a floor that has some released and some unreleased rooms shows two shades on one row. Francis may want the whole row to read as one stage with the released rooms marked some other way.
+- The construction stage per floor is still founder-set in `PROPERTY.floorStages`. A real build needs that stage to come from records (punchlist completion, inspections), not from a seed map.
+
+---
+
 ## Stage 2 of the update, 2026-12-27: solo home, three sections, red theme
 
 Done in this stage:

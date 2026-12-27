@@ -1,7 +1,7 @@
 {
- "build": 7,
- "version": "2026-12-27.2",
- "notes": "Stage 2: one home for the owner. Days to open and 20 to do are at the top, then the nine gates below the building, then Pre-opening, Operations and Maintenance at the bottom. Red theme. Sample Hotel still signs in as Owner when sign-in is turned on.",
+ "build": 8,
+ "version": "2026-12-27.3",
+ "notes": "Stage 3: trimmed building drawing (no more Cooling, Lifts, Power, Water, Fire, Permits, Team or Handover in the picture; they stay in the nine cells below). Progress and Punchlist are now two real views of the same drawing. Progress colours each floor by its construction stage (Services in, Closed up, Finishes, Fittings, Clean). Punchlist colours each room by its state, with a stop sign on rooms with a safety snag. The old sign-in flow still works.",
  "files": [
   {
    "path": "icons/icon-192.svg",
@@ -17,11 +17,11 @@
   },
   {
    "path": "src/app.js",
-   "sha256": "ff4ca3789d35a1ec39b38b34c9b4ea5a3edd71988e465e58e94ae9fb24d76e0b"
+   "sha256": "2419470cc5a58c06ad18e0ce19615e828d54a26efc582751d5c1e2069115c866"
   },
   {
    "path": "src/building.js",
-   "sha256": "1b5a159da28d75d5eb5c3aefdac67be5d90ee4f9b024455752dd67f848a8fdcc"
+   "sha256": "7f78c89c412cafec6d06fcd501090b0faebd40220a554b589da71ff69454a326"
   },
   {
    "path": "src/comments.js",
@@ -45,11 +45,11 @@
   },
   {
    "path": "src/property.js",
-   "sha256": "bab7ec025438095542b6a499f0e48d1604ac4f10d887e00dc2190edd6acd9609"
+   "sha256": "101e911d7583ff2f80c147804f9e12059bf072f99fe94bd586182c948b07045c"
   },
   {
    "path": "src/screens.js",
-   "sha256": "adcd946f7ddecbda74a377bfe268e6a1e575a067672be80877bfb4710fd4d310"
+   "sha256": "08bf3cd0989527b24fff27adc5657702863970376d5be1585aedd62527f2f2f6"
   },
   {
    "path": "src/seed.js",

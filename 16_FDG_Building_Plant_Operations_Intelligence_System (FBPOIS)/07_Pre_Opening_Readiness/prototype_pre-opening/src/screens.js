@@ -202,10 +202,16 @@ window.SCREENS = (function () {
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">' + (paths[name] || paths.file) + '</svg>';
   }
 
-  // ---- Solo home (stage 2, SHOW_USERS=false) -----------------------------
+  // ---- Solo home (stage 2 + 3, SHOW_USERS=false) -------------------------
   // One screen the owner sees first. Target: target-screens-red.png.
   // Operations and Maintenance sit in the bottom bar but do not open yet
-  // (U09); Pre-opening is the only tab that acts.
+  // (U09); Pre-opening is the only tab that acts. The Progress/Punchlist
+  // switch toggles the drawing in place without changing the hash.
+  var soloView = 'progress';
+  function setSoloView(v) {
+    soloView = (v === 'punchlist') ? 'punchlist' : 'progress';
+    window.APP.render();
+  }
   function soloHome() {
     var step = window.DB.step();
     var steps = window.PROPERTY.steps;
@@ -238,17 +244,26 @@ window.SCREENS = (function () {
         '</button>';
     }).join('');
 
-    // Legend swatches: six-step progress palette plus the stop sign.
-    var legend = '' +
-      '<span><i class="sw" style="background:#2C171B"></i>Not built</span>' +
-      '<span><i class="sw" style="background:#8A7A76"></i>Inspect</span>' +
-      '<span><i class="sw" style="background:#F0A63A"></i>Open</span>' +
-      '<span><i class="sw" style="background:#8CC4E8"></i>Verify</span>' +
-      '<span><i class="sw" style="background:#FFE9BF"></i>Clear</span>' +
-      '<span><i class="stop" aria-hidden="true"></i>Safety</span>';
+    // Legend swatches: construction stages under Progress; punchlist
+    // states under Punchlist. Safety is the stop sign in both legends.
+    var legend;
+    if (soloView === 'progress') {
+      legend = '' +
+        '<span><i class="sw" style="background:' + window.NOT_BUILT.color + '"></i>' + esc(window.NOT_BUILT.label) + '</span>' +
+        window.STAGES.map(function (s) {
+          return '<span><i class="sw" style="background:' + s.color + '"></i>' + esc(s.label) + '</span>';
+        }).join('');
+    } else {
+      legend = window.PUNCH_STATES.map(function (s) {
+        if (s.id === 'safety') return '<span><i class="stop" aria-hidden="true"></i>' + esc(s.label) + '</span>';
+        return '<span><i class="sw" style="background:' + s.color + '"></i>' + esc(s.label) + '</span>';
+      }).join('');
+    }
+
+    var pic = window.BUILDING.soloBuilding({ step: step, view: soloView });
 
     return '' +
-      '<div class="screen home home-solo" data-position="app-owner">' +
+      '<div class="screen home home-solo" data-position="app-owner" data-view="' + soloView + '">' +
       safetyBanner() +
       '  <header class="home-band">' +
       '    <span class="fdg-mark">FDG</span>' +
@@ -258,14 +273,14 @@ window.SCREENS = (function () {
       '  </header>' +
       '  <div class="date-tiles">' + dateTiles + '</div>' +
       '  <div class="view-switch" role="tablist">' +
-      '    <button class="vs active" data-view="progress" role="tab" aria-selected="true">Progress</button>' +
-      '    <button class="vs" data-view="punchlist" data-go="folder" data-pos="app-owner" data-folder="problems" role="tab">Punchlist</button>' +
+      '    <button class="vs' + (soloView === 'progress' ? ' active' : '') + '" data-solo-view="progress" role="tab" aria-selected="' + (soloView === 'progress') + '">Progress</button>' +
+      '    <button class="vs' + (soloView === 'punchlist' ? ' active' : '') + '" data-solo-view="punchlist" role="tab" aria-selected="' + (soloView === 'punchlist') + '">Punchlist</button>' +
       '  </div>' +
       '  <div class="headline">' +
       '    <span class="num">' + toDo + '</span>' +
       '    <span class="lbl">to do before ' + esc(step.label.toLowerCase()) + '</span>' +
       '  </div>' +
-      '  <div class="pic">' + window.BUILDING.fullBuilding({ step: step }) + '</div>' +
+      '  <div class="pic">' + pic + '</div>' +
       '  <div class="legend">' + legend + '</div>' +
       '  <div class="cells">' + cellsHtml + '</div>' +
       '  <nav class="bottom-bar" role="tablist" aria-label="Sections">' +
@@ -1426,6 +1441,7 @@ window.SCREENS = (function () {
     home: home, folder: folder, record: record, report: report,
     floors: floors, punchlist: punchlistScreen, place: placeScreen, placeOf: placeOf, checksOf: checksOf,
     setGroup: setGroup, setFloor: setFloor, snagsCsv: snagsCsv,
+    setSoloView: setSoloView, soloView: function () { return soloView; },
     POSITIONS: POSITIONS, personIn: personIn, positionLabel: positionLabel, noAccess: noAccess,
     // shared with owner.js
     ui: { esc: esc, iconSvg: iconSvg, folderTabs: folderTabs, nextRow: nextRow, renderNext: renderNext,

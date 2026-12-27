@@ -357,5 +357,197 @@ window.BUILDING = (function () {
     return '<svg class="floor-grid" viewBox="0 0 ' + W + ' ' + rowH + '" role="img" aria-label="Floor ' + floor + ' rooms">' + parts.join('') + '</svg>';
   }
 
-  return { fullBuilding: fullBuilding, fourCells: fourCells, threeSlips: threeSlips, singleRoom: singleRoom, floorGrid: floorGrid, gateColor: gateColor };
+  // Punchlist state for one room. Rooms with an open critical snag are
+  // Safety (a stop sign); released rooms are Clear; rooms a floor above
+  // the current construction stage are Not built. The rest fall into
+  // Inspect / Open / Verify by the room's own state.
+  function punchStateForRoom(floor, roomId) {
+    var stage = window.PROPERTY.stageOf(floor);
+    if (stage < 0) return 'not-built';
+    var room = window.DB.byId(roomId);
+    if (room && window.GATES_LOGIC.hasOpenCriticalSnagInRoom(room)) return 'safety';
+    if (!room) return 'not-built';
+    if (room.state === 'Released') return 'clear';
+    if (room.state === 'Ready for Inspection') return 'verify';
+    if (room.state === 'Repair In Progress') return 'open';
+    return 'inspect';
+  }
+  function punchColor(id) {
+    var s = window.PUNCH_STATES.find(function (x) { return x.id === id; });
+    return s ? s.color : C.nodata;
+  }
+  function stageColor(floor) {
+    var stage = window.PROPERTY.stageOf(floor);
+    if (stage < 0) return window.NOT_BUILT.color;
+    var s = window.STAGES[stage];
+    return s ? s.color : window.NOT_BUILT.color;
+  }
+  function ink(hex) {
+    // Dark text when the fill is light; paper text otherwise.
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
+    if (!m) return C.paper;
+    var y = parseInt(m[1], 16) * 0.299 + parseInt(m[2], 16) * 0.587 + parseInt(m[3], 16) * 0.114;
+    return y > 170 ? C.ink : C.paper;
+  }
+
+  // Solo home drawing. No Cooling strip, no Lifts shaft, no basement,
+  // no right-side slips — all live in the nine-cell grid below. Two
+  // views: progress (per-floor stage colour) and punchlist (per-room
+  // state). Public areas and the roof deck stay in both.
+  function soloBuilding(opts) {
+    opts = opts || {};
+    const view = opts.view === 'punchlist' ? 'punchlist' : 'progress';
+    const step = opts.step || window.DB.step();
+    const countedFloors = step.floors === 'all' ? window.PROPERTY.floors : step.floors;
+
+    const podiumList = window.PROPERTY.podium || [];
+    const podiumRowH = 30;
+    const podiumBlockH = podiumList.length * podiumRowH;
+    const roofDeckH = 50;
+    const roofTop = 6;
+    const floorsTop = roofTop + roofDeckH + 8;
+    const floorH = 20;
+    const nFloors = window.PROPERTY.floors.length;
+    const floorsBottom = floorsTop + floorH * nFloors;
+    const podiumTop = floorsBottom + 6;
+    const podiumBottom = podiumTop + podiumBlockH;
+    const areaH = 40;
+    const areasTop = podiumBottom + 6;
+    const H = areasTop + areaH + 8;
+    const left = 40, buildingW = 260, rightCol = 44;
+    const W = left + buildingW + rightCol + 8;
+
+    const parts = [];
+    parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + C.night + '"/>');
+
+    // Roof deck plant row (same as full building).
+    const roofItems = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === 'roof-deck'; });
+    parts.push('<rect x="' + left + '" y="' + roofTop + '" width="' + buildingW + '" height="' + roofDeckH + '" fill="#241014" stroke="#5A3036"/>');
+    parts.push('<text x="' + (left + 6) + '" y="' + (roofTop + 12) + '" fill="' + C.mute + '" font-size="9">Roof deck</text>');
+    const chipPad = 6, chipH = 26;
+    const chipCount = roofItems.length + 1;
+    const chipW = (buildingW - chipPad * 2) / Math.max(chipCount, 4);
+    roofItems.forEach(function (it, i) {
+      const cx = left + chipPad + i * chipW;
+      const cy = roofTop + roofDeckH - chipH - 4;
+      parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
+      parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="#241014" stroke="' + C.lime + '"/>');
+      parts.push('<text x="' + (cx + chipW / 2).toFixed(1) + '" y="' + (cy + chipH / 2 + 4) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
+      parts.push('</g>');
+    });
+    const addX = left + chipPad + roofItems.length * chipW;
+    const addY = roofTop + roofDeckH - chipH - 4;
+    parts.push('<g data-add-plant="roof-deck" style="cursor:pointer" tabindex="0" role="button" aria-label="Add a roof-deck plant item">');
+    parts.push('<rect x="' + addX.toFixed(1) + '" y="' + addY + '" width="' + (chipW - 2).toFixed(1) + '" height="' + chipH + '" rx="5" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
+    parts.push('<text x="' + (addX + chipW / 2).toFixed(1) + '" y="' + (addY + chipH / 2 + 5) + '" fill="' + C.lime + '" font-size="14" text-anchor="middle">+</text>');
+    parts.push('</g>');
+
+    // Floor rows with the widest floor setting the window grid.
+    const maxRooms = window.PROPERTY.floors.reduce(function (m, f) {
+      var rpf = window.PROPERTY.roomsPerFloor(f);
+      return rpf > m ? rpf : m;
+    }, 1);
+    const sortedFloors = window.PROPERTY.floors.slice().sort(function (a, b) { return b - a; });
+    sortedFloors.forEach(function (floor, i) {
+      const y = floorsTop + i * floorH;
+      const isCounted = (step.floors === 'all') || countedFloors.indexOf(floor) >= 0;
+      const rpf = window.PROPERTY.roomsPerFloor(floor);
+      const floorStage = window.PROPERTY.stageOf(floor);
+      const stageFill = stageColor(floor);
+
+      // Floor number on the left, dimmer when not in the chosen step.
+      parts.push('<text x="' + (left - 10) + '" y="' + (y + floorH - 6) + '" fill="' + (isCounted ? C.paper : C.nodata) + '" font-size="10" text-anchor="end">' + floor + '</text>');
+
+      // Progress view paints the row in its stage colour. Punchlist view
+      // paints each room by its own state; the row background drops to
+      // wine so the dots read.
+      const rowBg = view === 'progress' ? stageFill : '#241014';
+      parts.push('<rect x="' + left + '" y="' + (y + 2) + '" width="' + buildingW + '" height="' + (floorH - 4) + '" fill="' + rowBg + '" stroke="#17090C"/>');
+
+      const winW = (buildingW - 10) / maxRooms;
+      const winH = floorH - 8;
+      const floorLeftPad = 5 + (maxRooms - rpf) * winW / 2;
+      // Count for this floor: Clear rooms under punchlist, Clean rooms
+      // under progress (so the right column reads "ready to turn over").
+      var done = 0;
+      for (var r = 1; r <= rpf; r++) {
+        const rid = 'room-' + (floor * 100 + r);
+        var fill;
+        if (view === 'punchlist') {
+          const state = punchStateForRoom(floor, rid);
+          fill = punchColor(state);
+          if (state === 'clear') done++;
+        } else {
+          // Progress — a room on a built floor keeps the stage colour;
+          // a released room gets the lit tint on top.
+          const room = window.DB.byId(rid);
+          fill = stageFill;
+          if (room && room.state === 'Released') { fill = C.lit; done++; }
+          else if (floorStage < 0) fill = window.NOT_BUILT.color;
+        }
+        const wx = left + floorLeftPad + (r - 1) * winW;
+        parts.push('<rect x="' + wx.toFixed(1) + '" y="' + (y + 4) + '" width="' + (winW - 1).toFixed(1) + '" height="' + winH + '" fill="' + fill + '" stroke="#17090C"/>');
+        // Safety rooms (punchlist view) carry the white stop border.
+        if (view === 'punchlist' && fill === punchColor('safety')) {
+          parts.push('<rect x="' + (wx + 1).toFixed(1) + '" y="' + (y + 5) + '" width="' + (winW - 3).toFixed(1) + '" height="' + (winH - 2) + '" fill="none" stroke="#FFFFFF" stroke-width="1"/>');
+        }
+      }
+      // Count on the right: "done / total" per floor.
+      const tx = left + buildingW + 6;
+      parts.push('<text x="' + tx + '" y="' + (y + floorH - 6) + '" fill="' + C.paper + '" font-size="10">' + done + '/' + rpf + '</text>');
+    });
+
+    // Podium levels (same as full building, minus any decoration).
+    const podiumChipPad = 6, podiumChipH = 20;
+    podiumList.forEach(function (lvl, idx) {
+      const py = podiumTop + idx * podiumRowH;
+      const items = (window.DB.of('plant-item') || []).filter(function (p) { return p.location === lvl.id; });
+      parts.push('<rect x="' + left + '" y="' + py + '" width="' + buildingW + '" height="' + (podiumRowH - 2) + '" fill="#241014" stroke="#5A3036"/>');
+      parts.push('<text x="' + (left - 10) + '" y="' + (py + podiumRowH / 2 + 3) + '" fill="' + C.paper + '" font-size="10" text-anchor="end">' + esc(lvl.label) + '</text>');
+      const chipZoneX = left + podiumChipPad;
+      const chipZoneW = buildingW - podiumChipPad * 2;
+      const slots = items.length + 1;
+      const slotW = chipZoneW / Math.max(slots, 4);
+      items.forEach(function (it, i) {
+        const cx = chipZoneX + i * slotW;
+        const cy = py + (podiumRowH - podiumChipH) / 2;
+        parts.push('<g data-plant="' + esc(it.id) + '" style="cursor:pointer">');
+        parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="#241014" stroke="' + C.lime + '"/>');
+        parts.push('<text x="' + (cx + slotW / 2).toFixed(1) + '" y="' + (cy + podiumChipH / 2 + 3) + '" fill="' + C.paper + '" font-size="9" text-anchor="middle">' + esc(it.short || it.name) + '</text>');
+        parts.push('</g>');
+      });
+      const addCx = chipZoneX + items.length * slotW;
+      const addCy = py + (podiumRowH - podiumChipH) / 2;
+      parts.push('<g data-add-plant="' + esc(lvl.id) + '" style="cursor:pointer" tabindex="0" role="button" aria-label="Add an item to ' + esc(lvl.label) + '">');
+      parts.push('<rect x="' + addCx.toFixed(1) + '" y="' + addCy.toFixed(1) + '" width="' + (slotW - 2).toFixed(1) + '" height="' + podiumChipH + '" rx="4" fill="transparent" stroke="' + C.lime + '" stroke-dasharray="3,2"/>');
+      parts.push('<text x="' + (addCx + slotW / 2).toFixed(1) + '" y="' + (addCy + podiumChipH / 2 + 4) + '" fill="' + C.lime + '" font-size="12" text-anchor="middle">+</text>');
+      parts.push('</g>');
+    });
+
+    // Public areas band. Progress shows the stage colour; punchlist
+    // shows per-area state (Released = Clear, open critical snag =
+    // Safety, otherwise Inspect).
+    parts.push('<rect x="' + left + '" y="' + areasTop + '" width="' + buildingW + '" height="' + areaH + '" fill="#241014" stroke="#17090C"/>');
+    const areas = window.DB.of('area');
+    const abw = buildingW / Math.max(areas.length, 1);
+    areas.forEach(function (a, i) {
+      var fill;
+      if (view === 'punchlist') {
+        if (window.GATES_LOGIC.hasOpenCriticalSnagInArea(a)) fill = punchColor('safety');
+        else if (a.state === 'Released') fill = punchColor('clear');
+        else fill = punchColor('inspect');
+      } else {
+        fill = (a.state === 'Released') ? C.lit : C.dark;
+      }
+      const ax = left + i * abw + 4;
+      parts.push('<rect x="' + ax.toFixed(1) + '" y="' + (areasTop + 6) + '" width="' + (abw - 8).toFixed(1) + '" height="' + (areaH - 14) + '" fill="' + fill + '" stroke="#17090C"><title>' + esc(a.name) + '</title></rect>');
+      if (view === 'punchlist' && fill === punchColor('safety')) {
+        parts.push('<rect x="' + (ax + 1).toFixed(1) + '" y="' + (areasTop + 7) + '" width="' + (abw - 10).toFixed(1) + '" height="' + (areaH - 16) + '" fill="none" stroke="#FFFFFF" stroke-width="1"/>');
+      }
+    });
+
+    return '<svg class="bldg bldg-solo" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Hotel ' + view + ' picture">' + parts.join('') + '</svg>';
+  }
+
+  return { fullBuilding: fullBuilding, soloBuilding: soloBuilding, fourCells: fourCells, threeSlips: threeSlips, singleRoom: singleRoom, floorGrid: floorGrid, gateColor: gateColor, stageColor: stageColor, punchColor: punchColor, ink: ink };
 })();

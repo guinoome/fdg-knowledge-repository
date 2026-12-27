@@ -14,6 +14,33 @@
 // never bitrots. See file 1 section 8 and test U08.
 window.SHOW_USERS = false;
 
+// Stage 3 — five construction stages (file 1 section 1 point 4). The
+// solo home's Progress view colours each floor by where construction
+// has reached: Not built → Services in → Closed up → Finishes →
+// Fittings → Clean. A floor's current stage lives in PROPERTY.floorStages
+// below; the sample mirrors "20 days to 2 floors", so the early floors
+// are nearly done and 19 is still bare.
+window.STAGES = [
+  { id: 'services-in', label: 'Services in', color: '#5A3036' },
+  { id: 'closed-up',   label: 'Closed up',   color: '#8A7A76' },
+  { id: 'finishes',    label: 'Finishes',    color: '#8CC4E8' },
+  { id: 'fittings',    label: 'Fittings',    color: '#F0A63A' },
+  { id: 'clean',       label: 'Clean',       color: '#FFE9BF' }
+];
+window.NOT_BUILT = { id: 'not-built', label: 'Not built', color: '#2C171B' };
+
+// Punchlist state colours (file 2 section 4). Safety is the only one
+// that never shows as a bare red dot — it draws as the .stop component
+// with the white border.
+window.PUNCH_STATES = [
+  { id: 'not-built', label: 'Not built', color: '#2C171B' },
+  { id: 'inspect',   label: 'Inspect',   color: '#8A7A76' },
+  { id: 'open',      label: 'Open',      color: '#F0A63A' },
+  { id: 'verify',    label: 'Verify',    color: '#8CC4E8' },
+  { id: 'clear',     label: 'Clear',     color: '#FFE9BF' },
+  { id: 'safety',    label: 'Safety',    color: '#FF4B4B', outline: '#FFFFFF' }
+];
+
 // Nine cells sit under the building on the solo home: Power, Water,
 // Fire, Lifts, Cooling, Permits, Team, Handover, More. Target labels
 // come from target-screens-red.png; each links either to a gate (gid)
@@ -41,6 +68,21 @@ window.PROPERTY = {
   ],
   floors: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   roomsPerFloor: function (floor) { return floor === 19 ? 7 : 25; },
+  // Per-floor construction stage index. -1 is Not built; 0..4 is
+  // Services in → Closed up → Finishes → Fittings → Clean. The sample
+  // is shaped so "2 floors" (5 and 6) are near done and 19 is bare.
+  floorStages: {
+    5: 4, 6: 4,
+    7: 3, 8: 3,
+    9: 2, 10: 2,
+    11: 1, 12: 1, 13: 1,
+    14: 0, 15: 0, 16: 0,
+    17: -1, 18: -1, 19: -1
+  },
+  stageOf: function (floor) {
+    var m = this.floorStages || {};
+    return (m[floor] === undefined) ? -1 : m[floor];
+  },
   publicAreas: [
     { id: 'area-lobby',    name: 'Lobby' },
     { id: 'area-kitchen',  name: 'Kitchen' },

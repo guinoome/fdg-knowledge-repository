@@ -123,9 +123,10 @@
 
   // ---- clicks ----------------------------------------------------------
   root.addEventListener('click', function (e) {
-    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share]');
+    var tgt = e.target.closest('[data-go],[data-move],[data-step],[data-switch-person],[data-gate],[data-canwait],[data-add],[data-signin],[data-signout],[data-add-plant],[data-plant],[data-pl-start],[data-pl-verdict],[data-pl-complete],[data-pl-add],[data-pl-group],[data-pl-photo],[data-pl-critical],[data-floor],[data-share],[data-solo-view]');
     if (!tgt) return;
 
+    if (tgt.dataset.soloView) { window.SCREENS.setSoloView(tgt.dataset.soloView); return; }
     if (tgt.dataset.floor) { window.SCREENS.setFloor(tgt.dataset.floor); render(); return; }
     if (tgt.dataset.plGroup) { window.SCREENS.setGroup(tgt.dataset.pl, tgt.dataset.plGroup); render(); window.scrollTo(0, 0); return; }
     if (tgt.dataset.share) { share(window.SCREENS.snagsCsv()); return; }
