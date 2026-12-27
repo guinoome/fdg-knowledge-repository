@@ -1,8 +1,9 @@
 """Uses the app on the running emulator as its owner would.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API OLD.apk
-Makes history in the old version (one without the dashboard), installs the new one over it, then
-cuts the network, studies, takes an exam with instant checking, and looks at the history.
+Makes history in the published version (0.2.0 or later: it opens on the dashboard), installs the
+new one over it, then cuts the network, studies, takes an exam with instant checking, and looks at
+the history.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API library
 On a clean install without a network: a guide, a calculator, a tracker and a checklist.
@@ -407,8 +408,7 @@ try:
         sys.exit(0)
     out = adb("install", OLD)
     assert "Success" in out, out
-    launch()
-    see(r"^\d+ practice questions .* pack v\d+ \(preview\)")
+    reviewer()
     start_exam()
     tap(see(r"^Option A\.", scroll=True, timeout=90))
     submit_exam()
