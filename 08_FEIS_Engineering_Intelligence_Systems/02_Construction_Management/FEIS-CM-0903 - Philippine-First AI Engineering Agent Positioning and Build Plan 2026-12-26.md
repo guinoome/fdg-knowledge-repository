@@ -1,7 +1,7 @@
 ---
 title: "FEIS-CM-0903 — Philippine-First AI Engineering Agent, Positioning and Build Plan"
 document_id: FEIS-CM-0903
-version: 1.4
+version: 1.5
 corrected: 2026-12-27
 created: 2026-12-26
 author: FDG — Founder-directed
@@ -309,6 +309,8 @@ The founder's call on each is needed before V0:
 8. **Open-source parts.** Which parts (if any) FDG open-sources — the calculator kernels could be, following the free-calculators pattern; the orchestration and the UI stay proprietary.
 9. **Data residency.** Where cloud state lives — PH, SG, or US. RA 10173 permits transfers under the NPC's rules but a PH-first narrative is easier with PH residency.
 10. **Timing of public announcement.** Private until V1a? Public landing page from V0? A noisy pre-launch can lose a defensible local-first position.
+
+**On hold — founder decision, 2026-12-27.** The founder kept the freeze on new major software in [[../../11_FDG_Business_Intelligence_System/11_Business_Frameworks/FBIS-BP-003_FDG_First_Payout_Commercial_Validation_Portfolio|FBIS-BP-003]] §1 and asked for the Master Plumber Reviewer app to be finished first. Building this agent does not start. The ten decisions above stay open.
 
 ## 17. Legal line — 2026-12-26
 
