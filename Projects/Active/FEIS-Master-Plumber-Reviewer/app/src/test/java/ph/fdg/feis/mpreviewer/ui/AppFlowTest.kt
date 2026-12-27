@@ -34,6 +34,7 @@ import ph.fdg.feis.mpreviewer.MprApplication
 import ph.fdg.feis.mpreviewer.data.HttpFetcher
 import ph.fdg.feis.mpreviewer.data.TestPacks
 import ph.fdg.feis.mpreviewer.library.TestLibrary
+import ph.fdg.feis.mpreviewer.live.LiveExam
 import ph.fdg.feis.mpreviewer.live.LiveTopics
 
 /** The real app, with the network replaced by a fetcher that finds nothing. */
@@ -231,6 +232,20 @@ class AppFlowTest {
         back()
         tapText("Discard")
         rule.waitUntil(20_000) { open().isEmpty() }
+        // Letters in order: the button waits for the last one, and the taps are read back as they are made.
+        runBlocking { container.liveRounds.start("Live exam", LiveExam.of(1, listOf("path-sink"), 1, 0)) }
+        tapText("Resume")
+        awaitText("Task 1 of 1")
+        awaitText("Tapped: none yet")
+        listOf("D", "E", "G", "H").forEach { letter ->
+            rule.onNodeWithText("Check answer").assertIsNotEnabled()
+            rule.onNode(hasContentDescription("Letter $letter,", substring = true)).performScrollTo().performClick()
+        }
+        awaitText("Tapped: D, E, G, H")
+        await(hasText("Check answer") and isEnabled())
+        rule.onNodeWithText("Check answer").performClick()
+        awaitText("Right!", substring = true)
+        back()
         tapText("History and progress")
         row(hasText("Live exams")).assertIsDisplayed()
         row(hasText("of 5 right", substring = true)).assertIsDisplayed()

@@ -9,8 +9,8 @@ usage: emulator_smoke.py NEW.apk OUTDIR API library
 On a clean install without a network: a guide, a calculator, a tracker and a checklist.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API live
-On a clean install without a network: drags a live diagram, takes a timed live exam (one task by
-hand, one left until its time runs out), and shows that it is kept.
+On a clean install without a network: drags a live diagram, lets the clock run out in one live
+exam, answers another by hand without a clock, and shows that it is kept.
 
 usage: emulator_smoke.py NEW.apk OUTDIR API sync
 For a build whose content address has newer packs than the build contains: downloads them, then
@@ -330,6 +330,8 @@ def play_live():
     tap(see(r"^Back$"))
     tap(see(r"^Back$"))
 
+    # The clock has an exam of its own. Each look at the screen takes seconds, so answering by hand
+    # against the clock would test the speed of this machine, not the app.
     tap(see(r"^Live exam$", scroll=True))
     tap(see(r"^5 tasks$", scroll=True))
     tap(see(r"^1 minute each$", scroll=True))
@@ -349,9 +351,11 @@ def play_live():
     see(r"^Why$", scroll=True)
     shot("live-exam-time-up")
     step("a task left alone is marked when its time runs out, with the explanation")
-    tap(see(r"^Next task$"))
-    right = 0
-    for n in range(2, 6):
+    tap(see(r"^Back$"))
+    tap(see(r"^No clock$", scroll=True))
+    tap(see(r"^Start$", scroll=True))
+    right = ordered = 0
+    for n in range(1, 6):
         see(rf"^Task {n} of 5$")
         knob = next((m for m in nodes() if match(m, r"^(More|Less): ") and m["on"]), None)
         if knob is None and any(match(m, r"^Drawing for this task") for m in nodes()):
@@ -359,10 +363,15 @@ def play_live():
         if knob:
             tap(knob)
         else:
-            for letter in [m for m in nodes() if match(m, r"^Letter [A-Z]")]:
-                tap(letter)
-                if any(match(m, r"^Check answer$") and m["on"] for m in nodes()):
-                    break
+            # Go by what the task asks for, not by the Check answer button: its label is reported as
+            # switched on even while the button is off.
+            asked = " ".join(m["text"] for m in nodes())
+            letters = "ABCDE"[:5 if "Tap five letters" in asked else 4 if "Tap four letters" in asked else 1]
+            for letter in letters:
+                tap(see(rf"^Letter {letter},", scroll=True))
+            if len(letters) > 1:
+                see(rf"^Tapped: {', '.join(letters)}$", scroll=True)
+                ordered += 1
         tap(see(r"^Check answer$"))
         said = see(r"^(Right!|Wrong\.)")["text"]
         right += said.startswith("Right!")
@@ -373,15 +382,16 @@ def play_live():
     see(rf"^{right} of 5 right$", scroll=True)
     time.sleep(2)
     shot("live-result")
-    step(f"five tasks answered on the drawings and marked at once ({right} right)")
+    step(f"five tasks answered on the drawings and marked at once ({right} right; {ordered} asked for letters in order)")
     adb("shell", "am", "force-stop", PKG)
     reviewer()
+    see(r"^Live exam \W 1 of 5 tasks done", scroll=True)
     tap(see(r"^History and progress$", scroll=True))
     see(r"^Live exams$", scroll=True)
     tap(see(rf"^{right} of 5 right$", scroll=True))
     see(r"^Your answers$", scroll=True)
     still_offline()
-    step("the live exam is in the history after a force-stop, and opens again")
+    step("after a force-stop the exam left halfway is offered again, and the finished one opens from the history")
 
 
 def start_exam():
