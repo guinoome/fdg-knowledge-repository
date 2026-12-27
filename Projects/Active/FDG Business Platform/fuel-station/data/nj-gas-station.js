@@ -16,7 +16,7 @@ export const verifiedHistory = [
 // retained below as a high-severity source exception.
 export const latestAcceptedTotalizers = {
   date: "2025-04-29",
-  source: "Workbook verified · April 2025 row 35",
+  source: "Station workbook · April 2025 row 35",
   values: { regular: 68202.44, premium: 132379.26, diesel: 32833.33 },
 };
 

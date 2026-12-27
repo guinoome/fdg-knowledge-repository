@@ -1,4 +1,4 @@
-const CACHE = "fdg-fuel-station-v20";
+const CACHE = "fdg-fuel-station-v21";
 const SHELL = [
   "./",
   "./index.html",

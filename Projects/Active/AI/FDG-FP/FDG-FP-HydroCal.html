@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FDGuinoo Fire Protection Calculator — FDG-FP</title>
-<meta name="description" content="Professional Fire Protection Engineering Design Suite — Hydraulic Calculator, Sprinkler, Fire Pump, Water Tank, Standpipe, PDF Reports">
+<meta name="description" content="Fire protection calculation aid (prototype) — hydraulic, sprinkler, fire pump, water tank and standpipe calculations with PDF summaries">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -385,7 +385,7 @@ td input:focus,td select:focus{border-color:var(--primary)}
 <div class="page active" id="page-home">
   <div class="welcome-banner">
     <h2>FDGuinoo Fire Protection Calculator</h2>
-    <p>Professional Engineering Design Suite — NFPA · IFC · Philippine Fire Code</p>
+    <p>Fire protection calculation aid — prototype. Not validated for design, permit or construction use. A licensed engineer must check every result.</p>
   </div>
   <div class="grid grid-4" id="homeStats" style="margin-bottom:18px"></div>
   <div class="grid grid-2">
@@ -475,7 +475,7 @@ td input:focus,td select:focus{border-color:var(--primary)}
 
 <!-- HAZARD -->
 <div class="page" id="page-hazard">
-  <div class="page-header"><h1>⚠️ Hazard Classification</h1><p>Design density and area are automatically set per NFPA 13.</p></div>
+  <div class="page-header"><h1>⚠️ Hazard Classification</h1><p>Starting values for design density and area follow the hazard class. Confirm them against the current NFPA 13.</p></div>
   <div class="card">
     <div class="card-header"><h3><span class="icon">⚠️</span> Select Hazard Classification</h3></div>
     <div class="card-body"><div class="selection-grid" id="hazardGrid"></div></div>
@@ -896,12 +896,12 @@ td input:focus,td select:focus{border-color:var(--primary)}
   <div class="card" style="text-align:center;padding:40px 28px">
     <div style="font-size:3.5rem;margin-bottom:14px">🔥</div>
     <h2 style="font-size:1.5rem">FDGuinoo Fire Protection Calculator</h2>
-    <p style="color:var(--text2);margin:8px 0;font-size:.9rem">Professional Fire Protection Engineering Design Suite</p>
-    <p style="color:var(--text3);font-size:.8rem">Version 2.0 &bull; FDG-FP-HydroCal &bull; Offline Single-File Application</p>
+    <p style="color:var(--text2);margin:8px 0;font-size:.9rem">Fire protection calculation aid (prototype, not yet validated)</p>
+    <p style="color:var(--text3);font-size:.8rem">Version 2.0 &bull; FDG-FP-HydroCal &bull; Single-File Application</p>
     <hr class="divider">
     <div style="max-width:540px;margin:0 auto;text-align:left;color:var(--text2);font-size:.85rem;line-height:1.9">
-      <p>A complete offline Fire Protection Engineering Calculator for professional Mechanical Engineers and Fire Protection Engineers. No internet connection required.</p>
-      <p style="margin-top:12px"><strong>Supported Codes:</strong> NFPA 13, 14, 20, 22, 24, 25, 72, 101 &bull; IFC &bull; IBC &bull; Philippine Fire Code (RA 9514 / Revised IRR)</p>
+      <p>A calculation aid for licensed mechanical and fire protection engineers. It needs an internet connection to load its charts, PDF export and fonts. Check every result against the current codes before use.</p>
+      <p style="margin-top:12px"><strong>Reference codes:</strong> NFPA 13, 14, 20, 22, 24, 25, 72, 101 &bull; IFC &bull; IBC &bull; Philippine Fire Code (RA 9514 / Revised IRR). The tool uses reference values from these codes; it does not check full compliance.</p>
       <p style="margin-top:12px"><strong>Libraries:</strong> Chart.js 4.4.7 &bull; jsPDF 2.5.2 &bull; html2canvas 1.4.1</p>
       <p style="margin-top:12px"><strong>Calculations:</strong> Hazen-Williams &bull; Density-Area Method &bull; NFPA 14 Standpipe &bull; NFPA 20 Pump Sizing &bull; NFPA 22 Tank &bull; NFPA 10 Extinguisher</p>
     </div>
@@ -1392,7 +1392,7 @@ const App = {
     }
     if(calcs.hydraulic){
       const h = calcs.hydraulic;
-      items.push({label:'Pipe Velocity', val:`${fmt(h.velocity,1)} ft/s`, pass:h.velOk, note:`Max ${h.maxVel} ft/s allowed`});
+      items.push({label:'Pipe Velocity', val:`${fmt(h.velocity,1)} ft/s`, pass:h.velOk, note:`This tool's limit: ${h.maxVel} ft/s`});
     }
     if(calcs.firePump){
       const fp = calcs.firePump;
@@ -1850,19 +1850,19 @@ const Sprinkler = {
         <div class="formula">Formula: System Demand = Sprinkler Q + Hose Allowance</div>
         <div class="step">Q_sys = ${fmt(totalFlow,0)} + ${hose}</div>
         <div class="answer">Q_sys = ${fmt(systemDemand,0)} GPM</div>
-        ${warns.length?`<div class="remark">${warns.join('<br>')}</div>`:'<div class="remark">✅ All sprinkler parameters within acceptable range per NFPA 13.</div>'}
+        ${warns.length?`<div class="remark">${warns.join('<br>')}</div>`:'<div class="remark">The checks in this tool raised no warnings. Confirm against the current NFPA 13.</div>'}
       </div>
       <div class="table-container" style="margin-top:14px">
         <table><thead><tr><th>Parameter</th><th>Symbol</th><th>Value</th><th>Unit</th><th>Status</th></tr></thead><tbody>
           <tr><td>K-Factor</td><td>K</td><td>${K}</td><td>GPM/√psi</td><td><span class="tag tag-info">Selected</span></td></tr>
-          <tr><td>Design Density</td><td>d</td><td>${density}</td><td>GPM/ft²</td><td><span class="tag tag-pass">Per Code</span></td></tr>
-          <tr><td>Design Area</td><td>A</td><td>${area.toLocaleString()}</td><td>ft²</td><td><span class="tag tag-pass">OK</span></td></tr>
+          <tr><td>Design Density</td><td>d</td><td>${density}</td><td>GPM/ft²</td><td><span class="tag tag-info">Input</span></td></tr>
+          <tr><td>Design Area</td><td>A</td><td>${area.toLocaleString()}</td><td>ft²</td><td><span class="tag tag-info">Input</span></td></tr>
           <tr><td>Total Heads</td><td>N</td><td>${totalHeads}</td><td>heads</td><td><span class="tag tag-info">Calculated</span></td></tr>
-          <tr><td>Operating Heads</td><td>n</td><td>${operatingHeads}</td><td>heads</td><td><span class="tag tag-pass">OK</span></td></tr>
-          <tr><td>Flow per Head</td><td>q</td><td>${fmt(flowPerHead,1)}</td><td>GPM</td><td><span class="tag tag-pass">OK</span></td></tr>
+          <tr><td>Operating Heads</td><td>n</td><td>${operatingHeads}</td><td>heads</td><td><span class="tag tag-info">Calculated</span></td></tr>
+          <tr><td>Flow per Head</td><td>q</td><td>${fmt(flowPerHead,1)}</td><td>GPM</td><td><span class="tag tag-info">Calculated</span></td></tr>
           <tr><td>Head Pressure</td><td>P</td><td>${fmt(pressurePerHead,1)}</td><td>psi</td><td>${pressurePerHead>=minP?'<span class="tag tag-pass">PASS</span>':'<span class="tag tag-fail">FAIL</span>'}</td></tr>
-          <tr><td>Hose Allowance</td><td>—</td><td>${hose}</td><td>GPM</td><td><span class="tag tag-info">Per Code</span></td></tr>
-          <tr><td>System Demand</td><td>Q_sys</td><td>${fmt(systemDemand,0)}</td><td>GPM</td><td><span class="tag tag-pass">OK</span></td></tr>
+          <tr><td>Hose Allowance</td><td>—</td><td>${hose}</td><td>GPM</td><td><span class="tag tag-info">By hazard class</span></td></tr>
+          <tr><td>System Demand</td><td>Q_sys</td><td>${fmt(systemDemand,0)}</td><td>GPM</td><td><span class="tag tag-info">Calculated</span></td></tr>
         </tbody></table>
       </div>`;
     toast('✅ Sprinkler calculation complete','success');
@@ -1932,7 +1932,7 @@ const Hydraulic = {
         <div class="step">V = ${Q} / ((π/4 × (${D}/12)²) × 448.831)</div>
         <div class="answer">V = ${fmt(velocity)} ft/s ${velOk?`<span class="tag tag-pass">PASS ≤ ${maxVel} ft/s</span>`:`<span class="tag tag-fail">FAIL > ${maxVel} ft/s</span>`}</div>
         <div class="answer">Residual Pressure at End: ${fmt(residualP)} psi</div>
-        ${!velOk?`<div class="remark">⚠️ Velocity exceeds allowable limit per ${code?.name||'NFPA 13'}. Increase pipe diameter.</div>`:'<div class="remark">✅ All hydraulic parameters acceptable.</div>'}
+        ${!velOk?`<div class="remark">⚠️ Velocity is above this tool's limit for the selected code. Increase the pipe diameter.</div>`:'<div class="remark">Velocity is within this tool\'s limit for the selected code. Check pressure and the other results separately.</div>'}
       </div>`;
     toast('✅ Hydraulic calculation complete','success');
   }
@@ -1972,7 +1972,7 @@ const PipeSizing = {
     $('pipeSizeResults').style.display='block';
     $('pipeSizeOutput').innerHTML=`
       <div class="grid grid-2" style="margin-bottom:14px">
-        <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-info"><div class="stat-value">${rec.nominal}" ${unit==='mm'?'('+fmt(Eng.inToMm(rec.nominal),0)+' mm)':''}</div><div class="stat-label">Recommended Nominal Size</div></div></div>
+        <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-info"><div class="stat-value">${rec.nominal}" ${unit==='mm'?'('+fmt(Eng.inToMm(rec.nominal),0)+' mm)':''}</div><div class="stat-label">Suggested Nominal Size</div></div></div>
         <div class="stat-card"><div class="stat-icon blue">💨</div><div class="stat-info"><div class="stat-value">${fmt(rec.velocity)} ft/s</div><div class="stat-label">Velocity at Recommended Size</div></div></div>
       </div>
       <div class="table-container">
@@ -1980,7 +1980,7 @@ const PipeSizing = {
         <tbody>${results.map(r=>`<tr style="${r.recommended?'background:var(--primary-alpha);font-weight:700':''}">
           <td>${r.nominal}"</td>${unit==='mm'?`<td>${fmt(Eng.inToMm(r.nominal),0)} mm</td>`:''}
           <td>${fmt(r.id,3)}</td><td>${fmt(r.velocity)}</td><td>${fmt(r.friction,5)}</td>
-          <td>${r.recommended?'<span class="tag tag-pass">✅ RECOMMENDED</span>':r.status==='oversized'?'<span class="tag tag-warn">Oversized</span>':r.status==='undersized'?'<span class="tag tag-fail">Undersized</span>':r.status==='warn'?'<span class="tag tag-warn">High Velocity</span>':'<span class="tag tag-info">OK</span>'}</td>
+          <td>${r.recommended?'<span class="tag tag-info">Suggested</span>':r.status==='oversized'?'<span class="tag tag-warn">Oversized</span>':r.status==='undersized'?'<span class="tag tag-fail">Undersized</span>':r.status==='warn'?'<span class="tag tag-warn">High Velocity</span>':'<span class="tag tag-info">OK</span>'}</td>
         </tr>`).join('')}</tbody></table>
       </div>`;
     toast('✅ Pipe sizing complete','success');
@@ -2033,7 +2033,7 @@ const Standpipe = {
         <div class="formula">Total Required Pressure = Residual + Elevation</div>
         <div class="answer">P_total = ${req.pressure} + ${fmt(elevPressure)} = ${fmt(totalPressure)} psi</div>
         <div class="step">Total Hose Valves = ${floors} floors × ${valvesPerFloor} valves × ${risers} risers = ${totalValves} valves</div>
-        <div class="remark">✅ Per NFPA 14 requirements for Class ${cls} standpipe systems. Minimum riser: ${req.pipeSize}" nominal.</div>
+        <div class="remark">Values this tool uses for a Class ${cls} standpipe. Minimum riser: ${req.pipeSize}" nominal. Check them against the NFPA 14 edition that applies.</div>
       </div>`;
     toast('✅ Standpipe calculation complete','success');
   }
@@ -2081,9 +2081,9 @@ const FirePump = {
         <br>
         <div class="formula">NPSH_A = (P_atm + P_suction − P_vapor − P_friction) × 2.31</div>
         <div class="step">NPSH_A = (14.7 + ${suction} − 0.5 − 2) × 2.31</div>
-        <div class="answer">NPSH_A = ${fmt(npshA,1)} ft ${npshA>10?'<span class="tag tag-pass">PASS</span>':'<span class="tag tag-fail">LOW — Verify NPSH</span>'}</div>
+        <div class="answer">NPSH_A = ${fmt(npshA,1)} ft ${npshA>10?'<span class="tag tag-info">Compare with the pump NPSHr</span>':'<span class="tag tag-fail">LOW — Verify NPSH</span>'}</div>
         <div class="step">Shutoff Head (approx): ${fmt(shutoffH,0)} psi (140% of rated)</div>
-        <div class="remark">✅ Pump Type: ${type==='electric'?'Electric Motor Drive':'Diesel Engine Drive'} — Per NFPA 20. Select ${stdHp} HP rated pump.</div>
+        <div class="remark">Pump type: ${type==='electric'?'Electric Motor Drive':'Diesel Engine Drive'}. Next standard motor size: ${stdHp} HP. Confirm the selection against NFPA 20 and the manufacturer's data.</div>
       </div>`;
 
     // Pump curve chart
@@ -2114,7 +2114,7 @@ const FirePump = {
     const jHP = Eng.stdMotorHP(jBHP*1.15);
     showModal('🔸 Jockey Pump Sizing',`
       <div class="calc-block">
-        <div class="formula">Jockey Pump Design Per NFPA 20</div>
+        <div class="formula">Jockey pump estimate used by this tool</div>
         <div class="formula">Flow = max(1% of Main Flow, 5 GPM min)</div>
         <div class="step">Q_j = max(${mainFlow}×0.01, 5) = ${fmt(jFlow,1)} GPM</div>
         <div class="formula">Head = Main Head × 1.1 + 5 psi</div>
@@ -2176,7 +2176,7 @@ const WaterTank = {
         <div class="answer">Diameter = ${fmt(dims.diameter,2)} ft (${fmt(Eng.inToMm(dims.diameter*12)/25.4*0.3048,2)} m) | Height = ${fmt(dims.height,2)} ft (${fmt(Eng.ftToM(dims.height),2)} m)</div>`:''}
         ${refill>0?`<div class="formula">Refill Time = Total Volume / Refill Rate</div>
         <div class="answer">T = ${fmtComma(totalVolume)} / ${refill} = ${fmt(refillTime,0)} minutes (${fmt(refillTime/60,2)} hrs)</div>`:''}
-        <div class="remark">✅ Tank sized per NFPA 22 requirements for ${duration}-minute fire duration. Provide level indicators, overflow, and drain per code.</div>
+        <div class="remark">Tank volume calculated for a ${duration}-minute fire duration. Check NFPA 22 for the full requirements, including level indicators, overflow and drain.</div>
       </div>`;
     toast('✅ Water tank calculation complete','success');
   }
@@ -2263,7 +2263,7 @@ const Extinguisher = {
         <div class="step">A = min(π×${travelDist}², ${c.maxArea}) = ${fmtComma(coveragePerExt)} ft²</div>
         <div class="formula">Quantity = ⌈Floor Area / Coverage⌉</div>
         <div class="answer">N = ⌈${area.toLocaleString()} / ${fmtComma(coveragePerExt)}⌉ = ${qtyRequired} extinguisher(s)</div>
-        <div class="remark">✅ Provide ${qtyRequired} × ${recommended.size} ${recommended.name}, rated ${c.rating}, max travel distance ${travelDist} ft per NFPA 10.</div>
+        <div class="remark">Suggested: ${qtyRequired} × ${recommended.size} ${recommended.name}, rated ${c.rating}, for a travel distance of ${travelDist} ft. Confirm against NFPA 10.</div>
       </div>`;
     toast('✅ Extinguisher recommendation complete','success');
   }
@@ -2661,7 +2661,7 @@ const Reports = {
       const addFooter=()=>{
         doc.setDrawColor(200,200,200); doc.setLineWidth(.3); doc.line(M,H-12,W-M,H-12);
         doc.setFontSize(7); doc.setTextColor(...gray); doc.setFont(undefined,'normal');
-        doc.text('Generated by FDG-FP-HydroCal v2.0 | '+new Date().toLocaleString(),M,H-7);
+        doc.text('Prototype calculation aid. Not a certification. FDG-FP-HydroCal v2.0 | '+new Date().toLocaleString(),M,H-7);
         doc.text('Page '+doc.getNumberOfPages(),W-M,H-7,{align:'right'});
       };
 
@@ -2705,7 +2705,7 @@ const Reports = {
       doc.setFillColor(...primary); doc.rect(M,y,W-2*M,3,'F'); y+=8;
       doc.setTextColor(...primary); doc.setFontSize(22); doc.setFont(undefined,'bold');
       doc.text('FIRE PROTECTION',W/2,y,{align:'center'}); y+=12;
-      doc.text('ENGINEERING REPORT',W/2,y,{align:'center'}); y+=18;
+      doc.text('CALCULATION SUMMARY',W/2,y,{align:'center'}); y+=18;
       doc.setTextColor(...dark); doc.setFontSize(14);
       doc.text(proj.name||'Untitled Project',W/2,y,{align:'center'}); y+=10;
       doc.setFontSize(10); doc.setTextColor(...gray);
@@ -2837,11 +2837,12 @@ const Reports = {
       }
 
       // ---- SIGNATURE PAGE ----
-      doc.addPage(); addHeader('Certification & Signatures');
+      doc.addPage(); addHeader('Review Record');
       y=50;
       doc.setFontSize(9); doc.setTextColor(...dark); doc.setFont(undefined,'normal');
-      doc.text('This fire protection engineering report has been prepared in accordance with',W/2,y,{align:'center'}); y+=6;
-      doc.text(code.name+' and all applicable fire codes and standards.',W/2,y,{align:'center'}); y+=20;
+      doc.text('Calculation summary made from values entered by the user. Reference code selected: '+code.name+'.',W/2,y,{align:'center'}); y+=6;
+      doc.text('This is not a certification, a seal or a statement of code compliance.',W/2,y,{align:'center'}); y+=6;
+      doc.text('A licensed engineer must check these results before any use.',W/2,y,{align:'center'}); y+=14;
       const sigs=[['Prepared By:',proj.preparedBy],['Checked By:',proj.checkedBy],['Approved By:',proj.approvedBy]];
       sigs.forEach(([label,name])=>{
         checkPage(35);

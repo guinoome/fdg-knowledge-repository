@@ -20,7 +20,7 @@ export const MODULES = [
     availability: "Working prototype",
     maturity: "Connected",
     description: "A fuel-native operating workspace for closeout, wet stock, deliveries, pricing, safety, and evidence.",
-    outcome: "Know every liter. Close every shift with proof.",
+    outcome: "Record every liter. Close every shift with a record you can review.",
     billingModel: "Base + branch",
     plans: [
       { id: "station", name: "Station", basePrice: 250000, branchPrice: 90000, includedUsers: 5, features: ["Daily closeout", "Wet-stock control", "Evidence reports"] },

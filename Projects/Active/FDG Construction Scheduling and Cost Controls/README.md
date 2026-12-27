@@ -10,7 +10,7 @@
 - Actual cost ledger, remaining commitment snapshots, ETC/EAC and budget-overrun report.
 - Baseline freeze/revision snapshots, archive/restore, session undo, JSON/HTML portability, CSV and printable controls report.
 
-33 engine tests pass. Chrome desktop/390px tests verified blank startup, records, baseline revisions, recalculation, save/reopen, JSON restore and PDF generation. [Evidence](evidence/validation.json) · [Current handover](CURRENT_HANDOVER.md) · [Source receipts](evidence/source-review.json).
+33 engine tests passed on 2026-10-16. Chrome desktop/390px tests verified blank startup, records, baseline revisions, recalculation, save/reopen, JSON restore and PDF generation. [Evidence](evidence/validation.json) · [Current handover](CURRENT_HANDOVER.md) · [Source receipts](evidence/source-review.json).
 
 Sample budget150000PHP; actual40000; remaining forecast125000 including50000 open commitments; forecast165000; overrun15000. Reviewed progress53.3% vs uniform calendar-day plan66.7%. All records are synthetic. No costs/rates or review authority are invented for real projects.
 

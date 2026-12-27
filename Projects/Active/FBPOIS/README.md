@@ -29,7 +29,7 @@ FDG Ecosystem
 | File | What it is |
 |---|---|
 | `facility-overview-concept.html` | The Facility Overview concept, as supplied 2026-08-12 |
-| `facility-reference.png` | The supplied property reference image (Nustar-style integrated resort, Cebu) |
+| `facility-reference.png` | The supplied property reference image (Nustar-style integrated resort, Cebu). Not for a product or marketing |
 
 Open the HTML directly in a browser; it needs no server. The image is referenced relatively, so keep the two together.
 

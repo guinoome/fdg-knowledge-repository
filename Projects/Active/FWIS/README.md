@@ -279,13 +279,13 @@ Sources reach FWIS by whichever route their platform actually permits:
 
 | Capability | Sources | Route |
 |---|---|---|
-| `readable` | Outlook, Teams, Gmail | Provider API, polled. Sanctioned, no terms-of-service risk |
+| `readable` | Outlook, Teams, Gmail | Provider API, polled, under the provider's API terms |
 | `session-bridge` | Viber, Messenger | No API exists for reading personal conversations. A bridge runs where the user is already signed in and posts what it reads |
 | `inbound-only` | — | Webhook only; nothing to poll or bridge |
 
 The engine cannot tell the two apart: both produce the same `RawMessage`, so dedupe, classification and storage are shared. How a message was obtained is a transport detail, not a data model.
 
-**The bridge's receiving half is built. The sending half cannot live in this app** — the Same-Origin Policy forbids a page reading another origin's tab, which is the browser's central security guarantee rather than an obstacle to route around. A sender must be a browser extension, a desktop shell, or local automation; choosing one amends the resolved "one codebase, via the PWA" decision and is logged as open in `CLAUDE.md`, along with the account-ban risk that Viber's and Meta's terms carry.
+**The bridge's receiving half is built. The sending half cannot live in this app** — the Same-Origin Policy forbids a page reading another origin's tab, which is the browser's central security guarantee rather than an obstacle to route around. A sender must be a browser extension, a desktop shell, or local automation; choosing one amends the resolved "one codebase, via the PWA" decision and is logged as open in `CLAUDE.md`, along with the account-ban risk that Viber's and Meta's terms carry. **No sender exists. Do not build or turn one on without a legal check of each platform's terms and the consent of the people in those chats** (FLIS-1002 R1, R2, R3 and R8).
 
 Playwright is a dependency of the tests only; the app itself has none. `live-test.mjs` uses `fetch` and the real `src/sync/client.js`, so it has none either.
 

@@ -9,7 +9,7 @@ const output=resolve(process.argv[2]||join(root,'public'));
 if(existsSync(output)&&readdirSync(output).length)throw new Error('Build output is not empty. Choose a new empty output path.');
 mkdirSync(output,{recursive:true});
 const publicFiles=[
- 'index.html','styles.css','sw.js','manifest.webmanifest',
+ 'index.html','styles.css','sw.js','manifest.webmanifest','THIRD_PARTY_NOTICES.txt',
  'account/index.html','account/account.css','account/billing.css',
  'fuel-station/index.html','fuel-station/styles.css','fuel-station/premium.css',
  'fuel-station/smoked-glass.css','fuel-station/station-scene.css','fuel-station/live-wallpaper.css',

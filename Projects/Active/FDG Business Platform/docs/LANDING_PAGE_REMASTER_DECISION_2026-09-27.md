@@ -17,6 +17,10 @@ All non-home routes retain the existing operational shell, data model, local wor
 - Fuel Operations remains the first connected workspace. Other modules remain roadmap previews.
 - Google OAuth is not presented because the current Supabase client has no verified Google provider flow. A fake button would violate the truth boundary.
 
+## Proposed change — 2026-12-27
+
+Not approved yet: it takes effect only if the founder merges the branch it is on. A trial cannot be started until billing is set up, so the button reads **Create an account** and the page calls the trial and the price planned. When trials open, restore **Start Free 7-Day Trial** and its link `/account/?mode=signup&intent=trial`.
+
 ## Implementation
 
 - `src/views.js`: dedicated landing structure and catalog-driven module cards; non-home routing preserved.

@@ -1,4 +1,4 @@
-const CACHE = "fdg-business-platform-v12";
+const CACHE = "fdg-business-platform-v13";
 const SHELL = [
   "./",
   "./index.html",
