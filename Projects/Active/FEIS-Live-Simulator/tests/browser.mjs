@@ -305,7 +305,7 @@ test('a number set on the main screen counts as a sample until the user sets it'
     const p = await start(); await p.locator(`[data-system=${system}]`).click(); await p.settled();
     await p.evaluate(async () => { for (const input of document.querySelectorAll('.fields .box input')) { input.closest('details').open = true; input.focus(); input.dispatchEvent(new Event('change')); input.blur(); } }); await p.settled();
     const report = async () => { await p.locator('.actions button', { hasText: 'Report' }).click(); const text = await p.locator('dialog .report').innerText(); await p.evaluate(() => window.SIM.back()); return text; };
-    assert.equal(await p.locator('.chip').textContent(), 'Some sample data', system); assert.match(await report(), /1 of the numbers below is a made-up sample/, system);
+    assert.ok(await p.locator('.chip').isVisible(), `${system}: no sample is marked`); assert.equal(await p.locator('.chip').textContent(), 'Some sample data', system); assert.match(await report(), /1 of the numbers below is a made-up sample/, system);
     await p.type(id, value); assert.equal(await p.locator('.chip').isVisible(), false); const text = await report(); assert.match(text, /no other number is a sample/i); assert.doesNotMatch(text, /typed by the user/); await finish(p);
   }
 });
@@ -337,12 +337,12 @@ test('saved work: save, open, delete, undo, and names are only text', async () =
 
 test('saved work: nothing is replaced or thrown away without a word and a way back', async () => {
   const p = await start(), panel = () => p.locator('.actions button', { hasText: 'Saved work' }).click(), save = async name => { await panel(); await p.locator('#work-name').fill(name); await p.locator('.save button').first().click(); };
-  await p.type('lift', '9'); await save('House'); await p.evaluate(() => window.SIM.back());
+  await p.type('lift', '9'); await save('House'); await p.evaluate(() => window.SIM.back()); await p.type('lift', '10');
   await p.locator('[data-system=tap]').click(); await p.type('demand', '0.7'); await save('House'); const said = p.locator('.save .replaced');
   assert.match(await said.textContent(), /replaced.*House.*Roof tank/); await said.locator('button').click(); assert.match(await p.locator('.work .open').textContent(), /Roof tank/); assert.equal(await p.locator('.work b').count(), 1);
   await p.locator('.work .open').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '9'); assert.match(await p.locator('.toast').textContent(), /Opened House/);
   await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('[aria-current=true]').textContent(), 'Top tap'); assert.equal(await p.locator('#demand').inputValue(), '0.7');
-  await p.locator('[data-system=tank]').click(); await p.type('lift', '11'); await panel(); await p.locator('.work .open').click(); await p.settled(); await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await p.waitForTimeout(350);
+  await p.locator('[data-system=tank]').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '10', 'the last numbers of the opened system are gone'); await p.type('lift', '11'); await panel(); await p.locator('.work .open').click(); await p.settled(); await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await p.waitForTimeout(350);
   await p.reload(); await p.waitForSelector('body.ready'); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await finish(p);
 });
 

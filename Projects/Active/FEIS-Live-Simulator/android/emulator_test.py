@@ -415,6 +415,7 @@ def explain(part, e, times):
         looks += [
             ("app log", lambda: adb("logcat", "-d", "-t", "60", "-s", "FEISSIM", "chromium", timeout=30)),
             ("busiest", lambda: adb("shell", "top", "-b", "-n", "1", "-m", "8", "-o", "PID,%CPU,%MEM,TIME+,ARGS", timeout=30)),
+            ("emulator", lambda: subprocess.run(["sh", "-c", "pgrep -l qemu || echo the emulator program has stopped; free -m | head -2; tail -c 1500 \"$1\"", "sh", str(OUT.parent / "emulator.log")], capture_output=True, text=True, timeout=20).stdout),
             ("whole log", lambda: print(adb("logcat", "-d", "-t", "300", timeout=30))),
         ]
     for name, look in looks:
