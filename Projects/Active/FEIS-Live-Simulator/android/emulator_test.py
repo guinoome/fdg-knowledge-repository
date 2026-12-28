@@ -174,7 +174,12 @@ class Updates:
             def log_message(self, *args):
                 pass
 
-        threading.Thread(target=http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever, daemon=True).start()
+        self.http = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler)
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.http.shutdown()
+        self.http.server_close()
 
     def offer(self, build, version, changes, honest=True):
         files = {f["path"]: (WEB / f["path"]).read_bytes() for f in RELEASE["files"]}
@@ -318,6 +323,13 @@ def ready_for_the_next_part():
 
 def updates():
     server = Updates()
+    try:
+        three_updates(server)
+    finally:
+        server.close()
+
+
+def three_updates(server):
     marker = b"<h1>FEIS Live Simulator</h1>"  # at the top: what is below the screen cannot be seen
     page = (WEB / "index.html").read_bytes()
     assert page.count(marker) == 1
@@ -415,7 +427,8 @@ def explain(part, e, times):
         looks += [
             ("app log", lambda: adb("logcat", "-d", "-t", "60", "-s", "FEISSIM", "chromium", timeout=30)),
             ("busiest", lambda: adb("shell", "top", "-b", "-n", "1", "-m", "8", "-o", "PID,%CPU,%MEM,TIME+,ARGS", timeout=30)),
-            ("emulator", lambda: subprocess.run(["sh", "-c", "pgrep -l qemu || echo the emulator program has stopped; free -m | head -2; tail -c 1500 \"$1\"", "sh", str(OUT.parent / "emulator.log")], capture_output=True, text=True, timeout=20).stdout),
+            ("crash log", lambda: adb("logcat", "-b", "crash", "-d", timeout=30)[-1500:]),
+            ("emulator", why_the_emulator_stopped),
             ("whole log", lambda: print(adb("logcat", "-d", "-t", "300", timeout=30))),
         ]
     for name, look in looks:
@@ -428,29 +441,69 @@ def explain(part, e, times):
 
 
 def nothing_crashed():
+    assert adb("get-state").strip() == "device", "the phone does not answer, so nobody can say that nothing crashed"
     crashes = adb("logcat", "-b", "crash", "-d")
     assert PKG not in crashes, crashes[-3000:]
     hangs = [line for line in adb("logcat", "-d", "-b", "main,system").splitlines() if f"ANR in {PKG}" in line]
     assert not hangs, hangs
-    ok("No crash and no hang in the whole run")
+
+
+# ---- the emulator itself ----------------------------------------------------
+
+def emulator_runs():
+    return subprocess.run(["pgrep", "qemu"], capture_output=True).returncode == 0
+
+
+def why_the_emulator_stopped():
+    look = "pgrep -l qemu || echo the emulator program has stopped; sudo -n dmesg | grep -iE 'qemu|out of memory' | tail -4; free -m | head -2; tail -c 900 \"$1\""
+    return subprocess.run(["sh", "-c", look, "sh", str(OUT.parent / "emulator.log")], capture_output=True, text=True, timeout=20).stdout
+
+
+def prepare():
+    adb("logcat", "-G", "8M")
+    adb("logcat", "-c")
+    shell("settings", "put", "global", "hide_error_dialogs", "1")  # a hanging home screen must not cover the app; the app's own hangs are looked up after each part
+
+
+def start_the_emulator_again():
+    subprocess.run(["sh", str(HERE / "start_emulator.sh"), str(OUT.parent / "emulator.log")], check=True, timeout=600)
+    prepare()
+
+
+def go(parts):
+    """Each part is tried, also after one has failed: one run then shows everything there is to repair.
+
+    A part is done a second time only when the emulator program itself has stopped, because then nothing can be seen
+    of the app any more. What the app gets wrong is never tried twice.
+    """
+    failed = []
+    for part in parts:
+        for chance in (1, 2):
+            try:
+                if chance == 2:
+                    start_the_emulator_again()
+                if (failed or chance == 2) and part in (report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing):
+                    ready_for_the_next_part()
+                part()
+                nothing_crashed()
+                break
+            except Exception as e:
+                if chance == 1 and not emulator_runs():
+                    print(f"::warning title=EMULATOR::The emulator program stopped during {part.__name__}. It is started again and this part is repeated.%0A" + why_the_emulator_stopped().replace("%", "%25").replace("\n", "%0A"), flush=True)
+                    continue
+                failed.append(part.__name__)
+                explain(part.__name__, e, len(failed))
+                break
+    return failed
 
 
 def main():
     version = int(shell("getprop", "ro.build.version.sdk"))
-    adb("logcat", "-G", "8M")
-    adb("logcat", "-c")
-    shell("settings", "put", "global", "hide_error_dialogs", "1")  # a hanging home screen must not cover the app; the app's own hangs are looked up at the end
-    parts = [old_phone] if version < 30 else [first_use_without_network, report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing, updates, live_source]
-    failed = []
-    for part in parts + [nothing_crashed]:  # each part is tried, also after one has failed: one run then shows everything there is to repair
-        try:
-            if failed and part in (report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing):
-                ready_for_the_next_part()
-            part()
-        except Exception as e:
-            failed.append(part.__name__)
-            explain(part.__name__, e, len(failed))
+    prepare()
+    failed = go([old_phone] if version < 30 else [first_use_without_network, report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing, updates, live_source])
     assert not failed, f"failed: {', '.join(failed)}"
+    ok("No crash and no hang in the whole run")
 
 
-main()
+if __name__ == "__main__":
+    main()
