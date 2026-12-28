@@ -2,17 +2,17 @@
  "format": "feis-mpr-pack",
  "format_version": 1,
  "channel": "preview",
- "pack_version": 2,
- "released_at": "2026-12-22",
+ "pack_version": 3,
+ "released_at": "2026-12-28",
  "min_app_version_code": 1,
  "disclaimer": "Independent study aid. Not affiliated with, endorsed by, or approved by the Professional Regulation Commission (PRC) or the Professional Regulatory Board for Master Plumbers. All questions are original practice items, not past or actual board examination questions. Always confirm requirements against the current official law, rules and plumbing code.",
  "preview_notice": "Preview content: answers were checked by an AI assistant against the cited source. No licensed Master Plumber has reviewed them yet. Report anything that looks wrong.",
  "topics_weights_source": {
   "source_id": "SRC-IRR-2024",
   "locator": "Rule V, Section 16 (Subjects for the MPLE)",
-  "note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). Mock-exam lengths and time limits in this app are practice settings, not official PRC settings."
+  "note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). The PRC programme of the July 11-12, 2026 examination prints the same weights and the hours used by the Board exam simulation. All other lengths and time limits in this app are practice settings, not official PRC settings."
  },
- "practice_settings_note": "Time limits, item counts and pass marks in these sets are practice settings chosen by this app. They are not official PRC examination rules. The official passing rating for the MPLE has not been verified from a primary source.",
+ "practice_settings_note": "The Board exam simulation follows the subjects, order, hours and weights in the PRC programme of the July 11-12, 2026 examination; check the programme of your own examination. All other time limits, and every item count and pass mark, are practice settings chosen by this app, not official PRC rules. The programme does not state the number of questions, and the official passing rating has not been verified from a primary source.",
  "topics": [
   {
    "id": "arithmetic",
@@ -8887,6 +8887,66 @@
    "time_limit_minutes": null,
    "shuffle_questions": true,
    "shuffle_options": false
+  },
+  {
+   "id": "SET-BOARD-ARI",
+   "title": "Board simulation: Plumbing Arithmetic",
+   "description": "Day 1, 8:00 to 10:00 a.m.",
+   "kind": "mock",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "arithmetic"
+    ]
+   },
+   "time_limit_minutes": 120,
+   "shuffle_questions": true,
+   "shuffle_options": true
+  },
+  {
+   "id": "SET-BOARD-SDI",
+   "title": "Board simulation: Sanitation, Plumbing Design and Installation",
+   "description": "Day 1, 11:00 a.m. to 5:00 p.m.",
+   "kind": "mock",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "design_installation"
+    ]
+   },
+   "time_limit_minutes": 360,
+   "shuffle_questions": true,
+   "shuffle_options": true
+  },
+  {
+   "id": "SET-BOARD-CODE",
+   "title": "Board simulation: Plumbing Code",
+   "description": "Day 2, 8:00 to 10:00 a.m.",
+   "kind": "mock",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "code"
+    ]
+   },
+   "time_limit_minutes": 120,
+   "shuffle_questions": true,
+   "shuffle_options": true
+  },
+  {
+   "id": "SET-BOARD-PRP",
+   "title": "Board simulation: Practical Problems and Experiences",
+   "description": "Day 2, 11:00 a.m. to 5:00 p.m.",
+   "kind": "mock",
+   "selection": {
+    "mode": "topics",
+    "topic_ids": [
+     "practical"
+    ]
+   },
+   "time_limit_minutes": 360,
+   "shuffle_questions": true,
+   "shuffle_options": true
   }
  ],
  "stats": {

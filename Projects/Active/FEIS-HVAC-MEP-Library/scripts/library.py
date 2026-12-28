@@ -1,4 +1,4 @@
-"""Reads the library's text files, checks them, and builds the pack the app downloads.
+"""Reads the library's text files, checks them, and builds its versioned pack.
 
 One Markdown file per item in content/items. Each has a short header between --- lines, then
 ordinary Markdown: "## Section", paragraphs, "- " bullets, "1. " steps, tables, "> " notes,

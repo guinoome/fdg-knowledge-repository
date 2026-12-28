@@ -2,6 +2,11 @@
 
 Library packs follow `pack_version` in `content/library.json`.
 
+## 2026-12-28: a project of its own
+
+- The library left the Master Plumber Reviewer app in its version 0.4.0. The content and pack 1 did not change.
+- The builder no longer writes a copy into the app, and the checks run in their own workflow, `feis-hvac-library-ci.yml`.
+
 ## Pack 1 (preview) — 2026-12-24
 
 First version, built into app 0.2.0.

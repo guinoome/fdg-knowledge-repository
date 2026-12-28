@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- library.db holds the projects and checklists of version 0.3.0 and older. This app no longer shows them, but keeps them. -->
 <full-backup-content>
     <include domain="database" path="mpr.db" />
     <include domain="database" path="mpr.db-wal" />

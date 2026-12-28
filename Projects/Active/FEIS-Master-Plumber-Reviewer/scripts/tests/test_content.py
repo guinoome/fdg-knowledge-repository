@@ -92,7 +92,7 @@ class RealContentTests(unittest.TestCase):
         content = load()
         topic_of = {q["id"]: q["topic_id"] for q in content.questions}
         for s in content.sets_doc["sets"]:
-            if s["kind"] != "mock":
+            if s["kind"] != "mock" or s["selection"]["mode"] != "explicit":
                 continue
             ids = s["selection"]["question_ids"]
             counts = {t: 0 for t in mc.TOPIC_PREFIX}
@@ -103,6 +103,18 @@ class RealContentTests(unittest.TestCase):
             self.assertEqual(counts["code"] / n, 0.10, s["id"])
             self.assertEqual(counts["design_installation"] / n, 0.40, s["id"])
             self.assertEqual(counts["practical"] / n, 0.40, s["id"])
+
+    def test_board_simulation_follows_the_prc_programme(self):
+        """Order, hours and subjects as printed in the programme of July 11-12, 2026."""
+        content = load()
+        sessions = [s for s in mc.build_pack(content, "preview")["sets"] if s["id"].startswith("SET-BOARD-")]
+        self.assertEqual(
+            [(s["selection"]["topic_ids"], s["time_limit_minutes"]) for s in sessions],
+            [(["arithmetic"], 120), (["design_installation"], 360), (["code"], 120), (["practical"], 360)],
+        )
+        weights = {t["id"]: t["official_weight_percent"] for t in content.topics_doc["topics"]}
+        self.assertEqual([weights[s["selection"]["topic_ids"][0]] for s in sessions], [10, 40, 10, 40])
+        self.assertTrue(all(s["shuffle_questions"] and s["shuffle_options"] for s in sessions))
 
 
 class NegativeTests(unittest.TestCase):

@@ -26,7 +26,6 @@ import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val c = appContainer()
-    val library by c.library.library.collectAsStateWithLifecycle()
     val release by c.content.latestRelease.collectAsStateWithLifecycle(initialValue = null)
     val sources by c.content.sources.collectAsStateWithLifecycle(initialValue = emptyList())
     val uri = LocalUriHandler.current
@@ -43,15 +42,6 @@ fun AboutScreen(onBack: () -> Unit) {
                     )
                 }
 
-                library?.pack?.let { l ->
-                    InfoCard {
-                        Text("${l.title}, version ${l.packVersion}", style = MaterialTheme.typography.titleMedium)
-                        Text(l.notice, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Text(l.disclaimer, style = MaterialTheme.typography.bodyMedium)
-                        Text("Each guide and calculator lists its own sources at the end.", style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-
                 SectionTitle("How questions are checked")
                 InfoCard {
                     Text("Every question is original practice material, written for this app. None is a past or actual board examination question.", style = MaterialTheme.typography.bodyMedium)
@@ -62,15 +52,20 @@ fun AboutScreen(onBack: () -> Unit) {
                     Text("Questions that depend on the plumbing code are held back until the authoritative edition of the code is confirmed and obtained.", style = MaterialTheme.typography.bodyMedium)
                 }
 
+                release?.practiceSettingsNote?.takeIf { it.isNotBlank() }?.let { note ->
+                    SectionTitle("How the exams are set")
+                    InfoCard { Text(note, style = MaterialTheme.typography.bodyMedium) }
+                }
+
                 SectionTitle("Privacy")
                 InfoCard {
-                    Text("No account, no ads, no analytics, no tracking. Your answers, scores, bookmarks, reports, projects, prices and checklists stay on this phone.", style = MaterialTheme.typography.bodyMedium)
+                    Text("No account, no ads, no analytics, no tracking. Your answers, scores, bookmarks and reports stay on this phone.", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "The only network use is the optional daily update check: it downloads public library and question files from raw.githubusercontent.com and reads the public list of app releases from api.github.com (both GitHub). " +
+                        "The only network use is the optional daily update check: it downloads public question files from raw.githubusercontent.com and reads the public list of app releases from api.github.com (both GitHub). " +
                             "Like any web server, GitHub can see your IP address when it answers. Turn the daily check off in Settings if you prefer.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    Text("Phone backup may include your study history and saved records if your phone's backup is on.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Phone backup may include your study history if your phone's backup is on.", style = MaterialTheme.typography.bodyMedium)
                 }
 
                 SectionTitle("Question sources")

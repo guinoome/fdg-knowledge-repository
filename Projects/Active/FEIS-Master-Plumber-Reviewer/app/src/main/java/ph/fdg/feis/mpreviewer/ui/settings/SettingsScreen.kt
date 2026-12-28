@@ -60,7 +60,6 @@ import ph.fdg.feis.mpreviewer.data.ThemeMode
 import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
 import ph.fdg.feis.mpreviewer.data.db.QuestionReportEntity
 import ph.fdg.feis.mpreviewer.data.pack.PackValidator
-import ph.fdg.feis.mpreviewer.library.Library
 import ph.fdg.feis.mpreviewer.ui.appViewModel
 import ph.fdg.feis.mpreviewer.ui.components.AppScaffold
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
@@ -74,11 +73,10 @@ data class SettingsUi(
     val settings: AppSettings = AppSettings(),
     val release: ContentReleaseEntity? = null,
     val reports: List<QuestionReportEntity> = emptyList(),
-    val library: Library? = null,
 )
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
-    val ui: StateFlow<SettingsUi> = combine(c.settings.settings, c.content.latestRelease, c.study.reports, c.library.library) { s, r, reports, l -> SettingsUi(s, r, reports, l) }
+    val ui: StateFlow<SettingsUi> = combine(c.settings.settings, c.content.latestRelease, c.study.reports) { s, r, reports -> SettingsUi(s, r, reports) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUi())
 
     fun setTheme(v: ThemeMode) = viewModelScope.launch { c.settings.setTheme(v) }
@@ -181,7 +179,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                     )
                 }
 
-                SectionTitle("Library and question updates")
+                SectionTitle("Question updates")
                 InfoCard {
                     val r = ui.release
                     Text(
@@ -191,16 +189,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                             ", released ${r.releasedAt}.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    ui.library?.let { l ->
-                        Text(
-                            "Library: v${l.pack.packVersion}, ${l.pack.items.size} titles, ${if (l.downloaded) "downloaded update" else "built into the app"}, released ${l.pack.releasedAt}.",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text("Check for updates daily", style = MaterialTheme.typography.bodyLarge)
-                            Text("Downloads new library content and questions, and looks for a newer app version. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Downloads new questions, and looks for a newer app version. Nothing about you is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(checked = s.autoUpdate, onCheckedChange = { vm.setAutoUpdate(it) })
                     }

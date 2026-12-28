@@ -36,6 +36,9 @@ object TestPacks {
 
     fun JsonObject.questions(): List<JsonObject> = getValue("questions").jsonArray.map { it.jsonObject }
 
+    /** How many questions the bundled pack has for one topic. */
+    fun count(topicId: String): Int = parse().questions().count { it["topic_id"]!!.jsonPrimitive.content == topicId }
+
     val nextVersion: Int get() = bundledManifest.packVersion + 1
 
     /** The pack after the bundled one: one question re-keyed (new content_version), one removed. */

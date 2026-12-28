@@ -121,6 +121,18 @@
       "verification_note": "Sec. 7.2 (sine as opposite / hypotenuse) read on 2026-12-22."
     },
     {
+      "id": "SRC-PRC-PROGRAM-2026-07",
+      "source_type": "regulation",
+      "title": "Program of the July 11-12, 2026 Master Plumbers Licensure Examination",
+      "issuer": "Professional Regulation Commission / Professional Regulatory Board for Master Plumbers",
+      "edition": "Dated April 22, 2026; the programmes of July 12-13, 2025 and February 19-20, 2026 give the same subjects, hours and weights",
+      "url": "https://www.prc.gov.ph/sites/default/files/DRAFT%20OF%20THE%20MPLE%20PROGRAM%20FOR%20JULY%202026%20final%20edits.pdf",
+      "accessed_at": "2026-12-28",
+      "copyright": "Work of the Government of the Philippines: no copyright subsists (RA 8293 Sec. 176); prior approval needed to exploit it for profit.",
+      "verification_status": "verified_primary",
+      "verification_note": "Schedule read as text on 2026-12-28 and compared with the 2025 and February 2026 programmes and the PRC Davao advisory for July 2026. Used for the hours, order and weights of the Board exam simulation, never as the source of an answer. It states neither the number of questions nor the passing rating."
+    },
+    {
       "id": "SRC-RNPCP",
       "source_type": "code",
       "title": "Revised National Plumbing Code of the Philippines",

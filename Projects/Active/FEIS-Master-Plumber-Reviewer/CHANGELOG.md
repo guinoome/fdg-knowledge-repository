@@ -2,10 +2,20 @@
 
 All notable changes to the FEIS Master Plumber Reviewer. App versions follow `versionName`; question packs follow `pack_version` in `content/release.json`.
 
-## [Unreleased]
+## App 0.4.0, pack 3 (preview) — 2026-12-28
 
 ### Added
+- **Board exam simulation.** The four subjects of the licensure exam in the order and hours of the PRC programme: 2, 6, 2 and 6 hours. The clock runs on while the app is closed, answers are marked at once, and the latest result stays beside each subject. After all four, the average with the official 10/40/10/40 weights. *2 min each* gives a quick version.
+- A pace line in every timed exam: the time left for each open question.
+- Pack 3: the four board subjects as question sets. The 123 questions are the same.
+- The PRC programme in the source register.
 - A printable check sheet for a licensed Master Plumber: every question as the app shows it, the 27 kinds of live exam task, and a sign-off page (`scripts/review_sheet.py`).
+
+### Changed
+- The app opens on the reviewer, with *Exam simulation* and *Practice problems* first. It says there when a newer app version is out.
+
+### Removed
+- **The dashboard and the HVAC & MEP Library**, with its calculators, trackers and checklists ([why](decisions/ADR-005-reviewer-only-and-the-board-exam-simulation.md)). Projects and checklists made in 0.3.0 are no longer shown. Their file stays on the phone. To keep them readable, save the trackers as spreadsheet files in 0.3.0 before updating.
 
 ## App 0.3.0 (preview) — built 2026-12-24, published 2026-12-28
 

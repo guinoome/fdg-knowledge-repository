@@ -1,6 +1,8 @@
 # FEIS HVAC & MEP Library
 
-22 original reference titles for heating, ventilating, air conditioning and piping work: 11 guides, 7 calculator sets, and 4 templates and checklists. The library is the second half of the [Master Plumber Reviewer app](../FEIS-Master-Plumber-Reviewer/README.md), which opens on a dashboard with one door for each.
+22 original reference titles for heating, ventilating, air conditioning and piping work: 11 guides, 7 calculator sets, and 4 templates and checklists.
+
+> **No app shows this library at the moment.** It was part of the [Master Plumber Reviewer](../FEIS-Master-Plumber-Reviewer/README.md) in versions 0.2.0 and 0.3.0 and left it on 2026-12-28, because that app is only for the exam. The content, calculators and checks stay here, complete. The app code that shows them is in the tag `mpr-v0.3.0`. A separate app is an idea, not a decision.
 
 > **Status: preview, AI-checked.** Written and checked by an AI assistant from the public sources listed in [`content/sources.json`](content/sources.json). **No licensed engineer has reviewed it.** Use it to learn and for first estimates, not to approve a design.
 
@@ -19,8 +21,8 @@ The list of topics came from an advertisement for a paid bundle. Nothing was cop
 ## How it reaches the phone
 
 1. The titles are plain text files in `content/items/`.
-2. `scripts/build_library.py --write` checks them and builds one versioned file, `content/dist/library-v<n>.json`, plus `manifest.json` with its size and SHA-256. It also refreshes the copy built into the app.
-3. Once a day, when online, the app reads `manifest.json` from this repository's `main` branch. If the version is newer it downloads the file, checks the checksum, checks every link and formula, and reworks 72 solved calculator cases on the phone. Only then does it switch to the new version. Anything wrong leaves the old version in use.
+2. `scripts/build_library.py --write` checks them and builds one versioned file, `content/dist/library-v<n>.json`, plus `manifest.json` with its size and SHA-256.
+3. A phone that still has version 0.3.0 of the reviewer checks once a day, when online: it reads `manifest.json` from this repository's `main` branch. If the version is newer it downloads the file, checks the checksum, checks every link and formula, and reworks 72 solved calculator cases on the phone. Only then does it switch to the new version. Anything wrong leaves the old version in use.
 
 A person's own projects, checklists and typed values are kept apart from the library, so an update never touches them. **Syncing works only for content that is on `main`.**
 
@@ -29,7 +31,7 @@ A person's own projects, checklists and typed values are kept apart from the lib
 ```bash
 python scripts/build_library.py            # check only
 python -m unittest discover -s scripts/tests   # recalculate everything a second way
-python scripts/build_library.py --write    # write content/dist and the app's copy
+python scripts/build_library.py --write    # write content/dist
 ```
 
 1. Edit or add a file in `content/items/`. The [format guide](content/README.md) shows every form.

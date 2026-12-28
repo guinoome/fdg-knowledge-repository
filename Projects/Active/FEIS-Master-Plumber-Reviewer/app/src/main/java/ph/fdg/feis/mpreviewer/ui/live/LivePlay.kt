@@ -3,16 +3,11 @@ package ph.fdg.feis.mpreviewer.ui.live
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,20 +20,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import ph.fdg.feis.mpreviewer.library.LibTool
-import ph.fdg.feis.mpreviewer.library.Values
 import ph.fdg.feis.mpreviewer.live.House
-import ph.fdg.feis.mpreviewer.live.Knob
 import ph.fdg.feis.mpreviewer.live.LiveTopic
 import ph.fdg.feis.mpreviewer.ui.components.InfoCard
 import ph.fdg.feis.mpreviewer.ui.components.SectionTitle
@@ -148,46 +137,4 @@ fun SeeItLive(topic: LiveTopic) {
         Text(if (open) "Close the drawing" else "See it live: ${topic.title}")
     }
     if (open) TopicPlay(topic)
-}
-
-/** The parts of a total as bars, all from one zero line. Each bar has its name and number beside it. */
-@Composable
-fun PartBars(title: String, parts: List<Part>, unit: String, places: Int) = InfoCard {
-    SectionTitle(title)
-    val most = parts.maxOf { it.value }.coerceAtLeast(1e-9)
-    parts.forEach { p ->
-        val text = pretty(Values.show(p.value, places, unit))
-        Column(Modifier.fillMaxWidth().padding(vertical = 2.dp).semantics(mergeDescendants = true) { contentDescription = "${p.label}: $text" }) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(p.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Text(text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            }
-            Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
-                val share = (p.value / most).toFloat().coerceIn(0f, 1f)
-                if (share > 0f) Box(Modifier.fillMaxWidth(share).height(10.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.primary))
-            }
-        }
-    }
-}
-
-/**
- * The picture of a calculator with its sliders. [set] writes a value the way typing it would.
- * [current] is false while a typed value needs fixing: the last good picture then stays, faded.
- */
-@Composable
-fun ToolGraphic(tool: LibTool, picture: ToolPicture?, current: Boolean, value: (String) -> Double, visible: Set<String>, set: (String, Double) -> Unit) {
-    if (picture != null) Column(Modifier.alpha(if (current) 1f else 0.4f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        picture.drawing?.let { d ->
-            val motion = rememberMotion()
-            DrawingCard(motion, note = picture.words) { LiveCanvas(d, picture.values, rememberInk(), motion.clock, picture.words) }
-        }
-        if (picture.parts.isNotEmpty()) PartBars(if (picture.drawing == null) picture.words else "In numbers", picture.parts, picture.unit, picture.places)
-    }
-    val slides = ToolPictures.slides[tool.id].orEmpty().mapNotNull { s -> tool.inputs.firstOrNull { it.id == s.input && it.id in visible }?.let { s to it } }
-    if (slides.isNotEmpty()) InfoCard {
-        slides.forEach { (s, i) ->
-            val knob = Knob(i.id, "Slide: ${i.label.replaceFirstChar(Char::lowercase)}", i.unit, s.min, s.max, s.step, places = s.places)
-            KnobControl(knob, value(i.id)) { set(i.id, it) }
-        }
-    }
 }

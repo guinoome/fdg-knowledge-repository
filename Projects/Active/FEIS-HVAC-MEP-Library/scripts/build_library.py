@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Check the library and build the pack the app downloads.
+"""Check the library and build its versioned pack.
 
   python scripts/build_library.py            check only
-  python scripts/build_library.py --write    also write content/dist and the copy built into the app
+  python scripts/build_library.py --write    also write content/dist
 
 A published version is never overwritten with different content: raise pack_version in
-content/library.json first. The newest three packs stay online for phones that are mid-update.
+content/library.json first. The newest three packs stay online: version 0.3.0 of the Master Plumber
+Reviewer, the last app that shows the library, may still download them.
 """
 from __future__ import annotations
 
@@ -17,14 +18,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ASSETS = ROOT.parent / "FEIS-Master-Plumber-Reviewer" / "app" / "src" / "main" / "assets" / "library"
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--root", default=str(ROOT))
-    ap.add_argument("--assets", default=str(APP_ASSETS))
     args = ap.parse_args(argv)
     root = Path(args.root)
     try:
@@ -53,11 +52,7 @@ def main(argv=None) -> int:
     target.write_bytes(data)
     (dist / "manifest.json").write_bytes(library.canonical(manifest))
     for old in sorted(dist.glob("library-v*.json"), key=lambda p: int(p.stem[9:]))[:-3]: old.unlink()
-    assets = Path(args.assets)
-    assets.mkdir(parents=True, exist_ok=True)
-    (assets / "library.json").write_bytes(data)
-    (assets / "manifest.json").write_bytes(library.canonical(manifest))
-    print(f"wrote {target.name} and the app copy")
+    print(f"wrote {target.name}")
     return 0
 
 

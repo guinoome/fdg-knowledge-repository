@@ -199,7 +199,10 @@ fun ExamScreen(attemptId: Long, onBack: () -> Unit, onFinished: () -> Unit) {
                 val scroll = key(index) { rememberScrollState() } // every question starts at its top
                 Column(Modifier.verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(progressLine(view.items), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                        Column(Modifier.weight(1f)) {
+                            Text(progressLine(view.items), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            paceLine(left, view.items.count { it.selectedKey == null })?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        }
                         FilterChip(
                             selected = item.flagged,
                             onClick = { vm.flag(item.position, !item.flagged) },
@@ -339,3 +342,7 @@ internal fun progressLine(items: List<AttemptItemEntity>): String {
     val open = answered - correct - wrong
     return "$answered of ${items.size} answered \u00b7 $correct correct \u00b7 $wrong wrong" + (if (open > 0) " \u00b7 $open not checked" else "")
 }
+
+/** The time left shared out over the open questions, or null when there is no clock or nothing is open. */
+internal fun paceLine(leftMillis: Long?, open: Int): String? =
+    if (leftMillis == null || open == 0) null else "Pace: ${formatDuration(leftMillis / open)} for each open question"

@@ -27,13 +27,12 @@ WCAG 2.x contrast ratios, computed from the hex values in `Theme.kt`.
 
 All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light outline was changed from `#94A3B8` (2.56:1, failing) to `#64748B`.
 
-## Dashboard and library (0.2.0)
+## Home and the board exam simulation (0.4.0)
 
-- The dashboard has two large cards, one per section, each with an icon, a name, what is inside and its version. Settings and About sit below them. The whole card is the touch target.
-- The library's list is one search box, four filter chips (All, Guides, Calculators, Templates) and the 22 titles in their numbered order.
-- A guide opens with short sections that expand one at a time or all at once. Formulas, examples, notes and warnings each have their own tinted block, and warnings also carry an icon and the word "Warning" for TalkBack.
-- A calculator shows its main answer large and the rest as rows. It works while you type. A wrong value is explained under its own box, and the answer is hidden until it is fixed.
-- Table rows are read out as "heading: value".
+- Home has two main groups, *Exam simulation* and *Practice problems*, then progress, settings and sources. The board exam simulation is the one filled card, so the eye lands there first; everything else is outlined. Anything unfinished sits above both.
+- The simulation is one page: the choice of time, then the four subjects in exam order. Each card says when the real session is, how many questions, how long, and its weight. The weights are what matter for studying, so they are on every card.
+- A subject that is running has a filled button that says the clock is running. Others have an outlined *Start*. For TalkBack every button also says its subject, so it never reads four equal buttons.
+- During an exam the pace line sits under the running score, in the same quiet style. It informs; only the clock itself turns red.
 
 ## Live diagrams and exams (0.3.0)
 
@@ -43,7 +42,6 @@ All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light 
 - The house has lettered buttons of 48 dp beside its parts, joined by lines, so no pipe has to be hit exactly.
 - An open exam task shows only what is given. After *Check answer* the verdict has an icon and a word, and a ring with a check mark shows the right place.
 - *I don't know* is always there. It counts as wrong and shows the solution. Leaving needs no question, because every checked task is already saved.
-- Calculator charts use one colour and one zero line, with the name and number beside each bar.
 
 ## Status is never colour alone
 
@@ -62,7 +60,7 @@ All text pairs pass AA (4.5:1), and all non-text boundaries pass 3:1. The light 
 - Every control is at least 48 × 48 dp; answer options are at least 56 dp tall.
 - Content is limited to a 720 dp readable width on tablets and landscape.
 - Edge-to-edge with system-bar insets handled by the scaffold.
-- Movement in a drawing shows something: water runs faster when the flow is faster, a needle turns with the pressure. Two small touches are there only for life: the turning fan and the floating drop on the Dashboard.
+- Movement in a drawing shows something: water runs faster when the flow is faster, a needle turns with the pressure.
 - Every drawing can be paused. When the phone has animations switched off, everything starts still, the score fills at once and a flush shows its result directly.
 - Text scales with the system font size times the in-app text size (0.85–1.6).
 

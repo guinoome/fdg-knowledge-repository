@@ -1,6 +1,6 @@
 # Source register: FEIS Master Plumber Reviewer
 
-The machine-readable register is [`sources.json`](sources.json); the validator checks every question against it. This page explains each source, how far it has been verified, and what it may be used for. Last reviewed: 2026-12-22.
+The machine-readable register is [`sources.json`](sources.json); the validator checks every question against it. This page explains each source, how far it has been verified, and what it may be used for. Last reviewed: 2026-12-28.
 
 ## Rules
 
@@ -24,6 +24,7 @@ The machine-readable register is [`sources.json`](sources.json); the validator c
 | SRC-OSX-CONTMATH | textbook | OpenStax *Contemporary Mathematics* | Web edition | `verified_secondary`: Sec. 6.3 (simple interest), Sec. 6.4 (compound interest) | Yes (arithmetic only) |
 | SRC-OSX-FINACC | textbook | OpenStax *Principles of Accounting, Volume 1* | Web edition | `verified_secondary`: Sec. 11.3 Table 11.2 (straight-line depreciation) | Yes (arithmetic only) |
 | SRC-OSX-AT2E | textbook | OpenStax *Algebra and Trigonometry 2e* | 2e web edition | `verified_secondary`: Sec. 7.2 (sine) | Yes (arithmetic only) |
+| SRC-PRC-PROGRAM-2026-07 | regulation | Program of the July 11-12, 2026 Master Plumbers Licensure Examination ([PRC copy](https://www.prc.gov.ph/sites/default/files/DRAFT%20OF%20THE%20MPLE%20PROGRAM%20FOR%20JULY%202026%20final%20edits.pdf)) | Dated 22 April 2026 | `verified_primary`: schedule read 2026-12-28; the [July 2025](https://www.prc.gov.ph/sites/default/files/042125-%202025%20MPLE%20PROGRAM-final.pdf) and [February 2026](https://www.prc.gov.ph/sites/default/files/112626-FEBRUARY%202026%20MPLE%20PROGRAM-1st%20draft%20-fINAL%20(2).pdf) programmes and the [Davao advisory](https://www.prc.gov.ph/sites/default/files/RA2026/RA%20Master%20Plumber%20Davao%20July%202026.pdf) give the same hours. The PRC file name still says "draft" | Exam hours, order and weights only |
 | SRC-RNPCP | code | Revised National Plumbing Code of the Philippines | **Unresolved**: a 1999 code is described by secondary sources; IRR Sec. 3(p) names an "RNCP-2009 edition" | `not_obtained` | **No.** The three questions drafted from it stay in `content/questions/_candidates/` |
 | SRC-OWNER-MATERIALS | secondary notes | Owner-supplied review archives (two ZIP files of reviewer notes and reference copies) | Supplied 2026-12-22 | `locator_only` | **Never.** Used only to find topics to check against primary sources |
 
@@ -37,6 +38,7 @@ The machine-readable register is [`sources.json`](sources.json); the validator c
 ## Open items
 
 1. **RNPCP edition.** Identify the edition the Board currently examines on and obtain an authoritative copy. Until then, Plumbing Code questions are limited to RA 1378 and the IRR. Owner: founder, with a licensed Master Plumber.
-2. **Official passing rating.** The app's 70% is a practice setting, labelled as such. Confirm the official rule from the IRR or a Board resolution before stating it anywhere.
-3. **1995 syllabus.** Now read in full and used to choose topics. Confirm whether the Board has issued a newer one. Topic weights still come from IRR Rule V Sec. 16.
-4. **Technical review.** All 123 bundled questions are `ai_checked`. None is `approved`. Only a named, qualified human reviewer can approve, and that approval is recorded in the question's `reviewer` field.
+2. **Number of questions.** The PRC programme does not state it. The Board exam simulation uses all questions the app has for a subject, up to 100.
+3. **Official passing rating.** The app's 70% is a practice setting, labelled as such. Confirm the official rule from the IRR or a Board resolution before stating it anywhere.
+4. **1995 syllabus.** Now read in full and used to choose topics. Confirm whether the Board has issued a newer one. Topic weights still come from IRR Rule V Sec. 16.
+5. **Technical review.** All 123 bundled questions are `ai_checked`. None is `approved`. Only a named, qualified human reviewer can approve, and that approval is recorded in the question's `reviewer` field.

@@ -34,18 +34,24 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 
 | # | Requirement | Acceptance | Status |
 |---|---|---|---|
-| F20 | A dashboard with two sections: HVAC & MEP Library and Master Plumber Reviewer | It is the first screen; both open from it; the reviewer keeps its history | Built: `AppFlowTest`; emulator update from 0.1.1 |
-| F21 | The library covers the 22 requested subjects with original content | 11 guides, 7 calculator sets, 4 templates, each with sources and an AI-checked notice | Built: `test_all_22_items`. **Review by a licensed engineer: open** |
-| F22 | Library content syncs to the phone | A newer pack is verified, tested and installed; a bad one changes nothing; the person's records are never touched | Built: `LibraryStorageTest`; real download on emulators from a test branch. From `main`: after the merge |
+| F20–F22 | A dashboard, the HVAC & MEP Library, and syncing its content | (see 0.3.0) | **Withdrawn from this app** on 2026-12-28 at the owner's request ([ADR-005](../decisions/ADR-005-reviewer-only-and-the-board-exam-simulation.md)). The library is a project of its own |
 
 ### Added after 0.2.0 (app 0.3.0)
 
 | # | Requirement | Acceptance | Status |
 |---|---|---|---|
-| F23 | Live interactive graphics | Ten diagrams respond to dragging, sliders and taps; every library calculator has a picture or chart and sliders | Built: `DrawingsTest`; `AppFlowTest`; emulator walk `live` |
+| F23 | Live interactive graphics | Ten diagrams respond to dragging, sliders and taps | Built: `DrawingsTest`; `AppFlowTest`; emulator walk `live` |
 | F24 | A live exam answered on the drawings | Marked at once with the solution; new numbers each time; optional clock; points, runs, personal best, retry of missed kinds; kept in the history | Built: `LiveExamTest`, `LiveRoundsTest`; `AppFlowTest`; emulator walk `live` |
 | F25 | The drawing beside the explanation | An explanation offers the matching diagram without leaving the exam | Built: `aQuestionOpensADrawingAboutTheSameThing`, `anExplanationOpensItsDrawingInPlace` |
-| F26 | Earlier history untouched | The exam and library databases do not change | Built: a separate `live.db`; emulator update from 0.2.0 |
+| F26 | Earlier history untouched | The exam database does not change | Built: a separate `live.db`; emulator update from 0.2.0 |
+
+### Added on 2026-12-28 (app 0.4.0)
+
+| # | Requirement | Acceptance | Status |
+|---|---|---|---|
+| F27 | The app holds only the reviewer: practice problems and exam simulations | It opens on them; nothing about HVAC is offered; earlier exam history is kept | Built: `AppFlowTest`; emulator update from 0.3.0 |
+| F28 | A real-time simulation of the whole board exam | Four subjects in the order, hours and weights of the PRC programme; the clock runs on while the app is closed; one running exam per subject; the result stays with its subject; the weighted average after all four | Built: `test_board_simulation_follows_the_prc_programme`, `ExamEngineTest` (hours, average), `AppFlowTest`; emulator walk `board` |
+| F29 | Pace | A timed exam shows the time left for each open question | Built: `AppFlowTest`; emulator walk `board` |
 
 ## Content requirements
 
@@ -54,7 +60,7 @@ A Filipino plumber or engineer preparing for the Master Plumber Licensure Examin
 | C1 | Every question has full metadata and source fields | Built: enforced by both validators |
 | C2 | No fabricated code provisions or past board questions | Built: the RNPCP is not obtained, so no code-provision questions are packed; forbidden phrases are rejected |
 | C3 | No copyrighted review-centre material | Built: owner materials are `locator_only` and never committed |
-| C4 | Topic sets, mixed set, at least 2 mock sets, random sets from eligible questions | Built: 4 topic sets, 1 mixed set, 4 mocks of 20, random exams |
+| C4 | Topic sets, mixed set, at least 2 mock sets, random sets from eligible questions | Built: 4 topic sets, 1 mixed set, 4 mocks of 20, 4 board subjects, random exams |
 | C5 | Questions approved by a qualified reviewer | **Open.** All 123 are `ai_checked`. Needs a licensed Master Plumber |
 | C6 | Plumbing Code (RNPCP) coverage | **Open.** Blocked on identifying and obtaining the authoritative edition |
 

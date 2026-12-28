@@ -2,8 +2,6 @@ package ph.fdg.feis.mpreviewer.live
 
 import kotlinx.serialization.Serializable
 import ph.fdg.feis.mpreviewer.domain.Question
-import ph.fdg.feis.mpreviewer.library.LibChoice
-import ph.fdg.feis.mpreviewer.library.Values
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
@@ -27,6 +25,9 @@ object Dial {
     const val FLOW = 20.0
 }
 
+/** One of a few values to choose from, such as a kind of pipe. */
+@Serializable data class Choice(val label: String, val value: Double)
+
 /** A value the person changes on a drawing: by dragging it, with its slider, or one step at a time. */
 @Serializable
 data class Knob(
@@ -38,7 +39,7 @@ data class Knob(
     val step: Double = 1.0,
     val start: Double = 0.0,
     val places: Int = 0,
-    val choices: List<LibChoice> = emptyList(),
+    val choices: List<Choice> = emptyList(),
 ) {
     /** The nearest value this knob can take. */
     fun snap(v: Double): Double {
@@ -47,7 +48,7 @@ data class Knob(
         return BigDecimal.valueOf(min).add(BigDecimal.valueOf(step).multiply(BigDecimal.valueOf(steps))).toDouble().coerceIn(min, max)
     }
 
-    fun show(v: Double): String = choices.firstOrNull { it.value == v }?.label ?: Values.show(v, places, unit)
+    fun show(v: Double): String = choices.firstOrNull { it.value == v }?.label ?: withUnit(v, places, unit)
 }
 
 /** A worked-out value shown beside a drawing. */
@@ -70,16 +71,32 @@ class LiveTopic(
     val start: Map<String, Double> get() = knobs.associate { it.id to it.start }
 }
 
+/** [v] with a fixed number of decimals and its unit: "1,250 mm", "75%". Never "-0". */
+fun withUnit(v: Double, places: Int, unit: String): String {
+    if (!v.isFinite()) return "\u2013"
+    var n = String.format(Locale.US, "%,.${places.coerceIn(0, 6)}f", v)
+    if (n.startsWith("-") && n.none { it in '1'..'9' }) n = n.drop(1)
+    return when (unit) {
+        "" -> n
+        "%" -> "$n%"
+        else -> "$n $unit"
+    }
+}
+
 /** [v] with [digits] significant figures: 147.15 as "147", 0.6434 as "0.643", 2.0 as "2.00". */
 fun sig(v: Double, digits: Int = 3): String {
-    if (v == 0.0 || !v.isFinite()) return Values.show(v, 0, "")
+    if (v == 0.0 || !v.isFinite()) return withUnit(v, 0, "")
     val r = BigDecimal(v).round(MathContext(digits, RoundingMode.HALF_UP)).toDouble()
     val places = max(0, digits - 1 - floor(log10(abs(r)) + 1e-12).toInt())
     return String.format(Locale.US, "%,.${places}f", r)
 }
 
 /** A number written with only the decimals it has. */
-fun num(v: Double): String = Values.tidy(BigDecimal(v).setScale(6, RoundingMode.HALF_UP).toDouble())
+fun num(v: Double): String {
+    if (!v.isFinite()) return withUnit(v, 0, "")
+    val rounded = BigDecimal(v).setScale(6, RoundingMode.HALF_UP).stripTrailingZeros()
+    return withUnit(rounded.toDouble(), rounded.scale().coerceAtLeast(0), "")
+}
 
 /** The formulas behind the drawings, in one place, so a drawing and an exam can never disagree. */
 object Water {
@@ -203,7 +220,7 @@ object LiveTopics {
         source = Sources.TRIANGLE,
         knobs = listOf(
             Knob("offset", "Offset", "mm", 100.0, 1000.0, 10.0, 450.0),
-            Knob("angle", "Fitting", start = 45.0, choices = listOf(LibChoice("22.5\u00b0", 22.5), LibChoice("30\u00b0", 30.0), LibChoice("45\u00b0", 45.0), LibChoice("60\u00b0", 60.0))),
+            Knob("angle", "Fitting", start = 45.0, choices = listOf(Choice("22.5\u00b0", 22.5), Choice("30\u00b0", 30.0), Choice("45\u00b0", 45.0), Choice("60\u00b0", 60.0))),
         ),
         readings = { v ->
             listOf(
@@ -227,7 +244,7 @@ object LiveTopics {
         source = Sources.VOLUME,
         knobs = listOf(
             Knob("depth", "Water depth", "m", 0.0, 3.0, 0.05, 1.2, 2),
-            Knob("round", "Tank shape", start = 0.0, choices = listOf(LibChoice("Rectangular", 0.0), LibChoice("Round", 1.0))),
+            Knob("round", "Tank shape", start = 0.0, choices = listOf(Choice("Rectangular", 0.0), Choice("Round", 1.0))),
             Knob("l", "Length, or diameter if round", "m", 0.5, 4.0, 0.1, 2.0, 1),
             Knob("w", "Width", "m", 0.5, 3.0, 0.1, 1.5, 1),
             Knob("q", "Water coming in", "L/s", 0.1, 5.0, 0.1, 0.5, 1),
@@ -293,7 +310,7 @@ object LiveTopics {
             Knob("t2", "Hot", "\u00b0C", 30.0, 80.0, 1.0, 55.0),
             Knob("t1", "When installed", "\u00b0C", 15.0, 35.0, 1.0, 28.0),
             Knob("len", "Length", "m", 5.0, 40.0, 1.0, 24.0),
-            Knob("a", "Pipe", start = COPPER, choices = listOf(LibChoice("Copper", COPPER), LibChoice("Steel", STEEL))),
+            Knob("a", "Pipe", start = COPPER, choices = listOf(Choice("Copper", COPPER), Choice("Steel", STEEL))),
         ),
         readings = { v ->
             val mm = Water.growthMm(v.at("a"), v.at("len"), v.at("t1"), v.at("t2"))
@@ -342,7 +359,7 @@ object LiveTopics {
         notice = "Water falling in the stack pulls air along behind it. With an open vent, that air comes from the roof. With the vent blocked, it is pulled through the trap, the water seal goes with it, and sewer air can enter the room.",
         formula = "",
         source = "${Sources.LAW}, Section 5(j) and 5(k); ${Sources.IRR}, Rule I, Section 3(s)",
-        knobs = listOf(Knob("vent", "Vent through the roof", start = 1.0, choices = listOf(LibChoice("Open", 1.0), LibChoice("Blocked", 0.0)))),
+        knobs = listOf(Knob("vent", "Vent through the roof", start = 1.0, choices = listOf(Choice("Open", 1.0), Choice("Blocked", 0.0)))),
     )
 
     private val house = LiveTopic(

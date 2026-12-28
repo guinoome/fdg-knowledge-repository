@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -33,16 +32,11 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import ph.fdg.feis.mpreviewer.data.ThemeMode
-import ph.fdg.feis.mpreviewer.library.Formulas
-import ph.fdg.feis.mpreviewer.library.LibTool
-import ph.fdg.feis.mpreviewer.library.LibraryCalc
-import ph.fdg.feis.mpreviewer.library.TestLibrary
 import ph.fdg.feis.mpreviewer.live.House
 import ph.fdg.feis.mpreviewer.live.LiveExam
 import ph.fdg.feis.mpreviewer.live.LiveTopics
 import ph.fdg.feis.mpreviewer.ui.theme.MprTheme
 import java.io.File
-import kotlin.math.abs
 
 /**
  * Every drawing painted for real, in light and dark, at the ends of its range, and every handle
@@ -53,9 +47,6 @@ import kotlin.math.abs
 @Config(application = android.app.Application::class, qualifiers = "w360dp-h740dp-xhdpi")
 class DrawingsTest {
     @get:Rule val rule = createComposeRule()
-    private val formulas = Formulas(TestLibrary.pack.functions)
-    private val tools = TestLibrary.pack.items.flatMap { it.tools }
-    private fun result(t: LibTool, change: Map<String, Double> = emptyMap()) = LibraryCalc.tool(t, t.inputs.associate { it.id to it.default } + change, formulas)
 
     private fun inks(use: (Map<String, Ink>) -> Unit) {
         val inks = mutableMapOf<String, Ink>()
@@ -130,42 +121,6 @@ class DrawingsTest {
             val v = topic.start + (knob.id to value)
             assertEquals("${topic.id} at $value", value, knob.snap(d.read(d.grip(v, size)!!, v, size)), knob.step * 1.001)
         }
-    }
-
-    @Test fun everyCalculatorHasAPictureOverTheWholeRangeOfItsSliders() = inks { inks ->
-        assertEquals(tools.map { it.id }.toSet(), ToolPictures.slides.keys)
-        tools.forEach { t ->
-            val p = ToolPictures.of(t, result(t).all, formulas)
-            assertNotNull(t.id, p)
-            assertTrue(t.id, p!!.drawing != null || p.parts.isNotEmpty())
-            p.drawing?.let { d -> for (ink in listOf("light", "dark")) assertTrue(t.id, paint("tool-${t.id}-$ink", d, p.values, inks.getValue(ink)) > 20) }
-            ToolPictures.slides.getValue(t.id).forEach { s ->
-                val input = t.inputs.single { it.id == s.input }
-                assertTrue("${t.id} ${s.input}", input.choices.isEmpty() && s.min >= (input.min ?: s.min) && s.max <= (input.max ?: s.max) && s.min < s.max)
-                assertTrue("${t.id} ${s.input} starts inside", input.default in s.min..s.max)
-                for (end in listOf(s.min, s.max)) ToolPictures.of(t, result(t, mapOf(s.input to end)).all, formulas)?.let { at ->
-                    at.drawing?.let { d -> paint("tool-${t.id}-${s.input}-$end", d, at.values, inks.getValue("light")) }
-                }
-            }
-        }
-    }
-
-    /** Bars that claim to be the parts of an answer must add up to it. */
-    @Test fun partsAddUpToTheAnswer() {
-        val totals = mapOf(
-            "duct-fittings" to "dp", "fan-pressure" to "total", "head-closed" to "head", "head-open" to "head", "pool-dehumidifier" to "load", "stair-flow" to "total",
-            "room-load" to "total", "refrigerant-charge" to "total", "labor-rate" to "rate",
-        )
-        totals.forEach { (id, total) ->
-            val t = tools.single { it.id == id }
-            for (change in listOf(emptyMap(), ToolPictures.slides.getValue(id).associate { it.input to it.max })) {
-                val r = result(t, change)
-                val p = ToolPictures.of(t, r.all, formulas)!!
-                val expected = r.values.getValue(total)
-                assertEquals(id, expected, p.parts.sumOf { it.value }, abs(expected) * 1e-6)
-            }
-        }
-        assertEquals(listOf(1.0, 2.0, 4.0, 10.0, 40.0, 0.4), listOf(0.9, 1.2, 4.0, 4.1, 28.0, 0.21).map(ToolPictures::scaleFor))
     }
 
     @Test fun anExplanationOpensItsDrawingInPlace() {

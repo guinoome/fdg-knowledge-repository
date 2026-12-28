@@ -11,7 +11,6 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import build_library  # noqa: E402
 import expr  # noqa: E402
 import library  # noqa: E402
 
@@ -289,8 +288,6 @@ class PackTest(unittest.TestCase):
         data = library.canonical(library.build(LIB))
         self.assertEqual((dist / man["pack_file"]).read_bytes(), data, "run build_library.py --write")
         self.assertEqual(man, library.manifest_for(json.loads(data), data))
-        for f in ("library.json", "manifest.json"): self.assertTrue((build_library.APP_ASSETS / f).exists())
-        self.assertEqual((build_library.APP_ASSETS / "library.json").read_bytes(), data)
 
     def test_mistakes_are_caught(self):
         import copy

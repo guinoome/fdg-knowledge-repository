@@ -1,8 +1,8 @@
 """The small formula language used by library calculators and trackers.
 
-The app has its own implementation (library/Expr.kt). Both must give the same answers: the
-builder stores results from this one in the pack, and the app recomputes them before it
-accepts the pack. Formulas are data; nothing here can touch files, the network or the phone.
+An app that shows the library needs its own implementation; the last one is library/Formulas.kt
+at the tag mpr-v0.3.0. Both must give the same answers: the builder stores results from this one
+in the pack, and the app recomputes them before it accepts the pack. Formulas are data; nothing here can touch files, the network or the phone.
 
 Numbers, names, + - * / ^ (right-associative, tighter than a leading minus), comparisons
 (1 for true, 0 for false), and these functions:

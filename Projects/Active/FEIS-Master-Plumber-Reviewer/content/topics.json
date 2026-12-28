@@ -1,7 +1,7 @@
 {
   "weights_source_id": "SRC-IRR-2024",
   "weights_source_locator": "Rule V, Section 16 (Subjects for the MPLE)",
-  "weights_note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). Mock-exam lengths and time limits in this app are practice settings, not official PRC settings.",
+  "weights_note": "Weights are those printed in IRR Section 16. The Board may modify, adjust, re-cluster or re-classify subjects (same section). The PRC programme of the July 11-12, 2026 examination prints the same weights and the hours used by the Board exam simulation. All other lengths and time limits in this app are practice settings, not official PRC settings.",
   "topics": [
     {
       "id": "arithmetic",

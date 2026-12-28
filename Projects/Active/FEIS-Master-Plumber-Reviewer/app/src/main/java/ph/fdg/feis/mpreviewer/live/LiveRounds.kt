@@ -44,8 +44,7 @@ interface LiveDao {
 
 /**
  * Live exams have a database of their own, so adding them changes nothing in the exam history
- * (mpr.db) or the library records (library.db). As there, no destructive migration: a schema
- * change must ship a tested Migration.
+ * (mpr.db). As there, no destructive migration: a schema change must ship a tested Migration.
  */
 @Database(entities = [LiveRoundEntity::class], version = 1, exportSchema = true)
 abstract class LiveDatabase : RoomDatabase() {

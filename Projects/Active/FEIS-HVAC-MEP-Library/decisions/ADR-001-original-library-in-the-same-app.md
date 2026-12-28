@@ -2,6 +2,8 @@
 
 **Status:** Accepted (owner's request of 2026-12-22; built 2026-12-24) · **Applies from:** app 0.2.0, library pack 1
 
+> **Amended 2026-12-28.** Decision 2 ("one app, two doors") no longer holds. The owner asked for a reviewer app without the library, so the library left it in app 0.4.0 ([ADR-005](../../FEIS-Master-Plumber-Reviewer/decisions/ADR-005-reviewer-only-and-the-board-exam-simulation.md)). Decisions 1, 3 and 4 still describe the content and the app code kept in the tag `mpr-v0.3.0`.
+
 ## What the owner asked for
 
 A project parallel to the Master Plumber Reviewer covering a list of 22 HVAC and MEP resources, reached from a main dashboard in the same app, with content that syncs. The list came from an advertisement for the "Nexora HVAC & MEP Engineering Library".

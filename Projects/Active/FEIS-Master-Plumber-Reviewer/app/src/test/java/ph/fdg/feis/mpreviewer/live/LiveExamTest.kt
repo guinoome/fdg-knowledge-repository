@@ -226,4 +226,9 @@ class LiveExamTest {
         assertEquals(1.4, knob.snap(-3.0), 0.0)
         assertEquals("2.040 m", knob.show(2.04))
     }
+
+    @Test fun numbersAreShownPlainlyWithTheirUnits() {
+        assertEquals(listOf("2.5", "1,250", "0", "0.333333", "\u2013"), listOf(2.50, 1250.0, 0.0, 1.0 / 3, Double.NaN).map(::num))
+        assertEquals(listOf("1,250 mm", "75%", "0.0 m", "2.40"), listOf(withUnit(1250.0, 0, "mm"), withUnit(75.0, 0, "%"), withUnit(-0.001, 1, "m"), withUnit(2.4, 2, "")))
+    }
 }

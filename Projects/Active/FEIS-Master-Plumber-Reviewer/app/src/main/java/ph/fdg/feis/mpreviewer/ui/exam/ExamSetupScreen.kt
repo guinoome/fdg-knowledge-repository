@@ -38,6 +38,7 @@ import ph.fdg.feis.mpreviewer.data.db.ContentReleaseEntity
 import ph.fdg.feis.mpreviewer.data.db.QuestionSetEntity
 import ph.fdg.feis.mpreviewer.data.questionIds
 import ph.fdg.feis.mpreviewer.data.topicIds
+import ph.fdg.feis.mpreviewer.domain.BoardExam
 import ph.fdg.feis.mpreviewer.domain.ExamEngine
 import ph.fdg.feis.mpreviewer.domain.Topic
 import ph.fdg.feis.mpreviewer.ui.appViewModel
@@ -62,7 +63,7 @@ class ExamSetupViewModel(private val c: AppContainer) : ViewModel() {
         c.content.sets, c.content.activeCountByTopic, c.content.topics, c.settings.settings, c.content.latestRelease,
     ) { sets, byTopic, topics, settings, release ->
         val total = byTopic.values.sum()
-        val rows = sets.map { s ->
+        val rows = sets.filterNot { BoardExam.isSession(it.id) }.map { s ->
             SetRow(
                 s,
                 when (s.selectionMode) {

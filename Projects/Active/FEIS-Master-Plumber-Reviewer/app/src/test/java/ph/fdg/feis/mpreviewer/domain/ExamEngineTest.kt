@@ -130,4 +130,17 @@ class ExamEngineTest {
     @Test fun displayLabelsFollowPosition() {
         assertEquals(listOf("A", "B", "C", "D"), (0..3).map { ExamEngine.displayLabel(it) })
     }
+
+    @Test fun boardSubjectsUseTheHoursOfTheProgrammeOrTwoMinutesEach() {
+        assertEquals(7_200, BoardExam.seconds(120, 42, boardHours = true))
+        assertEquals(42 * 120, BoardExam.seconds(120, 42, boardHours = false))
+        assertEquals("a pack without hours still gets a clock", 17 * 120, BoardExam.seconds(null, 17, boardHours = true))
+    }
+
+    @Test fun boardAverageUsesTheOfficialWeightsAndWaitsForEverySubject() {
+        val scores = listOf(10.0 to 100.0, 40.0 to 50.0, 10.0 to 0.0, 40.0 to 75.0)
+        assertEquals(60.0, BoardExam.average(scores)!!, 1e-9)
+        assertNull(BoardExam.average(scores.dropLast(1) + (40.0 to null)))
+        assertNull(BoardExam.average(emptyList()))
+    }
 }

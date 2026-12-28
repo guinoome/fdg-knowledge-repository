@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-28 · **Library:** version 1 · **App:** 0.3.0 (build 4) · **Status:** technical pass. No licensed engineer has reviewed the content, and it has not yet run on a physical phone.
 
+> Since 2026-12-28 no current app shows the library. The two app sections below describe versions 0.2.0 and 0.3.0 of the reviewer.
+
 These are the results the runs actually produced. How the app itself was tested, run by run, is in the [reviewer's test report](../../FEIS-Master-Plumber-Reviewer/docs/TEST_REPORT.md).
 
 ## The content and the calculations
@@ -45,7 +47,7 @@ In the calculator check, 1,000 L/s gives a 500 mm round duct at 5.09 m/s, or 650
 ## Not covered
 
 - **Review by a licensed engineer.** This is the most important open item.
-- **A physical phone.** The steps are in the [phone test checklist](../../FEIS-Master-Plumber-Reviewer/docs/PHONE_TEST_CHECKLIST.md), section 11.
+- **A physical phone.** The library left the app before the owner tried it on one.
 - **A sync from `main`.** Phones look for new content on `main`, so it starts working after the merge. The same download was tested from a throwaway branch.
 - **Every calculator and tracker by hand on a phone.** The emulators used one calculator, one tracker and one checklist. The rest are covered by the calculations above.
 - **Comparison with commercial software** or with a finished project.

@@ -14,19 +14,12 @@ One activity, Navigation Compose, manual dependency injection through `AppContai
 
 | Layer | Files | Rule |
 |---|---|---|
-| Domain | `domain/Models.kt`, `domain/ExamEngine.kt` | No Android imports, so all of it is unit-tested on the JVM |
+| Domain | `domain/Models.kt`, `domain/ExamEngine.kt`, `domain/BoardExam.kt` | No Android imports, so all of it is unit-tested on the JVM |
 | Pack format | `data/pack/PackModels.kt`, `PackValidator.kt` | Mirrors `scripts/mpr_content.py`. A pack that fails here never reaches the database |
 | Data | `data/db/*`, `ContentRepository`, `AttemptRepository`, `StudyRepository`, `SettingsRepository`, `UpdateService` | Every multi-row change runs in one Room transaction |
 | UI | `ui/**` | Screens read state from ViewModels, and ViewModels call repositories |
 
-**Two sections, one app.** `ui/dashboard` is the start screen. The library section is separate from the reviewer: `library/` (formulas, pack reader, sync, records) and `ui/library/` (screens). They share only the theme, the settings, the HTTPS fetcher and the update button. The reviewer's database is untouched by the library.
-
-| Library part | Files | Rule |
-|---|---|---|
-| Formulas | `library/Formulas.kt` | Arithmetic only, with limits on work and depth. Must give the same answers as `scripts/expr.py` in the library project; both read one list of cases |
-| Pack | `library/LibraryModels.kt`, `LibraryRepository.kt` | A pack is checked for size, SHA-256, links and formulas, and every solved calculator case is reworked, before it replaces the current one. The pack file is saved first and the manifest last |
-| Working out | `library/LibraryCalc.kt` | Calculators, trackers, number entry and spreadsheet export, with no Android imports |
-| Records | `library/LibraryDatabase.kt` (`library.db`, Room v1) | Projects, entries, typed values and checklists. A sync never writes here. A started checklist keeps its own copy of the questions |
+**Board exam simulation (0.4.0).** The four subjects are question sets in the pack whose ids start with `SET-BOARD-`, in the order and with the hours of the PRC programme. `domain/BoardExam.kt` holds the clock and the weighted average, `ui/exam/BoardExamScreen.kt` the screen. Starting a subject makes an ordinary exam attempt with that set's id, so the timer, instant marking, results and history are the ones every exam uses. A subject that is still open is resumed instead of started again.
 
 **Live diagrams and live exams (0.3.0).** `live/` holds the content and the marking, with no Android imports except the database. `ui/live/` holds the drawings and screens.
 
@@ -34,10 +27,12 @@ One activity, Navigation Compose, manual dependency injection through `AppContai
 |---|---|---|
 | Diagrams | `live/LiveTopics.kt`, `live/House.kt` | What can be changed, the formulas, the worked steps and the source of each of the ten diagrams |
 | Exam tasks | `live/LiveExam.kt` | 14 kinds of value task and 13 kinds of house task. A seed gives the numbers. A finished task carries its own words, answer and solution, so an old exam always reads the same |
-| Records | `live/LiveRounds.kt` (`live.db`, Room v1) | One row per live exam. One answer per task. A finished exam cannot be removed. It is a third database so that `mpr.db` and `library.db` did not have to change |
-| Drawings | `ui/live/Pen.kt`, `WaterDrawings.kt`, `HouseDrawing.kt`, `ToolDrawings.kt` | Painted on a canvas from named values. The same drawing serves a diagram, an exam task and a calculator. While a task is open, a drawing shows only what is given |
+| Records | `live/LiveRounds.kt` (`live.db`, Room v1) | One row per live exam. One answer per task. A finished exam cannot be removed. It is a separate database so that `mpr.db` did not have to change |
+| Drawings | `ui/live/Pen.kt`, `WaterDrawings.kt`, `HouseDrawing.kt` | Painted on a canvas from named values. The same drawing serves a diagram and an exam task. While a task is open, a drawing shows only what is given |
 
-The diagrams, tasks and calculator pictures are part of the app, not of a content pack, so new ones arrive with a new app version. A drawing changes only the canvas while it moves, about 30 times a second, and can be paused.
+The diagrams and tasks are part of the app, not of a content pack, so new ones arrive with a new app version. A drawing changes only the canvas while it moves, about 30 times a second, and can be paused.
+
+**What 0.3.0 leaves behind.** Versions 0.2.0 and 0.3.0 also held the HVAC & MEP Library (ADR-005). Its code is in the tag `mpr-v0.3.0`. Its database, `library.db`, may still be on a phone; this app neither opens nor deletes it, and the backup rules still include it.
 
 ## Data model (Room v1, exported schema)
 
@@ -68,7 +63,7 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 
 ## Privacy and security
 
-- No account, analytics, ads or crash reporting. The only network requests are the daily update checks: the question pack and the library (raw.githubusercontent.com) and the app release list (api.github.com, see ADR-003). GitHub sees the phone's IP address when they run, as the About screen says.
+- No account, analytics, ads or crash reporting. The only network requests are the daily update checks: the question pack (raw.githubusercontent.com) and the app release list (api.github.com, see ADR-003). GitHub sees the phone's IP address when they run, as the About screen says.
 - `HttpsFetcher` refuses non-HTTPS URLs and redirects away from HTTPS, and caps response sizes.
 - Imported packs are data only: text is rendered as plain text, and the validator rejects markup and control characters.
 - Android backup includes the database and settings (as the About screen discloses), so a phone restore keeps the learner's history.
@@ -78,8 +73,7 @@ There is no `fallbackToDestructiveMigration`. A future schema change must ship a
 | Level | Where | Covers |
 |---|---|---|
 | Content | `scripts/tests` (Python) | Validator rules, recalculation, pack build and import |
-| Unit (JVM) | `ExamEngineTest`, `PackValidatorTest` | Plan, shuffle determinism, allocation, scoring, timer across clock change and reboot; malformed, tampered and dishonest packs |
+| Unit (JVM) | `ExamEngineTest`, `PackValidatorTest` | Plan, shuffle determinism, allocation, scoring, timer across clock change and reboot, the hours and weighted average of the board simulation; malformed, tampered and dishonest packs |
 | Database (Robolectric) | `RepositoryTest`, `UpdateServiceTest` | Upgrade keeps history and frozen keys; double submit; time-out; expiry after reboot; resume; practice progress; update download, tamper, offline and channel cases |
-| Library (JVM and Robolectric) | `LibraryCalcTest`, `LibraryStorageTest` | Same formula answers as the content builder; all solved cases; trackers against hand figures; strict number entry; safe spreadsheet export; download, tampered and wrong packs, damaged saved copy, offline; projects and checklists kept |
 | Live (JVM and Robolectric) | `LiveExamTest`, `LiveRoundsTest`, `DrawingsTest` | Every value task reworked a second way from its own words, over 1,500 seeded exams; every answer reachable; the clock, marking and storage; every drawing painted in light and dark at the ends of its range, and every handle read back |
-| UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: dashboard; a guide, a calculator, an RFI and a checklist; then study a question with feedback and source, leave and see resume, take and submit an exam, see results |
+| UI (Robolectric + Compose) | `AppFlowTest` | Real app offline: a live diagram and live exams; study a question with feedback and source, leave and see resume; take and submit a random exam; sit one board subject, leave it, resume it on the same clock, submit it and see its result kept |

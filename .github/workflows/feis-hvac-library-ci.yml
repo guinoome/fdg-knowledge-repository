@@ -1,0 +1,43 @@
+name: FEIS HVAC and MEP library
+
+# Checks the library's texts, calculators and trackers whenever they change. Read-only.
+on:
+  push:
+    paths:
+      - "Projects/Active/FEIS-HVAC-MEP-Library/**"
+      - ".github/workflows/feis-hvac-library-ci.yml"
+  pull_request:
+    paths:
+      - "Projects/Active/FEIS-HVAC-MEP-Library/**"
+      - ".github/workflows/feis-hvac-library-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feis-hvac-library-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: Projects/Active/FEIS-HVAC-MEP-Library
+
+jobs:
+  library:
+    name: HVAC and MEP library
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Recalculate every calculator and tracker a second way
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Published library is exactly what the content builds
+        run: |
+          python scripts/build_library.py --write
+          git status --porcelain -- content/dist | tee changed.txt
+          [ ! -s changed.txt ]
