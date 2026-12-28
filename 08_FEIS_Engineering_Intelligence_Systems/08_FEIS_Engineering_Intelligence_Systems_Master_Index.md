@@ -251,3 +251,13 @@ Draft reference material only. No licensed professional has reviewed it, and it 
 Founder request of 2026-12-28: a live, interactive simulation of pumps, piping, ducts and air conditioning, starting with the systems most buildings have. The plan covers the four screens, the rules, the test answers and the first build card. It is the bounded Phase 1 pilot of [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0000 - Computational Engineering Simulation and Validation Architecture|CESV]].
 
 **Status boundary:** PROPOSED. No app code exists, no engineer has reviewed the formulas, and building waits for the founder’s start because the software freeze still stands.
+
+---
+
+## Energy Audit App Blueprint — 2026-12-28
+
+- [[08_FEIS_Engineering_Intelligence_Systems/09_FEIS_Energy_Audit/00_FEIS_Energy_Audit_Master_Index|FEIS Energy Audit: master index]] · [[08_FEIS_Engineering_Intelligence_Systems/09_FEIS_Energy_Audit/FEIS-EA-0001 - Energy Audit App Project Blueprint|blueprint]] · [[08_FEIS_Engineering_Intelligence_Systems/09_FEIS_Energy_Audit/FEIS-EA-0006 - Master Build Prompt|master build prompt]]
+
+Founder request of 2026-12-28: an app in which technical staff record energy audit readings on site, online or offline, and the auditor checks, analyses and writes the report from the office. The set covers field forms, formulas with test answers, automatic checks, DOE rules and the report template.
+
+**Status boundary:** PROPOSED. No app code exists, no engineer has reviewed it, the official DOE audit form has not been seen, and the software freeze still stands. Real audit data is never stored in this public repository.
