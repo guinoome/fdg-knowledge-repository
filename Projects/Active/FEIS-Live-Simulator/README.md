@@ -23,7 +23,7 @@ It is for study and first sizing. It does not sign, approve or replace a design.
 |---|---|
 | Numbers, checks, words, drawing, saved work, project record | `node --test tests/*.test.mjs` |
 | Second opinion: another program, another method, 300 random systems | `python tests/second_opinion.py 1` |
-| The page in a real browser | `node tests/browser.mjs` (set `PLAYWRIGHT_CORE` and `CHROMIUM`, see `tests/serve.mjs`) |
+| The page in a real browser | `node tests/browser.mjs [part of a test's name]` (set `PLAYWRIGHT_CORE` and `CHROMIUM`, see `tests/serve.mjs`). `SLOW=8` plays a slow computer |
 | The app on Android 9, 11 and 15 | GitHub runs `.github/workflows/feis-live-simulator.yml` on every push |
 
 Results: [[Projects/Active/FEIS-Live-Simulator/docs/TEST_REPORT|test report]].
@@ -49,5 +49,6 @@ Results: [[Projects/Active/FEIS-Live-Simulator/docs/TEST_REPORT|test report]].
 - [[Projects/Active/FEIS-Live-Simulator/docs/PLAN-FEIS-SIM-001|Plan of the water screen]]
 - [[Projects/Active/FEIS-Live-Simulator/docs/INTELLIGENCE_USED|What the FDG intelligence systems gave]]
 - `fpjis-manifest.yaml`: every requirement, how it is accepted, and its test
+- [[Projects/Active/FEIS-Live-Simulator/docs/P0_RECEIPT|Start receipt]]: tools checked, approvals, next allowed step
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[Projects/Projects_Master_Index|Projects Master Index]] → this app

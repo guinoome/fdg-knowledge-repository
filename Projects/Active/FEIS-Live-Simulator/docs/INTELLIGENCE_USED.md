@@ -19,7 +19,7 @@ The founder asked for this on 2026-12-28: "tap to our different FDG knowledge in
 | [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/17_Requirements_View_Compilation_and_Agent_Acceptance_Standard\|One record that links source, requirement, acceptance, code, test and evidence]] | `fpjis-manifest.yaml`: 19 requirements, 44 acceptance points, each with its test |
 | [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/10_Requirement_Implementation_Evidence_Manifest_Contract\|A future checker should find gaps in that record]] | The checker now exists: `tests/manifest.test.mjs`. It refuses a requirement without proof, a proof without a test, a test without a requirement, and "passed" without evidence |
 | [[20_FPJIS_FDG_Project_Intelligence_System/20_Testing_Blueprints/Testing_Blueprint\|A planned test is not passing evidence]] | Four points say `NOT_RUN` with the reason, and two of them keep the app closed for release |
-| [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/16_Exist_First_Enhance_by_Traceable_Patches_Standard\|Exist first, then improve by small traceable patches]] | A working screen first. Every later fault has its own failing test, fix and commit |
+| [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/16_Exist_First_Enhance_by_Traceable_Patches_Standard\|Exist first, then improve by small traceable patches]] | A working screen first. Every later fault was first shown by a failing test, then repaired |
 | [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/04_Nonfunctional_Experience_and_Accessibility_Standard\|Every screen needs its empty, wrong, offline and recovery states]] | Empty field, wrong value, valve shut, pump off, pump too weak, damaged work, full memory, no 3D, slow phone |
 | [[20_FPJIS_FDG_Project_Intelligence_System/35_Core_Completion_and_Roadmap/19_Critical_Runtime_Patching_and_Graceful_Continuity_Handover_2026-10-24\|Keep working when a part fails, and say so]] | Flat drawing when 3D fails, and an update that cannot start is taken back by itself |
 
@@ -55,9 +55,9 @@ The founder asked for this on 2026-12-28: "tap to our different FDG knowledge in
 
 Proposals, not yet approved by the owners of these systems.
 
-1. **For FPJIS:** the checker in `tests/manifest.test.mjs` can be copied to any project that keeps an `fpjis-manifest.yaml`.
+1. **For FPJIS:** the checker in `tests/manifest.test.mjs` can be copied to any project that keeps an `fpjis-manifest.yaml`. It also refuses "passed" when the evidence file is missing or does not say so. That rule came from a real mistake here: the record said passed before the phone tests had run. The FPJIS contract is an approved document, so nothing was added to it: that needs the founder's word.
 2. **For FEIS:** test the *words* of a formula, not only the result. The test puts the values into the printed formula and calculates it again.
 3. **For FPIS:** three faults that no normal test showed. A warning existed in the engine but on no screen. The controls covered the field on a phone that reports no touch screen. A label was squeezed when the phone's letters were wider. Test with other letters, another pointer, and look at real pictures.
-4. **For every test suite:** break the code on purpose, one line at a time, and see whether a test notices. That found five gaps here.
+4. **For every test suite:** break the code on purpose, one line at a time, and see whether a test notices. That found seven gaps here. And never wait a fixed time or swipe a fixed number of times: look for the thing itself, with a limit.
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001]] → [[Projects/Active/FEIS-Live-Simulator/README|this app]] → this document

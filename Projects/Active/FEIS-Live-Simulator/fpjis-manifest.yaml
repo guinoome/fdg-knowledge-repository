@@ -9,7 +9,6 @@ project:
   gate: NOT_READY_FOR_RELEASE
   blocking:
       - FEIS-SIM-AC-17-4
-      - FEIS-SIM-AC-18-1
       - FEIS-SIM-AC-19-1
 
 modules:
@@ -737,7 +736,7 @@ acceptance_criteria:
     test_ref:
       - "android/emulator_test.py > updates"
     evidence_ref: "docs/TEST_REPORT.md"
-    status: FAILED
+    status: PASSED
   - id: FEIS-SIM-AC-18-2
     requirement_id: FEIS-SIM-REQ-18
     criticality: critical
@@ -834,5 +833,6 @@ work_packages:
       - "1edb628d"
       - "f53d522c"
       - "8378ba02"
+      - "d1daa7b9"
 
 releases:

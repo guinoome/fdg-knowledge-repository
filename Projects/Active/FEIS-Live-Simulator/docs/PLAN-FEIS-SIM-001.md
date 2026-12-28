@@ -82,5 +82,5 @@
 ## Task 6: Android app and evidence
 
 - [x] Adapt the wrapper: own package name, no camera or photo parts, print to PDF, share, screen updates from this branch or `main`, unchanged files reused instead of downloaded again.
-- [ ] Emulator test on GitHub (Android 11 and 15): opens offline, W1 on screen, DN50 gives W2, survives a restart.
-- [ ] Build the test APK on the PC, record results in `TEST_REPORT.md` and `fpjis-manifest.yaml`, update FEIS-CESV-0001.
+- [x] Emulator test on GitHub (Android 11 and 15): opens offline, W1 on screen, DN50 gives W2, survives a restart.
+- [x] Build the test APK on the PC, record results in `TEST_REPORT.md` and `fpjis-manifest.yaml`, update FEIS-CESV-0001.
