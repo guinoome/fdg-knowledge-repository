@@ -189,6 +189,15 @@ test('a working point past the last pump point typed is not checked', () => {
   assert.equal(result(tank(), 'pump').result, 'within');
 });
 
+test('slow, fast and uncertain water get a warning, whatever limit was typed', () => {
+  const water = changes => { const r = solve(change(sample('tank'), changes)); return [r.checks.find(c => c.id === 'speed').result, r.notes]; };
+  assert.deepEqual(water({ size: 50 }), ['within', []]);
+  assert.deepEqual(water({ valve: 10 }), ['within', ['Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.']]);
+  assert.deepEqual(water({ size: 32, lift: 0, length: 10, elbows: 0, maxSpeed: 4 }), ['within', ['Fast water: over about 2.5 m/s, check for noise, wear and water hammer.']]);
+  assert.match(water({ valve: 1.5 })[1].join(' '), /between smooth and turbulent/);
+  for (const changes of [{ valve: 0 }, { pumpSpeed: 0 }, { pumpSpeed: 75 }, { lift: null }, { lift: -1 }]) assert.deepEqual(solve(change(sample('tank'), changes)).notes, [], JSON.stringify(changes));
+});
+
 test('same inputs, same results; and solving changes nothing it was given', () => {
   const state = sample('tank'), before = JSON.stringify(state);
   assert.equal(JSON.stringify(solve(state)), JSON.stringify(solve(state))); assert.equal(JSON.stringify(state), before);

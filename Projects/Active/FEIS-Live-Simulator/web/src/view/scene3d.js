@@ -100,7 +100,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
   const world = new THREE.Group(), pipeGroup = new THREE.Group();
   scene.add(world, pipeGroup);
   let l = null, look = null, moving = {}, sides = [], view = { width: 1, height: 1, inset: { left: 0, right: 0, top: 0, bottom: 0 } };
-  let paused = still, dirty = true, frame = 0, last = 0, along = 0, sharp = 2, slow = 0;
+  let paused = still, dirty = true, frame = 0, last = 0, along = 0, sharp = 2, slow = 0, guard = true;
   const now = { ...HOME, centre: new THREE.Vector3(), distance: 60 }, goal = { ...now, centre: new THREE.Vector3() };
 
   // Arrows on the pipe, drawn once per colour and slid along as the water moves.
@@ -313,9 +313,9 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
     frame = 0;
     // Real time, also when a frame takes long, or the water would look slower than it is. Zero for the first frame after a rest.
     const dt = last ? clamp((time - last) / 1000, 0, 1) : 0; last = time;
-    // A slow phone first gets a coarser picture, then a still one.
-    if (dt > 0.09) slow += 1; else if (slow) slow -= 0.5;
-    if (slow > 15) { slow = 0; if (sharp > 1) { sharp = 1; api.resize(view); } else onSlow(); }
+    // A slow phone first gets a coarser picture, then a still one. Counted in seconds, so the slowest phone does not wait the longest.
+    if (dt > 0.09) slow += dt; else slow = Math.max(0, slow - 0.05);
+    if (slow > 1.5) { slow = 0; if (sharp > 1) { sharp = 1; api.resize(view); } else if (guard) onSlow(); }
     const water = !paused && look?.flowing, ease = still ? 1 : 1 - Math.exp(-dt * 9);
     let turning = false;
     for (const k of ['azimuth', 'elevation', 'zoom', 'distance']) { const gap = goal[k] - now[k]; if (Math.abs(gap) > 1e-4) { now[k] += Math.abs(gap) < 2e-3 ? gap : gap * ease; turning = true; } }
@@ -373,7 +373,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
     turn(azimuth, elevation = 0) { goal.azimuth += azimuth; goal.elevation = clamp(goal.elevation + elevation, 0.05, 1.35); redraw(); },
     zoom(by) { goal.zoom = clamp(goal.zoom * by, 0.7, 5); redraw(); },
     home() { const turns = Math.round((goal.azimuth - HOME.azimuth) / (2 * Math.PI)); Object.assign(goal, HOME, { azimuth: HOME.azimuth + turns * 2 * Math.PI }); redraw(); },
-    pause(value) { paused = value; redraw(); },
+    pause(value, asked = false) { paused = value; if (asked && !value) guard = false; redraw(); }, // whoever presses play gets movement, also on a slow phone
     seen(value) { api.onScreen = value; if (value) redraw(); },
     get turned() { return Math.abs(goal.zoom - HOME.zoom) > 0.01 || Math.abs(goal.elevation - HOME.elevation) > 0.01 || Math.abs(Math.sin((goal.azimuth - HOME.azimuth) / 2)) > 0.01; },
     get travelled() { return along; }, // metres the water has moved, for the tests

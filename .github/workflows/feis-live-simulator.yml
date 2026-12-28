@@ -38,8 +38,11 @@ jobs:
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright-core@1.61.1 > /dev/null
-          cd "$APP" && PLAYWRIGHT_CORE="$RUNNER_TEMP/pw/node_modules/playwright-core/index.mjs" CHROMIUM="$(command -v google-chrome)" node tests/browser.mjs | tee "$RUNNER_TEMP/browser.txt"
-          echo "::notice title=PASS::$(tail -1 "$RUNNER_TEMP/browser.txt")"
+          cd "$APP" && result=0
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/pw/node_modules/playwright-core/index.mjs" CHROMIUM="$(command -v google-chrome)" node tests/browser.mjs | tee "$RUNNER_TEMP/browser.txt" || result=1
+          if [ $result = 0 ]; then echo "::notice title=PASS::$(tail -1 "$RUNNER_TEMP/browser.txt")"
+          else echo "::error title=FAIL::$(grep -v '^ok ' "$RUNNER_TEMP/browser.txt" | head -c 3300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; fi
+          exit $result
 
   emulator:
     runs-on: ubuntu-latest
@@ -91,7 +94,9 @@ jobs:
           rest = [p for p in shots if p not in failed]
           chosen = (failed + (rest[6:] if sys.argv[2] == "30" and len(rest) > 6 else rest))[:6]
           for i, p in enumerate(chosen):
-              im = Image.open(p).convert("RGB"); im.thumbnail((640, 640) if im.width > im.height else (290, 660)); b = io.BytesIO(); im.save(b, "JPEG", quality=38)
+              try: im = Image.open(p).convert("RGB")
+              except OSError: print(f"{p.name} cannot be read"); continue
+              im.thumbnail((640, 640) if im.width > im.height else (290, 660)); b = io.BytesIO(); im.save(b, "JPEG", quality=38)
               s = base64.b64encode(b.getvalue()).decode()
               for n, at in enumerate(range(0, min(len(s), 20000), 4000)):
                   print(f"::{('notice', 'warning', 'error')[i // 2]} title=SHOT {p.stem} {n}::{s[at:at + 4000]}")

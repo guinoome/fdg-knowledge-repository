@@ -107,21 +107,32 @@ const pace = (page, { ms = 1500, busy = 0 } = {}) => page.evaluate(async ({ ms, 
   return { speed: (stage.travelled - a) / (t - t0) * 1000, each: (t - t0) / frames, moving: stage.moving };
 }, { ms, busy });
 
+// Stop, then play, as a person would. After that the guard for slow phones leaves the water alone.
+const letItMove = async page => { const button = page.locator('.buttons button').first(); if (await page.evaluate(() => window.SIM.stage.moving)) await button.click(); await button.click(); return button; };
+
 test('the water moves at the calculated speed, and stops when it should', async () => {
-  const p = await start(), button = p.locator('.buttons button').first();
-  if (!await p.evaluate(() => window.SIM.stage.moving)) await button.click(); // this computer draws without a graphics chip, so the guard for slow phones may have stopped it
-  const free = await pace(p); assert.ok(Math.abs(free.speed - 1.59) < 0.12, `drawn at ${free.speed} m/s, one frame takes ${free.each} ms`);
+  const p = await start(), button = await letItMove(p), free = await pace(p); assert.ok(Math.abs(free.speed - 1.59) < 0.12, `drawn at ${free.speed} m/s, one frame takes ${free.each} ms`);
   await button.click(); assert.equal((await pace(p, { ms: 400 })).speed, 0); await button.click(); await p.type('valve', '0'); assert.equal((await pace(p, { ms: 400 })).speed, 0); await finish(p);
 }, true);
 
-test('on a slow phone the water keeps its speed, then the drawing stops it by itself', async () => {
-  const p = await start(), button = p.locator('.buttons button').first(); if (!await p.evaluate(() => window.SIM.stage.moving)) await button.click();
-  const slow = await pace(p, { ms: 1600, busy: 150 }); assert.ok(slow.each > 140, `frames of ${slow.each} ms are not slow`); assert.ok(Math.abs(slow.speed - 1.59) < 0.2, `drawn at ${slow.speed} m/s, one frame takes ${slow.each} ms`);
-  let moving = true; for (let i = 0; i < 6 && moving; i++) ({ moving } = await pace(p, { ms: 1000, busy: 150 })); assert.equal(moving, false, 'the drawing never stopped by itself'); assert.equal(await button.getAttribute('aria-label'), 'Let the water move'); await finish(p);
+test('on a slow phone the water still moves at its calculated speed', async () => {
+  const p = await start(); await letItMove(p); const slow = await pace(p, { ms: 1600, busy: 150 });
+  assert.ok(slow.each > 140, `frames of ${slow.each} ms are not slow`); assert.ok(Math.abs(slow.speed - 1.59) < 0.2, `drawn at ${slow.speed} m/s, one frame takes ${slow.each} ms`); await finish(p);
+}, true);
+
+test('a phone that draws too slowly gets still water and the reason, and play still works', async () => {
+  const p = await start(), button = p.locator('.buttons button').first(), notes = () => p.locator('.notes').textContent();
+  let moving = true; for (let i = 0; i < 10 && moving; i++) ({ moving } = await pace(p, { ms: 700, busy: 100 }));
+  assert.equal(moving, false, 'the drawing never stopped by itself'); assert.equal(await button.getAttribute('aria-label'), 'Let the water move'); assert.match(await notes(), /draws slowly, so the water stands still\. Press play/);
+  await button.click(); const again = await pace(p, { ms: 2600, busy: 100 }); assert.equal(again.moving, true, 'play was undone by the guard'); assert.ok(Math.abs(again.speed - 1.59) < 0.2, `drawn at ${again.speed} m/s`); assert.doesNotMatch(await notes(), /draws slowly/); await finish(p);
+}, true);
+
+test('a phone that needs most of a second for one picture is relieved within five seconds', async () => {
+  const p = await start(); const { moving } = await pace(p, { ms: 4600, busy: 700 }); assert.equal(moving, false, 'still drawing at one picture a second'); await finish(p);
 }, true);
 
 test('the water keeps moving while a finger turns the building', async () => {
-  const p = await start({ touch: false }), v = await p.locator('.view').boundingBox(); if (!await p.evaluate(() => window.SIM.stage.moving)) await p.locator('.buttons button').first().click();
+  const p = await start({ touch: false }), v = await p.locator('.view').boundingBox(); await letItMove(p);
   await p.mouse.move(v.x + 150, v.y + 150); await p.mouse.down(); const drawn = pace(p, { ms: 1200 }); let done = false; drawn.then(() => { done = true; });
   for (let i = 0; !done; i++) await p.mouse.move(v.x + 150 + 40 * Math.sin(i / 6), v.y + 150); await p.mouse.up();
   const { speed, each } = await drawn; assert.ok(Math.abs(speed - 1.59) < 0.2, `drawn at ${speed} m/s, one frame takes ${each} ms`); await finish(p);
@@ -136,11 +147,27 @@ test('with animations switched off on the phone, nothing moves until asked', asy
 test('without 3D the flat drawing does the job', async () => {
   const plain = await browser(['--disable-3d-apis']); try {
     const p = await start({ in: plain }); assert.equal(await p.evaluate(() => window.SIM.stage.three), 'failed'); assert.ok(await p.locator('.flat svg').isVisible()); assert.equal(await p.locator('canvas').isVisible(), false);
+    assert.match(await p.locator('.notes').textContent(), /flat drawing, because the 3D one could not start here\. Updating your browser may help\./);
     await p.size(50); await p.settled(); assert.equal(await p.callout(1), '1.20 m/s within your limit'); p.errors.length = 0; await finish(p); // the browser itself reports the missing 3D
   } finally { await plain.close(); }
-  const q = await start(); await q.evaluate(() => window.SIM.stage.lose3d()); await q.waitForFunction(() => window.SIM.stage.three === 'failed'); assert.ok(await q.locator('.flat svg').isVisible());
-  await q.locator('#menu').click(); await q.locator('.menu button', { hasText: 'Use the 3D building' }).click(); await q.waitForFunction(() => window.SIM.stage.three === 'on'); assert.ok(await q.locator('canvas').isVisible());
+  const q = await start(); await q.evaluate(() => window.SIM.stage.lose3d()); await q.waitForFunction(() => window.SIM.stage.three === 'failed'); assert.ok(await q.locator('.flat svg').isVisible()); assert.match(await q.locator('.notes').textContent(), /The 3D drawing stopped, so this is the flat drawing\. You can switch 3D back on in the menu\./);
+  await q.locator('#menu').click(); await q.locator('.menu button', { hasText: 'Use the 3D building' }).click(); await q.waitForFunction(() => window.SIM.stage.three === 'on'); assert.ok(await q.locator('canvas').isVisible()); assert.doesNotMatch(await q.locator('.notes').textContent(), /flat drawing/);
   await q.locator('#menu').click(); await q.locator('.menu button', { hasText: 'Use the flat drawing' }).click(); assert.ok(await q.locator('.flat svg').isVisible()); await finish(q);
+});
+
+test('a web engine too old for the 3D library gets the flat drawing, the numbers and the reason', async () => {
+  const context = await open.newContext({ viewport: { width: 360, height: 740 } }), page = await context.newPage(); page.setDefaultTimeout(10000);
+  await page.addInitScript(() => { window.FEISNative = {}; }); await page.route('**/three.core.js', r => r.fulfill({ contentType: 'text/javascript', body: 'export class A { static ??? }' })); // as unreadable as the real file is for an engine from 2020
+  await page.goto(site.url); await page.waitForFunction(() => window.SIM?.stage.three === 'failed'); assert.equal(await page.locator('.verdict .title').textContent(), 'Over limit: water speed'); assert.ok(await page.locator('.flat svg').isVisible());
+  assert.match(await page.locator('.notes').textContent(), /could not start here\. Updating \u201cAndroid System WebView\u201d in the Play Store may help\./); await context.close();
+});
+
+test('warnings from the engine show under the building, in the report and in the shared text', async () => {
+  const p = await start({ width: 360, height: 740, before: () => { window.FEISNative = { share: text => { window.sharedText = text; } }; } }), tips = () => p.locator('.tip').allInnerTexts();
+  assert.deepEqual(await tips(), []); await p.type('valve', '10'); const slow = 'Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.'; assert.deepEqual(await tips(), [slow]);
+  await p.evaluate(() => window.SIM.text(2)); assert.deepEqual(await inspected(p), []); await p.evaluate(() => window.SIM.text(1)); await p.settled();
+  await p.locator('.actions button', { hasText: 'Report' }).click(); assert.ok((await p.locator('dialog .report').innerText()).includes(slow)); await p.locator('dialog button', { hasText: 'Share' }).click(); assert.ok((await p.evaluate(() => window.sharedText)).includes(slow));
+  await p.evaluate(() => window.SIM.back()); await p.type('valve', '100'); assert.deepEqual(await tips(), []); await finish(p);
 });
 
 test('the building turns, zooms and comes back; the page still scrolls', async () => {
@@ -218,7 +245,7 @@ test('keyboard only: everything can be reached and used', async () => {
 test('steps show the formula, the numbers and the source', async () => {
   const p = await start(); await p.locator('[data-callout="1"]').click(); const step = p.locator('#step-speed');
   assert.match(await step.innerText(), /1\.59 m\/s/); assert.match(await step.innerText(), /FEIS-F-PLB-010/); assert.match(await step.innerText(), /Checked by an engineer: no/); assert.ok(await step.evaluate(el => el.classList.contains('here')));
-  assert.equal(await p.evaluate(() => window.SIM.back()), true); assert.equal(await p.evaluate(() => window.SIM.back()), false); assert.equal(await p.locator('dialog').count(), 0); await finish(p);
+  assert.deepEqual(await p.evaluate(() => [window.SIM.back(), window.SIM.back()]), [true, false], 'the second press was lost on a closed panel'); assert.equal(await p.locator('dialog').count(), 0); await finish(p);
 });
 
 test('the report marks samples, and goes out as paper or text', async () => {

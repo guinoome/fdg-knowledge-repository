@@ -327,6 +327,7 @@ function evaluate(state) {
   const { notes } = base;
   if (p.regime === 'uncertain') notes.push('The flow is between smooth and turbulent, so the pipe loss is uncertain.');
   if (p.speed > 0 && p.speed < 0.6) notes.push('Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.');
+  if (p.speed > 2.5) notes.push('Fast water: over about 2.5 m/s, check for noise, wear and water hammer.');
   if (n.bestFlow !== null && n.bestEfficiency !== null && efficiency === null && flow > 0)
     notes.push('Power is not calculated: the flow is too far from the pump\u2019s best point.');
   return { ...base, status: 'ok', values, checks };

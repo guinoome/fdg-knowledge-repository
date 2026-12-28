@@ -70,7 +70,7 @@ function auto() {
 }
 
 const sheets = createSheets(), toast = createToast();
-const verdict = createVerdict({ act }), stage = createStage({ onStep: showSteps, onField: goTo, remember }), dock = createDock({ set, end, auto }), tiles = createTiles({ onStep: showSteps });
+const verdict = createVerdict({ act }), stage = createStage({ onStep: showSteps, onField: goTo, remember, updateHint: native ? 'Updating \u201cAndroid System WebView\u201d in the Play Store may help.' : 'Updating your browser may help.' }), dock = createDock({ set, end, auto }), tiles = createTiles({ onStep: showSteps });
 const chartCard = createChartCard(), checks = createChecks({ onField: goTo }), fields = createFields({ set, end }), unsaved = h('p', { class: 'unsaved', role: 'alert', hidden: true });
 const mini = h('button', { type: 'button', class: 'mini', hidden: true, 'aria-hidden': 'true', tabindex: '-1', onclick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }, h('span'), h('b'));
 const tabs = [...document.querySelectorAll('[data-system]')];
@@ -90,7 +90,7 @@ function showSteps(at) {
   if (target) { target.classList.add('here'); target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); }
 }
 
-function currentReport() { return reportData({ state, result, steps: steps(state, result), notes: stage.notes.textContent, name: workName, when: new Date() }); }
+function currentReport() { return reportData({ state, result, steps: steps(state, result), drawn: stage.drawn, name: workName, when: new Date() }); }
 
 async function share(text, title) {
   if (native?.share) { native.share(text); return; }

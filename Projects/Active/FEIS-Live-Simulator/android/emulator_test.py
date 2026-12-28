@@ -13,6 +13,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -25,8 +26,8 @@ OFFER = "^A newer version is ready"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def adb(*args, binary=False):
-    p = subprocess.run(["adb", *args], capture_output=True, timeout=180)
+def adb(*args, binary=False, timeout=60):
+    p = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
     return p.stdout if binary else (p.stdout + p.stderr).decode("utf-8", "replace")
 
 
@@ -36,7 +37,10 @@ def shell(*args):
 
 def nodes():
     for _ in range(6):
-        raw = adb("exec-out", "rm -f /sdcard/w.xml; uiautomator dump /sdcard/w.xml >/dev/null 2>&1; cat /sdcard/w.xml", binary=True).decode("utf-8", "replace")
+        try:
+            raw = adb("exec-out", "rm -f /sdcard/w.xml; uiautomator dump /sdcard/w.xml >/dev/null 2>&1; cat /sdcard/w.xml", binary=True, timeout=40).decode("utf-8", "replace")
+        except subprocess.TimeoutExpired:
+            continue
         if "</hierarchy>" not in raw:
             continue
         found = []
@@ -110,7 +114,7 @@ def restart():
 
 def install(apk):
     adb("uninstall", PKG)
-    result = adb("install", str(apk))
+    result = adb("install", str(apk), timeout=180)
     assert "Success" in result, result
 
 
@@ -123,6 +127,13 @@ def network(on):
 def menu(item):
     tap(see("^Menu$"))
     tap(see(f"^{item}$"))
+
+
+def web_engine():
+    """Main version of the phone's web engine. three.js needs 94 or newer; older ones get the flat drawing."""
+    found = re.search(r"Current WebView package[^\n]*?(\d+)\.\d+\.\d+", shell("dumpsys", "webviewupdate"))
+    assert found, "no web engine found on this phone"
+    return int(found[1])
 
 
 def ok(text):
@@ -176,10 +187,14 @@ def first_use_without_network():
     see("^Over limit: water speed", 90)
     see(r"^1\.59 m/s")
     see("^Sample data")
-    see("^(Stop the movement|Let the water move)$", 90)  # this button is only there with the 3D building
+    engine = web_engine()
+    if engine >= 94:
+        see("^(Stop the movement|Let the water move)$", 90)  # this button is only there with the 3D building
+    else:
+        see("flat drawing, because the 3D one could not start here", 90)
     time.sleep(3)
     shot("01-first-screen")
-    ok("With no network at all the app opens on the sample: 1.59 m/s, over the limit, with the 3D building")
+    ok(f"With no network at all the app opens on the sample: 1.59 m/s, over the limit, with {'the 3D building' if engine >= 94 else 'the flat drawing and the reason for it'} (web engine {engine})")
     tap(see("^Try DN50$"))
     see("^1 check missing: suction")
     see(r"^1\.20 m/s")
@@ -353,6 +368,10 @@ def old_phone():
         ok("The app also runs on this older Android")
 
 
+def fail(text):
+    print("::error title=FAIL::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")[:3500], flush=True)
+
+
 def main():
     version = int(shell("getprop", "ro.build.version.sdk"))
     adb("logcat", "-c")
@@ -370,10 +389,21 @@ def main():
         assert PKG not in crashes, crashes[-3000:]
         ok("No crash in the whole run")
     except Exception as e:
-        shot("00-failure")
-        log = adb("logcat", "-d", "-t", "40", "-s", "FEISSIM", "chromium")
-        print("::error title=FAIL::" + f"{type(e).__name__}: {e}\napp log: {log}".replace("%", "%25").replace("\n", "%0A")[:3500], flush=True)
-        print(adb("logcat", "-d", "-t", "300"))
+        # The message goes out first: on a phone that hardly answers, everything after it may fail too.
+        way = " > ".join(f"{f.name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__))
+        fail(f"{type(e).__name__}: {e}\nat {way}")
+        for name, look in (
+            ("picture", lambda: shot("00-failure")),
+            ("app log", lambda: adb("logcat", "-d", "-t", "60", "-s", "FEISSIM", "chromium", timeout=30)),
+            ("busiest", lambda: adb("shell", "top", "-b", "-n", "1", "-m", "8", "-o", "PID,%CPU,%MEM,TIME+,ARGS", timeout=30)),
+            ("whole log", lambda: print(adb("logcat", "-d", "-t", "300", timeout=30))),
+        ):
+            try:
+                said = look()
+            except Exception as x:
+                said = f"no answer ({type(x).__name__})"
+            if said:
+                fail(f"{name}: {said}")
         raise
 
 

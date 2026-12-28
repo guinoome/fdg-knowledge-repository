@@ -1,7 +1,7 @@
 {
- "build": 1,
+ "build": 2,
  "version": "0.1.0",
- "notes": "The first water screens: roof tank, top tap and chilled water.",
+ "notes": "Warnings for slow and fast water, a reason when the drawing is flat or stands still, and quicker relief for slow phones.",
  "files": [
   {
    "path": "icon.svg",
@@ -13,7 +13,7 @@
   },
   {
    "path": "src/engine/model.js",
-   "sha256": "0374cdfb1b5a33804c3460a44482224931cb9508912953f5aacb11da9bdd5a1c"
+   "sha256": "0fd80a53bc92866f930df9436f81411747bf5f48773be73d3f3f097eea9dd5f9"
   },
   {
    "path": "src/engine/steps.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "src/ui/app.js",
-   "sha256": "d3e6f32c1131e43daa0034708beccdd703cba6ab33e92dfac3b7e043227dbcf8"
+   "sha256": "f665d671a5617326c49ce854cb9c33dabade4cbceff8cd986173f0e83ccf0f0e"
   },
   {
    "path": "src/ui/chart.js",
@@ -45,7 +45,7 @@
   },
   {
    "path": "src/ui/report.js",
-   "sha256": "b403cc7648f2a3b97a5bf8929b87d6ebd97ae741e93872b9c72851239dd9e354"
+   "sha256": "6dca4d90daafa08c5922f3e69b752456c3f2c557981702f3b36559403186aacc"
   },
   {
    "path": "src/ui/results.js",
@@ -57,7 +57,7 @@
   },
   {
    "path": "src/ui/stage.js",
-   "sha256": "f8b7b6692abc8886cf07bf82624141cde646cbf63dc74c5ab38ce8964fc0dd6d"
+   "sha256": "01b39c282127b272bfe96b51c45803ea6e758faf71f9329f92500d6880da6d3b"
   },
   {
    "path": "src/ui/store.js",
@@ -81,11 +81,11 @@
   },
   {
    "path": "src/view/scene3d.js",
-   "sha256": "9dac041e4f0367acce6db1b07a5a56295b2ba0487f2ef0ac52300e695e82a29b"
+   "sha256": "eeb7d226732840845cd225e5372524100995e597d4d9e7f70b0f1cf3a9b5c99f"
   },
   {
    "path": "styles.css",
-   "sha256": "75e27300ac3b1f234a098b00c156f8e1ed9e84a2050154ec1904cda4b055b8a3"
+   "sha256": "fd0e9011d67b8179aa02fdf33db55a8c4d71eb0e32dec4a51fd26a3ce54b2ee6"
   },
   {
    "path": "vendor/three/LICENSE",
