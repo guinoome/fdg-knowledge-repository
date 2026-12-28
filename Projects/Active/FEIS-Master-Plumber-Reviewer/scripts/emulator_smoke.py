@@ -23,12 +23,16 @@ APK, OUT, API, OLD = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 PACK = json.loads(zipfile.ZipFile(APK).read("assets/content/manifest.json"))
 PKG = "ph.fdg.feis.mpreviewer"
 os.makedirs(OUT, exist_ok=True)
-steps, shots = [], 0
+steps, shots, touches = [], 0, []
 
 
 def adb(*args, binary=False, timeout=180):
     p = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
     return p.stdout if binary else (p.stdout + p.stderr).decode("utf-8", "replace")
+
+
+def touched(what):
+    touches.append(time.strftime("%H:%M:%S ") + what)
 
 
 def nodes():
@@ -43,6 +47,7 @@ def nodes():
             found.append(dict(text=n.get("text") or "", desc=n.get("content-desc") or "", on=n.get("enabled") == "true", box=(x1, y1, x2, y2), edit="EditText" in (n.get("class") or "")))
         anr = [n for n in found if n["text"] in ("Wait", "Close app") and any("responding" in m["text"] for m in found)]
         if anr:
+            touched("dialog: " + " / ".join(n["text"] for n in found if n["text"])[:120])
             tap([n for n in anr if n["text"] == "Wait"][0])
             continue
         return found
@@ -51,11 +56,24 @@ def nodes():
 
 def tap(n):
     x1, y1, x2, y2 = n["box"]
+    touched(f"tap {(n['text'] or n['desc'])[:50]}")
     adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
 
 
 def match(n, pattern):
     return re.search(pattern, n["text"]) or re.search(pattern, n["desc"])
+
+
+def drag(a, b):
+    """One finger from height a to height b. `input swipe` stops the clock while a busy app takes in
+    the touch, and may then let go without having moved: that is a tap on whatever is under it. A
+    real finger always moves, so newer Androids get every movement by itself."""
+    touched("scroll")
+    x, ys = W // 2, [int(H * (a + (b - a) * i / 8)) for i in range(9)]
+    if API >= 30:
+        adb("shell", "; ".join(f"input motionevent {'DOWN' if i == 0 else 'MOVE'} {x} {y}" for i, y in enumerate(ys)) + f"; input motionevent UP {x} {ys[-1]}")
+    else:
+        adb("shell", "input", "swipe", str(x), str(ys[0]), str(x), str(ys[-1]), "800")
 
 
 def see(pattern, timeout=60, scroll=False, after=None):
@@ -70,8 +88,7 @@ def see(pattern, timeout=60, scroll=False, after=None):
                     return n
         if scroll:
             up = swipes % 16 < 10  # look down the page first, then back up
-            a, b = (0.7, 0.4) if up else (0.4, 0.7)
-            adb("shell", "input", "swipe", str(W // 2), str(int(H * a)), str(W // 2), str(int(H * b)), "300")
+            drag(*((0.7, 0.4) if up else (0.4, 0.7)))
             swipes += 1
         time.sleep(0.7)
     raise AssertionError(f"not on screen: {pattern}; saw {[n['text'] or n['desc'] for n in ns if n['text'] or n['desc']][:25]}")
@@ -95,14 +112,16 @@ def launch():
 
 
 def finish(error=None):
-    crash = adb("logcat", "-d", "-b", "crash")
+    crash, log = adb("logcat", "-d", "-b", "crash"), adb("logcat", "-d")
     if PKG in crash:
         error = (error or "") + " app crash: " + crash[-1500:]
-    json.dump(dict(api=API, android=ANDROID, network=net, passed=steps, error=error), open(f"{OUT}/result.json", "w"), indent=1)
+    if f"ANR in {PKG}" in log:  # nodes() taps "Wait" when any app hangs; ours may not hang unnoticed
+        error = (error or "") + " the app stopped responding"
+    json.dump(dict(api=API, android=ANDROID, network=net, passed=steps, error=error, touches=touches), open(f"{OUT}/result.json", "w"), indent=1)
     if error:
         shot("failure")
-        open(f"{OUT}/logcat.txt", "w").write(adb("logcat", "-d", "-t", "400"))
-        print(f"::error title=Android {ANDROID} (API {API})::{error[:900]}".replace("\n", " "))
+        open(f"{OUT}/logcat.txt", "w").write("\n".join(l for l in log.splitlines() if re.search(rf"{PKG}|Choreographer|ANR in|ActivityTaskManager|WindowManager", l))[-400_000:])
+        print(f"::error title=Android {ANDROID} (API {API})::{error[:900]} last touches: {touches[-6:]}".replace("\n", " "))
         sys.exit(1)
     print(f"::notice title=Android {ANDROID} (API {API})::{len(steps)} steps passed: {'; '.join(steps)}")
 
@@ -285,8 +304,16 @@ def sync():
     launch()  # it looks for new questions by itself, so the newer pack may already be there
     see(r"practice questions .* pack v\d+", timeout=90)
     tap(see(r"^Settings and updates$", scroll=True))
-    tap(see(r"^Check for updates now$", scroll=True))
-    said = see(r"Questions (are up to date|updated)", scroll=True, timeout=120)
+    for attempt in 1, 2, 3:
+        tap(see(r"^Check for updates now$", scroll=True))
+        try:
+            said = see(r"Questions (are up to date|updated)", scroll=True, timeout=60)
+            break
+        except AssertionError as e:  # the server or the line may fail; the app says so, and its owner tries again
+            if attempt == 3 or "Questions not updated" not in str(e):
+                raise
+            touched("the app said: " + re.search(r"Questions not updated[^']*", str(e)).group())
+            time.sleep(20)
     message = said["text"] or said["desc"]
     shot("updated")
     adb("shell", "am", "force-stop", PKG)
@@ -430,6 +457,7 @@ def submit_exam():
 net = {}
 W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 ANDROID = adb("shell", "getprop", "ro.build.version.release").strip()
+adb("logcat", "-G", "16M")
 try:
     if OLD in ("board", "live", "sync"):
         dict(board=board, live=play_live, sync=sync)[OLD]()
