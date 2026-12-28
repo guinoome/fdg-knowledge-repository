@@ -78,13 +78,19 @@ test('typing: empty asks, a comma is explained, 1,000 and "13 m" are understood'
 test('in the phone app the controls make room for the keyboard, also when the phone reports no touch screen', async () => {
   const p = await start({ touch: false, before: () => { window.FEISNative = {}; } }), below = () => p.waitForFunction(() => document.querySelector('.dock').getBoundingClientRect().top >= innerHeight, null, { timeout: 2000 }), dock = () => p.evaluate(() => document.querySelector('.dock').getBoundingClientRect().bottom <= innerHeight + 1);
   assert.ok(await dock()); await p.locator('#in-lift').evaluate(el => { el.closest('details').open = true; el.focus(); }); await below();
-  await p.keyboard.press('Enter'); await p.waitForTimeout(400); assert.ok(await dock(), 'the controls did not come back'); assert.equal(await p.evaluate(() => document.activeElement === document.body), true, 'the keyboard stays open after Done'); await finish(p);
+  await p.keyboard.press('Enter'); await p.waitForFunction(() => document.querySelector('.dock').getBoundingClientRect().bottom <= innerHeight + 1, null, { timeout: 5000 }); assert.equal(await p.evaluate(() => document.activeElement === document.body), true, 'the keyboard stays open after Done'); await finish(p);
 });
 
 test('Auto picks the smallest size that fits, or says why none does', async () => {
   const p = await start(); await p.locator('.auto').click(); await p.settled();
   assert.ok(await p.locator('.segments input[value="50"]').isChecked()); assert.match(await p.locator('.toast').textContent(), /DN50 is the smallest size that fits/);
   await p.type('maxSpeed', '0.5'); await p.locator('.auto').click(); assert.match(await p.locator('.toast').textContent(), /None of DN25 to DN65 fits/); await finish(p);
+});
+
+test('Auto does not say that a size fits while another check is over its limit', async () => {
+  const p = await start(); await p.type('npshNeeded', '12');
+  for (let i = 0; i < 2; i++) { await p.locator('.auto').click(); await p.settled(); assert.match(await p.title(), /Over limit: suction/); const said = await p.locator('.toast').textContent(); assert.match(said, /DN50.*[Ss]till over its limit: suction/); assert.doesNotMatch(said, /fits/); }
+  await finish(p);
 });
 
 test('work is still there after a reload, in every system', async () => {
@@ -294,6 +300,16 @@ test('the report marks samples, and goes out as paper or text', async () => {
   assert.ok(await p.locator('#paper .report').isVisible()); assert.equal(await p.locator('.head').isVisible(), false); assert.equal(await p.locator('dialog').isVisible(), false); await finish(p);
 });
 
+test('a number set on the main screen counts as a sample until the user sets it', async () => {
+  for (const [system, id, value] of [['tap', 'demand', '1.1'], ['loop', 'height', '12']]) {
+    const p = await start(); await p.locator(`[data-system=${system}]`).click(); await p.settled();
+    await p.evaluate(async () => { for (const input of document.querySelectorAll('.fields .box input')) { input.closest('details').open = true; input.focus(); input.dispatchEvent(new Event('change')); input.blur(); } }); await p.settled();
+    const report = async () => { await p.locator('.actions button', { hasText: 'Report' }).click(); const text = await p.locator('dialog .report').innerText(); await p.evaluate(() => window.SIM.back()); return text; };
+    assert.equal(await p.locator('.chip').textContent(), 'Some sample data', system); assert.match(await report(), /1 of the numbers below is a made-up sample/, system);
+    await p.type(id, value); assert.equal(await p.locator('.chip').isVisible(), false); const text = await report(); assert.match(text, /no other number is a sample/i); assert.doesNotMatch(text, /typed by the user/); await finish(p);
+  }
+});
+
 test('inside the phone app: text size, a stopped 3D drawing, print, share and update', async () => {
   const p = await start({ before: () => { window.asked = []; window.FEISNative = { fontScale: () => 1.3, flatOnly: () => true, ready: () => window.asked.push('ready'), print: t => window.asked.push(`print ${t}`), share: t => window.asked.push(`share ${/RESULT: Over limit/.test(t)}`), checkForUpdate: () => window.asked.push('update') }; } });
   const text = () => p.evaluate(() => getComputedStyle(document.documentElement).fontSize), menu = async item => { await p.locator('#menu').click(); await p.locator('.menu button', { hasText: item }).click(); };
@@ -317,6 +333,21 @@ test('saved work: save, open, delete, undo, and names are only text', async () =
   await p.size(25); await p.settled(); await panel(); await p.locator('.work .open').click(); await p.settled(); assert.ok(await p.locator('.segments input[value="50"]').isChecked());
   await panel(); await p.locator('.work .round').click(); assert.match(await p.locator('.work .gone').textContent(), /Deleted/); await p.locator('.work .plain').click(); assert.equal(await p.locator('.work b').count(), 1);
   assert.equal(await p.evaluate(() => window.hit), undefined); assert.equal(await p.locator('.work img').count(), 0); await finish(p);
+});
+
+test('saved work: nothing is replaced or thrown away without a word and a way back', async () => {
+  const p = await start(), panel = () => p.locator('.actions button', { hasText: 'Saved work' }).click(), save = async name => { await panel(); await p.locator('#work-name').fill(name); await p.locator('.save button').first().click(); };
+  await p.type('lift', '9'); await save('House'); await p.evaluate(() => window.SIM.back());
+  await p.locator('[data-system=tap]').click(); await p.type('demand', '0.7'); await save('House'); const said = p.locator('.save .replaced');
+  assert.match(await said.textContent(), /replaced.*House.*Roof tank/); await said.locator('button').click(); assert.match(await p.locator('.work .open').textContent(), /Roof tank/); assert.equal(await p.locator('.work b').count(), 1);
+  await p.locator('.work .open').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '9'); assert.match(await p.locator('.toast').textContent(), /Opened House/);
+  await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('[aria-current=true]').textContent(), 'Top tap'); assert.equal(await p.locator('#demand').inputValue(), '0.7');
+  await p.locator('[data-system=tank]').click(); await p.type('lift', '11'); await panel(); await p.locator('.work .open').click(); await p.settled(); await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await p.waitForTimeout(350);
+  await p.reload(); await p.waitForSelector('body.ready'); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await finish(p);
+});
+
+test('saved work that cannot be read is said on its panel', async () => {
+  const p = await start({ before: () => localStorage.setItem('feis-sim:work', '{{') }); await p.locator('.actions button', { hasText: 'Saved work' }).click(); assert.match(await p.locator('dialog').innerText(), /could not be read/); await finish(p);
 });
 
 test('start again can be undone', async () => {

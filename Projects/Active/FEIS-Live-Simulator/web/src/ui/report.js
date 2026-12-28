@@ -1,5 +1,5 @@
 // The report: what was typed, what came out, and how. For study, not for approval.
-import { FIELDS, SYSTEMS } from '../engine/model.js';
+import { FIELDS, SYSTEMS, SETTINGS } from '../engine/model.js';
 import { num, plain } from '../engine/text.js';
 import { h } from './dom.js';
 import { stepNode } from './results.js';
@@ -20,7 +20,7 @@ export function reportData({ state, result, steps, drawn, name, when }) {
     const f = FIELDS[id], value = result.inputs[id], fromSize = id === 'bore' && size;
     return { label: f.label, value: value === null ? 'not typed' : `${plain(value)}${f.unit ? ` ${f.unit}` : ''}`, from: value === null ? '' : fromSize ? `DN${size}` : own.includes(id) ? 'yours' : 'sample' };
   };
-  const inputs = [{ title: 'Set on the screen', rows: [{ label: 'Pipe size', value: size ? `DN${size}` : 'your own', from: '' }, ...main.filter(id => id !== 'size').map(row).map(r => ({ ...r, from: '' }))] }, ...groups.map(g => ({ title: g.title, rows: g.fields.filter(id => !main.includes(id)).map(row) }))];
+  const inputs = [{ title: 'Set on the screen', rows: [{ label: 'Pipe size', value: size ? `DN${size}` : 'your own', from: '' }, ...main.filter(id => id !== 'size').map(id => (SETTINGS.includes(id) ? { ...row(id), from: '' } : row(id)))] }, ...groups.map(g => ({ title: g.title, rows: g.fields.filter(id => !main.includes(id)).map(id => (SETTINGS.includes(id) ? { ...row(id), from: '' } : row(id))) }))];
   return {
     title: `Water study: ${title.toLowerCase()}`, name: name ?? '', about, when: dateText(when), verdict: result.verdict, notes: result.notes, drawn,
     results: MAIN.map(id => steps.find(s => s.id === id)).filter(Boolean).map(s => ({ label: s.name, value: s.answer })),
@@ -29,7 +29,7 @@ export function reportData({ state, result, steps, drawn, name, when }) {
   };
 }
 
-const sampleLine = d => (d.samples ? `${d.samples} of the numbers below are made-up samples. They are marked.` : 'All numbers were typed by the user.');
+const sampleLine = d => (d.samples === 1 ? '1 of the numbers below is a made-up sample. It is marked.' : d.samples ? `${d.samples} of the numbers below are made-up samples. They are marked.` : 'Pipe size, pump speed and valve are as set on the screen. No other number is a sample.');
 
 export function reportText(d) {
   const lines = [`FEIS Live Simulator`, `${d.title}${d.name ? ` (${d.name})` : ''}`, d.when, '', `RESULT: ${d.verdict.title}`, d.verdict.detail ?? '', '', ...d.results.map(r => `${r.label}: ${r.value}`), '', 'CHECKS', ...d.checks.map(c => `${c.name}: ${c.word}. ${c.note}`), ...(d.notes.length ? ['', 'PLEASE NOTE', ...d.notes] : []), '', 'NUMBERS USED', sampleLine(d)];

@@ -9,6 +9,7 @@ project:
   gate: NOT_READY_FOR_RELEASE
   blocking:
       - FEIS-SIM-AC-17-4
+      - FEIS-SIM-AC-18-1
       - FEIS-SIM-AC-19-1
 
 modules:
@@ -447,6 +448,7 @@ acceptance_criteria:
     test_ref:
       - "tests/model.test.mjs > W9 and W10: auto-size takes the smallest size that fits, or says that none does"
       - "tests/browser.mjs > Auto picks the smallest size that fits, or says why none does"
+      - "tests/browser.mjs > Auto does not say that a size fits while another check is over its limit"
     evidence_ref: "docs/TEST_REPORT.md"
     status: PASSED
   - id: FEIS-SIM-AC-06-1
@@ -544,6 +546,7 @@ acceptance_criteria:
     acceptance_owner: "Founder"
     test_ref:
       - "tests/browser.mjs > the report marks samples, and goes out as paper or text"
+      - "tests/browser.mjs > a number set on the main screen counts as a sample until the user sets it"
     evidence_ref: "docs/TEST_REPORT.md"
     status: PASSED
   - id: FEIS-SIM-AC-11-2
@@ -645,6 +648,8 @@ acceptance_criteria:
       - "tests/browser.mjs > work is still there after a reload, in every system"
       - "tests/browser.mjs > damaged work and a full memory both say so, and the app goes on"
       - "tests/browser.mjs > saved work: save, open, delete, undo, and names are only text"
+      - "tests/browser.mjs > saved work: nothing is replaced or thrown away without a word and a way back"
+      - "tests/browser.mjs > saved work that cannot be read is said on its panel"
       - "tests/browser.mjs > start again can be undone"
     evidence_ref: "docs/TEST_REPORT.md"
     status: PASSED
@@ -731,7 +736,7 @@ acceptance_criteria:
     test_ref:
       - "android/emulator_test.py > updates"
     evidence_ref: "docs/TEST_REPORT.md"
-    status: PASSED
+    status: FAILED
   - id: FEIS-SIM-AC-18-2
     requirement_id: FEIS-SIM-REQ-18
     criticality: critical
@@ -822,5 +827,6 @@ work_packages:
       - "79a7fd85"
       - "f7c7bd7d"
       - "e6f659eb"
+      - "e5bf085a"
 
 releases:

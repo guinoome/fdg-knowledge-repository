@@ -48,7 +48,8 @@ test('nothing is called passed without a test that exists and evidence', () => {
     assert.ok(c.criterion && c.verification_method && c.acceptance_owner && ['critical', 'normal'].includes(c.criticality), c.id);
     assert.ok(['PASSED', 'FAILED', 'NOT_RUN'].includes(c.status), `${c.id}: ${c.status}`);
     if (c.status === 'NOT_RUN') { assert.ok(c.reason, `${c.id}: say why it was not run`); assert.equal(c.evidence_ref, null, c.id); continue; }
-    assert.ok(c.test_ref.length && c.evidence_ref, `${c.id} is ${c.status} without a test or evidence`);
+    assert.ok(c.test_ref.length && c.evidence_ref, `${c.id} is ${c.status} without a test or evidence`); assert.ok(fs.existsSync(at(c.evidence_ref)), `${c.id}: ${c.evidence_ref} does not exist`);
+    if (c.status === 'PASSED') for (const ref of c.test_ref.filter(r => r.startsWith('android/'))) assert.ok(read(c.evidence_ref).split('\n').some(l => l.includes(`\`${ref.split(' > ')[1]}\``) && /passed/i.test(l)), `${c.id}: the evidence does not say that ${ref} passed`);
     for (const ref of c.test_ref) {
       const [file, title] = ref.split(' > '); assert.ok(fs.existsSync(at(file)), `${c.id}: ${file} does not exist`);
       if (title) assert.ok(file.endsWith('.py') ? read(file).includes(`\ndef ${title}(`) : TESTS[file].includes(title), `${c.id}: no test called "${title}" in ${file}`);

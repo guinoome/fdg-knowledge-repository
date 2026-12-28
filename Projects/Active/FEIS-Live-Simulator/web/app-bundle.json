@@ -1,7 +1,7 @@
 {
- "build": 4,
+ "build": 5,
  "version": "0.1.0",
- "notes": "Screen readers hear every result, warnings stay in sight with wide letters, and the chart's numbers stay clear at large text.",
+ "notes": "Saved work is never replaced or lost without a word, and samples are always marked.",
  "files": [
   {
    "path": "icon.svg",
@@ -13,7 +13,7 @@
   },
   {
    "path": "src/engine/model.js",
-   "sha256": "0fd80a53bc92866f930df9436f81411747bf5f48773be73d3f3f097eea9dd5f9"
+   "sha256": "3b81d1ca409d0573d8a81e55c1568722e15c825bcdea498a02606f753ee77c9d"
   },
   {
    "path": "src/engine/steps.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "src/ui/app.js",
-   "sha256": "232896fd360eb93ca5ac771335a7cba8fba5bef27b4057cf2a1b13cd543ecbc1"
+   "sha256": "9efc94dfdfd5051e0b21d23316a012695e0cf82f1760bf63ae6dbd391bd75515"
   },
   {
    "path": "src/ui/chart.js",
@@ -45,7 +45,7 @@
   },
   {
    "path": "src/ui/report.js",
-   "sha256": "03fda432025718d2074717c15167b25eb245387e4085bb8d578faa733822ad91"
+   "sha256": "72eca3f5527e56d8bb546fc0ad9416b17f2d7db518920ded13ea96fe2ef0a9e9"
   },
   {
    "path": "src/ui/results.js",
@@ -61,7 +61,7 @@
   },
   {
    "path": "src/ui/store.js",
-   "sha256": "9c57f0ff8ca0e6956a472673dd733ecbdf1a687f2c9830c75a950b912bd78d04"
+   "sha256": "100d5ef644785f7ba537e28ddd2d019c6b1d100543107ccd020f372aa074ac19"
   },
   {
    "path": "src/ui/words.js",

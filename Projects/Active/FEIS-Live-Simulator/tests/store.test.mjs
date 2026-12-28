@@ -60,9 +60,36 @@ test('saved work: name it, list it, open it, replace it, remove it, bring it bac
   store.save('Second', sample('loop'));
   assert.deepEqual(store.list().map(w => w.name), ['Second', 'House in town']);
   assert.deepEqual(store.open(one.id).state, work);
-  assert.equal(store.save('House in town', sample('tap')).replaced, true); assert.equal(store.list().length, 2); assert.equal(store.open(one.id).state.system, 'tap');
+  assert.ok(store.save('House in town', sample('tap')).replaced); assert.equal(store.list().length, 2); assert.equal(store.open(one.id).state.system, 'tap');
   const gone = store.remove(one.id); assert.equal(store.list().length, 1); store.restore(gone); assert.equal(store.list().length, 2);
   assert.match(store.save('   ', work).message, /name/i); assert.equal(store.save('x'.repeat(200), work).name.length, 60);
+});
+
+test('damage in a system that was not open last is said too, and a copy is kept', () => {
+  const broken = JSON.stringify({ v: 1, system: 'tank', states: { tank: work, tap: { values: 7 } } }), box = memory({ 'feis-sim:now': broken }), store = createStore(box), { state, message } = store.recall();
+  assert.deepEqual(state, work); assert.match(message, /Top tap.*could not be read/); assert.doesNotMatch(message, /Roof tank|Chilled/); assert.equal(box.m.get('feis-sim:damaged'), broken);
+  const odd = structuredClone(sample('loop')); odd.values.length = null;
+  assert.match(createStore(memory({ 'feis-sim:now': JSON.stringify({ v: 1, system: 'tank', states: { tank: work, loop: odd } }) })).recall().message, /1 value .*Chilled water/);
+  const stuck = { getItem: () => '{"half', setItem: () => { throw new Error('full'); } }; assert.doesNotMatch(createStore(stuck).recall().message, /copy was kept/);
+});
+
+test('saved work that cannot be read is said, and never overwritten without a copy', () => {
+  const good = { id: 'a', name: 'Good', at: 5, state: work };
+  for (const text of ['{{', '7', JSON.stringify([{ id: 1 }, good])]) for (const act of [s => s.save('New', work).ok, s => s.restore({ ...good, id: 'b' }), s => s.remove('a')]) {
+    const box = memory({ 'feis-sim:work': text }), store = createStore(box); assert.match(store.trouble(), /could not be read/, text);
+    if (!act(store)) { assert.equal(box.m.get('feis-sim:work'), text); continue; }
+    assert.ok(box.m.get('feis-sim:work-damaged').includes(text), `${text}: no copy`); assert.equal(store.trouble(), '');
+  }
+  const twice = memory({ 'feis-sim:work': '{{' }); createStore(twice).save('A', work); twice.setItem('feis-sim:work', '[['); createStore(twice).save('B', work); assert.ok(['{{', '[['].every(t => twice.m.get('feis-sim:work-damaged').includes(t)), 'the second damage wiped out the first copy');
+  const box = memory({ 'feis-sim:work': '{{' }), set = box.setItem; box.setItem = (k, v) => { if (k.endsWith('damaged')) throw new Error('full'); set(k, v); };
+  assert.equal(createStore(box).save('New', work).ok, false); assert.equal(box.m.get('feis-sim:work'), '{{', 'overwritten although no copy could be made');
+  assert.equal(createStore(memory()).trouble(), ''); assert.equal(createStore(memory({ 'feis-sim:work': JSON.stringify([good]) })).trouble(), '');
+});
+
+test('what a new save replaces can be brought back', () => {
+  const store = createStore(memory(), () => 1000), first = store.save('House', work); assert.equal(first.replaced, null);
+  const second = store.save('house', sample('tap')); assert.equal(second.replaced.name, 'House'); assert.deepEqual(second.replaced.state, work);
+  store.restore(second.replaced); assert.equal(store.list().length, 1); assert.deepEqual(store.open(first.id).state, work);
 });
 
 test('a damaged list does not lose the rest of the app', () => {

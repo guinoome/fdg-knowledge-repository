@@ -1,5 +1,5 @@
 // Wires the screen together. One state, solved once per frame, shown by everything at the same time.
-import { SYSTEMS, sample, change, solve, autoSize } from '../engine/model.js';
+import { SYSTEMS, sample, change, solve, autoSize, samplesIn } from '../engine/model.js';
 import { steps } from '../engine/steps.js';
 import { h, fill, say, icon, onPhone } from './dom.js';
 import { createStore } from './store.js';
@@ -33,7 +33,7 @@ const end = () => { gesture = null; };
 const soon = () => { if (!frame) frame = requestAnimationFrame(refresh); };
 
 function samplesLeft() {
-  const asked = SYSTEMS[state.system].groups.reduce((all, g) => all.concat(g.fields), []).filter(id => id !== 'valve' && !(id === 'bore' && state.size) && state.values[id] !== ''), left = asked.filter(id => !state.own.includes(id));
+  const { asked, left } = samplesIn(state);
   return !left.length ? '' : left.length === asked.length ? 'all' : 'some';
 }
 
@@ -66,7 +66,8 @@ function auto() {
   const fit = autoSize(state);
   if (!fit.size) { toast.show([fit.title, fit.detail].filter(Boolean).join(' '), fit.field && { label: 'Type it', run: () => goTo(fit.field) }); return; }
   const same = fit.size === state.size; set({ size: fit.size }); end();
-  toast.show(same ? `DN${fit.size} is already the smallest size that fits.` : `DN${fit.size} is the smallest size that fits.`);
+  const over = solve(state).checks.filter(c => c.result === 'over').map(c => c.name.toLowerCase()); // a pipe size cannot repair everything
+  toast.show(`DN${fit.size} is ${same ? 'already ' : ''}the smallest size ${over.length ? `for your other limits. Still over its limit: ${over.join(', ')}.` : 'that fits.'}`);
 }
 
 const sheets = createSheets(), toast = createToast();
@@ -112,10 +113,14 @@ function showReport() {
 }
 
 function showWork() {
-  const list = h('ul', { class: 'work' }), said = h('p', { class: 'error', role: 'alert' }), name = h('input', { id: 'work-name', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'For example: House in Liloan', value: workName });
+  const list = h('ul', { class: 'work' }), said = h('p', { class: 'error', role: 'alert' }), swapped = h('p', { class: 'small replaced', role: 'status' }), name = h('input', { id: 'work-name', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'For example: House in Liloan', value: workName });
   const sheet = sheets.show('Saved work', [
-    h('form', { class: 'save', onsubmit: e => { e.preventDefault(); const done = store.save(name.value, state); say(said, done.ok ? '' : done.message); if (done.ok) { workName = done.name; draw(); } else name.focus(); } }, h('label', { for: 'work-name' }, 'Name of this work'), h('div', { class: 'row' }, name, h('button', { type: 'submit', class: 'main' }, 'Save')), said),
+    h('form', { class: 'save', onsubmit: e => { e.preventDefault(); const done = store.save(name.value, state); say(said, done.ok ? '' : done.message); fill(swapped); if (done.ok) { workName = done.name; draw(); if (done.replaced) swap(done.replaced); } else name.focus(); } }, h('label', { for: 'work-name' }, 'Name of this work'), h('div', { class: 'row' }, name, h('button', { type: 'submit', class: 'main' }, 'Save')), said, swapped),
     list, h('p', { class: 'small' }, 'Saved on this phone only. Nothing is sent. If you remove the app, saved work goes with it.')]);
+  const trouble = store.trouble(); if (trouble) say(said, trouble);
+  function swap(old) {
+    fill(swapped, `Saved. It replaced the older \u201c${old.name}\u201d (${SYSTEMS[old.state.system].name}).`, h('button', { type: 'button', class: 'plain', onclick: () => { store.restore(old); workName = ''; fill(swapped, 'The older one is back. The numbers on the screen are not saved under a name.'); draw(); } }, 'Undo'));
+  }
   function draw() {
     const all = store.list();
     fill(list, all.length ? all.map(w => row(w)) : h('li', { class: 'none' }, 'Nothing saved yet. Give this work a name and press Save.'));
@@ -129,7 +134,10 @@ function showWork() {
   }
   function open(w) {
     const found = store.open(w.id); if (!found) { say(said, 'This work could not be read.'); return; }
-    state = found.state; before = null; workName = w.name; end(); sheet.close(); refresh(); toast.show(found.message ?? `Opened ${w.name}.`);
+    if (saving) keep();
+    const was = { state, workName }, there = store.recall(w.system).state; // what stood on the screen, and in the system of the opened work
+    state = found.state; before = null; workName = w.name; end(); sheet.close(); refresh();
+    toast.show(found.message ?? `Opened ${w.name}.`, { label: 'Undo', run: () => { store.keep(there); ({ state, workName } = was); before = null; end(); refresh(); } });
   }
   draw();
 }

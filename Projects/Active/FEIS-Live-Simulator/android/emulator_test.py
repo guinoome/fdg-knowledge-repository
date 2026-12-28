@@ -318,7 +318,7 @@ def ready_for_the_next_part():
 
 def updates():
     server = Updates()
-    marker = b"<p>For study and first sizing."
+    marker = b"<h1>FEIS Live Simulator</h1>"  # at the top: what is below the screen cannot be seen
     page = (WEB / "index.html").read_bytes()
     assert page.count(marker) == 1
     install(TESTER)
@@ -346,7 +346,7 @@ def updates():
     see("^1 check missing: suction", 90)
     ok("An update that cannot start is taken back by itself: the old version returns with the same numbers")
 
-    server.offer(7, "good", {"index.html": page.replace(marker, b"<p>NEW SCREENS. For study and first sizing.")})
+    server.offer(7, "good", {"index.html": page.replace(marker, b"<h1>NEW SCREENS</h1>")})
     menu("Look for an update")
     see(OFFER)
     shot("12-update")

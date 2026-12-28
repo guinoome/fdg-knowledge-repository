@@ -127,6 +127,14 @@ export function change(state, changes) {
   return next;
 }
 
+// The numbers that say something about the user's own building and pump, and which of them are still samples.
+// Pipe size, pump speed and valve are settings that stand on the screen, so they are not counted.
+export const SETTINGS = ['size', 'pumpSpeed', 'valve'];
+export function samplesIn(state) {
+  const { main, groups } = SYSTEMS[state.system], asked = [...main, ...groups.reduce((all, g) => all.concat(g.fields), [])].filter(id => !SETTINGS.includes(id) && !(id === 'bore' && state.size) && state.values[id] !== '');
+  return { asked, left: asked.filter(id => !state.own.includes(id)) };
+}
+
 const sameUnit = (a, b) => {
   const tidy = u => u.toLowerCase().replace(/[°₱\s]/g, '').replace('php/', '/').replace('²', '2');
   return tidy(a) === tidy(b);
