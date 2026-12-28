@@ -22,7 +22,7 @@ test('first start: the finished sample, and nothing to explain', () => {
 });
 
 test('damaged work opens the sample, says why, and keeps the damaged text', () => {
-  for (const bad of ['{"half', 'null', '[]', '{"state":{"system":"steam"}}', '{"state":{"system":"tank","values":7}}', '"text"']) {
+  for (const bad of ['{"half', 'null', '[]', '{"v":1,"system":"steam","states":{}}', '{"v":1,"system":"tank","states":{"tank":{"values":7}}}', '"text"', '{"v":1}', '{"v":1,"system":"constructor","states":{}}', '{"v":1,"system":"__proto__","states":{"__proto__":{}}}']) {
     const box = memory({ 'feis-sim:now': bad }), { state, message } = createStore(box).recall();
     assert.deepEqual(state, sample('tank'), bad); assert.match(message, /could not be read/, bad);
     assert.equal(box.m.get('feis-sim:damaged'), bad);
@@ -31,9 +31,21 @@ test('damaged work opens the sample, says why, and keeps the damaged text', () =
 
 test('odd values inside good work are repaired and said, not trusted', () => {
   const state = structuredClone(work); state.values.lift = { a: 1 }; state.values.hacked = '<b>'; delete state.values.temp; state.size = 41; state.own.push('hacked', 5);
-  const box = memory({ 'feis-sim:now': JSON.stringify({ state }) }), back = createStore(box).recall();
+  const box = memory({ 'feis-sim:now': JSON.stringify({ v: 1, system: 'tank', states: { tank: state } }) }), back = createStore(box).recall();
   assert.equal(back.state.values.lift, 13); assert.equal(back.state.values.temp, 28); assert.equal(back.state.values.hacked, undefined); assert.equal(back.state.size, 50);
   assert.deepEqual(back.state.own, ['npshNeeded']); assert.match(back.message, /2 values/);
+});
+
+test('work from a newer app is not guessed at', () => {
+  const text = JSON.stringify({ v: 2, system: 'tank', states: { tank: work } }), box = memory({ 'feis-sim:now': text }), { state, message } = createStore(box).recall();
+  assert.deepEqual(state, sample('tank')); assert.match(message, /newer version/); assert.equal(box.m.get('feis-sim:damaged'), text);
+});
+
+test('each system keeps its own numbers', () => {
+  const box = memory(), store = createStore(box), tap = change(sample('tap'), { demand: 0.9 });
+  store.keep(work); store.keep(tap);
+  assert.deepEqual(store.recall().state, tap); assert.deepEqual(store.recall('tank').state, work); assert.deepEqual(store.recall('loop').state, sample('loop'));
+  const later = createStore(box); assert.deepEqual(later.recall().state, tap); assert.deepEqual(later.recall('tank').state, work);
 });
 
 test('a full or blocked memory is reported, and the app goes on', () => {

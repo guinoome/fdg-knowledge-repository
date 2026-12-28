@@ -88,9 +88,9 @@ function add(group, geometry, material, { shadow = true, at, turn } = {}) {
 }
 const outline = (group, parts, material = ink()) => { const l = new THREE.LineSegments(parts.lines(), material); group.add(l); return l; };
 
-export function createScene(canvas, { onView = () => {}, onLost = () => {}, still = false } = {}) {
+export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSlow = () => {}, still = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(11, 1, 1, 900);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd9e2ec, 2.35));
   const sun = new THREE.DirectionalLight(0xffffff, 1.25);
@@ -100,7 +100,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, stil
   const world = new THREE.Group(), pipeGroup = new THREE.Group();
   scene.add(world, pipeGroup);
   let l = null, look = null, moving = {}, sides = [], view = { width: 1, height: 1, inset: { left: 0, right: 0, top: 0, bottom: 0 } };
-  let paused = still, dirty = true, frame = 0, last = 0, along = 0;
+  let paused = still, dirty = true, frame = 0, last = 0, along = 0, sharp = 2, slow = 0;
   const now = { ...HOME, centre: new THREE.Vector3(), distance: 60 }, goal = { ...now, centre: new THREE.Vector3() };
 
   // Arrows on the pipe, drawn once per colour and slid along as the water moves.
@@ -312,6 +312,9 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, stil
   function tick(time) {
     frame = 0;
     const dt = Math.min(0.1, (time - last) / 1000 || 0); last = time;
+    // A slow phone first gets a coarser picture, then a still one.
+    if (dt > 0.09) slow += 1; else if (slow) slow -= 0.5;
+    if (slow > 15) { slow = 0; if (sharp > 1) { sharp = 1; api.resize(view); } else onSlow(); }
     const water = !paused && look?.flowing, ease = still ? 1 : 1 - Math.exp(-dt * 9);
     let turning = false;
     for (const k of ['azimuth', 'elevation', 'zoom', 'distance']) { const gap = goal[k] - now[k]; if (Math.abs(gap) > 1e-4) { now[k] += Math.abs(gap) < 2e-3 ? gap : gap * ease; turning = true; } }
@@ -362,7 +365,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, stil
     },
     resize(next) {
       view = next;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(view.width, view.height, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, sharp)); renderer.setSize(view.width, view.height, false);
       camera.aspect = view.width / view.height; fit(); now.distance = goal.distance; now.centre.copy(goal.centre); redraw();
     },
     project(point) { const p = v3(point).project(camera); return [(p.x + 1) / 2 * view.width, (1 - p.y) / 2 * view.height]; },
@@ -371,6 +374,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, stil
     home() { const turns = Math.round((goal.azimuth - HOME.azimuth) / (2 * Math.PI)); Object.assign(goal, HOME, { azimuth: HOME.azimuth + turns * 2 * Math.PI }); redraw(); },
     pause(value) { paused = value; redraw(); },
     seen(value) { api.onScreen = value; if (value) redraw(); },
+    get turned() { return Math.abs(goal.zoom - HOME.zoom) > 0.01 || Math.abs(goal.elevation - HOME.elevation) > 0.01 || Math.abs(Math.sin((goal.azimuth - HOME.azimuth) / 2)) > 0.01; },
     get travelled() { return along; }, // metres the water has moved, for the tests
     dispose() { cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', visibility); empty(world); empty(pipeGroup); pattern.dispose(); pipeMaterial.dispose(); renderer.dispose(); },
   };

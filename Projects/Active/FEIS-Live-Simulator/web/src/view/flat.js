@@ -74,7 +74,7 @@ export function drawFlat(l, look, view) {
     const [vx, vy] = P(l.valve), turn = (1 - look.valve) * Math.PI / 2, tip = P([l.valve[0] + 0.85 * Math.cos(turn), l.valve[1] + 0.85 * Math.sin(turn), l.valve[2] + 0.55]), hub = P([l.valve[0], l.valve[1], l.valve[2] + 0.55]);
     out += `<circle cx="${f(vx)}" cy="${f(vy)}" r="${f(w * 0.62 + 1.5)}" fill="#334155" stroke="#FFFFFF" stroke-width="1.2"/><path d="M${f(vx)} ${f(vy)}L${hub.map(f).join(' ')}L${tip.map(f).join(' ')}" fill="none" stroke="#334155" stroke-width="${f(Math.max(2.4, 0.16 * s))}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
-  const out0 = l.route.at(-1), drop = l.roofTank ? l.roofTank.level : l.basin ? l.basin.z1 : null;
+  const out0 = l.route[l.route.length - 1], drop = l.roofTank ? l.roofTank.level : l.basin ? l.basin.z1 : null;
   if (drop !== null && look.flowing && drop < out0[2]) out += line([out0, [out0[0], out0[1], drop]], '#8EC1E6', Math.max(1.5, w * (l.basin ? 0.45 * look.tap : 0.55)));
 
   const [dx, dy] = l.dimension.at, low = P([dx, dy, l.dimension.from]), high = P([dx, dy, l.dimension.to]);

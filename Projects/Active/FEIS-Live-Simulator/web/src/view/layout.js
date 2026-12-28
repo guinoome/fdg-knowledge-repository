@@ -102,7 +102,7 @@ export function layout(system, n) {
         const below = Math.max(1, Math.round(floor / 3)), h = floor / below;
         l.floors = Array.from({ length: below + 1 }, (_, i) => ({ z: i * h, h }));
       } else l.floors = [{ z: 0, h: Math.max(3.4, outletZ + 1.2) }];
-      const top = l.floors.at(-1);
+      const top = l.floors[l.floors.length - 1];
       l.roof = top.z + top.h;
       zb = l.roof - 0.5;
       ranges = [[2.3, 6.5], [rx - 4.2, rx - 1.2], [ry - 4, ry - 0.8]];

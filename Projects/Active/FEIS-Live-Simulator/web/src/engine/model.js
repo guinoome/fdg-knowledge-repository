@@ -187,7 +187,7 @@ function speedCheck(n, speed) {
   const over = speed > n.maxSpeed * LIMIT_SLACK, [a, b] = apart(speed, n.maxSpeed);
   return check('speed', 'Water speed', {
     result: over ? 'over' : 'within', have: speed, limit: n.maxSpeed, rule: 'most', unit: 'm/s', places: 2,
-    note: over ? `Water moves at ${a} m/s. Your limit is ${b} m/s.` : `Your limit is ${plain(n.maxSpeed)} m/s.`,
+    note: over ? `Water moves at ${a} m/s. Your limit is ${b} m/s.` : `Your limit is ${plain(n.maxSpeed)} m/s.`, ...(over && { brief: `${a} m/s, your limit is ${b}.` }),
   });
 }
 
@@ -203,7 +203,7 @@ function suctionCheck(system, n, npsh) {
   const needs = `The pump needs ${plain(n.npshNeeded)} m${n.npshMargin ? ` plus ${plain(n.npshMargin)} m margin` : ''}.`;
   return check('suction', 'Suction', {
     ...more, result: over ? 'over' : 'within', limit, rule: 'least',
-    note: over ? `Only ${apart(npsh, limit)[0]} m of suction head is available. ${needs} Water could boil in the pump inlet and damage it.` : needs,
+    note: over ? `Only ${apart(npsh, limit)[0]} m of suction head is available. ${needs} Water could boil in the pump inlet and damage it.` : needs, ...(over && { brief: `Only ${apart(npsh, limit)[0]} m available, the pump needs ${apart(npsh, limit)[1]}. Water could boil in its inlet.` }),
   });
 }
 
@@ -220,7 +220,7 @@ function pressureCheck(n, pressure) {
   const over = pressure * LIMIT_SLACK < n.tapNeeded, [a, b] = apart(pressure, n.tapNeeded, 1);
   return check('pressure', 'Tap pressure', {
     ...more, result: over ? 'over' : 'within', limit: n.tapNeeded, rule: 'least',
-    note: over ? `The top tap gets ${a} kPa. It needs ${b} kPa.` : `The tap needs ${plain(n.tapNeeded)} kPa.`,
+    note: over ? `The top tap gets ${a} kPa. It needs ${b} kPa.` : `The tap needs ${plain(n.tapNeeded)} kPa.`, ...(over && { brief: `The top tap gets ${a} kPa, it needs ${b}.` }),
   });
 }
 
@@ -233,7 +233,7 @@ function coolingCheck(n, flow, needed) {
   const over = flow * LIMIT_SLACK < needed, [a, b] = apart(flow, needed);
   return check('cooling', 'Cooling flow', {
     ...more, result: over ? 'over' : 'within', limit: needed, rule: 'least',
-    note: over ? `The loop moves ${a} L/s. The cooling needs ${b} L/s.` : `The cooling needs ${b} L/s.`,
+    note: over ? `The loop moves ${a} L/s. The cooling needs ${b} L/s.` : `The cooling needs ${b} L/s.`, ...(over && { brief: `The loop moves ${a} L/s, the cooling needs ${b}.` }),
   });
 }
 
@@ -332,7 +332,7 @@ function evaluate(state) {
   return { ...base, status: 'ok', values, checks };
 }
 
-const sizeRange = `DN${SIZES[0].dn} to DN${SIZES.at(-1).dn}`;
+const sizeRange = `DN${SIZES[0].dn} to DN${SIZES[SIZES.length - 1].dn}`;
 
 export function autoSize(state) {
   let last;
@@ -348,7 +348,7 @@ export function autoSize(state) {
   const failing = last.checks.filter(c => SIZE_DECIDES.includes(c.id) && c.result === 'over');
   return {
     size: null, title: `None of ${sizeRange} fits.`,
-    detail: `DN${SIZES.at(-1).dn} gives ${failing.map(c => `${apart(c.have, c.limit, c.places)[0]} ${c.unit}`).join(' and ')}.`,
+    detail: `DN${SIZES[SIZES.length - 1].dn} gives ${failing.map(c => `${apart(c.have, c.limit, c.places)[0]} ${c.unit}`).join(' and ')}.`,
   };
 }
 
@@ -398,7 +398,7 @@ function okVerdict(state, r) {
     return { kind: 'within', title: 'Within your limits', detail: 'For study and first sizing. A licensed engineer or master plumber decides.' };
   if (!over.length) return { kind: 'missing', title: missingTitle(open), detail: open[0].note, action: { label: 'Type it', field: open[0].field } };
 
-  const detail = [over[0].note];
+  const detail = [over[0].brief];
   let action;
   if (over.some(c => SIZE_DECIDES.includes(c.id))) {
     const fit = autoSize(state);
@@ -409,7 +409,7 @@ function okVerdict(state, r) {
       else detail.push([fit.title, fit.detail].filter(Boolean).join(' '));
     }
   }
-  if (open.length) detail.push(`${missingTitle(open)}.`);
+  if (open.length) detail.push(`Not checked: ${listOf(open)}.`);
   return { kind: 'over', title: `Over limit: ${listOf(over)}`, detail: detail.join(' '), action };
 }
 

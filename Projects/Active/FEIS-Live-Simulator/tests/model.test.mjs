@@ -15,7 +15,7 @@ test('W1: DN40 with everything open is over the water speed limit', () => {
   near(r.values.power, 0.841, 'power'); near(r.values.costPerM3, 1.34, 'cost'); near(r.values.fillMinutes, 8.0, 'fill time');
   assert.equal(r.verdict.kind, 'over'); assert.equal(r.verdict.title, 'Over limit: water speed');
   assert.deepEqual(r.verdict.action, { label: 'Try DN50', set: { size: 50 } });
-  assert.match(r.verdict.detail, /1 check missing: suction/);
+  assert.equal(r.verdict.detail, '1.59 m/s, your limit is 1.50. Not checked: suction.');
 });
 
 test('W2: DN50 has one check missing, and is not called good', () => {
