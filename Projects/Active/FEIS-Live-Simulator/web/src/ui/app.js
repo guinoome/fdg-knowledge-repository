@@ -87,7 +87,7 @@ function showSteps(at) {
   const list = steps(state, result), intro = h('p', { class: 'small' }, 'Each line shows the formula, your numbers in it, and where it comes from.');
   const { dialog } = sheets.show('How it is worked out', list.length ? [intro, list.map(stepNode)] : h('p', {}, 'The pump is off, so there is nothing to work out.'));
   const target = at && dialog.querySelector(`#step-${at}`);
-  if (target) { target.classList.add('here'); target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); }
+  if (target) { target.classList.add('here'); target.querySelector('h3').focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); }
 }
 
 function currentReport() { return reportData({ state, result, steps: steps(state, result), drawn: stage.drawn, name: workName, when: new Date() }); }
@@ -178,7 +178,7 @@ function fit() {
   top.classList.toggle('wrapped', nav.offsetTop >= mark.offsetTop + mark.offsetHeight);
   document.body.classList.remove('dock-flow'); // always measured in the normal layout, or it could never switch back
   const tall = dock.el.offsetHeight, rem = parseFloat(getComputedStyle(page).fontSize); document.body.classList.toggle('dock-flow', innerWidth < 18 * rem || tall > tallest * 0.45);
-  page.style.setProperty('--dock', `${tall}px`); page.style.setProperty('--full', `${tallest}px`);
+  page.style.setProperty('--head', `${top.offsetHeight}px`); page.style.setProperty('--dock', `${tall}px`); page.style.setProperty('--full', `${tallest}px`);
 }
 document.addEventListener('focusin', e => document.body.classList.toggle('typing', onPhone && Boolean(e.target.closest('.fields .box, dialog input'))));
 document.addEventListener('focusout', () => document.body.classList.remove('typing'));

@@ -23,6 +23,8 @@ async function start({ width = 390, height = 844, touch = width < 900, in: b = o
 }
 const finish = async page => { assert.deepEqual(page.errors, []); assert.ok(page.asked.every(u => u.startsWith(site.url)), `a request left the page: ${page.asked.filter(u => !u.startsWith(site.url))}`); await page.context().close(); };
 
+const WIDE = 'Verdana, "DejaVu Sans", sans-serif'; // about as wide as the letters on GitHub's computers
+
 test('opens on the finished sample, and nothing leaves the page', async () => {
   const p = await start();
   assert.equal(await p.title(), 'Over limit: water speed'); assert.equal(await p.detail(), '1.59 m/s, your limit is 1.50. Not checked: suction.');
@@ -171,9 +173,9 @@ test('a web engine too old for the 3D library gets the flat drawing, the numbers
 test('warnings from the engine show under the building, in the report and in the shared text', async () => {
   const p = await start({ width: 360, height: 740, before: () => { window.FEISNative = { share: text => { window.sharedText = text; } }; } }), tips = () => p.locator('.tip').allInnerTexts();
   assert.deepEqual(await tips(), []); await p.type('valve', '10');
-  for (const [width, height] of [[390, 844], [360, 740], [1366, 768], [360, 740]]) { // whole, on the first screen, not behind the controls
-    await p.setViewportSize({ width, height }); await p.settled(); await p.waitForTimeout(120); const at = await p.evaluate(() => { const t = document.querySelector('.tip').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect(); return { bottom: t.bottom, free: innerWidth < 900 ? d.top : innerHeight }; });
-    assert.ok(at.bottom <= at.free, `${width}x${height}: the warning ends at ${at.bottom}, free down to ${at.free}`);
+  for (const [width, height, letters] of [[390, 844, ''], [360, 740, ''], [1366, 768, ''], [390, 844, WIDE], [360, 740, WIDE], [1366, 768, WIDE], [360, 740, '']]) { // whole, on the first screen, not behind the controls
+    await p.evaluate(font => { document.body.style.fontFamily = font; }, letters); await p.setViewportSize({ width, height: height - 1 }); await p.setViewportSize({ width, height }); await p.settled(); await p.waitForTimeout(120); const at = await p.evaluate(() => { const t = document.querySelector('.tip').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect(); return { bottom: t.bottom, free: innerWidth < 900 ? d.top : innerHeight }; });
+    assert.ok(at.bottom <= at.free, `${width}x${height}${letters && ' with wide letters'}: the warning ends at ${at.bottom}, free down to ${at.free}`);
   }
   const slow = 'Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.'; assert.deepEqual(await tips(), [slow]);
   await p.evaluate(() => window.SIM.text(2)); assert.deepEqual(await inspected(p), []); await p.evaluate(() => window.SIM.text(1)); await p.settled();
@@ -228,7 +230,7 @@ test('text at 130%, 160% and 200%: nothing is cut or out of reach', async () => 
 
 test('with much wider letters than on this computer, nothing is cut either', async () => {
   const look = async ([width, height, scale]) => {
-    const p = await start({ width, height, before: `document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '${scale}%'; document.body.style.fontFamily = 'Verdana, "DejaVu Sans", sans-serif'; })` }), found = [];
+    const p = await start({ width, height, before: `document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '${scale}%'; document.body.style.fontFamily = '${WIDE}'; })` }), found = [];
     for (const system of ['tank', 'tap', 'loop']) { await p.evaluate(id => document.querySelector(`[data-system=${id}]`).click(), system); found.push(...(await inspected(p)).map(x => `${system} ${width} at ${scale}% ${x}`)); }
     await finish(p); return found;
   };
@@ -256,10 +258,25 @@ test('keyboard only: everything can be reached and used', async () => {
   for (const needed of ['tank', 'loop', 'menu', 'main', 'solid', 'rise', '1', 'size', 'auto', 'pumpSpeed-slide', 'pumpSpeed', 'valve-slide', 'flow', 'SUMMARY']) assert.ok(reached.has(needed), `never reached ${needed}: ${[...reached].join(' ')}`);
   await p.locator('#pumpSpeed-slide').focus(); await p.keyboard.press('ArrowLeft'); await p.settled(); assert.equal(await p.locator('#pumpSpeed').inputValue(), '99');
   await p.locator('.segments input[value="40"]').focus(); await p.keyboard.press('ArrowRight'); await p.settled(); assert.ok(await p.locator('.segments input[value="50"]').isChecked());
-  await p.locator('[data-tile=power]').focus(); await p.keyboard.press('Enter'); assert.equal(await p.evaluate(() => document.activeElement.id), 'step-power');
+  await p.locator('[data-tile=power]').focus(); await p.keyboard.press('Enter'); assert.equal(await p.evaluate(() => document.activeElement.closest('.step').id), 'step-power');
   await p.keyboard.press('Escape'); await p.settled(); assert.equal(await p.evaluate(() => document.activeElement.dataset.tile), 'power');
   await p.locator('canvas').focus(); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(500); assert.ok(await p.locator('[aria-label="Turn the building back"]').isVisible());
   await p.locator('.plot svg').focus(); await p.keyboard.press('ArrowRight'); assert.match(await p.locator('.reading').textContent(), /^At \d\.\d\d L\/s$/); await finish(p);
+});
+
+// Android reads a box that can take the focus as one piece: its own label replaces every word inside it.
+test('a screen reader on Android reaches every text: no box swallows the words inside it', async () => {
+  const p = await start(), found = [], look = async name => found.push(...(await p.evaluate(() => {
+    const seen = e => e.getClientRects().length > 0 && !e.closest('[aria-hidden=true]'), out = [];
+    for (const e of document.querySelectorAll('[tabindex]')) if (seen(e) && e.getAttribute('role') !== 'img' && e.querySelector('h1, h2, h3, p, li, div, section')) out.push(`${e.className} can take the focus, so it is read as "${(e.getAttribute('aria-label') ?? e.innerText).slice(0, 40)}"`);
+    for (const e of document.querySelectorAll('button[aria-label], a[aria-label], summary[aria-label]')) { const label = e.getAttribute('aria-label').toLowerCase(), lost = e.innerText.toLowerCase().split(/\s+/).filter(word => word && !label.includes(word)); if (seen(e) && lost.length) out.push(`"${label}" leaves out "${lost.join(' ')}"`); }
+    return out;
+  })).map(x => `${name}: ${x}`));
+  await look('sample'); await p.evaluate(() => document.querySelector('.segments input[value="50"]').click()); await look('one check missing'); await p.type('npshNeeded', '2.5'); assert.equal(await p.title(), 'Within your limits'); await look('all green');
+  await p.type('valve', '0'); await look('valve shut'); await p.type('lift', ''); await look('asking'); await p.type('lift', '13'); await p.type('valve', '100');
+  await p.locator('[data-tile=power]').click(); await look('steps'); await p.evaluate(() => window.SIM.back()); await p.locator('.actions button', { hasText: 'Report' }).click(); await look('report'); await p.evaluate(() => window.SIM.back()); await p.locator('#menu').click(); await look('menu'); await p.evaluate(() => window.SIM.back());
+  for (const system of ['tap', 'loop']) { await p.evaluate(id => document.querySelector(`[data-system=${id}]`).click(), system); await p.settled(); await look(system); }
+  assert.deepEqual([...new Set(found)], []); await finish(p);
 });
 
 test('steps show the formula, the numbers and the source', async () => {

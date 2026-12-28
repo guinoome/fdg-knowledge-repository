@@ -62,13 +62,15 @@ export function chart({ state, result: r, before, width, height, em = 1, measure
 
   // The working point, or in plain words why there is none.
   const dot = (q, h, r0 = 5) => `<circle cx="${f(x(q))}" cy="${f(y(h))}" r="${r0 * em}" fill="#0F172A" stroke="#FFFFFF" stroke-width="${2 * em}"/>`;
+  let under = null; // where the words cover the line that goes down to the axis
   const label = (text, q) => {
     // Too long for the chart, as with large text: on as many lines as it takes.
     const room = plot.right - plot.left - 4 * em, rows = [];
     for (const word of text.split(' ')) { const longer = rows.length ? `${rows[rows.length - 1]} ${word}` : word; if (rows.length && measure(longer) <= room) rows[rows.length - 1] = longer; else rows.push(word); }
     // Right of the point if there is room, else left of it, else at the right edge.
-    const wide = Math.max(...rows.map(measure)), at = x(q), px = at + 8 * em + wide <= plot.right ? at + 8 * em : at - 8 * em - wide >= plot.left ? at - 8 * em - wide : plot.right - wide;
-    return rows.map((row, i) => `<text class="point" x="${f(px)}" y="${f(plot.bottom - (9 + 16 * (rows.length - 1 - i)) * em)}">${row}</text>`).join('');
+    const wide = Math.max(...rows.map(measure)), at = x(q), px = at + 8 * em + wide <= plot.right ? at + 8 * em : at - 8 * em - wide >= plot.left ? at - 8 * em - wide : plot.right - wide, base = i => plot.bottom - (9 + 16 * (rows.length - 1 - i)) * em;
+    if (at > px - 2 * em && at < px + wide + 2 * em) under = { top: base(0) - 12 * em, bottom: base(rows.length - 1) + 3.5 * em };
+    return rows.map((row, i) => `<text class="point" x="${f(px)}" y="${f(base(i))}">${row}</text>`).join('');
   };
   let summary;
   if (status === 'off') { svg += label('Pump is off', 0); summary = 'The pump is off.'; }
@@ -81,7 +83,9 @@ export function chart({ state, result: r, before, width, height, em = 1, measure
     svg += dot(n.demand, gives) + label(gap, n.demand);
   } else if (status === 'short') { svg += label('The lines never meet', 0); summary = `The lines never meet. The pump is ${num(v.short)} m short.`; }
   else {
-    svg += `<path d="M${f(x(v.flow))} ${f(y(v.head) + 7 * em)}V${f(plot.bottom)}" stroke="#475569" stroke-width="${1.2 * em}"/>${dot(v.flow, v.head)}${label(`${num(v.flow)} L/s at ${num(v.head, 1)} m`, v.flow)}`;
+    // The line never runs through the words: on a decimal point it would turn 18.1 into 181.
+    const words = label(`${num(v.flow)} L/s at ${num(v.head, 1)} m`, v.flow), piece = (from, to) => (to > from ? `M${f(x(v.flow))} ${f(from)}V${f(to)}` : ''), top = y(v.head) + 7 * em;
+    svg += `<path d="${under ? piece(top, under.top) + piece(under.bottom, plot.bottom) : piece(top, plot.bottom)}" data-drop="" stroke="#475569" stroke-width="${1.2 * em}"/>${dot(v.flow, v.head)}${words}`;
     summary = `The lines meet at ${num(v.flow)} L/s and ${num(v.head, 1)} m.`;
   }
 

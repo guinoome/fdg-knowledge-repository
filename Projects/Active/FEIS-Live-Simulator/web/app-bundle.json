@@ -1,7 +1,7 @@
 {
- "build": 3,
+ "build": 4,
  "version": "0.1.0",
- "notes": "Controls make room for the keyboard on every phone, large text is never squeezed, and warnings stay in sight.",
+ "notes": "Screen readers hear every result, warnings stay in sight with wide letters, and the chart's numbers stay clear at large text.",
  "files": [
   {
    "path": "icon.svg",
@@ -29,15 +29,15 @@
   },
   {
    "path": "src/ui/app.js",
-   "sha256": "a6dfc5c4343019d4763334b4fa16d7e7b0f0c7311a02faee7b74691e9f07d66d"
+   "sha256": "232896fd360eb93ca5ac771335a7cba8fba5bef27b4057cf2a1b13cd543ecbc1"
   },
   {
    "path": "src/ui/chart.js",
-   "sha256": "48c96d13b38bb541dde2d0a0642f232f928cd8e4e22c8b9d48f3dd52ecabc6fb"
+   "sha256": "e8e2754a0d4ce33287b3cd4044e12941c556712dd20f745c26d53662e9f05b88"
   },
   {
    "path": "src/ui/controls.js",
-   "sha256": "aaee67f6f5456e5213e014f7ca33650c58313912488e3189a2c16536fb2c2954"
+   "sha256": "27fbbaa20dbc4225b0efd44cbf3b0d8513754443152a8f1ee45febe49b18e860"
   },
   {
    "path": "src/ui/dom.js",
@@ -45,11 +45,11 @@
   },
   {
    "path": "src/ui/report.js",
-   "sha256": "6dca4d90daafa08c5922f3e69b752456c3f2c557981702f3b36559403186aacc"
+   "sha256": "03fda432025718d2074717c15167b25eb245387e4085bb8d578faa733822ad91"
   },
   {
    "path": "src/ui/results.js",
-   "sha256": "1af1e4610bd997feb5860f2fb8b4c18cf992e1f5fdc059cc82cbc112d9faa0d8"
+   "sha256": "ae89538ca5ff027986ac0e74f5aff143c3493baf917bd48912f76bce80b0e562"
   },
   {
    "path": "src/ui/sheets.js",
@@ -57,7 +57,7 @@
   },
   {
    "path": "src/ui/stage.js",
-   "sha256": "4132990056bb4f2828bf43b63a1b92b89a283e9dacccc1d1b1a0e71d3a798575"
+   "sha256": "5ba1c0870eac849a9a0d6f42a9871378d4e61c52df55d2a7e5fb44df5b49edf1"
   },
   {
    "path": "src/ui/store.js",
@@ -85,7 +85,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "9d4517364d0f66b3f4948b00ccbcdd48762cd730da8c47a8498deb09636108af"
+   "sha256": "49481091f2557b6bdcf77df52a29a038efb78d255369f0fa4c7c37544e58349f"
   },
   {
    "path": "vendor/three/LICENSE",

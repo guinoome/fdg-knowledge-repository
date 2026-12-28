@@ -33,6 +33,20 @@ test('the label keeps inside the chart, however wide the letters are, and is nev
   }
 });
 
+test('the line down to the axis never runs through the words, or 18.1 could be read as 181', () => {
+  let covered = 0;
+  for (const each of [5, 7, 9, 12, 18]) for (const valve of [100, 60, 30, 10]) for (const system of ['tank', 'tap', 'loop']) {
+    const state = change(sample(system), { valve }), result = solve(state), c = chart({ state, result, ...box, measure: text => text.length * each }), drop = c.svg.match(/<path d="([^"]+)" data-drop/);
+    if (!drop) continue;
+    const pieces = [...drop[1].matchAll(/M([\d.]+) ([\d.]+)V([\d.]+)/g)].map(m => m.slice(1).map(Number)); assert.equal(pieces[pieces.length - 1][2], c.plot.bottom, 'it no longer reaches the axis');
+    for (const [, x, y, text] of c.svg.matchAll(/<text class="point" x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</g)) for (const [at, from, to] of pieces) {
+      const over = at > Number(x) - 1 && at < Number(x) + text.length * each + 1; if (over) covered++;
+      assert.ok(from <= to, `${system} ${valve}%: the line runs upwards`); assert.ok(!over || to <= Number(y) - 11 || from >= Number(y) + 2, `${system} ${valve}%, letters ${each} wide: the line from ${from} to ${to} runs through "${text}" at ${y}`);
+    }
+  }
+  assert.ok(covered > 5, 'no example has its words over the line, so this proves nothing');
+});
+
 test('the line from before is drawn only where it differs, and says what changed', () => {
   const was = sample('tank'), now = change(was, { size: 50 }), c = draw(now, was);
   assert.deepEqual(c.keys.map(k => k.label), ['Pump', 'Pipe DN50', 'DN40 before']);

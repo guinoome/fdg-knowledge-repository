@@ -58,9 +58,9 @@ export function createDock(act) {
   let system = null, sliders = [], sizes = [], legend = null;
   function build(id) {
     system = id;
-    sizes = SIZES.map(({ dn }) => h('input', { type: 'radio', name: 'size', value: dn, onchange: () => { act.set({ size: dn }, `size-${dn}`); act.end(); } }));
+    sizes = SIZES.map(({ dn }) => h('input', { type: 'radio', name: 'size', value: dn, 'aria-label': `DN ${dn}`, onchange: () => { act.set({ size: dn }, `size-${dn}`); act.end(); } }));
     legend = h('span'); sliders = SYSTEMS[id].main.filter(m => m !== 'size').map(m => slider(m, act));
-    fill(el, h('fieldset', { class: 'sizes' }, h('legend', {}, legend), h('div', { class: 'row' }, h('div', { class: 'segments' }, sizes.map((input, i) => h('label', {}, input, h('span', {}, h('span', { class: 'sr' }, 'DN '), String(SIZES[i].dn))))), h('button', { type: 'button', class: 'auto', onclick: act.auto, 'aria-label': 'Pick the smallest pipe size within the limits' }, 'Auto'))), sliders.map(s => s.el));
+    fill(el, h('fieldset', { class: 'sizes' }, h('legend', {}, legend), h('div', { class: 'row' }, h('div', { class: 'segments' }, sizes.map((input, i) => h('label', {}, input, h('span', { 'aria-hidden': 'true' }, String(SIZES[i].dn))))), h('button', { type: 'button', class: 'auto', onclick: act.auto, 'aria-label': 'Auto: pick the smallest pipe size within the limits' }, 'Auto'))), sliders.map(s => s.el));
   }
   return {
     el,

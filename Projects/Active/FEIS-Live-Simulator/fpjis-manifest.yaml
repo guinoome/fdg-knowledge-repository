@@ -591,6 +591,7 @@ acceptance_criteria:
       - "tests/browser.mjs > keyboard only: everything can be reached and used"
       - "tests/browser.mjs > all text is readable: contrast of at least 4.5 to 1"
       - "tests/browser.mjs > with animations switched off on the phone, nothing moves until asked"
+      - "tests/browser.mjs > a screen reader on Android reaches every text: no box swallows the words inside it"
     evidence_ref: "docs/TEST_REPORT.md"
     status: PASSED
   - id: FEIS-SIM-AC-13-3
@@ -820,5 +821,6 @@ work_packages:
       - "8999ab56"
       - "79a7fd85"
       - "f7c7bd7d"
+      - "e6f659eb"
 
 releases:

@@ -48,6 +48,6 @@ export function reportNode(d, drawing) {
     h('h3', {}, 'Checks'), table(d.checks.map(c => h('tr', {}, h('th', { scope: 'row' }, c.name), h('td', { 'data-result': c.result }, c.word), h('td', {}, c.have), h('td', {}, c.note))), { class: 'wide' }),
     h('h3', {}, 'Numbers used'), h('p', { class: d.samples ? 'warn' : 'small' }, sampleLine(d)),
     d.inputs.map(g => h('section', {}, h('h4', {}, g.title), table(g.rows.map(r => h('tr', { 'data-from': r.from }, h('th', { scope: 'row' }, r.label), h('td', {}, r.value), h('td', { class: 'from' }, r.from)))))),
-    h('h3', {}, 'How each number was worked out'), d.steps.map(s => { const n = stepNode(s); n.removeAttribute('id'); n.removeAttribute('tabindex'); return n; }),
+    h('h3', {}, 'How each number was worked out'), d.steps.map(s => { const n = stepNode(s); n.removeAttribute('id'); n.querySelector('h3').removeAttribute('tabindex'); return n; }),
     h('h3', {}, 'Please note'), d.notes.map(text => h('p', { class: 'strong' }, text)), h('p', {}, d.drawn), h('p', {}, NOT_INCLUDED), h('p', { class: 'strong' }, DISCLAIMER), h('p', { class: 'small' }, `Version ${VERSION}. The formulas have not yet been checked by an engineer.`));
 }

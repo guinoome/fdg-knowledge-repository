@@ -32,9 +32,10 @@ export function createStage({ onStep, onField, remember, updateHint }) {
   });
   const riseValue = h('b'), riseLabel = h('span'), rise = h('button', { type: 'button', class: 'rise', onclick: () => onField(rise.dataset.field) }, riseValue, riseLabel);
   const pause = h('button', { type: 'button', class: 'round', hidden: true, onclick: () => setPaused(!paused, true) }), home = h('button', { type: 'button', class: 'round', 'aria-label': 'Turn the building back', hidden: true, onclick: () => scene?.home() }, icon('home'));
-  const chip = h('span', { class: 'chip' }), most = h('span'), scale = h('span', { class: 'scale' }); scale.style.backgroundImage = legendGradient;
+  const chip = h('p', { class: 'chip' }), most = h('span'), scale = h('span', { class: 'scale' }); scale.style.backgroundImage = legendGradient;
+  const key = h('span', { class: 'key', role: 'img' }, h('span', {}, 'Water speed'), scale, h('span', { class: 'ends' }, h('span', {}, '0'), most));
   const hint = h('p', { class: 'hint', hidden: true, 'aria-hidden': 'true' }, icon('turn'), 'Drag to turn');
-  const frame = h('div', { class: 'view' }, flat, canvas, leads, h('div', { class: 'buttons' }, pause, home), rise, h('div', { class: 'legend' }, chip, h('span', {}, 'Water speed'), scale, h('span', { class: 'ends' }, h('span', {}, '0'), most)), hint);
+  const frame = h('div', { class: 'view' }, flat, canvas, leads, h('div', { class: 'buttons' }, pause, home), rise, h('div', { class: 'legend' }, chip, key), hint);
   const tips = h('div', { class: 'tips' }), remarks = h('p', { class: 'small' }), notes = h('div', { class: 'notes' }, tips, remarks), el = h('section', { class: 'stage', 'aria-label': 'Building' }, frame, h('div', { class: 'callouts' }, callouts.map(c => c.el)));
 
   function makeCanvas() {
@@ -152,7 +153,7 @@ export function createStage({ onStep, onField, remember, updateHint }) {
         say(c.title, said.title); say(c.text, said.text); c.el.dataset.step = said.step ?? ''; c.el.disabled = !said.step;
       });
       rise.hidden = !w.rise; if (w.rise) { say(riseValue, w.rise.value); say(riseLabel, w.rise.label); rise.dataset.field = w.rise.field; rise.setAttribute('aria-label', `${w.rise.label} ${w.rise.value}, change it`); }
-      say(most, `${plain(look.max)} m/s`); chip.hidden = !samples; say(chip, samples === 'all' ? 'Sample data' : 'Some sample data');
+      say(most, `${plain(look.max)} m/s`); key.setAttribute('aria-label', `Water speed by colour: pale is 0, dark is ${plain(look.max)} m/s`); chip.hidden = !samples; say(chip, samples === 'all' ? 'Sample data' : 'Some sample data');
       const warnings = r.notes.join('\n'); if (tips.dataset.said !== warnings) { tips.dataset.said = warnings; fill(tips, r.notes.map(text => h('p', { class: 'tip' }, icon('info'), h('span', {}, text)))); }
       remark();
       speak(w.scene); arrange(); scene?.show(l, look);

@@ -5,16 +5,17 @@ import { chart } from './chart.js';
 
 export function createVerdict({ act }) {
   let action = null;
-  const mark = h('span', { class: 'mark' }), title = h('h2', { class: 'title' }), detail = h('p', { class: 'detail' });
+  const mark = h('span', { class: 'mark' }), title = h('h2', { class: 'title', tabindex: '-1' }), detail = h('p', { class: 'detail' });
   const button = h('button', { type: 'button', class: 'main', hidden: true, onclick: () => action && act(action) });
-  const words = h('div', { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true', class: 'words' }, title, button, detail), el = h('section', { class: 'verdict', 'aria-label': 'Result', tabindex: '-1' }, mark, words);
+  // The heading can take the focus, not the box: Android reads a box that can take the focus as one piece and drops the words inside it.
+  const words = h('div', { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true', class: 'words' }, title, button, detail), el = h('section', { class: 'verdict', 'aria-label': 'Result' }, mark, words);
   return {
     el,
     show(v) {
       if (el.dataset.kind !== v.kind) { el.dataset.kind = v.kind; fill(mark, icon({ ask: 'missing' }[v.kind] ?? v.kind)); }
       say(title, v.title); say(detail, v.detail ?? '');
       action = v.action ?? null;
-      if (!action && document.activeElement === button) el.focus({ preventScroll: true });
+      if (!action && document.activeElement === button) title.focus({ preventScroll: true });
       button.hidden = !action;
       if (action) say(button, action.label);
     },
@@ -24,7 +25,7 @@ export function createVerdict({ act }) {
 export function createTiles({ onStep }) {
   const tiles = [0, 1, 2].map(() => {
     const value = h('b'), unit = h('span', { class: 'unit' }), label = h('span', { class: 'label' }), was = h('span', { class: 'was' });
-    const el = h('button', { type: 'button', class: 'tile', onclick: () => onStep(el.dataset.step) }, h('span', { class: 'value' }, value, ' ', unit), label, was);
+    const el = h('button', { type: 'button', class: 'tile', onclick: () => onStep(el.dataset.step) }, h('span', { class: 'value' }, value, unit), label, was);
     return { el, value, unit, label, was };
   });
   const el = h('section', { class: 'tiles', 'aria-label': 'Main numbers' }, h('div', { class: 'row' }, tiles.map(t => t.el)), h('p', { class: 'small' }, 'Tap a number to see how it is worked out.'));
@@ -34,7 +35,8 @@ export function createTiles({ onStep }) {
       tiles.forEach((t, i) => {
         const n = now.tiles[i], b = before?.tiles[i];
         t.el.dataset.tile = n.id; t.el.dataset.step = n.step ?? ''; t.el.disabled = !n.step;
-        say(t.value, n.value); say(t.unit, n.unit); say(t.label, n.label);
+        say(t.value, n.value); say(t.unit, n.unit ? `\u00A0${n.unit}` : ''); // the space belongs to the unit, or a screen reader says it as one word
+        say(t.label, n.label);
         say(t.was, b && b.id === n.id && b.value !== '\u2013' && b.value !== n.value ? `was ${b.value}` : '');
       });
     },
@@ -123,7 +125,7 @@ export function createChartCard() {
 }
 
 // Results of the worked steps, shared by the sheet and the report.
-export const stepNode = s => h('section', { class: 'step', id: `step-${s.id}`, tabindex: '-1' },
-  h('h3', {}, s.name, h('b', {}, s.answer)), h('p', { class: 'formula' }, s.formula), s.numbers && h('p', { class: 'numbers' }, `${s.numbers} = ${s.answer}`), s.note && h('p', { class: 'note' }, s.note),
+export const stepNode = s => h('section', { class: 'step', id: `step-${s.id}` },
+  h('h3', { tabindex: '-1' }, s.name, h('span', { class: 'sr' }, ': '), h('b', {}, s.answer)), h('p', { class: 'formula' }, s.formula), s.numbers && h('p', { class: 'numbers' }, `${s.numbers} = ${s.answer}`), s.note && h('p', { class: 'note' }, s.note),
   h('p', { class: 'source' }, `${s.source}. Checked by an engineer: no.`));
 export const typedValue = v => (typeof v === 'number' ? plain(v) : String(v ?? ''));

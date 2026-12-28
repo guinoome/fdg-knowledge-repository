@@ -1,7 +1,7 @@
 /* One light theme. Teal is for buttons, blue for water, red, amber and green only for results. */
 :root {
   --ink: #0F172A; --soft: #475569; --faint: #64748B; --line: #DCE3EC; --edge: #CBD5E1; --page: #F7F9FC; --card: #FFFFFF; --wash: #EDF1F6;
-  --teal: #0F766E; --teal-down: #0B5F58; --dock: 11.75rem; --full: 100vh;
+  --teal: #0F766E; --teal-down: #0B5F58; --dock: 11.75rem; --full: 100vh; --head: 3.25rem;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -55,7 +55,7 @@ button:disabled { cursor: default; }
 
 .stage { position: relative; margin: 0 -.75rem; }
 /* Leaves room for the "larger than life" line and the tops of the number cards, so it is clear there is more below. */
-.view { position: relative; overflow: hidden; height: calc(var(--full) - var(--dock) - 14.25rem); min-height: 17.5rem; max-height: 30rem; }
+.view { position: relative; overflow: hidden; height: calc(var(--full) - var(--dock) - var(--head) - 11rem); min-height: 17.5rem; max-height: 30rem; }
 .flat, .solid, .leads { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .flat svg { display: block; width: 100%; height: 100%; }
 .solid { touch-action: pan-y; cursor: grab; }
@@ -79,9 +79,9 @@ button:disabled { cursor: default; }
 .rise span { text-decoration: underline; text-decoration-color: #94A3B8; text-underline-offset: .2em; }
 .buttons { position: absolute; left: .125rem; top: .125rem; }
 .legend { position: absolute; left: .75rem; bottom: .375rem; width: 6.5rem; font-size: .75rem; line-height: 1.35; color: var(--soft); pointer-events: none; }
-.legend > span { display: block; }
+.legend .key, .legend .key > span { display: block; }
 .legend .scale { height: .5rem; margin: .125rem 0; border-radius: .25rem; }
-.legend .ends { display: flex; justify-content: space-between; white-space: nowrap; }
+.legend .key > .ends { display: flex; justify-content: space-between; white-space: nowrap; }
 .legend .chip { width: -moz-max-content; width: max-content; max-width: 9rem; margin-bottom: .375rem; padding: .0625rem .5rem; border: 1px dashed var(--faint); border-radius: 1rem; background: #FFFFFF; color: #334155; font-weight: 650; }
 .hint { position: absolute; left: 50%; bottom: .5rem; display: flex; align-items: center; padding: .25rem .625rem; transform: translateX(-50%); border-radius: 1rem; background: #334155; color: #FFFFFF; font-size: .75rem; white-space: nowrap; pointer-events: none; animation: leave .4s 6s forwards; }
 .hint .icon { width: 1rem; height: 1rem; margin-right: .375rem; }
@@ -224,7 +224,7 @@ details[open] summary .icon { transform: rotate(90deg); }
 .menu .icon { margin-right: .875rem; color: var(--soft); }
 .step { padding: .75rem; border: 1px solid var(--line); border-radius: .75rem; scroll-margin: .5rem; }
 .step.here { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
-.step:focus { outline: none; }
+.step h3:focus { outline: none; }
 .step h3 { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .step h3 b { margin-left: 1rem; }
 .step .formula { margin-top: .25rem; color: var(--soft); }

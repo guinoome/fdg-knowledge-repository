@@ -197,7 +197,9 @@ def first_use_without_network():
     launch()
     see("^Over limit: water speed", 90)
     see(r"^1\.59 m/s")
-    see("^Sample data")
+    see("^Sample data$")
+    glued = [n[0] for n in nodes() if re.search(r"[a-z]{3}[A-Z][a-z]", n[0])]
+    assert not glued, f"a screen reader says these as one word: {glued}"
     engine = web_engine()
     if engine >= 94:
         see("^(Stop the movement|Let the water move)$", 90)  # this button is only there with the 3D building
@@ -298,6 +300,22 @@ def the_phone_stops_the_drawing():
     assert not re.search(rf"(?i)resumedactivity.*{re.escape(PKG)}", shell("dumpsys", "activity", "activities")), "back did not leave the app"
 
 
+def ready_for_the_next_part():
+    """After a part that failed: the app fresh on the screen with DN50 and the maker's NPSH, as the next part expects it."""
+    shell("settings", "put", "system", "font_scale", "1.0")
+    shell("settings", "put", "system", "user_rotation", "0")
+    network(True)
+    install(CURRENT)
+    launch()
+    tap(see("^Try DN50$", 90))
+    tap(see("^Type it$"))
+    time.sleep(2)
+    shell("input", "text", "2.5")
+    shell("input", "keyevent", "66")
+    time.sleep(2)
+    to_top()
+
+
 def updates():
     server = Updates()
     marker = b"<p>For study and first sizing."
@@ -388,43 +406,50 @@ def fail(text):
     print("::error title=FAIL::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")[:3500], flush=True)
 
 
+def explain(part, e, times):
+    """The message goes out first: on a phone that hardly answers, everything after it may fail too."""
+    way = " > ".join(f"{f.name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__))
+    fail(f"{part}: {type(e).__name__}: {e}\nat {way}")
+    looks = [("picture", lambda: shot(f"00-failure-{times}"))]
+    if times == 1:  # GitHub shows ten messages at most
+        looks += [
+            ("app log", lambda: adb("logcat", "-d", "-t", "60", "-s", "FEISSIM", "chromium", timeout=30)),
+            ("busiest", lambda: adb("shell", "top", "-b", "-n", "1", "-m", "8", "-o", "PID,%CPU,%MEM,TIME+,ARGS", timeout=30)),
+            ("whole log", lambda: print(adb("logcat", "-d", "-t", "300", timeout=30))),
+        ]
+    for name, look in looks:
+        try:
+            said = look()
+        except Exception as x:
+            said = f"no answer ({type(x).__name__})"
+        if said:
+            fail(f"{name}: {said}")
+
+
+def nothing_crashed():
+    crashes = adb("logcat", "-b", "crash", "-d")
+    assert PKG not in crashes, crashes[-3000:]
+    hangs = [line for line in adb("logcat", "-d", "-b", "main,system").splitlines() if f"ANR in {PKG}" in line]
+    assert not hangs, hangs
+    ok("No crash and no hang in the whole run")
+
+
 def main():
     version = int(shell("getprop", "ro.build.version.sdk"))
     adb("logcat", "-G", "8M")
     adb("logcat", "-c")
     shell("settings", "put", "global", "hide_error_dialogs", "1")  # a hanging home screen must not cover the app; the app's own hangs are looked up at the end
-    try:
-        if version < 30:
-            old_phone()
-        else:
-            first_use_without_network()
-            report_print_and_share()
-            large_text_and_sideways()
-            the_phone_stops_the_drawing()
-            updates()
-            live_source()
-        crashes = adb("logcat", "-b", "crash", "-d")
-        assert PKG not in crashes, crashes[-3000:]
-        hangs = [line for line in adb("logcat", "-d", "-b", "main,system").splitlines() if f"ANR in {PKG}" in line]
-        assert not hangs, hangs
-        ok("No crash and no hang in the whole run")
-    except Exception as e:
-        # The message goes out first: on a phone that hardly answers, everything after it may fail too.
-        way = " > ".join(f"{f.name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__))
-        fail(f"{type(e).__name__}: {e}\nat {way}")
-        for name, look in (
-            ("picture", lambda: shot("00-failure")),
-            ("app log", lambda: adb("logcat", "-d", "-t", "60", "-s", "FEISSIM", "chromium", timeout=30)),
-            ("busiest", lambda: adb("shell", "top", "-b", "-n", "1", "-m", "8", "-o", "PID,%CPU,%MEM,TIME+,ARGS", timeout=30)),
-            ("whole log", lambda: print(adb("logcat", "-d", "-t", "300", timeout=30))),
-        ):
-            try:
-                said = look()
-            except Exception as x:
-                said = f"no answer ({type(x).__name__})"
-            if said:
-                fail(f"{name}: {said}")
-        raise
+    parts = [old_phone] if version < 30 else [first_use_without_network, report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing, updates, live_source]
+    failed = []
+    for part in parts + [nothing_crashed]:  # each part is tried, also after one has failed: one run then shows everything there is to repair
+        try:
+            if failed and part in (report_print_and_share, large_text_and_sideways, the_phone_stops_the_drawing):
+                ready_for_the_next_part()
+            part()
+        except Exception as e:
+            failed.append(part.__name__)
+            explain(part.__name__, e, len(failed))
+    assert not failed, f"failed: {', '.join(failed)}"
 
 
 main()
