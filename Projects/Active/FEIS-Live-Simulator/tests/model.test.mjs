@@ -104,17 +104,17 @@ test('W13: in a closed loop the building height does not change the pump head', 
 
 test('booster to the top tap: pressure left, in the same answers as the separate program', () => {
   const small = at('tap'), larger = at('tap', { size: 32 });
-  near(small.values.tapPressure, 50.6, 'DN25 pressure'); near(small.values.waterSpeed, 2.159, 'DN25 speed');
+  near(small.values.tapPressure, 54.7, 'DN25 pressure'); near(small.values.waterSpeed, 2.159, 'DN25 speed');
   assert.equal(small.verdict.title, 'Over limit: tap pressure, water speed');
   assert.deepEqual(small.verdict.action, { label: 'Try DN32', set: { size: 32 } });
-  near(larger.values.tapPressure, 137.0, 'DN32 pressure'); near(larger.values.tapHead, 14.022, 'DN32 head left');
-  near(larger.values.pressureSpare, 37.0, 'spare', 0.01);
+  near(larger.values.tapPressure, 138.4, 'DN32 pressure'); near(larger.values.tapHead, 14.163, 'DN32 head left');
+  near(larger.values.pressureSpare, 38.4, 'spare', 0.01);
 });
 
 test('TRAP-03: water that does not reach the tap is a fail that says how much is missing', () => {
   const r = at('tap', { pumpSpeed: 85 });
-  assert.equal(r.status, 'short'); near(r.values.short, 3.529, 'metres missing');
-  assert.equal(r.verdict.title, 'No water at the top tap: 3.53 m short');
+  assert.equal(r.status, 'short'); near(r.values.short, 3.101, 'metres missing');
+  assert.equal(r.verdict.title, 'No water at the top tap: 3.10 m short');
 });
 
 test('more water than the pump can ever move is said in those words', () => {
@@ -128,9 +128,9 @@ test('no taps open is allowed: pressure is shown, power is not', () => {
 
 test('closed loop: flow against what the cooling needs', () => {
   const small = at('loop'), larger = at('loop', { size: 32 });
-  near(small.values.flow, 0.8866, 'DN25 flow'); near(small.values.flowNeeded, 1.3495, 'flow needed');
+  near(small.values.flow, 0.8985, 'DN25 flow'); near(small.values.flowNeeded, 1.3495, 'flow needed');
   assert.equal(small.verdict.title, 'Over limit: cooling flow, water speed'); assert.equal(small.verdict.action.label, 'Try DN32');
-  near(larger.values.flow, 1.4024, 'DN32 flow'); near(larger.values.head, 11.795, 'DN32 head');
+  near(larger.values.flow, 1.4176, 'DN32 flow'); near(larger.values.head, 11.75, 'DN32 head');
   assert.equal(larger.verdict.title, '1 check missing: suction');
 });
 

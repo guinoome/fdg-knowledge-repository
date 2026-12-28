@@ -16,7 +16,7 @@ export const FIELDS = {
   pumpSpeed: { label: 'Pump speed', unit: '%', min: 0, max: 100, step: 1, help: '100% is the speed the three pump points were made for. 0 stops the pump.' },
   valve: { label: 'Valve opening', unit: '%', min: 0, max: 100, step: 5, help: '100% is fully open, 0 is shut. The loss rule K ÷ opening² is a stand-in until you have the valve maker\u2019s data.' },
   demand: { label: 'Water used at once', unit: 'L/s', min: 0, max: 100, step: 0.05, slide: 3, help: 'All taps that are open together. 0 means every tap is shut.' },
-  height: { label: 'Building height', unit: 'm', min: 0, max: 200, step: 1, slide: 30, help: 'Only for the drawing. In a closed loop the water coming down lifts the water going up.' },
+  height: { label: 'Building height', unit: 'm', min: 2, max: 200, step: 1, slide: 30, help: 'Only for the drawing. In a closed loop the water coming down lifts the water going up.' },
 
   lift: { label: 'Lift', unit: 'm', min: 0, max: 200, step: 0.5, slide: 25, help: 'Straight up, from the water in the lower tank to where the water comes out at the roof tank.' },
   tapHeight: { label: 'Height of the top tap', unit: 'm', min: 0, max: 200, step: 0.5, help: 'Straight up, from the water in the lower tank to the highest tap.' },
@@ -84,7 +84,7 @@ export const SYSTEMS = {
       { title: 'Limits and water', fields: ['tapNeeded', 'maxSpeed', 'temp', 'altitude'] },
     ],
     sample: {
-      size: 25, pumpSpeed: 100, demand: 1.2, tapHeight: 11.5, length: 32, bore: 26.6, roughness: 0.15, elbows: 8, gates: 2, otherK: 3,
+      size: 25, pumpSpeed: 100, demand: 1.2, tapHeight: 11.5, length: 32, bore: 26.6, roughness: 0.15, elbows: 6, gates: 2, otherK: 3,
       h0: 32, q1: 1.5, h1: 27, q2: 3, h2: 16, bestEfficiency: 55, bestFlow: 1.6, motorEfficiency: 80, price: 12,
       npshNeeded: '', npshMargin: 0.6, suctionLevel: 0.2, suctionLength: 1.5, suctionK: 1.6, tapNeeded: 100, maxSpeed: 1.5, temp: 28, altitude: 0,
     },
@@ -98,7 +98,7 @@ export const SYSTEMS = {
       { title: 'Limits and water', fields: ['maxSpeed', 'temp', 'altitude'] },
     ],
     sample: {
-      size: 25, pumpSpeed: 100, height: 13, length: 60, bore: 26.6, roughness: 0.045, elbows: 12, gates: 4, otherK: 4.5, valve: 100, valveK: 10,
+      size: 25, pumpSpeed: 100, height: 13, length: 60, bore: 26.6, roughness: 0.045, elbows: 9, gates: 4, otherK: 4.5, valve: 100, valveK: 10,
       cooling: 31.4, deltaT: 5.56, equipLoss: 4, equipFlow: 1.35, h0: 14, q1: 1.5, h1: 11.5, q2: 2.8, h2: 6,
       bestEfficiency: 55, bestFlow: 1.6, motorEfficiency: 80, price: 12, npshNeeded: '', npshMargin: 0.6, inletPressure: 100, maxSpeed: 1.5, temp: 10, altitude: 0,
     },
