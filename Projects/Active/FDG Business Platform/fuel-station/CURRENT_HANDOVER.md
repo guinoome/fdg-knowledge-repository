@@ -80,4 +80,4 @@ Project mirror: `guinoome/FDG-Business-Platforms` `main` at `28b2b59` before thi
 
 ## Exact next action
 
-Run one NJ Gas Station manager-led closeout with a genuine final meter photo and a completed operating day. Record OCR/manual reading accuracy, closeout time, correction rate, unexplained-liter variance, cash variance, and the owner approve/revise decision before selecting a production backend or enabling hourly data.
+Run one station manager-led closeout with a genuine final meter photo and a completed operating day. Record OCR/manual reading accuracy, closeout time, correction rate, unexplained-liter variance, cash variance, and the owner approve/revise decision before selecting a production backend or enabling hourly data.

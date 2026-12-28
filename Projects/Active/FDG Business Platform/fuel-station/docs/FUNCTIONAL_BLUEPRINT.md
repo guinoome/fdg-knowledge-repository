@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-Validate the core inquiry-to-operating loop for NJ Gas Station — Habay with the client's historical workbook and the FPIS-approved visual direction before adding authentication, payments, subscriptions, tax integrations, or automation.
+Validate the core inquiry-to-operating loop for FDG Demo Station — Habay with the client's historical workbook and the FPIS-approved visual direction before adding authentication, payments, subscriptions, tax integrations, or automation.
 
 ## Five-layer operating trace
 

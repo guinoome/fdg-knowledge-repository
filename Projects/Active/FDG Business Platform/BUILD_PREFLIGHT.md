@@ -6,7 +6,7 @@
 
 ## 2026-09-09 priority amendment
 
-The founder has selected **NJ Gas Station — Habay** as the first business workflow to complete. The earlier Retail / Sari-Sari selection in section 4 is preserved below as historical preflight context, but is superseded for active implementation by [[fuel-station/README|FDG Fuel Station Operations]].
+The founder has selected **FDG Demo Station — Habay** as the first business workflow to complete. The earlier Retail / Sari-Sari selection in section 4 is preserved below as historical preflight context, but is superseded for active implementation by [[fuel-station/README|FDG Fuel Station Operations]].
 
 The fuel-station slice uses the client workbook and the supplied FPIS-generated visual as evidence. Functionality is coordinated through [[fuel-station/docs/FUNCTIONAL_BLUEPRINT|the functional blueprint]]: FPIS owns experience direction, FBPOIS owns fuel operations, FBIS owns business-data semantics, FSIS owns security/audit controls, and FWAIS owns approval and exception orchestration.
 

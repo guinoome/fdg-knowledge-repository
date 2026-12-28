@@ -1,4 +1,4 @@
-import { products } from "../data/nj-gas-station.js";
+import { products } from "../data/demo-station.js";
 import { addAudit, latestTotalizerRecord } from "./store.js";
 import { consumeLots, capacity, registeredTests } from "./operations.js";
 import { meterEntries } from "./meters.js";

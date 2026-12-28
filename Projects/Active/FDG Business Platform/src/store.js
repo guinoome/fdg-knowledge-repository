@@ -12,7 +12,7 @@ const defaults = () => ({
     {
       id: "sub-fuel-habay",
       moduleId: "fuel",
-      businessName: "NJ Gas Station",
+      businessName: "FDG Demo Station",
       branchName: "Habay",
       branchCount: 1,
       planId: "station",

@@ -1,5 +1,5 @@
 import { CATEGORIES, MODULES, getModule, peso, planTotal } from "../data/catalog.js";
-import { verifiedHistory, sourceExceptions } from "../fuel-station/data/nj-gas-station.js";
+import { verifiedHistory, sourceExceptions } from "../fuel-station/data/demo-station.js";
 import { icon } from "./icons.js";
 
 const navItems = [

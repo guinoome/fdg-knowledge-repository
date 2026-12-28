@@ -1,4 +1,4 @@
-const CACHE = "fdg-fuel-station-v21";
+const CACHE = "fdg-fuel-station-v22";
 const SHELL = [
   "./",
   "./index.html",
@@ -28,7 +28,7 @@ const SHELL = [
   "./src/store.js",
   "./src/format.js",
   "./src/icons.js",
-  "./data/nj-gas-station.js",
+  "./data/demo-station.js",
   "./data/experience-config.js",
   "./design/reference/fpis-fuel-operations-sample.png",
   "./design/reference/fdg_micro_station_operations_showcase.png",

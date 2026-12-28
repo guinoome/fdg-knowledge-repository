@@ -1,4 +1,4 @@
-const CACHE = "fdg-business-platform-v13";
+const CACHE = "fdg-business-platform-v14";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,7 +8,7 @@ const SHELL = [
   "./src/store.js",
   "./src/icons.js",
   "./data/catalog.js",
-  "./fuel-station/data/nj-gas-station.js",
+  "./fuel-station/data/demo-station.js",
   "./assets/icon.svg",
   "./assets/fdg-business-ecosystem-hero-v1.png",
   "./assets/fdg-business-platform-hero-v2.png",

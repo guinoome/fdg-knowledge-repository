@@ -1,5 +1,7 @@
 # FDG Business Platform — Current Agent Handover
 
+Latest change (2026-12-28): the fuel demo is now named FDG Demo Station, its data file is `fuel-station/data/demo-station.js`, and the saved-page versions are `fdg-business-platform-v14` and `fdg-fuel-station-v22`. Figures and calculations are unchanged. The live site is built from its own private repository; its Privacy Notice and Terms of Use exist only there.
+
 ## Mandatory defect-diagnosis and repair control — FAIS-SSA-1001 v1.1
 
 **Required for every collaborator receiving this handover:** [[22_FDG_Audit_Intelligence_System/10_System_and_Software_Audit/FAIS-SSA-1001 - Evidence-First Software Defect Diagnosis and Minimal Repair Protocol|FAIS-SSA-1001 v1.1 — Enhanced Evidence-First Defect Diagnosis and Software Assurance Protocol]] is the approved, mandatory FDG standard whenever the assigned work investigates or corrects a bug, regression, unexpected behavior, failed test/acceptance, calculation/data discrepancy, or runtime/integration defect. Read the canonical protocol before diagnosing or modifying code. This applies regardless of model, provider, IDE, coding agent or environment.
@@ -88,4 +90,4 @@ Project mirror baseline: `guinoome/FDG-Business-Platforms` `main` at `28b2b59` b
 
 ## Exact next action
 
-Conduct the NJ Gas Station manager validation described in [[Projects/Active/FDG Business Platform/fuel-station/CURRENT_HANDOVER|Fuel Current Handover]], then use the measured result to decide whether the next milestone is secure production data/authorization or a workflow correction.
+Conduct the station manager validation described in [[Projects/Active/FDG Business Platform/fuel-station/CURRENT_HANDOVER|Fuel Current Handover]], then use the measured result to decide whether the next milestone is secure production data/authorization or a workflow correction.

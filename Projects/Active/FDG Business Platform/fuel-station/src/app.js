@@ -1,4 +1,4 @@
-import { products } from "../data/nj-gas-station.js";
+import { products } from "../data/demo-station.js";
 import { peso, localDate } from "./format.js";
 import { icon } from "./icons.js";
 import { addAudit, latestTotalizerRecord, loadState, reportCsv, resetDemo, saveState } from "./store.js";
@@ -229,7 +229,7 @@ function handlePricing(form) {
 function exportCsv() {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([reportCsv(state)], { type: "text/csv" }));
-  link.download = `nj-gas-station-report-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `fdg-demo-station-report-${new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
   URL.revokeObjectURL(link.href);
 }

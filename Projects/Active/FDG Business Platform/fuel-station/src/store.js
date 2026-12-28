@@ -1,4 +1,4 @@
-import { initialDeliveries, latestAcceptedTotalizers, products, safetyChecklist, verifiedHistory } from "../data/nj-gas-station.js";
+import { initialDeliveries, latestAcceptedTotalizers, products, safetyChecklist, verifiedHistory } from "../data/demo-station.js";
 
 const KEY = "fdg-fuel-station-demo-v3";
 let persisted = null;

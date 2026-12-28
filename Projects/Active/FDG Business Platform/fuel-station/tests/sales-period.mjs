@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { salesPeriod } from "../src/sales-period.js";
-import { verifiedHistory } from "../data/nj-gas-station.js";
+import { verifiedHistory } from "../data/demo-station.js";
 const rows = ["2024-12-29", "2024-12-30", "2025-01-01", "2025-01-05", "2025-01-06"].map(date => ({date, sales:100, regularLiters:10}));
 assert.equal(salesPeriod(rows,"daily","2025-01-01").sales,100);
 const week = salesPeriod(rows,"weekly","2025-01-01");
