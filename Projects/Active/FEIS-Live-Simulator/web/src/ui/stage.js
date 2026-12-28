@@ -127,6 +127,7 @@ export function createStage({ onStep, onField, remember }) {
     get moving() { return !paused && Boolean(look?.flowing); },
     set onChange(fn) { onChange = fn; },
     use3d(on) { wanted = on; failed = false; remember.set('3d', on ? 'on' : 'off'); if (on) return start3d(); stop3d(false); return undefined; },
+    stayFlat() { stop3d(true); }, // for this visit only, the choice in the menu is not changed
     lose3d() { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); },
     drawing(width, height) { const box = { width, height, inset: { left: 14, right: 14, top: 10, bottom: 10 } }; return drawFlat(l, look, box); },
     show(state, r, w, samples) {

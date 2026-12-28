@@ -1,0 +1,103 @@
+{
+ "build": 1,
+ "version": "0.1.0",
+ "notes": "The first water screens: roof tank, top tap and chilled water.",
+ "files": [
+  {
+   "path": "icon.svg",
+   "sha256": "c6d8e416bf2c7b0c7ddc939c56374267beb360115496de1b1c7f16ca9a316b8b"
+  },
+  {
+   "path": "index.html",
+   "sha256": "61e3ac2a4edd157bd45bf2d18deedc39380b179dae30d0eb0cfab038e4aad467"
+  },
+  {
+   "path": "src/engine/model.js",
+   "sha256": "0374cdfb1b5a33804c3460a44482224931cb9508912953f5aacb11da9bdd5a1c"
+  },
+  {
+   "path": "src/engine/steps.js",
+   "sha256": "3a722231916e574f7ecd2b13c3270b7d894b5f7bce0767c6f1d06c510a6f6eba"
+  },
+  {
+   "path": "src/engine/text.js",
+   "sha256": "df280f5c01fb1c07ccbec62b88d210619d6a2fb8041f9c6ff91e75bc9b2c0678"
+  },
+  {
+   "path": "src/engine/water.js",
+   "sha256": "0a8ff2dec39baf087b23d615914a83e51bd5aa9cbb406d52fb16f118bbb97315"
+  },
+  {
+   "path": "src/ui/app.js",
+   "sha256": "d3e6f32c1131e43daa0034708beccdd703cba6ab33e92dfac3b7e043227dbcf8"
+  },
+  {
+   "path": "src/ui/chart.js",
+   "sha256": "a5b452f99847da6a3317b5f90f0acafdbed967a329eb8799b975d67441e7acb8"
+  },
+  {
+   "path": "src/ui/controls.js",
+   "sha256": "0cfdf883721040d0978a3f9e551f934aee464d48c3990a4c3a66ae3d721ad305"
+  },
+  {
+   "path": "src/ui/dom.js",
+   "sha256": "d39ddb57b41745e10dcca928630c7e893199fa56897cb32dc17c9a8d9e3a52b8"
+  },
+  {
+   "path": "src/ui/report.js",
+   "sha256": "b403cc7648f2a3b97a5bf8929b87d6ebd97ae741e93872b9c72851239dd9e354"
+  },
+  {
+   "path": "src/ui/results.js",
+   "sha256": "5e76f7fac7d7060fd7385dc1f37cde43f8948ab7f16de7841cbccbb41b3320b6"
+  },
+  {
+   "path": "src/ui/sheets.js",
+   "sha256": "971001c96c34d3bd495efe6b6dbffefd17288b6e59484a50ac30f2559392a929"
+  },
+  {
+   "path": "src/ui/stage.js",
+   "sha256": "f8b7b6692abc8886cf07bf82624141cde646cbf63dc74c5ab38ce8964fc0dd6d"
+  },
+  {
+   "path": "src/ui/store.js",
+   "sha256": "9c57f0ff8ca0e6956a472673dd733ecbdf1a687f2c9830c75a950b912bd78d04"
+  },
+  {
+   "path": "src/ui/words.js",
+   "sha256": "82f6f32e838aa32ac86c85f89fa28f157e8f62302f319c1e69895de0fa465e17"
+  },
+  {
+   "path": "src/view/flat.js",
+   "sha256": "2aadec42c8edb3b1586e827c2ee100eb052de4584a65346f441bb08f81d42b52"
+  },
+  {
+   "path": "src/view/layout.js",
+   "sha256": "e8bbb04eb366b04a2c31941c204c79357625593057ab4512c63dc6b4b29ece6c"
+  },
+  {
+   "path": "src/view/look.js",
+   "sha256": "eb6787269c4d48b3942895bb8689db84e657fe9a6da76d5402b3e6d9211207c7"
+  },
+  {
+   "path": "src/view/scene3d.js",
+   "sha256": "987cedb5261a0e76bafb6c9ab9cd01bbbcc130a3ce8950670892acd4a0d4d04c"
+  },
+  {
+   "path": "styles.css",
+   "sha256": "75e27300ac3b1f234a098b00c156f8e1ed9e84a2050154ec1904cda4b055b8a3"
+  },
+  {
+   "path": "vendor/three/LICENSE",
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  {
+   "path": "vendor/three/three.core.js",
+   "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+  },
+  {
+   "path": "vendor/three/three.module.js",
+   "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+  }
+ ]
+}

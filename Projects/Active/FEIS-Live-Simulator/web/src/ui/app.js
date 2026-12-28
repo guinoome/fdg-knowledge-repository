@@ -14,6 +14,10 @@ const box = (() => { try { return window.localStorage; } catch { return undefine
 const remember = { get(key) { try { return box.getItem(`feis-sim:${key}`); } catch { return null; } }, set(key, value) { try { box.setItem(`feis-sim:${key}`, value); } catch { /* only a comfort setting */ } } };
 const native = window.FEISNative, page = document.documentElement, $ = id => document.getElementById(id);
 
+// The phone's own text size. Every length on the page follows it, so boxes grow together with their words.
+function textSize(scale) { page.style.fontSize = scale > 0 && scale !== 1 ? `${Math.min(2, Math.max(0.85, scale)) * 100}%` : ''; }
+textSize(native?.fontScale?.());
+
 const store = createStore(box), opened = store.recall();
 let state = opened.state, result = solve(state), solved = state, before = null, gesture = null, frame = 0, saving = 0, told = false, workName = '';
 
@@ -140,9 +144,14 @@ function showAbout() {
     h('p', {}, 'Change a pipe, a pump or a valve and see what the water does. Every number on the screen comes from the same calculation.'),
     h('p', { class: 'strong' }, DISCLAIMER), h('p', {}, NOT_INCLUDED),
     h('h3', {}, 'Where the formulas come from'), h('p', {}, 'The FEIS formula library, and the public manual of EPANET 2.2 for fittings and pump lines. No engineer has checked this version yet. Pipe sizes are Schedule 40 steel; type the inside diameter for any other pipe.'),
-    h('h3', {}, 'Your data'), h('p', {}, 'It works without internet. Your numbers stay on this phone. There is no account and no tracking.'),
-    h('h3', {}, '3D drawing'), h('p', {}, 'three.js, copyright its authors, used under the MIT licence. The licence text comes with the app.'),
+    h('h3', {}, 'Your data'), h('p', {}, 'It works without internet. Your numbers stay on this phone. There is no account and no tracking.'), native?.checkForUpdate && h('p', {}, 'About once an hour, while it is open, the app asks GitHub if there is a newer version. Your numbers are never sent.'),
+    h('h3', {}, '3D drawing'), h('p', {}, 'three.js, copyright its authors, used under the MIT licence. The licence text comes with the app.'), h('p', {}, h('button', { type: 'button', class: 'plain', onclick: showLicence }, 'Read the licence')),
     h('p', { class: 'small' }, `Version ${VERSION}`)]);
+}
+
+async function showLicence() {
+  const text = await fetch('vendor/three/LICENSE').then(r => r.text()).catch(() => 'The licence file could not be opened. It is in the app under vendor/three/LICENSE.');
+  sheets.show('Licence of three.js', h('pre', { class: 'licence' }, text));
 }
 
 function showMenu() {
@@ -178,7 +187,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) keep(
 
 refresh(); fit(); document.body.classList.add('ready');
 if (opened.message) toast.show(opened.message);
-requestAnimationFrame(() => setTimeout(() => stage.start3d(), 30));
+if (native?.flatOnly?.()) { stage.stayFlat(); toast.show('The 3D drawing stopped, so this is the flat drawing. You can switch 3D back on in the menu.'); } else requestAnimationFrame(() => setTimeout(() => stage.start3d(), 30));
 
-// For the phone's back button, and for the tests.
-window.SIM = { back: () => sheets.back(), version: VERSION, stage, get state() { return state; }, get result() { return result; } };
+// For the phone's back button and text size, and for the tests.
+window.SIM = { back: () => sheets.back(), text: textSize, version: VERSION, stage, get state() { return state; }, get result() { return result; } };
+native?.ready?.(); // the last line on purpose: a new version that cannot get this far is taken back

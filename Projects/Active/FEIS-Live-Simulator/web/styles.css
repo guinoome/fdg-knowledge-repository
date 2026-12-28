@@ -54,7 +54,8 @@ button:disabled { cursor: default; }
 .verdict[data-kind=still] { background: #E2E8F0; color: #1E293B; }
 
 .stage { position: relative; margin: 0 -.75rem; }
-.view { position: relative; overflow: hidden; height: calc(var(--full) - var(--dock) - 11rem); min-height: 17.5rem; max-height: 30rem; }
+/* Leaves room for the "larger than life" line and the tops of the number cards, so it is clear there is more below. */
+.view { position: relative; overflow: hidden; height: calc(var(--full) - var(--dock) - 13.25rem); min-height: 17.5rem; max-height: 30rem; }
 .flat, .solid, .leads { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .flat svg { display: block; width: 100%; height: 100%; }
 .solid { touch-action: pan-y; cursor: grab; }
@@ -237,6 +238,7 @@ details[open] summary .icon { transform: rotate(90deg); }
 .work .gone { flex: 1 1 auto; overflow-wrap: anywhere; }
 .toast { position: fixed; left: .75rem; right: .75rem; bottom: calc(var(--dock) + .625rem); z-index: 6; display: flex; align-items: center; max-width: 34rem; min-height: 3rem; margin: 0 auto; padding: .375rem .875rem; border-radius: .75rem; background: #1E293B; color: #FFFFFF; font-size: .9375rem; line-height: 1.35; }
 .toast span { flex: 1 1 auto; }
+.licence { margin: 0; font: inherit; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .toast .plain { margin: 0 -.5rem 0 .5rem; color: #99F6E4; }
 .dock-flow .toast { bottom: .75rem; }
 

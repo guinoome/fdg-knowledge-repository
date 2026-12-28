@@ -8,6 +8,13 @@ const near = (got, want, what, tolerance = 0.005) =>
   assert.ok(Math.abs(got - want) <= tolerance * Math.abs(want), `${what}: got ${got}, expected ${want}`);
 const result = (r, id) => r.checks.find(c => c.id === id);
 
+test('the five inside diameters are Schedule 40 steel: outside diameter less two walls', () => {
+  const steel = { 25: [33.4, 3.38], 32: [42.2, 3.56], 40: [48.3, 3.68], 50: [60.3, 3.91], 65: [73, 5.16] };
+  assert.deepEqual(SIZES.map(s => s.dn), Object.keys(steel).map(Number));
+  for (const { dn, bore } of SIZES) assert.equal(bore, Number((steel[dn][0] - 2 * steel[dn][1]).toFixed(1)), `DN${dn}`);
+  for (const id of Object.keys(SYSTEMS)) { const s = sample(id); assert.equal(s.values.bore, SIZES.find(x => x.dn === s.size).bore, id); }
+});
+
 test('W1: DN40 with everything open is over the water speed limit', () => {
   const r = tank();
   assert.equal(r.status, 'ok');

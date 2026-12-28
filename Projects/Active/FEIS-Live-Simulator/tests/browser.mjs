@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { serve, browser } from './serve.mjs';
 
 const site = await serve(), wanted = process.argv[2] ?? '', tests = [], open = await browser();
-const test = (name, run) => { if (name.includes(wanted)) tests.push({ name, run }); };
+const test = (name, run, alone = false) => { if (name.includes(wanted)) tests.push({ name, run, alone }); };
 
 async function start({ width = 390, height = 844, touch = width < 900, in: b = open, before, ...more } = {}) {
   const context = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, ...more }), page = await context.newPage(), errors = [], asked = [];
+  page.setDefaultTimeout(10000);
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('request', r => asked.push(r.url()));
   if (before) await page.addInitScript(before);
@@ -30,6 +31,11 @@ test('opens on the finished sample, and nothing leaves the page', async () => {
   assert.equal(await p.locator('.chip').textContent(), 'Sample data'); assert.match(await p.locator('.notes').textContent(), /larger than life/);
   assert.equal(await p.evaluate(() => window.SIM.stage.three), 'on'); assert.ok((await p.locator('.view').screenshot()).length > 25000, 'the 3D drawing is blank');
   assert.ok(p.asked.length > 10); await finish(p);
+});
+
+test('each check bar stops where its number stands, with the limit at three quarters', async () => {
+  const p = await start(), bars = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('li[data-check]')].map(li => { const m = li.querySelector('.meter'), tick = getComputedStyle(m, '::after'); return [li.dataset.check, m.hidden ? null : [Math.round(m.firstChild.getBoundingClientRect().width / m.getBoundingClientRect().width * 1000) / 10, Math.round((parseFloat(tick.left) + parseFloat(tick.width) / 2) / m.getBoundingClientRect().width * 100)]]; })));
+  assert.deepEqual(await bars(), { speed: [79.4, 75], suction: null, pump: [44.7, 75] }); await p.type('npshNeeded', '2.5'); assert.deepEqual((await bars()).suction, [100, 75]); await finish(p);
 });
 
 test('one tap on DN50: everything changes together, and "before" stays in grey', async () => {
@@ -98,7 +104,7 @@ test('the water moves at the calculated speed, and stops when it should', async 
   const p = await start(), pace = () => p.evaluate(async () => { const a = window.SIM.stage.travelled, t = performance.now(); await new Promise(done => setTimeout(done, 2500)); return (window.SIM.stage.travelled - a) / (performance.now() - t) * 1000; });
   const fast = await pace(); assert.ok(Math.abs(fast - 1.59) < 0.2, `drawn at ${fast} m/s`);
   await p.locator('.buttons button').first().click(); assert.equal(await pace(), 0); await p.locator('.buttons button').first().click(); await p.type('valve', '0'); assert.equal(await pace(), 0); await finish(p);
-});
+}, true);
 
 test('with animations switched off on the phone, nothing moves until asked', async () => {
   const p = await start({ reducedMotion: 'reduce' }), at = () => p.evaluate(() => window.SIM.stage.travelled);
@@ -200,6 +206,22 @@ test('the report marks samples, and goes out as paper or text', async () => {
   assert.ok(await p.locator('#paper .report').isVisible()); assert.equal(await p.locator('.head').isVisible(), false); assert.equal(await p.locator('dialog').isVisible(), false); await finish(p);
 });
 
+test('inside the phone app: text size, a stopped 3D drawing, print, share and update', async () => {
+  const p = await start({ before: () => { window.asked = []; window.FEISNative = { fontScale: () => 1.3, flatOnly: () => true, ready: () => window.asked.push('ready'), print: t => window.asked.push(`print ${t}`), share: t => window.asked.push(`share ${/RESULT: Over limit/.test(t)}`), checkForUpdate: () => window.asked.push('update') }; } });
+  const text = () => p.evaluate(() => getComputedStyle(document.documentElement).fontSize), menu = async item => { await p.locator('#menu').click(); await p.locator('.menu button', { hasText: item }).click(); };
+  assert.equal(await text(), '20.8px'); await p.evaluate(() => window.SIM.text(3)); assert.equal(await text(), '32px'); await p.evaluate(() => window.SIM.text(1)); assert.equal(await text(), '16px');
+  assert.equal(await p.evaluate(() => window.SIM.stage.three), 'failed'); assert.ok(await p.locator('.flat svg').isVisible()); assert.match(await p.locator('.toast').textContent(), /3D drawing stopped/);
+  await menu('Use the 3D building'); await p.waitForFunction(() => window.SIM.stage.three === 'on');
+  await menu('Report'); await p.locator('dialog button', { hasText: 'Print' }).click(); await p.locator('dialog button', { hasText: 'Share' }).click(); await p.evaluate(() => window.SIM.back());
+  await menu('Look for an update'); assert.deepEqual(await p.evaluate(() => window.asked), ['ready', 'print Water study: roof tank', 'share true', 'update']);
+  await menu('About'); assert.match(await p.locator('dialog').innerText(), /asks GitHub if there is a newer version\. Your numbers are never sent/); await finish(p);
+});
+
+test('the licence of the 3D library can be read in the app', async () => {
+  const p = await start(); await p.locator('#menu').click(); await p.locator('.menu button', { hasText: 'About' }).click(); assert.doesNotMatch(await p.locator('dialog').innerText(), /GitHub/);
+  await p.locator('dialog button', { hasText: 'Read the licence' }).click(); await p.locator('dialog pre').waitFor(); assert.match(await p.locator('dialog pre').textContent(), /MIT License[\s\S]*three\.js authors[\s\S]*WITHOUT WARRANTY OF ANY KIND/); await finish(p);
+});
+
 test('saved work: save, open, delete, undo, and names are only text', async () => {
   const p = await start(), nasty = '<img src=x onerror=window.hit=1>'; await p.size(50); const panel = () => p.locator('.actions button', { hasText: 'Saved work' }).click();
   await panel(); await p.locator('.save button').click(); assert.match(await p.locator('.save .error').textContent(), /Give your work a name/);
@@ -230,13 +252,14 @@ test('all text is readable: contrast of at least 4.5 to 1', async () => {
   assert.deepEqual([...new Set(found)], []); await finish(p);
 });
 
-// Four at a time, so the drawing tests still get enough of the computer.
-let failed = 0; const queue = [...tests], began = Date.now();
-await Promise.all([1, 2, 3, 4].map(async () => {
+// Four at a time, so the drawing tests still get enough of the computer. What measures time runs alone, before the rest.
+let failed = 0; const began = Date.now();
+const work = queue => async () => {
   for (let t = queue.shift(); t; t = queue.shift()) {
     const at = Date.now();
     try { await t.run(); console.log(`ok   ${t.name} (${((Date.now() - at) / 1000).toFixed(1)} s)`); } catch (e) { failed++; console.log(`FAIL ${t.name}\n     ${String(e.message).split('\n').slice(0, 14).join('\n     ').slice(0, 1500)}`); }
   }
-}));
+};
+await work(tests.filter(t => t.alone))(); const rest = tests.filter(t => !t.alone); await Promise.all([1, 2, 3, 4].map(work(rest)));
 console.log(`${tests.length - failed} of ${tests.length} pass, ${((Date.now() - began) / 1000).toFixed(0)} s`);
 await open.close(); site.close(); process.exit(failed ? 1 : 0);

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FEIS Simulator</string>
+    <string name="update_title">A newer version is ready</string>
+    <string name="update_message">Version %1$s\n\n%2$s\n\nNo reinstall needed. Your numbers and saved work stay on the phone.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="checking">Looking for a newer version…</string>
+    <string name="not_ready">A newer version is not complete yet. Try again in a few minutes.</string>
+    <string name="updated">Updated to version %1$s</string>
+    <string name="up_to_date">You have the newest version, %1$s</string>
+    <string name="no_connection">Could not reach GitHub. The simulator works without it.</string>
+    <string name="update_failed">Not updated: %1$s. The old version stays.</string>
+    <string name="rolled_back">The update did not start, so the old version is back.</string>
+    <string name="share_title">Share the report</string>
+    <string name="share_subject">FEIS Live Simulator report</string>
+    <string name="no_printing">This phone has no printing service. Use “Share as text”.</string>
+
+    <!-- The newest build in any of these folders wins, so the app keeps updating after the branch is merged. -->
+    <string-array name="update_sources" translatable="false">
+        <item>https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/main/Projects/Active/FEIS-Live-Simulator/web/</item>
+        <item>https://raw.githubusercontent.com/guinoome/fdg-knowledge-repository/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator/web/</item>
+    </string-array>
+
+    <color name="page">#F7F9FC</color>
+    <color name="ink">#0F172A</color>
+    <color name="teal">#0F766E</color>
+    <style name="Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/teal</item>
+    </style>
+    <!-- Android 8.0 cannot draw dark buttons on a light bar. -->
+    <style name="App" parent="Light">
+        <item name="android:navigationBarColor">@color/ink</item>
+    </style>
+</resources>
