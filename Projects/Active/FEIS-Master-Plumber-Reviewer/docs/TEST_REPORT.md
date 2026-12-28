@@ -1,6 +1,6 @@
 # Test report
 
-**Date:** 2026-12-28 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.3.0 is published for that test.
+**Date:** 2026-12-29 · **Branch:** `claude/feis-mpr-build` · **Status:** technical pass on CI. No user acceptance yet. Not yet run on a physical phone: the owner runs [PHONE_TEST_CHECKLIST.md](PHONE_TEST_CHECKLIST.md) on their own phone. Release 0.4.0 is published for that test.
 
 These are the results the runs actually produced. Nothing here was predicted or copied from elsewhere.
 
@@ -36,6 +36,9 @@ https://api.github.com/repos/guinoome/fdg-knowledge-repository/check-runs/<job i
 | 52112663823 | 14edfdd | pass | pass, debug and release | **93 pass, 0 fail** | pass | Emulator script only: it enters the published 0.2.0 through its dashboard. |
 | 52114541937 | b46cfe3 | pass | pass, debug and release | **93 pass, 0 fail** | pass | `AppFlowTest` also does a task with letters in order. The printable check sheet. No app change. |
 | 52115174140 | 456f191 | pass | pass, debug and release | **93 pass, 0 fail** | pass | Emulator script only: the live walk starts its second exam from the home screen. |
+| 52319572553 | 1d20157 | pass | pass, debug and release | **81 pass, 0 fail** | not run | Only the reviewer, the board exam simulation, pack 3. Lint did not start: Maven Central refused a download (429 Too Many Requests). The library's checks have their own workflow now, and pass (run 52319572730). |
+| 52320471309 | 5ae5607 | pass | pass, debug and release | **81 pass, 0 fail** | 0 errors, 43 warnings | The same app code. `scripts/gradle_retry.sh` tries again when a download is refused, and never after a failed test, compile error or lint finding. Version 0.4.0 is built from this commit. |
+| 52333201720 | ed1f827 | pass | pass, debug and release | **81 pass, 0 fail** | 0 errors, 43 warnings | Emulator script only: it scrolls like a finger. No app change. |
 
 Run 50958453295 produced `app-debug.apk` (11,296,473 bytes, SHA-256 `dfa795deb1c796ccbebec6249d02d0642352e3f5cc9623f641524e8c9826ac2d`) and `app-release-unsigned.apk` (7,776,560 bytes, SHA-256 `ea72a271f3c950f483ec4b247cdda00a2771b09d117b92f52c63e75246f7cc05`). Neither was uploaded or distributed. The unsigned release build cannot be installed; installable builds come only from the release workflow.
 
@@ -63,6 +66,10 @@ Version 0.3.0 adds twenty-four:
 | `DrawingsTest` | 7 | Robolectric, painting real pictures | Every diagram, exam drawing and calculator picture is painted in light and dark and at both ends of each slider. Every handle stays on the drawing, and reading it back gives the value it was set to. Bars that claim to be the parts of an answer add up to it. An explanation opens and closes its drawing in place. Every diagram is played with, all house letters are tapped, and a blocked vent costs the trap its seal. |
 
 `AppFlowTest` also walks through a diagram, a whole live exam and a calculator slider. Since `04e09e5` it does one more task, which asks for four letters in order, and checks that *Check answer* stays off until the last one.
+
+Version 0.4.0 has 81. Fifteen went with the library (`LibraryCalcTest`, `LibraryStorageTest` and the two on calculator pictures), and three are new: two in `ExamEngineTest` (the clock of a board subject; the weighted average, which waits for all four subjects) and one in `LiveExamTest` (how numbers are written). `AppFlowTest` starts on the reviewer and ends with one board subject: a double tap starts one exam, the pace line shows, an answer is marked, the exam is left and resumed on the same clock, submitted, and its result stays with the subject.
+
+**The time switch in the simulated walk.** Four taps on *2 min each* did nothing in Robolectric. The page and the button got the touch, but the control inside did not take it. The same control took touches with square corners, and also without its 48 dp minimum height. So the likely cause is how the simulation handles a shape that is rounded on one side only. On Android 8, 14 and 15 emulators a finger switches it. `AppFlowTest` therefore presses it by its action, and the emulator walk by touch.
 
 **The drawings were also looked at.** The tests save each picture, and the author went through all of them. That found fourteen faults no test had caught: overlapping labels, an unclear cut beam, a house letter partly outside its drawing. They are fixed, and the changed pictures were checked again. The author is an AI assistant, so this does not replace a look by a plumber or an engineer.
 
@@ -92,9 +99,9 @@ The Create button in the name boxes has the same safeguard, but no test double-t
 
 ## Question bank checks (job "Question bank", and locally)
 
-- `validate_content.py`: PASS. 126 questions (123 packed, 3 drafts held back), 12 sources, 9 sets, 0 errors and 0 warnings.
+- `validate_content.py`: PASS. 126 questions (123 packed, 3 drafts held back), 13 sources, 13 sets, 0 errors and 0 warnings.
 - `recalc_checks.py`: PASS. All 79 calculation checks recompute the keyed answer within tolerance.
-- `scripts/tests`: 33 tests, OK; three of them cover the printable check sheet. The others make up to 25 questions from each of the 32 templates and validate them all, show that a wrong answer is caught, simulate 26 weekly runs with no repeated id, and check that a broken bank is refused.
+- `scripts/tests`: 34 tests, OK; three of them cover the printable check sheet, and one compares the four board subjects with the hours of the PRC programme. The others make up to 25 questions from each of the 32 templates and validate them all, show that a wrong answer is caught, simulate 26 weekly runs with no repeated id, and check that a broken bank is refused.
 - The 18 new law questions: every RA 1378 quote was matched by script to the PRC-hosted text; the two IRR quotes were read from the scanned pages 7 and 8.
 - Reproducibility: the bundled pack is byte-identical to a fresh build from the sources (`git diff --exit-code` on `content/dist` and the app assets).
 
@@ -187,6 +194,33 @@ The seven live steps: a finger drags the tank up, the page stays put and the gau
 - **Letters in order did not come up.** The walk gets five random tasks on each phone. None of the fifteen in this run asked for letters in order, so that kind is proven by `AppFlowTest` and not by the published file on an emulator.
 - **The screens were looked at:** all 42 of the live walk, and one phone's screens for each other check. Ten of the values shown were worked again by hand and agree.
 - **Two earlier rounds stopped, both because of the test script.** In run 51480243071 the update walk looked for the first screen of 0.1.1, which 0.2.0 had replaced with the dashboard (fixed in `14edfdd`). In run 52112663787 everything passed except the live walk. On tasks with letters in order it tapped *Check answer* after one letter, because Android's screen dump reports that button's label as enabled while the button is off. The script now counts the letters from the task's own words (`04e09e5`, `456f191`). Nothing was published from either round, and the app did not change.
+
+## Release 0.4.0 on emulators
+
+Run 52333243366 tested the signed file and published it only after every check had passed. `feis-mpr-0.4.0-vc5.apk` is 8,022,252 bytes, SHA-256 `d61748949878191a64b0a744b560504a2f7c94dda08960f46ad035b353cf7aef`, built from `5ae5607`. The public download was then fetched again and is the same file.
+
+| Check | Android 8 | Android 14 | Android 15 |
+|---|---|---|---|
+| Update: take an exam and start a library project in the published 0.3.0, install 0.4.0 over it, keep the history, then study and take an exam with the network off | 10 of 10 | 10 of 10 | 10 of 10 |
+| Board exam simulation, with the network off | 5 of 5 | 5 of 5 | 5 of 5 |
+| Live diagrams and live exam, with the network off | 7 of 7 | 7 of 7 | 7 of 7 |
+| Sync: new questions downloaded over the real network, then opened with the network off | pass | pass | pass |
+
+The five board steps: a finger switches between the board hours and two minutes each; the four subjects show their hours and weights; an answer is marked at once while the two-hour clock runs; the clock runs on while the app is closed; the result stays with its subject.
+
+**The first attempt did not publish.** Run 52324234735 passed 11 of 12 walks and stopped there. On Android 15 the first scroll of the sync walk opened "Mock and random exams". The cause is in the test tool, not in the app:
+
+- Letting go without any movement is a tap. That opened the exam screen in 15 of 15 tries, as it should.
+- `input swipe` drops movements while a busy app takes in the touch. Right after an emulator had started, swipes arrived with between 1 and 7 movements (15 emulators). A swipe with none was never caught in the act, so this last step is an inference.
+- A gesture that sends every movement, as a finger does, always scrolled: 96 of 96.
+- With that gesture the sync walk passed on 15 of 15 emulators. The old one had failed on 2 of 13.
+
+Two earlier explanations were wrong: a system dialog, and a first measurement that could not tell a tap from a scroll. The walk now also fails when this app stops responding.
+
+- **The old library file is not touched.** After the update, the file with the project made in 0.3.0 has the same checksum as before.
+- **The screens were looked at** on Android 15 for the board walk, in light and dark, and on Android 14 for the exam, results and history.
+- **Start-up is slow on these emulators.** The screen stood still for about 1 to 2 seconds during the first start (69 to 133 frames). They draw without a graphics chip, so a phone may differ. The phone checklist asks about it.
+- **Not tried:** a subject at its full length, all four subjects in a row on a phone (the average is covered by a unit test), and the export of trackers from 0.3.0 before the update.
 
 ## Check of the live exam's content
 

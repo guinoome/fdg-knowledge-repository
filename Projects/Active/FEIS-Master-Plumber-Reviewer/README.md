@@ -10,7 +10,7 @@ The app holds **only the reviewer: exam simulations and practice problems**. The
 
 | Area | State |
 |---|---|
-| App | Version 0.4.0, a preview. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
+| App | Version 0.4.0 is published, as a preview. Built and tested on GitHub's CI runners (see [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Phone test pending: see the [phone test checklist](docs/PHONE_TEST_CHECKLIST.md). |
 | Question bank | 123 questions in the **preview** channel, all `ai_checked`. **None approved.** No licensed Master Plumber has reviewed them yet; `scripts/review_sheet.py` prints a check sheet for one to go through and sign. 64 are calculations with generated numbers. A weekly job adds ten more once this is on `main` ([how and why](decisions/ADR-004-instant-checking-and-a-growing-bank.md)). |
 | Release channel | Empty until a qualified reviewer approves questions. |
 | Distribution | Personal project, no app store. Signed APKs are published on this repository's Releases page under tags `mpr-v*` ([how](docs/RELEASING.md), [why](decisions/ADR-003-sideloaded-releases-from-github.md)). |

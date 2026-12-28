@@ -17,6 +17,15 @@ All notable changes to the FEIS Master Plumber Reviewer. App versions follow `ve
 ### Removed
 - **The dashboard and the HVAC & MEP Library**, with its calculators, trackers and checklists ([why](decisions/ADR-005-reviewer-only-and-the-board-exam-simulation.md)). Projects and checklists made in 0.3.0 are no longer shown. Their file stays on the phone. To keep them readable, save the trackers as spreadsheet files in 0.3.0 before updating.
 
+### Verified
+- GitHub Actions run 52320471309: 81 Android tests pass, 0 fail; the question bank checks pass.
+- Run 52333243366: on Android 8, 14 and 15 emulators, the published APK updates 0.3.0 with its history kept, and the board simulation, live exam, study and exams work with the network off. See docs/TEST_REPORT.md.
+
+### Known limits
+- No licensed Master Plumber has approved a question or a live task.
+- The subjects have 17 to 42 questions, so the board hours leave more time for each question than a full-length exam would.
+- Not yet tested on a physical phone. New questions reach phones only once this is on `main`.
+
 ## App 0.3.0 (preview) — built 2026-12-24, published 2026-12-28
 
 ### Added

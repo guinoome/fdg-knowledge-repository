@@ -14,8 +14,8 @@ Nothing here uses your accounts, contacts or files. The app keeps everything on 
 
 ## 2. First start
 
-1. Open the app with the phone **online**.
-2. ✅ The reviewer opens at once. It shows "123 practice questions · pack v3 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
+1. Open the app with the phone **online**. As soon as the list shows, scroll it with your finger. ✅ The page scrolls, and no other screen opens. Note roughly how many seconds it took before you could scroll: this very first start is the slowest one.
+2. ✅ The reviewer is the first screen. It shows "123 practice questions · pack v3 (preview)" (or higher). Below it is a notice that the questions are a preview and not yet reviewed by a licensed Master Plumber.
 3. ✅ **Exam simulation** comes first: Board exam simulation, Mock and random exams, Live exam. Then **Practice problems**: Study by topic, Review missed questions, Live diagrams. Nothing about HVAC is left.
 4. Scroll down. ✅ It says the app is not affiliated with the Professional Regulation Commission.
 

@@ -51,6 +51,8 @@ The secrets were not set yet, so 0.1.0 did not come from the workflow above. A t
 
 0.3.0 was released the same way on 2026-12-28. The update part starts from the published 0.2.0, and a fourth part tries the live diagrams and the live exam. The publishing step waits for all twelve emulator jobs and does not run if one fails. The temporary `claude/feis-mpr-apk*` branches were still on GitHub when this was written.
 
+0.4.0 was released the same way on the same day. Its emulator parts are the update from the published 0.3.0, the board exam simulation, the live diagrams and live exam, and the download of new questions.
+
 ## If something goes wrong
 
 - **A bad release:** publish a fixed version with a higher build number. Android does not install an older build over a newer one, so "rolling back" means releasing a newer build of the old code.
