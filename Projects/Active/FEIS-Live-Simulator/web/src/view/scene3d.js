@@ -311,7 +311,8 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
 
   function tick(time) {
     frame = 0;
-    const dt = Math.min(0.1, (time - last) / 1000 || 0); last = time;
+    // Real time, also when a frame takes long, or the water would look slower than it is. Zero for the first frame after a rest.
+    const dt = last ? clamp((time - last) / 1000, 0, 1) : 0; last = time;
     // A slow phone first gets a coarser picture, then a still one.
     if (dt > 0.09) slow += 1; else if (slow) slow -= 0.5;
     if (slow > 15) { slow = 0; if (sharp > 1) { sharp = 1; api.resize(view); } else onSlow(); }
@@ -322,10 +323,10 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
     if (moving.lever) { const to = -(1 - look.valve) * Math.PI / 2, gap = to - moving.lever.rotation.y; if (Math.abs(gap) > 1e-3) { moving.lever.rotation.y += gap * ease; turning = true; } }
     if (water) moveWater(dt);
     if (l && (turning || water || dirty)) { if (turning || dirty) { aim(); onView(); } placeWater(); renderer.render(scene, camera); dirty = false; }
-    if (turning || water) wake();
+    if (turning || water) wake(); else last = 0;
   }
-  const wake = () => { if (!frame && !document.hidden && api.onScreen) { frame = requestAnimationFrame(tick); } };
-  const redraw = () => { dirty = true; last = performance.now(); wake(); };
+  const wake = () => { if (document.hidden || !api.onScreen) last = 0; else if (!frame) frame = requestAnimationFrame(tick); };
+  const redraw = () => { dirty = true; wake(); };
 
   // One finger or the mouse turns the building; up and down still scrolls the page on a phone. Two fingers zoom.
   const fingers = new Map();
@@ -347,7 +348,7 @@ export function createScene(canvas, { onView = () => {}, onLost = () => {}, onSl
   canvas.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   canvas.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); api.zoom(Math.exp(-e.deltaY * 0.01)); }, { passive: false });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(frame); onLost(); });
-  const visibility = () => { last = performance.now(); wake(); };
+  const visibility = () => { last = 0; wake(); };
   document.addEventListener('visibilitychange', visibility);
 
   const api = {

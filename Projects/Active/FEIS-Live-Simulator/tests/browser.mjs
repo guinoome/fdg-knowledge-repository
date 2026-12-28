@@ -100,10 +100,31 @@ test('one drag of a slider counts as one change', async () => {
   await p.locator('[aria-label="Less pump speed"]').click(); await p.settled(); assert.equal(Number(await p.locator('#pumpSpeed').inputValue()), speed - 1); assert.doesNotMatch(await p.tile('flow'), /was 2\.09$/); await finish(p);
 });
 
+// Metres per second of the drawn water, read from frame to frame for a while. "busy" makes every frame that many milliseconds slower.
+const pace = (page, { ms = 1500, busy = 0 } = {}) => page.evaluate(async ({ ms, busy }) => {
+  const frame = () => new Promise(done => requestAnimationFrame(t => { const from = performance.now(); while (performance.now() - from < busy); done(t); })), stage = window.SIM.stage;
+  await frame(); const t0 = await frame(), a = stage.travelled; let t = t0, frames = 0; while (t - t0 < ms) { t = await frame(); frames++; }
+  return { speed: (stage.travelled - a) / (t - t0) * 1000, each: (t - t0) / frames, moving: stage.moving };
+}, { ms, busy });
+
 test('the water moves at the calculated speed, and stops when it should', async () => {
-  const p = await start(), pace = () => p.evaluate(async () => { const a = window.SIM.stage.travelled, t = performance.now(); await new Promise(done => setTimeout(done, 2500)); return (window.SIM.stage.travelled - a) / (performance.now() - t) * 1000; });
-  const fast = await pace(); assert.ok(Math.abs(fast - 1.59) < 0.2, `drawn at ${fast} m/s`);
-  await p.locator('.buttons button').first().click(); assert.equal(await pace(), 0); await p.locator('.buttons button').first().click(); await p.type('valve', '0'); assert.equal(await pace(), 0); await finish(p);
+  const p = await start(), button = p.locator('.buttons button').first();
+  if (!await p.evaluate(() => window.SIM.stage.moving)) await button.click(); // this computer draws without a graphics chip, so the guard for slow phones may have stopped it
+  const free = await pace(p); assert.ok(Math.abs(free.speed - 1.59) < 0.12, `drawn at ${free.speed} m/s, one frame takes ${free.each} ms`);
+  await button.click(); assert.equal((await pace(p, { ms: 400 })).speed, 0); await button.click(); await p.type('valve', '0'); assert.equal((await pace(p, { ms: 400 })).speed, 0); await finish(p);
+}, true);
+
+test('on a slow phone the water keeps its speed, then the drawing stops it by itself', async () => {
+  const p = await start(), button = p.locator('.buttons button').first(); if (!await p.evaluate(() => window.SIM.stage.moving)) await button.click();
+  const slow = await pace(p, { ms: 1600, busy: 150 }); assert.ok(slow.each > 140, `frames of ${slow.each} ms are not slow`); assert.ok(Math.abs(slow.speed - 1.59) < 0.2, `drawn at ${slow.speed} m/s, one frame takes ${slow.each} ms`);
+  let moving = true; for (let i = 0; i < 6 && moving; i++) ({ moving } = await pace(p, { ms: 1000, busy: 150 })); assert.equal(moving, false, 'the drawing never stopped by itself'); assert.equal(await button.getAttribute('aria-label'), 'Let the water move'); await finish(p);
+}, true);
+
+test('the water keeps moving while a finger turns the building', async () => {
+  const p = await start({ touch: false }), v = await p.locator('.view').boundingBox(); if (!await p.evaluate(() => window.SIM.stage.moving)) await p.locator('.buttons button').first().click();
+  await p.mouse.move(v.x + 150, v.y + 150); await p.mouse.down(); const drawn = pace(p, { ms: 1200 }); let done = false; drawn.then(() => { done = true; });
+  for (let i = 0; !done; i++) await p.mouse.move(v.x + 150 + 40 * Math.sin(i / 6), v.y + 150); await p.mouse.up();
+  const { speed, each } = await drawn; assert.ok(Math.abs(speed - 1.59) < 0.2, `drawn at ${speed} m/s, one frame takes ${each} ms`); await finish(p);
 }, true);
 
 test('with animations switched off on the phone, nothing moves until asked', async () => {
@@ -148,10 +169,13 @@ const inspect = () => {
   return out;
 };
 
+// What is still wrong once the page has come to rest. A busy computer needs a moment longer.
+async function inspected(page) { let found; for (let i = 0; i < 12; i++) { await page.settled(); await page.waitForTimeout(80); found = await page.evaluate(inspect); if (!found.length) break; } return found; }
+
 for (const system of ['tank', 'tap', 'loop']) test(`nothing is cut, covered or too small to touch, on 12 screens: ${system}`, async () => {
   const p = await start(), found = []; if (system !== 'tank') await p.locator(`[data-system=${system}]`).click();
   await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
-  for (const [width, height] of SIZES) { await p.setViewportSize({ width, height }); await p.waitForTimeout(160); found.push(...(await p.evaluate(inspect)).map(x => `${width}x${height} ${x}`)); }
+  for (const [width, height] of SIZES) { await p.setViewportSize({ width, height }); found.push(...(await inspected(p)).map(x => `${width}x${height} ${x}`)); }
   assert.deepEqual(found, []); await finish(p);
 });
 
@@ -159,7 +183,7 @@ test('text at 130%, 160% and 200%: nothing is cut or out of reach', async () => 
   const found = [];
   for (const [width, height] of [[360, 720], [412, 915]]) for (const scale of [130, 160, 200]) {
     const p = await start({ width, height, before: `document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '${scale}%'; })` });
-    await p.waitForTimeout(150); found.push(...(await p.evaluate(inspect)).map(x => `${width} at ${scale}% ${x}`)); const over = await p.locator('.dock').evaluate(el => (getComputedStyle(el).position === 'static' ? 0 : el.offsetHeight / innerHeight)); if (over > 0.45) found.push(`${width} at ${scale}%: the controls cover ${Math.round(over * 100)}% of the screen`); await finish(p);
+    found.push(...(await inspected(p)).map(x => `${width} at ${scale}% ${x}`)); const over = await p.locator('.dock').evaluate(el => (getComputedStyle(el).position === 'static' ? 0 : el.offsetHeight / innerHeight)); if (over > 0.45) found.push(`${width} at ${scale}%: the controls cover ${Math.round(over * 100)}% of the screen`); await finish(p);
   }
   assert.deepEqual(found, []);
 });
