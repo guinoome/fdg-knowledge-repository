@@ -1,7 +1,7 @@
 {
- "build": 2,
+ "build": 3,
  "version": "0.1.0",
- "notes": "Warnings for slow and fast water, a reason when the drawing is flat or stands still, and quicker relief for slow phones.",
+ "notes": "Controls make room for the keyboard on every phone, large text is never squeezed, and warnings stay in sight.",
  "files": [
   {
    "path": "icon.svg",
@@ -29,19 +29,19 @@
   },
   {
    "path": "src/ui/app.js",
-   "sha256": "f665d671a5617326c49ce854cb9c33dabade4cbceff8cd986173f0e83ccf0f0e"
+   "sha256": "a6dfc5c4343019d4763334b4fa16d7e7b0f0c7311a02faee7b74691e9f07d66d"
   },
   {
    "path": "src/ui/chart.js",
-   "sha256": "a5b452f99847da6a3317b5f90f0acafdbed967a329eb8799b975d67441e7acb8"
+   "sha256": "48c96d13b38bb541dde2d0a0642f232f928cd8e4e22c8b9d48f3dd52ecabc6fb"
   },
   {
    "path": "src/ui/controls.js",
-   "sha256": "0cfdf883721040d0978a3f9e551f934aee464d48c3990a4c3a66ae3d721ad305"
+   "sha256": "aaee67f6f5456e5213e014f7ca33650c58313912488e3189a2c16536fb2c2954"
   },
   {
    "path": "src/ui/dom.js",
-   "sha256": "d39ddb57b41745e10dcca928630c7e893199fa56897cb32dc17c9a8d9e3a52b8"
+   "sha256": "c0e4b572f46f7249a0e1509f2ed5bf2660ba94f9597047c2695d5530b212b71f"
   },
   {
    "path": "src/ui/report.js",
@@ -49,7 +49,7 @@
   },
   {
    "path": "src/ui/results.js",
-   "sha256": "5e76f7fac7d7060fd7385dc1f37cde43f8948ab7f16de7841cbccbb41b3320b6"
+   "sha256": "1af1e4610bd997feb5860f2fb8b4c18cf992e1f5fdc059cc82cbc112d9faa0d8"
   },
   {
    "path": "src/ui/sheets.js",
@@ -57,7 +57,7 @@
   },
   {
    "path": "src/ui/stage.js",
-   "sha256": "01b39c282127b272bfe96b51c45803ea6e758faf71f9329f92500d6880da6d3b"
+   "sha256": "4132990056bb4f2828bf43b63a1b92b89a283e9dacccc1d1b1a0e71d3a798575"
   },
   {
    "path": "src/ui/store.js",
@@ -85,7 +85,7 @@
   },
   {
    "path": "styles.css",
-   "sha256": "fd0e9011d67b8179aa02fdf33db55a8c4d71eb0e32dec4a51fd26a3ce54b2ee6"
+   "sha256": "9d4517364d0f66b3f4948b00ccbcdd48762cd730da8c47a8498deb09636108af"
   },
   {
    "path": "vendor/three/LICENSE",

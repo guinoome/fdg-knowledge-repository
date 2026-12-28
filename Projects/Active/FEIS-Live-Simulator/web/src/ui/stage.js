@@ -35,7 +35,7 @@ export function createStage({ onStep, onField, remember, updateHint }) {
   const chip = h('span', { class: 'chip' }), most = h('span'), scale = h('span', { class: 'scale' }); scale.style.backgroundImage = legendGradient;
   const hint = h('p', { class: 'hint', hidden: true, 'aria-hidden': 'true' }, icon('turn'), 'Drag to turn');
   const frame = h('div', { class: 'view' }, flat, canvas, leads, h('div', { class: 'buttons' }, pause, home), rise, h('div', { class: 'legend' }, chip, h('span', {}, 'Water speed'), scale, h('span', { class: 'ends' }, h('span', {}, '0'), most)), hint);
-  const tips = h('div', {}), remarks = h('p', { class: 'small' }), notes = h('div', { class: 'notes' }, tips, remarks), el = h('section', { class: 'stage', 'aria-label': 'Building' }, frame, h('div', { class: 'callouts' }, callouts.map(c => c.el)));
+  const tips = h('div', { class: 'tips' }), remarks = h('p', { class: 'small' }), notes = h('div', { class: 'notes' }, tips, remarks), el = h('section', { class: 'stage', 'aria-label': 'Building' }, frame, h('div', { class: 'callouts' }, callouts.map(c => c.el)));
 
   function makeCanvas() {
     const c = h('canvas', { class: 'solid', tabindex: '0', role: 'img', hidden: true });
@@ -128,7 +128,7 @@ export function createStage({ onStep, onField, remember, updateHint }) {
   setPaused(paused);
 
   return {
-    el, notes, start3d,
+    el, notes, tips, start3d,
     get three() { return scene ? 'on' : failed ? 'failed' : wanted ? 'waiting' : 'off'; },
     get drawn() { return drawn(); },
     get travelled() { return scene?.travelled ?? 0; },

@@ -1,10 +1,9 @@
 // Everything the user can set: three controls under the thumb, and the rest in groups.
 import { FIELDS, SIZES, SYSTEMS, readNumber } from '../engine/model.js';
 import { plain } from '../engine/text.js';
-import { h, fill, say, icon } from './dom.js';
+import { h, fill, say, icon, onPhone } from './dom.js';
 
 const shown = value => (typeof value === 'number' ? plain(value) : value);
-const touch = matchMedia('(pointer: coarse)');
 const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
 
 // A box for a typed number. It answers shortly after the typing stops, and at once on Enter or when left.
@@ -18,7 +17,7 @@ function typed(id, inputId, { set, end }) {
   input.addEventListener('focus', () => input.select());
   input.addEventListener('blur', () => { if (timer) commit(true); end(); });
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { commit(true); if (touch.matches) input.blur(); else input.select(); } // on a phone, "done" closes the keyboard
+    if (e.key === 'Enter') { commit(true); if (onPhone) input.blur(); else input.select(); } // on a phone, "done" closes the keyboard
     const way = { ArrowUp: 1, ArrowDown: -1 }[e.key], now = readNumber(input.value, f.unit).value;
     if (way && now !== undefined) { e.preventDefault(); input.value = plain(clamp(Number((now + way * f.step).toFixed(6)), f.min, f.max)); commit(true); }
   });

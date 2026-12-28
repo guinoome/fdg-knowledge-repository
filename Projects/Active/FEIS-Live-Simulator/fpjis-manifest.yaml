@@ -1,0 +1,824 @@
+# The project record in the shape of FPJIS-CORE-3510. tests/manifest.test.mjs checks it on every run.
+# PASSED means: the named tests ran and passed. It does not mean accepted by the founder or by an engineer.
+# No percentages: AGENTS.md section 3 asks for evidence instead.
+project:
+  id: FEIS-SIM-001
+  name: "FEIS Live Simulator, water screen"
+  canonical_index: "08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan.md"
+  revision: "0.1.0"
+  gate: NOT_READY_FOR_RELEASE
+  blocking:
+      - FEIS-SIM-AC-17-4
+      - FEIS-SIM-AC-19-1
+
+modules:
+  - id: FEIS-SIM-WATER
+    name: "Water screen: roof tank, top tap, chilled water"
+    owner: FEIS
+    status: READY_FOR_REVIEW
+    requirements:
+      - FEIS-SIM-REQ-01
+      - FEIS-SIM-REQ-02
+      - FEIS-SIM-REQ-03
+      - FEIS-SIM-REQ-04
+      - FEIS-SIM-REQ-05
+      - FEIS-SIM-REQ-06
+      - FEIS-SIM-REQ-07
+      - FEIS-SIM-REQ-08
+      - FEIS-SIM-REQ-09
+      - FEIS-SIM-REQ-10
+      - FEIS-SIM-REQ-11
+      - FEIS-SIM-REQ-12
+      - FEIS-SIM-REQ-13
+      - FEIS-SIM-REQ-14
+      - FEIS-SIM-REQ-15
+      - FEIS-SIM-REQ-16
+      - FEIS-SIM-REQ-19
+  - id: FEIS-SIM-APP
+    name: "Android app"
+    owner: FEIS
+    status: READY_FOR_REVIEW
+    requirements:
+      - FEIS-SIM-REQ-17
+      - FEIS-SIM-REQ-18
+
+requirements:
+  - id: FEIS-SIM-REQ-01
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 10, goal; founder, 2026-12-28: \"yes, start building the water screen\""
+    statement: "One change moves the building, the chart, the numbers and the verdict together, and they agree."
+    acceptance_criteria:
+      - FEIS-SIM-AC-01-1
+      - FEIS-SIM-AC-01-2
+      - FEIS-SIM-AC-01-3
+      - FEIS-SIM-AC-01-4
+    implementation_refs:
+      - web/src/engine/water.js
+      - web/src/engine/model.js
+      - web/src/ui/app.js
+      - web/src/ui/chart.js
+      - web/src/ui/stage.js
+  - id: FEIS-SIM-REQ-02
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 7; FAIS engineering critical findings of 2026-09-30"
+    statement: "The numbers are right."
+    acceptance_criteria:
+      - FEIS-SIM-AC-02-1
+      - FEIS-SIM-AC-02-2
+      - FEIS-SIM-AC-02-3
+      - FEIS-SIM-AC-02-4
+      - FEIS-SIM-AC-02-5
+      - FEIS-SIM-AC-02-6
+    implementation_refs:
+      - web/src/engine/water.js
+      - web/src/engine/model.js
+  - id: FEIS-SIM-REQ-03
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rules R1 and R2"
+    statement: "Only three results: Within limit, Over limit, Not checked. One verdict names the check behind it and is never green while a check is missing."
+    acceptance_criteria:
+      - FEIS-SIM-AC-03-1
+      - FEIS-SIM-AC-03-2
+    implementation_refs:
+      - web/src/engine/model.js
+      - web/src/ui/words.js
+      - web/src/ui/results.js
+  - id: FEIS-SIM-REQ-04
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R3; CORE cases R04 and R05"
+    statement: "No hidden defaults. Samples are marked, an empty field asks, zero is a real value, and wrong values are refused with the reason."
+    acceptance_criteria:
+      - FEIS-SIM-AC-04-1
+      - FEIS-SIM-AC-04-2
+    implementation_refs:
+      - web/src/engine/model.js
+      - web/src/ui/controls.js
+      - web/src/ui/report.js
+  - id: FEIS-SIM-REQ-05
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R4; CORE case R07; TRAP-04"
+    statement: "If no pipe size fits, the app says so and never offers the largest as if it fits."
+    acceptance_criteria:
+      - FEIS-SIM-AC-05-1
+    implementation_refs:
+      - web/src/engine/model.js
+  - id: FEIS-SIM-REQ-06
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R5; CORE case R06; TRAP-03"
+    statement: "Valve shut, pump off and pump too weak are three different messages, and a weak pump says how many metres are missing."
+    acceptance_criteria:
+      - FEIS-SIM-AC-06-1
+    implementation_refs:
+      - web/src/engine/model.js
+  - id: FEIS-SIM-REQ-07
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R6; CORE case R09; TRAP-05"
+    statement: "Missing data from the pump maker gives Not checked, never a guess."
+    acceptance_criteria:
+      - FEIS-SIM-AC-07-1
+    implementation_refs:
+      - web/src/engine/model.js
+  - id: FEIS-SIM-REQ-08
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R7"
+    statement: "One label means one quantity, with its unit."
+    acceptance_criteria:
+      - FEIS-SIM-AC-08-1
+    implementation_refs:
+      - web/src/ui/words.js
+      - web/src/engine/text.js
+  - id: FEIS-SIM-REQ-09
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R8; FEIP-STD-006"
+    statement: "Every number opens to its formula, the numbers in it, its source, and whether an engineer has checked it."
+    acceptance_criteria:
+      - FEIS-SIM-AC-09-1
+      - FEIS-SIM-AC-09-2
+    implementation_refs:
+      - web/src/engine/steps.js
+      - web/src/ui/app.js
+      - web/src/ui/report.js
+  - id: FEIS-SIM-REQ-10
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R9; FPIS Premium Experience Mandate"
+    statement: "The moving building is drawn from the numbers and never supplies one. What is not to scale is said."
+    acceptance_criteria:
+      - FEIS-SIM-AC-10-1
+      - FEIS-SIM-AC-10-2
+      - FEIS-SIM-AC-10-3
+    implementation_refs:
+      - web/src/view/layout.js
+      - web/src/view/flat.js
+      - web/src/view/scene3d.js
+      - web/src/view/look.js
+  - id: FEIS-SIM-REQ-11
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4, rule R10; FLIS-0602"
+    statement: "The report says it is for study and first sizing and that a licensed person decides. It can be printed and shared."
+    acceptance_criteria:
+      - FEIS-SIM-AC-11-1
+      - FEIS-SIM-AC-11-2
+    implementation_refs:
+      - web/src/ui/report.js
+  - id: FEIS-SIM-REQ-12
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS HVAC and MEP Library, pump head warnings; FEIS-DCKL-0003"
+    statement: "Slow, fast and uncertain water are pointed out, whatever limit was typed."
+    acceptance_criteria:
+      - FEIS-SIM-AC-12-1
+    implementation_refs:
+      - web/src/engine/model.js
+      - web/src/ui/stage.js
+  - id: FEIS-SIM-REQ-13
+    module_id: FEIS-SIM-WATER
+    type: experience
+    source_ref: "FEIS-CESV-0001 section 4, screen behaviour; FPJIS-CORE-3504; FPIS-UX-0007"
+    statement: "Usable with one hand on a phone, on its side, with large text, by keyboard, and on a computer."
+    acceptance_criteria:
+      - FEIS-SIM-AC-13-1
+      - FEIS-SIM-AC-13-2
+      - FEIS-SIM-AC-13-3
+    implementation_refs:
+      - web/index.html
+      - web/styles.css
+      - web/src/ui/app.js
+      - web/src/ui/controls.js
+      - web/src/ui/sheets.js
+  - id: FEIS-SIM-REQ-14
+    module_id: FEIS-SIM-WATER
+    type: security
+    source_ref: "FEIS-CESV-0001 section 4; FSIS-0803 S07, S08, S14 to S17"
+    statement: "Works with the network off. No account, no upload, no tracking. Typed text is only ever text."
+    acceptance_criteria:
+      - FEIS-SIM-AC-14-1
+      - FEIS-SIM-AC-14-2
+      - FEIS-SIM-AC-14-3
+    implementation_refs:
+      - web/index.html
+      - web/src/ui/app.js
+      - web/src/ui/store.js
+      - android/AndroidManifest.xml
+  - id: FEIS-SIM-REQ-15
+    module_id: FEIS-SIM-WATER
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 4; FPJIS-CORE-3506"
+    statement: "Work stays on the phone. Damaged work and a full memory are said, not hidden."
+    acceptance_criteria:
+      - FEIS-SIM-AC-15-1
+    implementation_refs:
+      - web/src/ui/store.js
+      - web/src/ui/app.js
+  - id: FEIS-SIM-REQ-16
+    module_id: FEIS-SIM-WATER
+    type: continuity
+    source_ref: "FEIS-CESV-0001 section 4; FPJIS-CONT-3519"
+    statement: "Where 3D is missing, too slow or stopped, the flat drawing or still water does the job and the reason is said."
+    acceptance_criteria:
+      - FEIS-SIM-AC-16-1
+      - FEIS-SIM-AC-16-2
+      - FEIS-SIM-AC-16-3
+    implementation_refs:
+      - web/src/view/flat.js
+      - web/src/view/scene3d.js
+      - web/src/ui/stage.js
+  - id: FEIS-SIM-REQ-17
+    module_id: FEIS-SIM-APP
+    type: functional
+    source_ref: "FEIS-CESV-0001 section 3 and 10, step 7"
+    statement: "An Android app for personal use: opens offline, follows the text size, prints, shares, and handles the back button."
+    acceptance_criteria:
+      - FEIS-SIM-AC-17-1
+      - FEIS-SIM-AC-17-2
+      - FEIS-SIM-AC-17-3
+      - FEIS-SIM-AC-17-4
+    implementation_refs:
+      - android/MainActivity.java
+      - android/WebBundle.java
+      - android/build_apk.py
+  - id: FEIS-SIM-REQ-18
+    module_id: FEIS-SIM-APP
+    type: security
+    source_ref: "FPJIS-CONT-3519; FSIS-0803 S15 and S17"
+    statement: "New screens arrive by themselves. A file that was tampered with is refused, and screens that cannot start are taken back."
+    acceptance_criteria:
+      - FEIS-SIM-AC-18-1
+      - FEIS-SIM-AC-18-2
+    implementation_refs:
+      - android/WebBundle.java
+      - android/make_bundle.py
+  - id: FEIS-SIM-REQ-19
+    module_id: FEIS-SIM-WATER
+    type: review
+    source_ref: "FEIS-CESV-0001 section 12; AGENTS.md section 7"
+    statement: "People other than the builder have checked it."
+    acceptance_criteria:
+      - FEIS-SIM-AC-19-1
+      - FEIS-SIM-AC-19-2
+    implementation_refs: []
+
+acceptance_criteria:
+  - id: FEIS-SIM-AC-01-1
+    requirement_id: FEIS-SIM-REQ-01
+    criticality: critical
+    criterion: "The thirteen worked cases W1 to W13 give their exact numbers and words."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > W1: DN40 with everything open is over the water speed limit"
+      - "tests/model.test.mjs > W2: DN50 has one check missing, and is not called good"
+      - "tests/model.test.mjs > W3: pump speed 80%"
+      - "tests/model.test.mjs > W4: at 75% speed the pump is 0.06 m short, and 75.2% is the lowest speed that lifts"
+      - "tests/model.test.mjs > W5: valve 25% open"
+      - "tests/model.test.mjs > W6: a shut valve is not a weak pump"
+      - "tests/model.test.mjs > W7: with the maker's NPSH typed in, everything is checked"
+      - "tests/model.test.mjs > W8: both faults are named"
+      - "tests/model.test.mjs > W9 and W10: auto-size takes the smallest size that fits, or says that none does"
+      - "tests/model.test.mjs > W11: an empty lift asks and shows no result"
+      - "tests/model.test.mjs > W12: a lift of 0 is a real value"
+      - "tests/model.test.mjs > W13: in a closed loop the building height does not change the pump head"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-01-2
+    requirement_id: FEIS-SIM-REQ-01
+    criticality: critical
+    criterion: "On the page one touch changes everything, and the line from before stays in grey."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > one tap on DN50: everything changes together, and \"before\" stays in grey"
+      - "tests/browser.mjs > one drag of a slider counts as one change"
+      - "tests/browser.mjs > each check bar stops where its number stands, with the limit at three quarters"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-01-3
+    requirement_id: FEIS-SIM-REQ-01
+    criticality: critical
+    criterion: "The dot stands where the two lines cross, and the chart, its table and the numbers say the same."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/chart.test.mjs"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-01-4
+    requirement_id: FEIS-SIM-REQ-01
+    criticality: normal
+    criterion: "The words on the screen match the approved picture, and broken numbers never show."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/words.test.mjs"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-1
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: critical
+    criterion: "The published answers of the FEIS HVAC and MEP Library come out the same, within one in a million."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/engine.test.mjs > pipe friction gives the library's published answers"
+      - "tests/engine.test.mjs > suction head gives the library's published answers"
+      - "tests/engine.test.mjs > shaft power gives the library's published answers"
+      - "tests/engine.test.mjs > a slower pump follows the speed laws the library publishes"
+      - "tests/engine.test.mjs > flow types: still, laminar, uncertain, turbulent"
+      - "tests/engine.test.mjs > water properties match reference values"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-2
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: critical
+    criterion: "A second program in another language, with another solving method, agrees within 0.1% on 300 random systems for each of three seeds."
+    verification_method: "Second program"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/second_opinion.py"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-3
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: critical
+    criterion: "Pressure is never used as head: 500 US gpm at 100 psi and 80% needs 36.46 hp, not 15.78."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/engine.test.mjs > CORE R01: 500 US gpm at 100 psi and 80% needs 36.46 hp, not 15.78"
+      - "tests/model.test.mjs > TRAP-01: pressure and head never share a number"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-4
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: critical
+    criterion: "The pump line passes through the three typed points, and the working point is where both lines meet."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/engine.test.mjs > a pump line passes through the three typed points"
+      - "tests/engine.test.mjs > impossible pump points give no line"
+      - "tests/engine.test.mjs > the working point is where both lines meet, or how much head is missing"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-5
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: normal
+    criterion: "The five inside diameters are those of Schedule 40 steel pipe."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > the five inside diameters are Schedule 40 steel: outside diameter less two walls"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-02-6
+    requirement_id: FEIS-SIM-REQ-02
+    criticality: normal
+    criterion: "Top tap and chilled water give the same answers as the separate program."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > booster to the top tap: pressure left, in the same answers as the separate program"
+      - "tests/model.test.mjs > closed loop: flow against what the cooling needs"
+      - "tests/model.test.mjs > no taps open is allowed: pressure is shown, power is not"
+      - "tests/model.test.mjs > same inputs, same results; and solving changes nothing it was given"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-03-1
+    requirement_id: FEIS-SIM-REQ-03
+    criticality: critical
+    criterion: "No result uses the words safe or approved, and exactly on the limit counts as within."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > no result ever uses the words the rules forbid"
+      - "tests/model.test.mjs > exactly on the limit counts as within, a hair over does not"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-03-2
+    requirement_id: FEIS-SIM-REQ-03
+    criticality: critical
+    criterion: "The verdict turns green only after the last missing value is typed."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > \"Type it\" leads to the field, and the last check turns green"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-04-1
+    requirement_id: FEIS-SIM-REQ-04
+    criticality: critical
+    criterion: "Empty, zero, negative and impossible values are told apart."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > R5 and review focus: wrong values are refused with the reason"
+      - "tests/model.test.mjs > an empty limit, efficiency or price is missing, never zero and never a guess"
+      - "tests/model.test.mjs > sample values stay marked until the user types their own"
+      - "tests/model.test.mjs > every system shows three controls, and every field it uses is described once"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-04-2
+    requirement_id: FEIS-SIM-REQ-04
+    criticality: critical
+    criterion: "Numbers are understood the way people type them, or the page asks."
+    verification_method: "Unit tests and real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > numbers as people type them"
+      - "tests/browser.mjs > typing: empty asks, a comma is explained, 1,000 and \"13 m\" are understood"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-05-1
+    requirement_id: FEIS-SIM-REQ-05
+    criticality: critical
+    criterion: "Auto picks the smallest size that fits, or says why none does."
+    verification_method: "Unit tests and real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > W9 and W10: auto-size takes the smallest size that fits, or says that none does"
+      - "tests/browser.mjs > Auto picks the smallest size that fits, or says why none does"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-06-1
+    requirement_id: FEIS-SIM-REQ-06
+    criticality: critical
+    criterion: "Each state has its own words and shows no flow that is not there."
+    verification_method: "Unit tests and real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > a pump that is too weak even at full speed says so and offers no speed"
+      - "tests/model.test.mjs > a stopped pump is its own state, whatever the valve does"
+      - "tests/model.test.mjs > TRAP-03: water that does not reach the tap is a fail that says how much is missing"
+      - "tests/model.test.mjs > more water than the pump can ever move is said in those words"
+      - "tests/browser.mjs > shut, off and too weak are told apart"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-07-1
+    requirement_id: FEIS-SIM-REQ-07
+    criticality: critical
+    criterion: "Suction without the maker's value, and a flow past the last pump point, are not checked."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > W2: DN50 has one check missing, and is not called good"
+      - "tests/model.test.mjs > a working point past the last pump point typed is not checked"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-08-1
+    requirement_id: FEIS-SIM-REQ-08
+    criticality: normal
+    criterion: "Two different numbers never look the same on the screen."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/words.test.mjs > two different numbers never look the same: 1.504 over a limit of 1.5"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-09-1
+    requirement_id: FEIS-SIM-REQ-09
+    criticality: critical
+    criterion: "Each printed line, and each formula in words, works out to the answer printed beside it."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/steps.test.mjs"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-09-2
+    requirement_id: FEIS-SIM-REQ-09
+    criticality: normal
+    criterion: "The steps open from the number that was touched."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > steps show the formula, the numbers and the source"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-10-1
+    requirement_id: FEIS-SIM-REQ-10
+    criticality: critical
+    criterion: "Pipe length, lift and turns are drawn from the inputs, or a note says what differs."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/layout.test.mjs"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-10-2
+    requirement_id: FEIS-SIM-REQ-10
+    criticality: critical
+    criterion: "The water moves at its calculated speed, also on a slow phone and while the building is turned."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > the water moves at the calculated speed, and stops when it should"
+      - "tests/browser.mjs > on a slow phone the water still moves at its calculated speed"
+      - "tests/browser.mjs > the water keeps moving while a finger turns the building"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-10-3
+    requirement_id: FEIS-SIM-REQ-10
+    criticality: normal
+    criterion: "The building turns, zooms and comes back, and the page still scrolls."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > the building turns, zooms and comes back; the page still scrolls"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-11-1
+    requirement_id: FEIS-SIM-REQ-11
+    criticality: critical
+    criterion: "Samples are marked, the limits of the report are printed, and it goes out as paper or text."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > the report marks samples, and goes out as paper or text"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-11-2
+    requirement_id: FEIS-SIM-REQ-11
+    criticality: normal
+    criterion: "The phone's own print screen and share sheet open."
+    verification_method: "Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > report_print_and_share"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-12-1
+    requirement_id: FEIS-SIM-REQ-12
+    criticality: critical
+    criterion: "The warnings are on the first screen, in the report and in the shared text."
+    verification_method: "Unit tests and real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/model.test.mjs > slow, fast and uncertain water get a warning, whatever limit was typed"
+      - "tests/browser.mjs > warnings from the engine show under the building, in the report and in the shared text"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-13-1
+    requirement_id: FEIS-SIM-REQ-13
+    criticality: critical
+    criterion: "Nothing is cut, covered or too small to touch on twelve screen sizes, up to 200% text and with wider letters."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > nothing is cut, covered or too small to touch, on 12 screens"
+      - "tests/browser.mjs > text at 130%, 160% and 200%: nothing is cut or out of reach"
+      - "tests/browser.mjs > with much wider letters than on this computer, nothing is cut either"
+      - "tests/browser.mjs > the large-text layout switches off again when it is no longer needed"
+      - "tests/browser.mjs > first screen: verdict, building and controls are all visible at once"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-13-2
+    requirement_id: FEIS-SIM-REQ-13
+    criticality: critical
+    criterion: "Everything works by keyboard, text contrast is at least 4.5 to 1, and nothing moves by itself when the phone has animations off."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > keyboard only: everything can be reached and used"
+      - "tests/browser.mjs > all text is readable: contrast of at least 4.5 to 1"
+      - "tests/browser.mjs > with animations switched off on the phone, nothing moves until asked"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-13-3
+    requirement_id: FEIS-SIM-REQ-13
+    criticality: normal
+    criterion: "Used from start to report with a screen reader by a person."
+    verification_method: "Person with TalkBack"
+    acceptance_owner: "Founder"
+    test_ref: []
+    evidence_ref: null
+    status: NOT_RUN
+    reason: "Names and roles are set and read by the emulator test, but no person has tried it with TalkBack."
+  - id: FEIS-SIM-AC-14-1
+    requirement_id: FEIS-SIM-REQ-14
+    criticality: critical
+    criterion: "The page asks for nothing outside its own files."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > opens on the finished sample, and nothing leaves the page"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-14-2
+    requirement_id: FEIS-SIM-REQ-14
+    criticality: critical
+    criterion: "The app opens and works on a phone with no network at all."
+    verification_method: "Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > first_use_without_network"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-14-3
+    requirement_id: FEIS-SIM-REQ-14
+    criticality: normal
+    criterion: "The licence of the 3D library can be read in the app."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > the licence of the 3D library can be read in the app"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-15-1
+    requirement_id: FEIS-SIM-REQ-15
+    criticality: critical
+    criterion: "Work comes back as it was left, and damage never stops the app."
+    verification_method: "Unit tests and real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/store.test.mjs"
+      - "tests/browser.mjs > work is still there after a reload, in every system"
+      - "tests/browser.mjs > damaged work and a full memory both say so, and the app goes on"
+      - "tests/browser.mjs > saved work: save, open, delete, undo, and names are only text"
+      - "tests/browser.mjs > start again can be undone"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-16-1
+    requirement_id: FEIS-SIM-REQ-16
+    criticality: critical
+    criterion: "No 3D, an old web engine and a stopped 3D drawing all end in the flat drawing with the same numbers."
+    verification_method: "Real browser and Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > without 3D the flat drawing does the job"
+      - "tests/browser.mjs > a web engine too old for the 3D library gets the flat drawing, the numbers and the reason"
+      - "android/emulator_test.py > the_phone_stops_the_drawing"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-16-2
+    requirement_id: FEIS-SIM-REQ-16
+    criticality: critical
+    criterion: "A slow phone gets still water within seconds, is told why, and play still works."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > a phone that draws too slowly gets still water and the reason, and play still works"
+      - "tests/browser.mjs > a phone that needs most of a second for one picture is relieved within five seconds"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-16-3
+    requirement_id: FEIS-SIM-REQ-16
+    criticality: normal
+    criterion: "The page keeps to what a web engine from 2020 understands."
+    verification_method: "Unit tests"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/older_phones.test.mjs"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-17-1
+    requirement_id: FEIS-SIM-REQ-17
+    criticality: critical
+    criterion: "The page and the app work together."
+    verification_method: "Real browser"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "tests/browser.mjs > inside the phone app: text size, a stopped 3D drawing, print, share and update"
+      - "tests/browser.mjs > in the phone app the controls make room for the keyboard, also when the phone reports no touch screen"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-17-2
+    requirement_id: FEIS-SIM-REQ-17
+    criticality: critical
+    criterion: "Text at 200% and the phone on its side both work."
+    verification_method: "Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > large_text_and_sideways"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-17-3
+    requirement_id: FEIS-SIM-REQ-17
+    criticality: normal
+    criterion: "A phone with an outdated web engine is told what to update."
+    verification_method: "Android emulator, Android 9"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > old_phone"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-17-4
+    requirement_id: FEIS-SIM-REQ-17
+    criticality: critical
+    criterion: "The founder has used the app on their own phone."
+    verification_method: "Real phone"
+    acceptance_owner: "Founder"
+    test_ref: []
+    evidence_ref: null
+    status: NOT_RUN
+    reason: "The test app has only run on emulators so far."
+  - id: FEIS-SIM-AC-18-1
+    requirement_id: FEIS-SIM-REQ-18
+    criticality: critical
+    criterion: "Tampered, broken and good updates are each handled as they should be."
+    verification_method: "Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > updates"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-18-2
+    requirement_id: FEIS-SIM-REQ-18
+    criticality: critical
+    criterion: "The address inside the app serves exactly this build."
+    verification_method: "Android emulator"
+    acceptance_owner: "Founder"
+    test_ref:
+      - "android/emulator_test.py > live_source"
+    evidence_ref: "docs/TEST_REPORT.md"
+    status: PASSED
+  - id: FEIS-SIM-AC-19-1
+    requirement_id: FEIS-SIM-REQ-19
+    criticality: critical
+    criterion: "A licensed engineer or master plumber has checked the formulas, limits and words."
+    verification_method: "Professional review"
+    acceptance_owner: "Licensed mechanical engineer or master plumber, not named yet"
+    test_ref: []
+    evidence_ref: null
+    status: NOT_RUN
+    reason: "No reviewer has been named yet. Until then every step in the app says: checked by an engineer, no."
+  - id: FEIS-SIM-AC-19-2
+    requirement_id: FEIS-SIM-REQ-19
+    criticality: normal
+    criterion: "A second AI provider has reviewed the code."
+    verification_method: "Cross-provider review"
+    acceptance_owner: "Founder"
+    test_ref: []
+    evidence_ref: null
+    status: NOT_RUN
+    reason: "The codex command is not installed on this computer."
+
+work_packages:
+  - id: FEIS-SIM-001
+    execution_package_ref: "docs/PLAN-FEIS-SIM-001.md"
+    authorization_ref: "Founder, 2026-12-28: yes, start building the water screen"
+    status: READY_FOR_REVIEW
+    acceptance_criteria:
+      - FEIS-SIM-AC-01-1
+      - FEIS-SIM-AC-01-2
+      - FEIS-SIM-AC-01-3
+      - FEIS-SIM-AC-01-4
+      - FEIS-SIM-AC-02-1
+      - FEIS-SIM-AC-02-2
+      - FEIS-SIM-AC-02-3
+      - FEIS-SIM-AC-02-4
+      - FEIS-SIM-AC-02-5
+      - FEIS-SIM-AC-02-6
+      - FEIS-SIM-AC-03-1
+      - FEIS-SIM-AC-03-2
+      - FEIS-SIM-AC-04-1
+      - FEIS-SIM-AC-04-2
+      - FEIS-SIM-AC-05-1
+      - FEIS-SIM-AC-06-1
+      - FEIS-SIM-AC-07-1
+      - FEIS-SIM-AC-08-1
+      - FEIS-SIM-AC-09-1
+      - FEIS-SIM-AC-09-2
+      - FEIS-SIM-AC-10-1
+      - FEIS-SIM-AC-10-2
+      - FEIS-SIM-AC-10-3
+      - FEIS-SIM-AC-11-1
+      - FEIS-SIM-AC-11-2
+      - FEIS-SIM-AC-12-1
+      - FEIS-SIM-AC-13-1
+      - FEIS-SIM-AC-13-2
+      - FEIS-SIM-AC-13-3
+      - FEIS-SIM-AC-14-1
+      - FEIS-SIM-AC-14-2
+      - FEIS-SIM-AC-14-3
+      - FEIS-SIM-AC-15-1
+      - FEIS-SIM-AC-16-1
+      - FEIS-SIM-AC-16-2
+      - FEIS-SIM-AC-16-3
+      - FEIS-SIM-AC-17-1
+      - FEIS-SIM-AC-17-2
+      - FEIS-SIM-AC-17-3
+      - FEIS-SIM-AC-17-4
+      - FEIS-SIM-AC-18-1
+      - FEIS-SIM-AC-18-2
+      - FEIS-SIM-AC-19-1
+      - FEIS-SIM-AC-19-2
+    commit_refs:
+      - "f449e1b7"
+      - "0acbf719"
+      - "13654837"
+      - "2d954858"
+      - "8999ab56"
+      - "79a7fd85"
+      - "f7c7bd7d"
+
+releases:

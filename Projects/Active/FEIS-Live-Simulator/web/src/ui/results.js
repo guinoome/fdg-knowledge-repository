@@ -79,10 +79,13 @@ export function createChartCard() {
   let last = null, c = null, cursor = null, wide = 0, em = 1;
   const size = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
 
+  // Letters differ from phone to phone, so the label is measured, not guessed.
+  const measure = text => { svg.innerHTML = '<text class="point"></text>'; svg.firstChild.textContent = text; return Math.ceil(svg.firstChild.getComputedTextLength()) || text.length * 7 * em; };
+
   function draw() {
     if (!last || !wide) return;
     em = size(); const height = Math.round((wide > 460 ? 240 : 196) * Math.min(em, 1.5));
-    c = chart({ ...last, width: wide, height, em });
+    svg.style.display = ''; c = chart({ ...last, width: wide, height, em, measure });
     svg.style.display = c ? '' : 'none'; empty.hidden = Boolean(c); keys.hidden = !c; toggle.hidden = !c; if (!c) { table.hidden = true; say(reading, ''); return; }
     svg.setAttribute('viewBox', `0 0 ${wide} ${height}`); svg.setAttribute('width', wide); svg.setAttribute('height', height);
     svg.innerHTML = `${c.svg}<path class="cursor" d=""/>`;

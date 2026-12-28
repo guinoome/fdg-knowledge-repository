@@ -1,7 +1,7 @@
 // Wires the screen together. One state, solved once per frame, shown by everything at the same time.
 import { SYSTEMS, sample, change, solve, autoSize } from '../engine/model.js';
 import { steps } from '../engine/steps.js';
-import { h, fill, say, icon } from './dom.js';
+import { h, fill, say, icon, onPhone } from './dom.js';
 import { createStore } from './store.js';
 import { createStage } from './stage.js';
 import { createDock, createFields } from './controls.js';
@@ -163,6 +163,8 @@ function showMenu() {
 fill($('app'), h('div', { class: 'first' }, verdict.el, stage.el, stage.notes, dock.el), h('div', { class: 'rest' }, unsaved, tiles.el, chartCard.el, checks.el, fields.el,
   h('section', { class: 'actions', 'aria-label': 'More' }, h('button', { type: 'button', class: 'second', onclick: () => showSteps() }, icon('steps'), 'Worked steps'), h('button', { type: 'button', class: 'second', onclick: showReport }, icon('report'), 'Report'), h('button', { type: 'button', class: 'second', onclick: showWork }, icon('folder'), 'Saved work'))));
 document.body.append(mini, toast.el);
+const wide = matchMedia('(min-width: 900px)'), seat = () => (wide.matches ? checks.el.before(stage.tips) : stage.notes.prepend(stage.tips)); // warnings stay in sight: beside the checks on a computer, under the building on a phone
+wide.addEventListener('change', seat); seat();
 for (const b of tabs) b.addEventListener('click', () => go(b.dataset.system));
 $('menu').append(icon('menu')); $('menu').addEventListener('click', showMenu);
 
@@ -178,8 +180,7 @@ function fit() {
   const tall = dock.el.offsetHeight, rem = parseFloat(getComputedStyle(page).fontSize); document.body.classList.toggle('dock-flow', innerWidth < 18 * rem || tall > tallest * 0.45);
   page.style.setProperty('--dock', `${tall}px`); page.style.setProperty('--full', `${tallest}px`);
 }
-const touch = matchMedia('(pointer: coarse)');
-document.addEventListener('focusin', e => document.body.classList.toggle('typing', touch.matches && Boolean(e.target.closest('.fields .box, dialog input'))));
+document.addEventListener('focusin', e => document.body.classList.toggle('typing', onPhone && Boolean(e.target.closest('.fields .box, dialog input'))));
 document.addEventListener('focusout', () => document.body.classList.remove('typing'));
 new ResizeObserver(fit).observe(dock.el); window.addEventListener('resize', fit);
 new IntersectionObserver(entries => { mini.hidden = entries[entries.length - 1].isIntersecting; }, { rootMargin: '-8px 0px 0px 0px' }).observe(verdict.el);

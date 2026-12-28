@@ -21,7 +21,8 @@ function changed(state, n, was) {
   return 'Before';
 }
 
-export function chart({ state, result: r, before, width, height, em = 1 }) {
+// `measure` gives the real width of a text on the page. Without a page it is estimated.
+export function chart({ state, result: r, before, width, height, em = 1, measure = text => text.length * 7 * em }) {
   if (!r.lines) return null;
   const { lines, values: v, inputs: n, status, parts: { curve } } = r, on = status !== 'off', tap = state.system === 'tap';
   const pumpLast = (curve.a / curve.b) ** (1 / curve.c);
@@ -62,9 +63,12 @@ export function chart({ state, result: r, before, width, height, em = 1 }) {
   // The working point, or in plain words why there is none.
   const dot = (q, h, r0 = 5) => `<circle cx="${f(x(q))}" cy="${f(y(h))}" r="${r0 * em}" fill="#0F172A" stroke="#FFFFFF" stroke-width="${2 * em}"/>`;
   const label = (text, q) => {
+    // Too long for the chart, as with large text: on as many lines as it takes.
+    const room = plot.right - plot.left - 4 * em, rows = [];
+    for (const word of text.split(' ')) { const longer = rows.length ? `${rows[rows.length - 1]} ${word}` : word; if (rows.length && measure(longer) <= room) rows[rows.length - 1] = longer; else rows.push(word); }
     // Right of the point if there is room, else left of it, else at the right edge.
-    const wide = text.length * 7 * em, at = x(q), room = plot.right - plot.left - 4 * em, px = at + 8 * em + wide <= plot.right ? at + 8 * em : at - 8 * em - wide >= plot.left ? at - 8 * em - wide : plot.right - Math.min(wide, room);
-    return `<text class="point" x="${f(px)}" y="${f(plot.bottom - 9 * em)}"${wide > room ? ` textLength="${f(room)}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`;
+    const wide = Math.max(...rows.map(measure)), at = x(q), px = at + 8 * em + wide <= plot.right ? at + 8 * em : at - 8 * em - wide >= plot.left ? at - 8 * em - wide : plot.right - wide;
+    return rows.map((row, i) => `<text class="point" x="${f(px)}" y="${f(plot.bottom - (9 + 16 * (rows.length - 1 - i)) * em)}">${row}</text>`).join('');
   };
   let summary;
   if (status === 'off') { svg += label('Pump is off', 0); summary = 'The pump is off.'; }

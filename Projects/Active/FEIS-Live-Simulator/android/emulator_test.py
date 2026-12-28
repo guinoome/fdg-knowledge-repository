@@ -129,6 +129,17 @@ def menu(item):
     tap(see(f"^{item}$"))
 
 
+def keyboard():
+    return "mInputShown=true" in shell("dumpsys", "input_method")
+
+
+def to_top():
+    """The verdict is at the top of the page. An up-and-down finger scrolls, also on the building."""
+    for _ in range(4):
+        shell("input", "swipe", "540", "700", "540", "1500", "150")
+    time.sleep(1.5)
+
+
 def web_engine():
     """Main version of the phone's web engine. three.js needs 94 or newer; older ones get the flat drawing."""
     found = re.search(r"Current WebView package[^\n]*?(\d+)\.\d+\.\d+", shell("dumpsys", "webviewupdate"))
@@ -205,8 +216,13 @@ def first_use_without_network():
     tap(see("^Type it$"))
     time.sleep(2)
     shot("07-typing")
+    assert keyboard(), "the keyboard did not open"
+    assert not find("^Pump speed$"), "the controls cover the field that is being typed in"
     shell("input", "text", "2.5")
     shell("input", "keyevent", "66")
+    see("^Pump speed$")
+    assert not keyboard(), "the keyboard stays open after Done"
+    to_top()
     see("^Within your limits")
     ok("DN50 gives 1.20 m/s, the work is still there after a restart, and typing the maker's NPSH turns the last check green")
     tap(see("^Top tap$"))
@@ -374,7 +390,9 @@ def fail(text):
 
 def main():
     version = int(shell("getprop", "ro.build.version.sdk"))
+    adb("logcat", "-G", "8M")
     adb("logcat", "-c")
+    shell("settings", "put", "global", "hide_error_dialogs", "1")  # a hanging home screen must not cover the app; the app's own hangs are looked up at the end
     try:
         if version < 30:
             old_phone()
@@ -387,7 +405,9 @@ def main():
             live_source()
         crashes = adb("logcat", "-b", "crash", "-d")
         assert PKG not in crashes, crashes[-3000:]
-        ok("No crash in the whole run")
+        hangs = [line for line in adb("logcat", "-d", "-b", "main,system").splitlines() if f"ANR in {PKG}" in line]
+        assert not hangs, hangs
+        ok("No crash and no hang in the whole run")
     except Exception as e:
         # The message goes out first: on a phone that hardly answers, everything after it may fail too.
         way = " > ".join(f"{f.name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__))

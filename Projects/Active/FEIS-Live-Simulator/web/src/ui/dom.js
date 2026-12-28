@@ -33,6 +33,9 @@ const ICONS = {
   again: line('M4.500 12a7.500 7.500 0 1 0 2.300-5.400M7 3v4h4'), go: line('M9 6l6 6-6 6'), turn: line('M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18'), report: line('M6 3h8l4 4v14H6zM9 12h6M9 16h6M14 3v4h4'),
 };
 
+// Is there an on-screen keyboard to make room for? Always in the phone app: some phones report no touch screen as their main pointer.
+export const onPhone = Boolean(window.FEISNative) || matchMedia('(pointer: coarse)').matches;
+
 export function icon(name, more = '') {
   const holder = document.createElement('template');
   holder.innerHTML = `<svg class="icon ${more}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;

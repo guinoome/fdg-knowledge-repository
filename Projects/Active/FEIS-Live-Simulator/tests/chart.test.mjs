@@ -24,6 +24,15 @@ test('the dot stands where both lines cross, and the words under it are the resu
   }
 });
 
+test('the label keeps inside the chart, however wide the letters are, and is never squeezed', () => {
+  const said = { ok: '2.09 L/s at 18.1 m', short: 'The lines never meet', shut: 'Valve shut, no flow', off: 'Pump is off' };
+  for (const each of [5, 7, 9, 12, 18]) for (const changes of [{}, { pumpSpeed: 75 }, { valve: 0 }, { pumpSpeed: 0 }]) {
+    const state = change(sample('tank'), changes), result = solve(state), measure = text => text.length * each, c = chart({ state, result, ...box, measure }), lines = [...c.svg.matchAll(/<text class="point" x="([\d.]+)" y="([\d.]+)"([^>]*)>([^<]+)</g)];
+    assert.equal(lines.map(m => m[4]).join(' '), said[result.status]); assert.doesNotMatch(c.svg, /textLength/);
+    lines.forEach(([, x, y, , text], i) => { const from = Number(x), to = from + measure(text), where = `letters ${each} wide, "${text}": ${from} to ${to} in ${c.plot.left} to ${c.plot.right}`; assert.ok(from >= c.plot.left && to <= c.plot.right + 0.1, where); assert.ok(Number(y) > c.plot.top + 10 && Number(y) < c.plot.bottom, where); if (i) assert.ok(Number(y) - Number(lines[i - 1][2]) >= 15, where); });
+  }
+});
+
 test('the line from before is drawn only where it differs, and says what changed', () => {
   const was = sample('tank'), now = change(was, { size: 50 }), c = draw(now, was);
   assert.deepEqual(c.keys.map(k => k.label), ['Pump', 'Pipe DN50', 'DN40 before']);

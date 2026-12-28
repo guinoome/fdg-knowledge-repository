@@ -73,6 +73,12 @@ test('typing: empty asks, a comma is explained, 1,000 and "13 m" are understood'
   await p.type('length', '5'); assert.match(await p.detail(), /shorter than the lift/); await finish(p);
 });
 
+test('in the phone app the controls make room for the keyboard, also when the phone reports no touch screen', async () => {
+  const p = await start({ touch: false, before: () => { window.FEISNative = {}; } }), below = () => p.waitForFunction(() => document.querySelector('.dock').getBoundingClientRect().top >= innerHeight, null, { timeout: 2000 }), dock = () => p.evaluate(() => document.querySelector('.dock').getBoundingClientRect().bottom <= innerHeight + 1);
+  assert.ok(await dock()); await p.locator('#in-lift').evaluate(el => { el.closest('details').open = true; el.focus(); }); await below();
+  await p.keyboard.press('Enter'); await p.waitForTimeout(400); assert.ok(await dock(), 'the controls did not come back'); assert.equal(await p.evaluate(() => document.activeElement === document.body), true, 'the keyboard stays open after Done'); await finish(p);
+});
+
 test('Auto picks the smallest size that fits, or says why none does', async () => {
   const p = await start(); await p.locator('.auto').click(); await p.settled();
   assert.ok(await p.locator('.segments input[value="50"]').isChecked()); assert.match(await p.locator('.toast').textContent(), /DN50 is the smallest size that fits/);
@@ -164,7 +170,12 @@ test('a web engine too old for the 3D library gets the flat drawing, the numbers
 
 test('warnings from the engine show under the building, in the report and in the shared text', async () => {
   const p = await start({ width: 360, height: 740, before: () => { window.FEISNative = { share: text => { window.sharedText = text; } }; } }), tips = () => p.locator('.tip').allInnerTexts();
-  assert.deepEqual(await tips(), []); await p.type('valve', '10'); const slow = 'Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.'; assert.deepEqual(await tips(), [slow]);
+  assert.deepEqual(await tips(), []); await p.type('valve', '10');
+  for (const [width, height] of [[390, 844], [360, 740], [1366, 768], [360, 740]]) { // whole, on the first screen, not behind the controls
+    await p.setViewportSize({ width, height }); await p.settled(); await p.waitForTimeout(120); const at = await p.evaluate(() => { const t = document.querySelector('.tip').getBoundingClientRect(), d = document.querySelector('.dock').getBoundingClientRect(); return { bottom: t.bottom, free: innerWidth < 900 ? d.top : innerHeight }; });
+    assert.ok(at.bottom <= at.free, `${width}x${height}: the warning ends at ${at.bottom}, free down to ${at.free}`);
+  }
+  const slow = 'Slow water: under about 0.6 m/s, dirt and air may settle in the pipe.'; assert.deepEqual(await tips(), [slow]);
   await p.evaluate(() => window.SIM.text(2)); assert.deepEqual(await inspected(p), []); await p.evaluate(() => window.SIM.text(1)); await p.settled();
   await p.locator('.actions button', { hasText: 'Report' }).click(); assert.ok((await p.locator('dialog .report').innerText()).includes(slow)); await p.locator('dialog button', { hasText: 'Share' }).click(); assert.ok((await p.evaluate(() => window.sharedText)).includes(slow));
   await p.evaluate(() => window.SIM.back()); await p.type('valve', '100'); assert.deepEqual(await tips(), []); await finish(p);
@@ -213,6 +224,15 @@ test('text at 130%, 160% and 200%: nothing is cut or out of reach', async () => 
     found.push(...(await inspected(p)).map(x => `${width} at ${scale}% ${x}`)); const over = await p.locator('.dock').evaluate(el => (getComputedStyle(el).position === 'static' ? 0 : el.offsetHeight / innerHeight)); if (over > 0.45) found.push(`${width} at ${scale}%: the controls cover ${Math.round(over * 100)}% of the screen`); await finish(p);
   }
   assert.deepEqual(found, []);
+});
+
+test('with much wider letters than on this computer, nothing is cut either', async () => {
+  const look = async ([width, height, scale]) => {
+    const p = await start({ width, height, before: `document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '${scale}%'; document.body.style.fontFamily = 'Verdana, "DejaVu Sans", sans-serif'; })` }), found = [];
+    for (const system of ['tank', 'tap', 'loop']) { await p.evaluate(id => document.querySelector(`[data-system=${id}]`).click(), system); found.push(...(await inspected(p)).map(x => `${system} ${width} at ${scale}% ${x}`)); }
+    await finish(p); return found;
+  };
+  assert.deepEqual([...await look([360, 720, 200]), ...await look([360, 720, 100]), ...await look([1366, 768, 100])], []);
 });
 
 test('the large-text layout switches off again when it is no longer needed', async () => {
