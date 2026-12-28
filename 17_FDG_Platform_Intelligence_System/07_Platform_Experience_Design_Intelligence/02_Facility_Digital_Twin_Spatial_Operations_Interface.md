@@ -78,6 +78,8 @@ Property
 
 Configurable overlays: Asset health, Critical alarms, PM compliance, Work-order density, Energy intensity, Utility consumption, Equipment status, System availability, Temperature, Pressure, Electrical, Water, Fire protection, HVAC, Chiller plant, Central plant.
 
+> **2026-12-27.** FBPOIS pre-opening uses a red theme from 2026-12-27 by founder decision. Red as a status keeps its meaning (critical) and is always shown as a white stop sign or a white outline, so it cannot be mistaken for the theme.
+
 ---
 
 ## Hero page structure

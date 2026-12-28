@@ -9,6 +9,7 @@
 - [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/04A_Workflow_Engine/04A_Workflow_Engine_Master_Index|04A_Workflow_Engine]]
 - [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/05_API/05_API_Master_Index|05_API]]
 - [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_Incremental_Release_and_Patch_Governance/00_Master_Index|06_Incremental Release & Patch Governance]]
+- [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/07_Pre_Opening_Readiness_Master_Index|07_Pre-Opening Readiness (POR)]]
 
 > **Knowledge path:** [[FDG Ecosystem|FDG Ecosystem]] → this document
 
@@ -94,3 +95,12 @@ The existing [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/06_
 For reusable field-workflow and reporting UX patterns, consult the [[19_FWAIS — FDG Workflow Automation Intelligence System/03_Industry_Intelligence/03_Global/KANNA_COMPETITIVE_WORKFLOW_UX_STUDY_2026-11-08|KANNA competitive study]]. KANNA is a benchmark only, not a dependency or source of FDG engineering authority.
 
 **Status:** product direction and canonical references recorded on main; site approval matrix, actor-bound implementation, tests and facility acceptance remain open under Issue #11.
+
+
+## Pre-Opening Readiness (POR) — founder direction, 2026-11-30
+
+New FBPOIS branch, **separate from FWIS and FMIS**: [[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/07_Pre_Opening_Readiness_Master_Index|07 Pre-Opening Readiness]]. Covers construction completion, utilities, MEPF commissioning, life safety, statutory approval, room/area acceptance, departmental readiness and phased release; hands accepted scope to FMIS (assets) and FWIS (room status, restrictions, residual defects) at each release ([[16_FDG_Building_Plant_Operations_Intelligence_System (FBPOIS)/07_Pre_Opening_Readiness/FBPOIS-POR-0000 - Pre-Opening Readiness Intelligence Architecture|FBPOIS-POR-0000]]).
+
+First instance: Grand Summit Hotel, Rev 0 baseline (2026-11-30). Registers validated by `tools/pre-opening-readiness/por_tool.py`; no project records beyond the brief have been supplied, so no readiness is claimed.
+
+**2026-12-05:** the Grand Summit package is at Rev 2.9: Rev 1 master plan, pre-punchlist kit and field app, and Google sync verified live on a TEST sheet. It is still awaiting project records and management decisions. POR's remaining items and the receiving-side gaps in FWIS and FMIS are recorded in FBPOIS-GAP-0001 (branch `claude/fbpois-open-items-2026-12-04`).

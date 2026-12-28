@@ -1,0 +1,14 @@
+decision_id,decision_required,category,raised_date,required_authority,status,decision,rationale,decided_by,decision_date,impact,linked_gap_ids,linked_mrr_ids
+MD-001,Exact approved opening date in February 2027,Schedule,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-001,GS-PGM-GOV-003
+MD-002,Guestroom count and floors in the initial release,Scope,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-003,GS-WS06-RMS-001;GS-PGM-GOV-010
+MD-003,"Restaurants, public facilities and amenities operating initially",Scope,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-004,GS-PGM-GOV-010
+MD-004,Facilities remaining under construction during initial opening,Scope,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-005,GS-WS13-SSR-001
+MD-005,"Utilities, services, manpower or support functions shared with existing NUSTAR operations",Scope,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-017,GS-WS02-UTL-010
+MD-006,Appointment of master readiness coordinator,Manpower,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-020,GS-PGM-GOV-001
+MD-007,Delegated authority to approve each phased release,Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-021,GS-PGM-GOV-002
+MD-008,Does Construction already maintain a consolidated turnover and commissioning schedule?,Schedule,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-022,GS-WS01-CON-012
+MD-009,Approved process for accepting residual defects or incomplete non-critical works,Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-021,GS-PGM-GOV-011
+MD-010,"Formal escalation route for schedule, technical, statutory and resource blockers",Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,,GS-PGM-GOV-012
+MD-011,"Approve status, evidence-class and risk definitions (FBPOIS-POR-0001) for project use",Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,,GS-PGM-GOV-004
+MD-012,Confidentiality of Grand Summit records and permitted storage (including public repositories),Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,,IG-034,GS-PGM-GOV-009
+MD-013,"Adopt the pre-punchlist entry criteria (GS-POM-005-A) and the punch item categories A Safety/Critical, B Functional, C Cosmetic, including which categories may be deferred past release",Governance,2026-11-30,To Be Confirmed (IG-021),Pending,,,,,Without it the contractor can request inspections on incomplete areas and residual defects have no agreed severity,IG-021,GS-WS01-CON-013;GS-WS01-CON-009;GS-PGM-GOV-011

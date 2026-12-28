@@ -1,0 +1,54 @@
+request_id,category,document_requested,requested_from,linked_gap_ids,priority,status,date_requested,date_received,received_source_id,notes
+REQ-001,Construction / Project Management,Latest approved construction master schedule,Project Management / Construction,IG-006,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-002,Construction / Project Management,Project completion and turnover schedule,Project Management / Construction,IG-007;IG-022,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-003,Construction / Project Management,Approved floor plans,Project Management / Construction,IG-002,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-004,Construction / Project Management,Approved room inventory,Project Management / Construction,IG-002;IG-003,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-009,Construction / Project Management,Latest approved MEPF drawings,Project Management / Construction,IG-010,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-013,Construction / Project Management,"Grand Summit Pre-Operations Readiness Timeline (utilities, pre-holiday testing, carry-over)",Project Management / Construction,IG-008;IG-030,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-014,Engineering,MEPF equipment inventory,Chief Engineer / Engineering,IG-009,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-015,Engineering,Equipment schedules and technical specifications,Chief Engineer / Engineering,IG-009;IG-010,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-018,Engineering,Utility capacity and availability records,Chief Engineer / Engineering,IG-008;IG-017,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-019,Engineering,Commissioning and testing plans,Chief Engineer / Engineering,IG-022,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-022,Engineering,Generator and emergency power documentation,Chief Engineer / Engineering,IG-008,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-023,Engineering,Chilled-water system information,Chief Engineer / Engineering,IG-013,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-024,Engineering,Hot-water system drawings and hydraulic design,Chief Engineer / Engineering,IG-011;IG-025,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-026,Engineering,Elevator documentation,Chief Engineer / Engineering,IG-014;IG-031,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-027,Engineering,Fire protection documentation,Chief Engineer / Engineering,IG-015,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-039,Compliance and Safety,Required permits and approvals,Compliance / Legal; Security / Safety,IG-016;IG-028,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-040,Compliance and Safety,Inspection schedules,Compliance / Legal; Security / Safety,IG-016,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-041,Compliance and Safety,Fire and life safety documentation,Compliance / Legal; Security / Safety,IG-015,Critical,Not yet requested,,,,GS-POM-001 s19
+REQ-005,Construction / Project Management,Area-by-area completion status,Project Management / Construction,IG-002,High,Not yet requested,,,,GS-POM-001 s19
+REQ-006,Construction / Project Management,Outstanding construction works register,Project Management / Construction,IG-006,High,Not yet requested,,,,GS-POM-001 s19
+REQ-007,Construction / Project Management,Defect and punch-list register,Project Management / Construction,IG-006,High,Not yet requested,,,,GS-POM-001 s19
+REQ-008,Construction / Project Management,Latest approved architectural drawings,Project Management / Construction,IG-010,High,Not yet requested,,,,GS-POM-001 s19
+REQ-010,Construction / Project Management,Construction revisions and approved variations,Project Management / Construction,IG-010,High,Not yet requested,,,,GS-POM-001 s19
+REQ-011,Construction / Project Management,Concealed services inspection records,Project Management / Construction,IG-011,High,Not yet requested,,,,GS-POM-001 s19
+REQ-016,Engineering,Approved shop drawings,Chief Engineer / Engineering,IG-010,High,Not yet requested,,,,GS-POM-001 s19
+REQ-020,Engineering,Equipment installation and inspection records,Chief Engineer / Engineering,IG-009,High,Not yet requested,,,,GS-POM-001 s19
+REQ-021,Engineering,Existing system deficiencies,Chief Engineer / Engineering,IG-011,High,Not yet requested,,,,GS-POM-001 s19
+REQ-025,Engineering,Pump and pressure system information,Chief Engineer / Engineering,IG-012,High,Not yet requested,,,,GS-POM-001 s19
+REQ-029,Hotel Operations,Approved organization charts,Respective Department Head / HR,IG-018,High,Not yet requested,,,,GS-POM-001 s19
+REQ-030,Hotel Operations,Manpower complement,Respective Department Head / HR,IG-018,High,Not yet requested,,,,GS-POM-001 s19
+REQ-031,Hotel Operations,Recruitment schedule,Respective Department Head / HR,IG-018,High,Not yet requested,,,,GS-POM-001 s19
+REQ-032,Hotel Operations,Departmental opening requirements,Respective Department Head / HR,IG-004,High,Not yet requested,,,,GS-POM-001 s19
+REQ-034,Hotel Operations,Training plans,Respective Department Head / HR,IG-019,High,Not yet requested,,,,GS-POM-001 s19
+REQ-035,Hotel Operations,OS&E and FF&E inventory,Respective Department Head / HR,IG-023,High,Not yet requested,,,,GS-POM-001 s19
+REQ-036,Hotel Operations,Guestroom inspection standards,Respective Department Head / HR,IG-003,High,Not yet requested,,,,GS-POM-001 s19
+REQ-042,Compliance and Safety,Emergency response plans,Compliance / Legal; Security / Safety,IG-015,High,Not yet requested,,,,GS-POM-001 s19
+REQ-043,Compliance and Safety,Safety risk assessments,Compliance / Legal; Security / Safety,IG-005,High,Not yet requested,,,,GS-POM-001 s19
+REQ-044,Compliance and Safety,Environmental and water compliance records,Compliance / Legal; Security / Safety,IG-016,High,Not yet requested,,,,GS-POM-001 s19
+REQ-046,Procurement and Finance,Procurement schedules,Procurement / Purchasing; Finance,IG-023,High,Not yet requested,,,,GS-POM-001 s19
+REQ-047,Procurement and Finance,Critical equipment and material delivery status,Procurement / Purchasing; Finance,IG-023,High,Not yet requested,,,,GS-POM-001 s19
+REQ-049,Procurement and Finance,Maintenance contract status,Procurement / Purchasing; Finance,IG-024,High,Not yet requested,,,,GS-POM-001 s19
+REQ-050,Procurement and Finance,Opening inventory,Procurement / Purchasing; Finance,IG-023,High,Not yet requested,,,,GS-POM-001 s19
+REQ-012,Construction / Project Management,Formal coordination minutes and progress updates,Project Management / Construction,IG-006,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-017,Engineering,"As-built drawings, where available",Chief Engineer / Engineering,IG-024,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-028,Engineering,"O&M manuals and warranties, where available",Chief Engineer / Engineering,IG-024,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-033,Hotel Operations,SOPs,Respective Department Head / HR,IG-018,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-037,Hotel Operations,Housekeeping readiness plans,Respective Department Head / HR,IG-018,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-038,Hotel Operations,Food and Beverage operating plans,Respective Department Head / HR,IG-004,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-045,Compliance and Safety,Occupational safety requirements,Compliance / Legal; Security / Safety,IG-028,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-048,Procurement and Finance,Supplier list,Procurement / Purchasing; Finance,IG-023,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-051,Procurement and Finance,Outstanding purchase orders,Procurement / Purchasing; Finance,IG-023,Medium,Not yet requested,,,,GS-POM-001 s19
+REQ-052,Procurement and Finance,Budget and funding constraints (only where access is authorized),Procurement / Purchasing; Finance,IG-023,Low,Not yet requested,,,,GS-POM-001 s19
+REQ-053,Engineering,"Heat pump schedule, hot-water generation schematic and heat pump room layout (approved revision)",Project Management / Construction; MEPF contractor,IG-035,High,Not yet requested,,,,Requested for pre-punchlist checklist HPR

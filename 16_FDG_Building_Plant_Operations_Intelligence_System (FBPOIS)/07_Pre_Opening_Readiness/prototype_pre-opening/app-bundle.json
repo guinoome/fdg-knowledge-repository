@@ -1,0 +1,63 @@
+{
+ "build": 13,
+ "version": "2026-12-27.7",
+ "notes": "Stage 7: every room carries its own constructionStage (the sticky Services-in seed is gone), the focus-first floors screen has a Show-all chip that opens every floor at once, and the focus scroll is a snap flushed by render() so rapid tap-switches no longer queue overlapping smooth animations.",
+ "files": [
+  {
+   "path": "icons/icon-192.svg",
+   "sha256": "a96e92bd125a3bb2a0467f6079650e8d4d5a2598e64772ae85de8f46f8d22e4c"
+  },
+  {
+   "path": "index.html",
+   "sha256": "00153b96c87d087c73c131203638b0d94530f809bc9a94d07e6fd16311a5326a"
+  },
+  {
+   "path": "src/access.js",
+   "sha256": "86f3eb582febc15d04444aeb94b66a47ee2c7f3d525796e4010457836c81debb"
+  },
+  {
+   "path": "src/app.js",
+   "sha256": "40be44a50d0c0faceba6b61e591488233e9a072731cd65d8262b435ea23b33db"
+  },
+  {
+   "path": "src/building.js",
+   "sha256": "78b4b63376f1b8cbf541ccc0e3075bd68039382362cf62bbe3766861c105f8b5"
+  },
+  {
+   "path": "src/comments.js",
+   "sha256": "662aa40d108faccc05668f1bc7f7d5f1b013c61e130ded53742c533a444db916"
+  },
+  {
+   "path": "src/db.js",
+   "sha256": "b11eb0bd8535f54100d8a5c98c9a047565a4f5549eff1836b369b94231afffd2"
+  },
+  {
+   "path": "src/gates.js",
+   "sha256": "ce03a539c42bb563fcea507055af48c5c58a0bf70e32988c5400d625a49b1e8c"
+  },
+  {
+   "path": "src/moves.js",
+   "sha256": "ac1b5f712097c32c78c6b68e69c32c05e26776bbfe30993a01f35ce54c96c63e"
+  },
+  {
+   "path": "src/owner.js",
+   "sha256": "e04858f98f4c6a7a281d2f9ae87640d6b31cf3701a36bdc4ca221bc2923c50a2"
+  },
+  {
+   "path": "src/property.js",
+   "sha256": "e6741d320f4f2733f22ac1df3b1e9651116c8254d8bf365cdfe042cf79bdb16e"
+  },
+  {
+   "path": "src/screens.js",
+   "sha256": "114c758daf6fa8165ee767d77a7c9775189a8e1c958ee1e80bb549d5a0ab178a"
+  },
+  {
+   "path": "src/seed.js",
+   "sha256": "ca5c382a692ae999eb2e50d9abe6434f94e3f9edb5e0641259169071caaebf70"
+  },
+  {
+   "path": "styles.css",
+   "sha256": "7cd06230fe8161d278ab8b7748f1da286e9ae7ea55c32cef1cc2cdf3bdedacdd"
+  }
+ ]
+}

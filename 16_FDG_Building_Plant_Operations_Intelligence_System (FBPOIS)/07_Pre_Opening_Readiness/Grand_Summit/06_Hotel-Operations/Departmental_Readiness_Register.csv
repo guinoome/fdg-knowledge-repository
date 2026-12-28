@@ -1,0 +1,121 @@
+dept_item_id,department,checklist_item,status,evidence_reference,owner,target_date,date_basis,remarks,mrr_item_id
+GS-DEP-FO-01,Front Office,Approved organization and staffing,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-02,Front Office,Job descriptions and duty coverage,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-03,Front Office,Operating procedures,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-04,Front Office,Equipment and systems,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-05,Front Office,Supplies and inventory,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-06,Front Office,Training and competency,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-07,Front Office,Access permissions,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-08,Front Office,Interdepartmental interfaces,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-09,Front Office,Guest service processes,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-10,Front Office,Emergency procedures,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-11,Front Office,Trial operations,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FO-12,Front Office,Outstanding risks and approvals,Not Started,,Front Office Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-01,Housekeeping,Approved organization and staffing,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-02,Housekeeping,Job descriptions and duty coverage,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-03,Housekeeping,Operating procedures,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-04,Housekeeping,Equipment and systems,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-05,Housekeeping,Supplies and inventory,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-06,Housekeeping,Training and competency,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-07,Housekeeping,Access permissions,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-08,Housekeeping,Interdepartmental interfaces,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-09,Housekeeping,Guest service processes,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-10,Housekeeping,Emergency procedures,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-11,Housekeeping,Trial operations,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HK-12,Housekeeping,Outstanding risks and approvals,Not Started,,Housekeeping Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-01,Food and Beverage,Approved organization and staffing,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-02,Food and Beverage,Job descriptions and duty coverage,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-03,Food and Beverage,Operating procedures,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-04,Food and Beverage,Equipment and systems,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-05,Food and Beverage,Supplies and inventory,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-06,Food and Beverage,Training and competency,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-07,Food and Beverage,Access permissions,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-08,Food and Beverage,Interdepartmental interfaces,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-09,Food and Beverage,Guest service processes,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-10,Food and Beverage,Emergency procedures,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-11,Food and Beverage,Trial operations,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FB-12,Food and Beverage,Outstanding risks and approvals,Not Started,,Food and Beverage Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-01,Kitchen,Approved organization and staffing,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-02,Kitchen,Job descriptions and duty coverage,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-03,Kitchen,Operating procedures,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-04,Kitchen,Equipment and systems,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-05,Kitchen,Supplies and inventory,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-06,Kitchen,Training and competency,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-07,Kitchen,Access permissions,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-08,Kitchen,Interdepartmental interfaces,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-09,Kitchen,Guest service processes,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-10,Kitchen,Emergency procedures,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-11,Kitchen,Trial operations,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-KT-12,Kitchen,Outstanding risks and approvals,Not Started,,Kitchen Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-01,Security,Approved organization and staffing,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-02,Security,Job descriptions and duty coverage,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-03,Security,Operating procedures,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-04,Security,Equipment and systems,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-05,Security,Supplies and inventory,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-06,Security,Training and competency,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-07,Security,Access permissions,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-08,Security,Interdepartmental interfaces,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-09,Security,Guest service processes,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-10,Security,Emergency procedures,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-11,Security,Trial operations,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SC-12,Security,Outstanding risks and approvals,Not Started,,Security Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-01,Engineering,Approved organization and staffing,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-02,Engineering,Job descriptions and duty coverage,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-03,Engineering,Operating procedures,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-04,Engineering,Equipment and systems,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-05,Engineering,Supplies and inventory,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-06,Engineering,Training and competency,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-07,Engineering,Access permissions,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-08,Engineering,Interdepartmental interfaces,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-09,Engineering,Guest service processes,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-10,Engineering,Emergency procedures,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-11,Engineering,Trial operations,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-EN-12,Engineering,Outstanding risks and approvals,Not Started,,Engineering Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-01,Finance,Approved organization and staffing,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-02,Finance,Job descriptions and duty coverage,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-03,Finance,Operating procedures,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-04,Finance,Equipment and systems,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-05,Finance,Supplies and inventory,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-06,Finance,Training and competency,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-07,Finance,Access permissions,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-08,Finance,Interdepartmental interfaces,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-09,Finance,Guest service processes,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-10,Finance,Emergency procedures,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-11,Finance,Trial operations,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-FN-12,Finance,Outstanding risks and approvals,Not Started,,Finance Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-01,Procurement,Approved organization and staffing,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-02,Procurement,Job descriptions and duty coverage,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-03,Procurement,Operating procedures,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-04,Procurement,Equipment and systems,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-05,Procurement,Supplies and inventory,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-06,Procurement,Training and competency,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-07,Procurement,Access permissions,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-08,Procurement,Interdepartmental interfaces,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-09,Procurement,Guest service processes,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-10,Procurement,Emergency procedures,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-11,Procurement,Trial operations,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-PR-12,Procurement,Outstanding risks and approvals,Not Started,,Procurement Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-01,Human Resources,Approved organization and staffing,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-02,Human Resources,Job descriptions and duty coverage,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-03,Human Resources,Operating procedures,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-04,Human Resources,Equipment and systems,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-05,Human Resources,Supplies and inventory,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-06,Human Resources,Training and competency,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-07,Human Resources,Access permissions,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-08,Human Resources,Interdepartmental interfaces,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-09,Human Resources,Guest service processes,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-10,Human Resources,Emergency procedures,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-11,Human Resources,Trial operations,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-HR-12,Human Resources,Outstanding risks and approvals,Not Started,,Human Resources Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-01,Sales and Marketing,Approved organization and staffing,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-02,Sales and Marketing,Job descriptions and duty coverage,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-03,Sales and Marketing,Operating procedures,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-04,Sales and Marketing,Equipment and systems,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-05,Sales and Marketing,Supplies and inventory,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-06,Sales and Marketing,Training and competency,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-07,Sales and Marketing,Access permissions,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-08,Sales and Marketing,Interdepartmental interfaces,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-09,Sales and Marketing,Guest service processes,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-10,Sales and Marketing,Emergency procedures,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-11,Sales and Marketing,Trial operations,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
+GS-DEP-SM-12,Sales and Marketing,Outstanding risks and approvals,Not Started,,Sales and Marketing Head (TBC),,Not Set,,GS-WS08-OPS-002
