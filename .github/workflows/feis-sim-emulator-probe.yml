@@ -1,6 +1,6 @@
 name: FEIS simulator, emulator probe (temporary)
 
-# Does the drawing mode decide whether the Android 15 emulator survives the real test? Removed again once that is known.
+# Two more runs of the real test on Android 15, to see whether a pass repeats. Removed again afterwards.
 
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         api: [35]
-        gpu: [swiftshader_indirect, lavapipe]
-        copy: [1, 2, 3]
+        gpu: [lavapipe]
+        copy: [1, 2]
     env:
       ANDROID_AVD_HOME: /home/runner/avd
       GPU: ${{ matrix.gpu }}

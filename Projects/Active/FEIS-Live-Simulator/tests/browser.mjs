@@ -20,7 +20,7 @@ async function start({ width = 390, height = 844, touch = width < 900, in: b = o
     callout: i => page.locator(`[data-callout="${i}"]`).innerText().then(t => t.replace(/\s+/g, ' ').trim()),
     async type(id, text) { const input = page.locator(`#in-${id}, #${id}`).first(); await input.evaluate(el => { const d = el.closest('details'); if (d) d.open = true; }); await input.fill(text); await input.press('Enter'); await this.settled(); },
     until: (fn, arg) => page.waitForFunction(fn, arg), // waits for the thing itself: a fixed time is too short on a slow computer
-    kept: (id, value) => page.waitForFunction(([i, v]) => Object.values(JSON.parse(localStorage.getItem('feis-sim:now') ?? '{}').states ?? {}).some(state => String(state.values[i]) === v), [id, value]),
+    kept: (system, id, value) => page.waitForFunction(([s, i, v]) => String(JSON.parse(localStorage.getItem('feis-sim:now') ?? '{}').states?.[s]?.values[i]) === v, [system, id, value]), // stored, not only on the screen
     settled: () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))),
   });
 }
@@ -97,7 +97,7 @@ test('Auto does not say that a size fits while another check is over its limit',
 });
 
 test('work is still there after a reload, in every system', async () => {
-  const p = await start(); await p.size(50); await p.type('lift', '15'); await p.locator('[data-system=tap]').click(); await p.type('demand', '0.9'); await p.kept('demand', '0.9');
+  const p = await start(); await p.size(50); await p.type('lift', '15'); await p.locator('[data-system=tap]').click(); await p.type('demand', '0.9'); await p.kept('tap', 'demand', '0.9');
   await p.reload(); await p.waitForSelector('body.ready');
   assert.equal(await p.locator('#demand').inputValue(), '0.9'); assert.equal(await p.locator('[aria-current=true]').textContent(), 'Top tap');
   await p.locator('[data-system=tank]').click(); assert.equal(await p.locator('#in-lift').inputValue(), '15'); assert.ok(await p.locator('.segments input[value="50"]').isChecked()); await finish(p);
@@ -107,7 +107,7 @@ test('damaged work and a full memory both say so, and the app goes on', async ()
   const p = await start({ before: () => { if (!sessionStorage.done) { sessionStorage.done = 1; localStorage.setItem('feis-sim:now', '{"half'); } } });
   assert.match(await p.locator('.toast').textContent(), /could not be read/); assert.equal(await p.title(), 'Over limit: water speed'); await finish(p);
   const q = await start({ before: () => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; } });
-  await q.size(50); await q.until(() => /Not saved/.test(document.querySelector('.unsaved').textContent)); assert.equal(await q.title(), '1 check missing: suction'); await finish(q);
+  await q.size(50); await q.until(() => document.querySelector('.verdict .title').textContent === '1 check missing: suction' && /Not saved/.test(document.querySelector('.unsaved').textContent)); await finish(q);
 });
 
 test('one drag of a slider counts as one change', async () => {
@@ -199,6 +199,17 @@ test('the building turns, zooms and comes back; the page still scrolls', async (
   await p.until(old => document.querySelector('.leads path').getAttribute('d') !== old, was); assert.equal(await p.locator('.hint').isVisible(), false);
   await back.click(); await p.until(old => { const n = s => s.match(/[\d.]+/g).map(Number), now = n(document.querySelector('.leads path').getAttribute('d')); return n(old).every((x, i) => Math.abs(x - now[i]) < 1.5); }, was);
   assert.equal(await p.locator('canvas').evaluate(c => getComputedStyle(c).touchAction), 'pan-y'); await finish(p);
+});
+
+test('a finger that moves up or down scrolls the page, also from the building and the chart', async () => {
+  const p = await start(), screen = await p.context().newCDPSession(p), line = () => p.locator('.leads path').first().getAttribute('d'), was = await line();
+  const finger = async (part, by) => { // rests before it lifts, so that the page does not glide on
+    const b = await p.locator(part).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, from = await p.evaluate(() => scrollY), send = (type, ...at) => screen.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(y => ({ x, y })) });
+    await send('touchStart', y); for (let i = 1; i <= 10; i++) await send('touchMove', y + by * i / 10); await p.waitForTimeout(120); await send('touchMove', y + by); await send('touchEnd');
+    await p.until(([from, by]) => (from - scrollY) / by > .6, [from, by]);
+  };
+  await finger('canvas', -150); await finger('canvas', 150); assert.equal(await line(), was, 'the building turned as well');
+  await p.locator('.plot svg').evaluate(e => e.scrollIntoView({ block: 'center' })); await finger('.plot svg', 120); await finger('.plot svg', -120); await finish(p);
 });
 
 const SIZES = [[320, 640], [360, 640], [360, 720], [390, 844], [430, 932], [600, 960], [768, 1024], [740, 360], [844, 390], [1024, 768], [1366, 768], [1920, 1080]];
@@ -343,9 +354,9 @@ test('saved work: nothing is replaced or thrown away without a word and a way ba
   await p.type('lift', '9'); await save('House'); await p.evaluate(() => window.SIM.back()); await p.type('lift', '10');
   await p.locator('[data-system=tap]').click(); await p.type('demand', '0.7'); await save('House'); const said = p.locator('.save .replaced');
   assert.match(await said.textContent(), /replaced.*House.*Roof tank/); await said.locator('button').click(); assert.match(await p.locator('.work .open').textContent(), /Roof tank/); assert.equal(await p.locator('.work b').count(), 1);
-  await p.locator('.work .open').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '9'); assert.match(await p.locator('.toast').textContent(), /Opened House/);
+  await p.locator('.work .open').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '9'); assert.match(await p.locator('.toast').textContent(), /Opened House/); await p.kept('tank', 'lift', '9');
   await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('[aria-current=true]').textContent(), 'Top tap'); assert.equal(await p.locator('#demand').inputValue(), '0.7');
-  await p.locator('[data-system=tank]').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '10', 'the last numbers of the opened system are gone'); await p.type('lift', '11'); await panel(); await p.locator('.work .open').click(); await p.settled(); await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await p.kept('lift', '11');
+  await p.locator('[data-system=tank]').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '10', 'the last numbers of the opened system are gone'); await p.type('lift', '11'); await panel(); await p.locator('.work .open').click(); await p.kept('tank', 'lift', '9'); await p.locator('.toast button').click(); await p.settled(); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await p.kept('tank', 'lift', '11');
   await p.reload(); await p.waitForSelector('body.ready'); assert.equal(await p.locator('#in-lift').inputValue(), '11'); await finish(p);
 });
 

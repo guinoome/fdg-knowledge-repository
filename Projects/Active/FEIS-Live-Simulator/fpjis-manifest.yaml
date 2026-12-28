@@ -536,6 +536,7 @@ acceptance_criteria:
     acceptance_owner: "Founder"
     test_ref:
       - "tests/browser.mjs > the building turns, zooms and comes back; the page still scrolls"
+      - "tests/browser.mjs > a finger that moves up or down scrolls the page, also from the building and the chart"
     evidence_ref: "docs/TEST_REPORT.md"
     status: PASSED
   - id: FEIS-SIM-AC-11-1
@@ -828,5 +829,10 @@ work_packages:
       - "f7c7bd7d"
       - "e6f659eb"
       - "e5bf085a"
+      - "a92a683a"
+      - "07add801"
+      - "1edb628d"
+      - "f53d522c"
+      - "8378ba02"
 
 releases:

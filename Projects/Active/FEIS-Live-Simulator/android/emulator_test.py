@@ -134,10 +134,16 @@ def keyboard():
 
 
 def to_top():
-    """The verdict is at the top of the page. An up-and-down finger scrolls, also on the building."""
-    for _ in range(4):
+    """The menu and the verdict are at the top of the page. A finger scrolls there, also when it starts on the building.
+
+    How many movements that takes differs: on a quick phone the next one cuts the glide of the last one short.
+    """
+    for _ in range(12):
+        if find("^Menu$"):
+            return
         shell("input", "swipe", "540", "700", "540", "1500", "150")
-    time.sleep(1.5)
+        time.sleep(1)
+    assert find("^Menu$"), "twelve finger movements did not bring the page back to its top"
 
 
 def web_engine():
