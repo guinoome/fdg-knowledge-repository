@@ -48,7 +48,7 @@ jobs:
       - name: Build the pack
         run: python scripts/build_pack.py --channel preview --bundle --keep 3
       - name: The app accepts the new pack and still passes its tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: bash scripts/gradle_retry.sh test.log testDebugUnitTest
       - name: Publish
         run: |
           git config user.name "github-actions[bot]"

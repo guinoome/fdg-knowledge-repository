@@ -85,7 +85,7 @@ jobs:
           git diff --exit-code -- content/dist app/src/main/assets/content
 
       - name: Unit, database and UI tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: bash scripts/gradle_retry.sh test.log testDebugUnitTest
 
       - name: Build the signed release app
         env:

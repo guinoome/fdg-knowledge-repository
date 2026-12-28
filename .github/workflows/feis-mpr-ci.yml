@@ -71,9 +71,7 @@ jobs:
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/libs.versions.toml
             Projects/Active/FEIS-Master-Plumber-Reviewer/gradle/wrapper/gradle-wrapper.properties
       - name: Run ${{ matrix.part }}
-        run: |
-          set -o pipefail
-          ./gradlew --no-daemon ${{ matrix.tasks }} 2>&1 | tee ${{ matrix.log }}
+        run: bash scripts/gradle_retry.sh ${{ matrix.log }} ${{ matrix.tasks }}
       - name: Database schema matches the committed baseline
         run: |
           git status --porcelain -- app/schemas
