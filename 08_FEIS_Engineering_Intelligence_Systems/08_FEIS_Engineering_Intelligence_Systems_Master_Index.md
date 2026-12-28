@@ -247,10 +247,11 @@ Draft reference material only. No licensed professional has reviewed it, and it 
 ## Live Building Systems Simulator Plan — 2026-12-28
 
 - [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001 Live Building Systems Simulator: build plan]]
+- [Test build of the water screen](https://github.com/guinoome/fdg-knowledge-repository/tree/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator) on the branch `claude/feis-live-simulator`, approved by the founder on 2026-12-28. Not merged, not released, not checked by an engineer.
 
 Founder request of 2026-12-28: a live, interactive simulation of pumps, piping, ducts and air conditioning, starting with the systems most buildings have. The plan covers the four screens, the rules, the test answers and the first build card. It is the bounded Phase 1 pilot of [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0000 - Computational Engineering Simulation and Validation Architecture|CESV]].
 
-**Status boundary:** PROPOSED. No app code exists, no engineer has reviewed the formulas, and building waits for the founder’s start because the software freeze still stands.
+**Status boundary:** the founder approved the water screen on 2026-12-28, and a test build is on a branch. No engineer has reviewed the formulas. The air, cooling and building screens each wait for the founder’s go, because the software freeze still stands for everything else.
 
 ---
 

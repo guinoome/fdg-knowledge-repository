@@ -70,6 +70,12 @@
 
 ---
 
+## FEIS Live Simulator
+
+- [FEIS Live Simulator, project FEIS-SIM-001](https://github.com/guinoome/fdg-knowledge-repository/tree/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator) — test build of the water screen (pump, pipe, roof tank, top tap, chilled water) on the branch `claude/feis-live-simulator`. Not merged, not released, not checked by an engineer. Its record checker is PROPOSED for reuse with FPJIS-CORE-3510; that approved contract is unchanged. Plan: [[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001]].
+
+---
+
 ## FDG Solar Visayas
 
 - [[Projects/Active/AI/FDG Practical Calculators/FDG Solar/FDG_Solar_Visayas_Project_Index|FDG Solar Visayas Project Index]] — implementation project, marketing knowledge, FEIS engineering architecture and future-upgrade handover.

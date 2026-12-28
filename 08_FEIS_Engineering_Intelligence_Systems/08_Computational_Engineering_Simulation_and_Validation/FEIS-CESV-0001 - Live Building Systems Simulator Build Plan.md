@@ -1,7 +1,7 @@
 ---
 id: FEIS-CESV-0001
 title: FEIS Live Building Systems Simulator - Build Plan (pumps, pipes, ducts, air conditioning)
-status: PROPOSED - plan waiting for founder approval; no app code has been written
+status: IN PROGRESS - founder approved the water screen on 2026-12-28; test build on a branch, not reviewed by an engineer, not released
 owner: FEIS
 parent: FEIS-CESV-0000
 created: 2026-12-28
@@ -16,7 +16,7 @@ tags: [feis, simulator, pump, piping, duct, hvac, android, offline]
 
 > **In one line:** an offline phone app where you move a slider on a cut-open 3D building and see at once how the water, the air and the cooling change, with every number coming from formulas we have tested.
 
-This is the plan only. Nothing has been built. Building starts when the founder says so, because the software freeze and "plumbing app first" (kept on 2026-12-27) still stand.
+> **Update, 2026-12-28.** The founder said: "yes, start building the water screen." That allows steps 1 and 2 of section 9 only. A test build of the water screen is on the branch `claude/feis-live-simulator`: [app folder](https://github.com/guinoome/fdg-knowledge-repository/tree/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator), [test report](https://github.com/guinoome/fdg-knowledge-repository/blob/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator/docs/TEST_REPORT.md), [what the FDG intelligence systems gave](https://github.com/guinoome/fdg-knowledge-repository/blob/claude/feis-live-simulator/Projects/Active/FEIS-Live-Simulator/docs/INTELLIGENCE_USED.md). Step 2 is not finished until it works on the founder's phone. No engineer has checked it. Air, cooling and the linked building each wait for the founder's go, and "plumbing app first" (kept on 2026-12-27) stands for everything else.
 
 ![Sample screen of the roof tank pump, before and after changing the pipe size](assets/FEIS-CESV-0001-sample-pump-screen.png)
 
@@ -216,7 +216,7 @@ Tolerance 0.5% unless stated. Every number in these tables was worked out twice,
 
 ## 10. First build card
 
-In the [[20_FPJIS_FDG_Project_Intelligence_System/26_Implementation_Packages/FPJIS-LITE-001 - One Page Legacy Agent Build Card|FPJIS-LITE-001]] format. **Status: DRAFT. It is not permission to write code.**
+In the [[20_FPJIS_FDG_Project_Intelligence_System/26_Implementation_Packages/FPJIS-LITE-001 - One Page Legacy Agent Build Card|FPJIS-LITE-001]] format. **Status: approved by the founder on 2026-12-28 for steps 1 and 2.**
 
 | No. | Builder needs | Fill |
 |---|---|---|
@@ -244,7 +244,8 @@ Free pump-curve simulators already exist online, for example [Homo Deus Lab](htt
 
 | What | From whom |
 |---|---|
-| "Start", which changes the order set on 2026-12-27 | Founder |
+| "Start" for the water screen: given on 2026-12-28. "Start" for each later screen: open | Founder |
+| Trial of the water screen on a real phone | Founder |
 | Review of the water formulas and limits | Licensed master plumber or mechanical engineer |
 | Review of the duct, cooling and room formulas | Licensed mechanical engineer |
 | Loss values for vanes, tees and Y-branches, with a source we may use | Research, before step 3 |

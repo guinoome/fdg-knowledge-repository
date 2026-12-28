@@ -281,4 +281,4 @@ The collaborator execution brief is [[FEIS-MECH-0900 - AI-Assisted Mechanical En
 
 ## Phase 1 pilot proposed — 2026-12-28
 
-[[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001 Live Building Systems Simulator: build plan]] proposes the first small deterministic pilot: pumps, pipes, ducts and room cooling in one linked model, with test answers worked out twice. Status: PROPOSED, no code, engineer’s review pending.
+[[08_FEIS_Engineering_Intelligence_Systems/08_Computational_Engineering_Simulation_and_Validation/FEIS-CESV-0001 - Live Building Systems Simulator Build Plan|FEIS-CESV-0001 Live Building Systems Simulator: build plan]] proposes the first small deterministic pilot: pumps, pipes, ducts and room cooling in one linked model, with test answers worked out twice. Status on 2026-12-28: the founder approved the water screen, a test build is on the branch `claude/feis-live-simulator`, engineer’s review pending.
